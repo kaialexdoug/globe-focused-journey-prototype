@@ -2689,9 +2689,10 @@ button.detailBar:active {
 }
 
 /* --- Weather & Best Time to Go (BestTime.jsx) ---
-   In the Details tab on a journey's page: the weather there now, the best
-   season and the best time of day, each in a light gray card like a stop on
-   the route, with a little line icon. */
+   In the Details tab on a journey's page: SEE CURRENT WEATHER FORECAST (the
+   stop screens' own fold-out, .stopWeather), then the best season and the
+   best time of day, each in a light gray card like a stop on the route, with
+   a little line icon. */
 
 .bestTimeList {
   display: grid;
@@ -2743,14 +2744,6 @@ button.detailBar:active {
   font-size: 14px;
   line-height: 1.45;
   color: var(--ink-muted);
-}
-
-/* Open-Meteo asks to be credited for its weather. */
-.bestTimeCredit {
-  margin: 8px 2px 4px;
-  font-size: 11.5px;
-  line-height: 1.4;
-  color: var(--ink-faint);
 }
 
 /* --- Before You Go (BeforeYouGo.jsx) ---
