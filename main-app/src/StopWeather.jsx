@@ -14,7 +14,11 @@ import { forecastSummary, lookUpConditions, savedConditions } from './weather.js
 // the rest of the journey, from this stop on. It's for the stop's own spot
 // (`mapPoint`), and only looked up once it's opened (weather.js keeps it for
 // a few minutes, so opening it again doesn't look it up again).
-function StopWeather({ journey, stop }) {
+//
+// With `whole`, it's the same thing for the Details tab on a journey's page
+// (BestTime.jsx): for the first stop, with the summary for the whole journey,
+// and its wording about where the journey starts rather than "here".
+function StopWeather({ journey, stop, whole = false }) {
   const units = useUnits()
   const point = stop.mapPoint
   const [open, setOpen] = useState(false)
@@ -48,8 +52,8 @@ function StopWeather({ journey, stop }) {
     setTries((count) => count + 1)
   }
 
-  const foldId = `stopWeather-${stop.id}`
-  const summary = conditions ? forecastSummary(conditions, hoursFrom(journey, stop), units, { rest: true }) : null
+  const foldId = whole ? `journeyWeather-${journey.id}` : `stopWeather-${stop.id}`
+  const summary = conditions ? forecastSummary(conditions, hoursFrom(journey, stop), units, { rest: !whole }) : null
 
   return (
     <div className="stopWeather">
@@ -75,8 +79,10 @@ function StopWeather({ journey, stop }) {
               <div className="readyNotice isUnknown" role="status">
                 <InfoIcon className="readyNoticeIcon" />
                 <div>
-                  <p className="readyNoticeTitle">Couldn’t get the weather here</p>
-                  <p className="readyNoticeText">Have a look at the sky before you head on.</p>
+                  <p className="readyNoticeTitle">{whole ? 'Couldn’t get the weather there' : 'Couldn’t get the weather here'}</p>
+                  <p className="readyNoticeText">
+                    {whole ? 'Check a forecast before you set off.' : 'Have a look at the sky before you head on.'}
+                  </p>
                 </div>
                 <button className="readyRetry" onClick={tryAgain}>
                   Try Again
@@ -84,7 +90,7 @@ function StopWeather({ journey, stop }) {
               </div>
             ) : (
               <p className="readyLoading" role="status">
-                Checking the weather here…
+                {whole ? 'Checking the weather where the journey starts…' : 'Checking the weather here…'}
               </p>
             )}
           </div>
