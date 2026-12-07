@@ -51,7 +51,6 @@ const downtown = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Cumberland.' },
     { kind: 'heading', text: 'The Island City' },
     { text: 'Beaver Dam Lake wraps almost all the way around the middle of Cumberland, so the old town stands on an island. That’s why Cumberland calls itself the Island City.' },
     { kind: 'heading', text: 'A deep lake' },

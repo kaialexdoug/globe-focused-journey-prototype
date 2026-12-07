@@ -59,7 +59,6 @@ const station = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Nikko.' },
     { kind: 'heading', text: 'A holy mountain town' },
     { text: 'Nikko has been a sacred place since the 760s, when a monk named Shōdō Shōnin came into these mountains to train, and founded the first temple and shrine here.' },
     { kind: 'heading', text: 'The shogun’s shrine' },

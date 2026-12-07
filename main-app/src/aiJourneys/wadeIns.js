@@ -167,7 +167,7 @@ export default {
   startArea: 'Fort Lauderdale, Florida, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'Cooler and drier from November to April. The Fourth of July is the wade-ins’ anniversary.',
     timeOfDay: 'From mid-morning',
     timeNote: 'With time on the park’s beach before it closes at sunset.',

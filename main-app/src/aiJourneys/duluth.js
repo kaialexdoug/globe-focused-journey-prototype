@@ -46,7 +46,6 @@ const canalPark = {
   stayMinutes: [10, 20],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Duluth.' },
     { kind: 'heading', text: 'The Zenith City' },
     { text: 'Duluth is named after Daniel Greysolon, Sieur du Lhut, a French explorer who came this way in 1679. Its nickname came later, from the founder of its first newspaper, in a Fourth of July speech: the Zenith City of the Unsalted Seas.' },
     { kind: 'heading', text: 'A door dug with shovels' },

@@ -7,6 +7,7 @@ import {
   stayRangeText,
   rideTotals,
   walkingTotals,
+  TRAVEL_WORDS,
 } from './journeyTimes.js'
 import RouteMap from './RouteMap.jsx'
 import { useUnits } from './units.js'
@@ -30,9 +31,6 @@ import { useUnits } from './units.js'
 
 // How hard the walk to a stop is.
 const EFFORT_LABELS = { easy: 'Easy', moderate: 'Moderate', hard: 'Hard' }
-
-// How you get to a stop, after how long it takes: "21 min walk".
-const TRAVEL_WORDS = { walking: 'walk', transit: 'by train', driving: 'drive', bicycling: 'by bike' }
 
 // The rest of the way, besides walking: "by car", or "by car and train".
 const RIDE_WORDS = { driving: 'car', transit: 'train', bicycling: 'bike' }

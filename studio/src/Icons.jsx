@@ -70,6 +70,17 @@ export function TrashIcon() {
   )
 }
 
+// A picture: a frame with the sun over a hill, for attaching a hero image.
+export function ImageIcon() {
+  return (
+    <Icon>
+      <rect x="3" y="4.5" width="18" height="15" rx="2" />
+      <circle cx="9" cy="10" r="1.8" />
+      <path d="m3.5 17.5 5-5 4 4 2.5-2.5 5.5 5" />
+    </Icon>
+  )
+}
+
 export function PencilIcon() {
   return (
     <Icon>

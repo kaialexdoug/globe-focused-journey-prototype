@@ -59,7 +59,6 @@ const harbor = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Grand Marais.' },
     { kind: 'heading', text: 'Double water' },
     { text: 'The Ojibwe name for this place is Gichi-biitoobiig, the great double water, for the two bays side by side. In the 1700s it was a busy fur-trading station, and the French Canadian voyageurs called it Grand Marais, the great marsh, after a little marsh at the head of the bay.' },
     { kind: 'heading', text: 'A town of makers' },

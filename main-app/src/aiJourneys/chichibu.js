@@ -46,7 +46,6 @@ const station = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Chichibu.' },
     { kind: 'heading', text: 'The valley town' },
     { text: 'This valley town sits in the mountains of western Saitama, where the suburbs of Tokyo finally give way to hills and rivers. The day starts in town, and ends further down the valley, by the water.' },
     { kind: 'heading', text: 'Two great shrines' },

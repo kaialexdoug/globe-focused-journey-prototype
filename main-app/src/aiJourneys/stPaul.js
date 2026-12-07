@@ -44,7 +44,6 @@ const grandAvenue = {
   stayMinutes: [30, 45],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in St. Paul.' },
     { kind: 'heading', text: 'Pig’s Eye' },
     { text: 'In the early 1840s, the little settlement down on the river went by the name of Pig’s Eye, after the tavern of Pierre “Pig’s Eye” Parrant, a fur trader turned bootlegger.' },
     { kind: 'heading', text: 'A chapel’s name' },

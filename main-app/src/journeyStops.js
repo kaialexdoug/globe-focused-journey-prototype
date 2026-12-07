@@ -105,7 +105,6 @@ export const kawagoeStation = {
   // look for there, { kind: 'find', text }, shown in a box headed CAN YOU
   // FIND IT? (see Narration.jsx).
   narration: [
-    { className: 'narrationLead', text: "You've made it." },
     { kind: 'heading', text: 'Here on purpose' },
     { text: "Step off, and take a second before you start walking. This is Kawagoe Station. Unassuming, a little worn at the edges, nothing like what's waiting a few minutes from here. Most people who come through are heading somewhere else. You're here on purpose." },
     { kind: 'heading', text: 'Little Edo' },
@@ -529,7 +528,6 @@ export const odawaraStation = {
   arrivedLabel: "You’ve arrived",
 
   narration: [
-    { className: 'narrationLead', text: 'You’re in Odawara.' },
     { kind: 'heading', text: 'A thousand oxen' },
     { text: 'Outside the west exit, a bronze samurai rides with a herd of oxen charging beside him. That’s Hōjō Sōun, who took Odawara Castle around 1495. The legend goes that he asked the castle’s lord for leave to hunt deer in the hills, then came back at night with torches tied to the horns of a thousand oxen. The castle thought a huge army was coming, and fled. How much of it is true, nobody knows.' },
     { kind: 'heading', text: 'A castle town on the road' },

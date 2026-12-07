@@ -162,7 +162,7 @@ export default {
   startArea: 'Midtown Manhattan, New York, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'It’s mostly indoors or a short walk between, so it works in any weather.',
     timeOfDay: 'Mid-morning or mid-afternoon on a weekday',
     timeNote: 'Avoid the rush hours, when Grand Central is packed and the Whispering Gallery is loud.',

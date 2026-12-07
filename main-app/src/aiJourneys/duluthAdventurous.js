@@ -45,7 +45,6 @@ const trailhead = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re at the foot of Ely’s Peak.' },
     { kind: 'heading', text: 'A missionary’s hill' },
     { text: 'The rocky knob above you is named for Edmund Ely, a missionary who came to teach at Fond du Lac, just up the river, in 1834, and who helped found Oneota, the settlement that became West Duluth. Its top is 1,133 feet above sea level, and climbers know its cliffs for their eighteen routes.' },
     { kind: 'heading', text: 'Hard country' },

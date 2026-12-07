@@ -45,7 +45,6 @@ const station = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Narita.' },
     { kind: 'heading', text: 'Before the planes' },
     { text: 'Most people only know the name from the airport. But this town was welcoming travelers long before there were planes: for more than a thousand years, pilgrims have come here to visit its great temple.' },
     { kind: 'heading', text: 'Ten million a year' },

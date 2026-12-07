@@ -175,7 +175,7 @@ export default {
   startArea: 'Nara, Japan',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'June and July bring spotted fawns. In early March, during the Omizutori ceremony, monks carry huge torches along Nigatsu-dō’s balcony in the evenings: check the dates.',
     timeOfDay: 'Early afternoon',
     timeNote: 'So you’re in the Great Buddha Hall well before it closes, and on Nigatsu-dō’s balcony toward sunset.',

@@ -54,7 +54,6 @@ const elmStreet = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Cumberland.' },
     { kind: 'heading', text: 'The lake made by the beavers' },
     { text: 'The Ojibwe, who lived here first, called this lake Che-wa-cum-ma-towangok: “the lake made by the beavers.” Its English name, Beaver Dam Lake, says much the same.' },
     { kind: 'heading', text: 'Following the water out' },

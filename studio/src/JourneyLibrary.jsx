@@ -2,8 +2,9 @@ import { useState } from 'react'
 import DeleteJourneyDialog from './DeleteJourneyDialog.jsx'
 import { PencilIcon, PlusIcon, SearchIcon, TrashIcon } from './Icons.jsx'
 import JourneyNameDialog from './JourneyNameDialog.jsx'
-import { DEFAULT_NAME, madeInStudio, stopsOf } from './journeyStore.js'
+import { DEFAULT_NAME, heroImageOf, madeInStudio, stopsOf } from './journeyStore.js'
 import { matchJourney, searchWords } from './search.js'
+import { useHeroImage } from './useHeroImage.js'
 
 // The studio's home screen: every journey, with a search bar above them that
 // finds a journey by its name or by any of its stops' names. Create new
@@ -99,18 +100,20 @@ export default function JourneyLibrary({ journeys, onCreate, onOpen, onDelete })
   )
 }
 
-// One journey in the list: its photo, name and basic facts, and its stops in
+// One journey in the list: its photo (a new one's hero image, once it has
+// one), name and basic facts, and its stops in
 // order, with its label and its Delete and Edit buttons down the right-hand
 // side. A new journey has none of those yet, so it says so instead.
 // `pointedOut` is the ids of stops to pick out, because they're why it came up
 // in a search.
 function JourneyRow({ journey, stops, pointedOut, onEdit, onDelete }) {
   const facts = [journey.startArea, journey.time, journey.difficulty].filter(Boolean)
+  const photo = useHeroImage(heroImageOf(journey))
 
   return (
     <li className="libraryRow">
-      {journey.photo ? (
-        <img className="libraryPhoto" src={journey.photo} alt="" style={{ objectPosition: journey.photoPosition }} />
+      {photo ? (
+        <img className="libraryPhoto" src={photo} alt="" style={{ objectPosition: journey.photoPosition }} />
       ) : (
         <div className="libraryPhoto isEmpty">No photo yet</div>
       )}

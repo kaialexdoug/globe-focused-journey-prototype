@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import BoldText from './BoldText.jsx'
 import {
   AccessibilityIcon,
   BackpackIcon,
@@ -31,7 +32,9 @@ import {
 //   }
 //
 // A point is a sentence, or { lead, text } to start it with a place's name in
-// bold ("Higo Hosokawa Garden: 9 AM–5 PM…"). Hours and prices change, so the
+// bold ("Higo Hosokawa Garden: 9 AM–5 PM…"). In a sentence, words with
+// **stars** round them show in bold (BoldText.jsx), as Unfold Studio's B
+// button marks them. Hours and prices change, so the
 // card always ends with a note to check them, and when that was last done.
 
 const SECTIONS = [
@@ -85,7 +88,7 @@ function BeforeYouGo({ journey }) {
                     {beforeYouGo[key].map((point, index) => (
                       <li key={index}>
                         {typeof point === 'string' ? (
-                          point
+                          <BoldText text={point} />
                         ) : (
                           <>
                             <strong>{point.lead}:</strong> {point.text}

@@ -58,7 +58,6 @@ const lincolnRoad = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re on Lincoln Road.' },
     { kind: 'heading', text: 'A farmer’s bridge' },
     { text: 'A little over a century ago, this was mangrove swamp. John Collins, a Quaker farmer growing avocados on the beach, was building a wooden bridge to the mainland and ran out of money. Carl Fisher, who’d made a fortune in car headlights and helped start the Indianapolis 500, lent him the rest. The bridge opened in 1913, and Fisher had the swamp cleared and sand pumped in from the bay to make dry land. He named this road after his hero, Abraham Lincoln.' },
     { kind: 'heading', text: 'Cars out, people in' },

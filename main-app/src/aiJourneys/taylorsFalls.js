@@ -57,7 +57,6 @@ const angelHill = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Taylors Falls.' },
     { kind: 'heading', text: 'A village from back east' },
     { text: 'Taylors Falls was laid out around 1850, on the St. Croix River, right on the border with Wisconsin. Up here on Angel Hill, the settlers built white wooden houses and churches like the ones they’d left back east, and it still looks like a village in New England.' },
     { kind: 'heading', text: 'The lumberman’s house' },

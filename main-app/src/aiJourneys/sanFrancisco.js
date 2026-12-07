@@ -159,7 +159,7 @@ export default {
   startArea: 'Union Square, San Francisco, California, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'September and October are often the sunniest months by the bay.',
     timeOfDay: 'Morning',
     timeNote: 'The cable car line at Powell and Market is shortest early, and the Musée opens at 10.',

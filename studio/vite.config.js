@@ -5,6 +5,11 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // The app's settings file (main-app/src/config.js), which the studio's map
+  // shares for the Google Maps key, also reads when the app was built.
+  define: {
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   // The studio goes live at the app's address with /studio/ on the end
   // (.github/workflows/deploy.yml builds both and puts them together).
   base: '/globe-focused-journey-prototype/studio/',

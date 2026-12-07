@@ -59,7 +59,6 @@ const lighthouse = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re on the North Shore.' },
     { kind: 'heading', text: 'The oldest light in Minnesota' },
     { text: 'This red brick lighthouse was first lit on 14 April 1892, and it’s still working: the oldest lighthouse in Minnesota still in use. Three keepers took turns here to make sure it was lit every night.' },
     { kind: 'heading', text: 'A town built on iron' },

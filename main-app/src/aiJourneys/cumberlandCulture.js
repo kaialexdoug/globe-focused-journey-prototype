@@ -56,7 +56,6 @@ const chiodoBlock = {
   stayMinutes: [10, 15],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Cumberland.' },
     { kind: 'heading', text: 'An Italian name on the corner' },
     { text: 'This two-storey brick block on the corner of Second Avenue was built in 1922, and it carries an Italian family name: Chiodo. By then, Italians had been part of Cumberland for decades. In the 1880s, they were already the biggest group in its Catholic parish.' },
     { kind: 'heading', text: 'Norwegians, Swedes and Italians' },

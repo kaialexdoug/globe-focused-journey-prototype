@@ -46,7 +46,6 @@ const nagamachi = {
   stayMinutes: [30, 45],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'Welcome to Kanazawa, the city of the Maeda lords.' },
     { kind: 'heading', text: 'A million koku' },
     { text: 'From 1583 to 1869 the Maeda family ruled Kaga, the richest domain in Japan. Its official harvest was a million koku of rice, more than any other, and Kanazawa still says “hyakumangoku”, a million koku, with pride. The Maedas made all their samurai live here, and their houses took up nearly 70 percent of the city.' },
     { kind: 'heading', text: 'Earthen walls' },

@@ -47,7 +47,6 @@ const busTerminal = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Kusatsu.' },
     { kind: 'heading', text: 'The smell of the water' },
     { text: 'High in the mountains of Gunma, 1,200 meters up, this is one of the most famous hot-spring towns in Japan. You’ll probably smell the sulphur before you see anything: the name Kusatsu is thought to come from kusamizu, “smelly water.”' },
     { kind: 'heading', text: 'More than anywhere else' },

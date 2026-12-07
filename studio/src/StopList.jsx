@@ -4,7 +4,7 @@ import { CheckIcon, PlusIcon, TrashIcon } from './Icons.jsx'
 import { missingStopFields, newStop, typeLabel } from './journeyStore.js'
 import StopFields, { MissingNote } from './StopFields.jsx'
 
-// The Journey Steps section of the editor: a card for each of the journey's
+// The Steps List section of the editor (in the Journey Steps tab): a card for each of the journey's
 // stops, in order, and Add new step under them.
 //
 // Add new step makes a temporary card, asking what type of stop it is and
@@ -44,8 +44,8 @@ export default function StopList({ stops, onStopsChange, selectedId, onSelect })
       document.getElementById(`${draft.id}-${missing[0]}`)?.focus()
       return
     }
-    const { type, otherType, title } = draft.fields
-    const stop = { id: draft.id, type, otherType: type === 'other' ? otherType.trim() : '', title: title.trim() }
+    // Everything a new stop has (its spot, still empty, too), as typed.
+    const stop = { ...draft.fields, id: draft.id, title: draft.fields.title.trim() }
     onStopsChange([...stops, stop])
     setDrafts(drafts.filter((each) => each.id !== draft.id))
     onSelect(stop.id)

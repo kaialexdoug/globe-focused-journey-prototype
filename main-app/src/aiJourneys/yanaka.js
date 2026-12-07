@@ -48,7 +48,6 @@ const nippori = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Yanaka.' },
     { kind: 'heading', text: 'The Tokyo that stayed' },
     { text: 'Yanaka is an old temple town. It came through the great earthquake of 1923 and the bombing of the war with little damage, so much of what was lost elsewhere in Tokyo is still here: wooden houses, narrow lanes, and temples on nearly every corner.' },
     { kind: 'heading', text: 'The shoguns’ town' },
