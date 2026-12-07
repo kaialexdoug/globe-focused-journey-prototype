@@ -85,41 +85,6 @@
   white-space: nowrap;
 }
 
-/* A journey made here: click its name to rename it. It looks like the words
-   until you point at it, with a faint pencil to say it can be changed. */
-.studioJourneyName.isEditable {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 100%;
-  padding: 5px 10px;
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.studioJourneyName.isEditable:hover {
-  background-color: var(--surface-low);
-  border-color: var(--line);
-  color: var(--ink);
-}
-
-.studioJourneyNameText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.studioJourneyName.isEditable svg {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  color: var(--ink-faint);
-}
-
 /* At the other end of the bar: when it was last saved, and Save. */
 .editorSaveArea {
   display: flex;
@@ -741,7 +706,7 @@
   color: var(--ink-muted);
 }
 
-/* --- Journey Steps (StopList.jsx): a card for each stop, then Add new step --- */
+/* --- The Steps List (StopList.jsx): a card for each stop, then Add new step --- */
 
 .stopList {
   display: grid;
@@ -1060,6 +1025,167 @@
   color: var(--ink-faint);
 }
 
+/* The Step Editor's sections under the type: Location, Getting there and
+   Time there, each with its name over a faint line, like a smaller version
+   of Journey Information's. */
+.stopSection {
+  margin-top: 30px;
+}
+
+.stopSectionTitle {
+  margin: 0 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.stopSectionTitle + .locationSearch {
+  margin-top: 14px;
+}
+
+/* Distance and Time, side by side. */
+.stopPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* A number with its unit after it: "4.88 [km]", "12 min". */
+.stopWithUnit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stopNumber {
+  flex: 1;
+  min-width: 0;
+}
+
+.stopUnit {
+  flex: none;
+  width: auto;
+}
+
+.stopUnitWord {
+  flex: none;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.stopWorkOutRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.stopWorkOutRow .locationStatus {
+  margin: 0;
+}
+
+.stopWorkOut {
+  flex: none;
+  padding: 7px 14px;
+  background: none;
+  border: 1px solid var(--unfold-green);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--unfold-green);
+  cursor: pointer;
+}
+
+.stopWorkOut:hover:not(:disabled) {
+  background-color: var(--surface-low);
+}
+
+.stopWorkOut:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.stopEffortNote {
+  margin-top: 8px;
+}
+
+/* From and to, in a row: "[20] to [30] min". */
+.stopStay {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stopStay .stopNumber {
+  flex: none;
+  width: 80px;
+}
+
+/* How the app will show what's been filled in. */
+.stopPreview {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background-color: var(--surface-low);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.stopPreviewLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* The effort, in the app's own colours (its .routeEffort). */
+.stopEffort {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.stopEffort.is-easy {
+  background-color: rgba(46, 112, 70, 0.12);
+  color: rgb(46, 112, 70);
+}
+
+.stopEffort.is-moderate {
+  background-color: rgba(214, 140, 20, 0.16);
+  color: rgb(150, 92, 0);
+}
+
+.stopEffort.is-hard {
+  background-color: rgba(200, 50, 55, 0.12);
+  color: rgb(170, 40, 45);
+}
+
+/* "Use “Domino Park” as the step title", after picking a named place. */
+.stopUseName {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--unfold-green);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
 /* A little room between the title and the fields under it. */
 .stopEditorTitle,
 .stopEditorTitleInput {
@@ -1092,10 +1218,683 @@
   color: var(--ink-muted);
 }
 
+/* --- The editor's two tabs (EditorTabs in JourneyEditor.jsx), under the bar
+   along the top: Journey Information, then Journey Steps, with a forest green
+   line under the one showing --- */
+
+.editorTabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 28px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.editorTab {
+  margin-bottom: -1px;
+  padding: 13px 2px 11px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.editorTab:hover {
+  color: var(--ink);
+}
+
+.editorTab.isCurrent {
+  border-bottom-color: var(--unfold-green);
+  color: var(--unfold-green);
+}
+
+.editorTab:focus-visible {
+  outline: 2px solid var(--unfold-green);
+  outline-offset: -2px;
+  border-radius: 6px 6px 0 0;
+}
+
+/* --- Journey Information (JourneyInfo.jsx): one column of fields down the
+   middle, scrolling on its own --- */
+
+.editorInfo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.infoForm {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 32px 72px;
+}
+
+.infoReadOnly {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  background-color: var(--surface-low);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.infoField {
+  margin: 22px 0 0;
+  padding: 0;
+  border: none;
+}
+
+/* Small capitals, like the Step Editor's labels. */
+.infoLabel {
+  display: block;
+  margin-bottom: 7px;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.infoInput {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: var(--surface-low);
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.infoInput:focus {
+  border-color: var(--unfold-green);
+  box-shadow: 0 0 0 3px rgba(19, 57, 58, 0.12);
+}
+
+.infoInput:disabled {
+  color: var(--ink-body);
+  opacity: 1;
+  cursor: default;
+}
+
+.infoInput::placeholder {
+  color: var(--ink-faint);
+}
+
+/* The title in the serif, like the journey names in the Library. */
+.infoInput.isTitle {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.infoText {
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.infoHint {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.infoHint.isAbove {
+  margin: -2px 0 10px;
+}
+
+/* Overview and Details: the form's two parts, each under a serif heading
+   with a faint line, as on the app's journey page. */
+.infoSection {
+  margin: 40px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.infoSection:first-child,
+.infoReadOnly + .infoSection {
+  margin-top: 4px;
+}
+
+.infoSubsection {
+  margin: 34px 0 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.infoReadValue {
+  font-size: 15px;
+  color: var(--ink-body);
+}
+
+/* The time of day in your own words, under its dropdown. */
+.infoOther {
+  margin-top: 8px;
+}
+
+/* Recommended season: a tile each, four across, like the journey types. */
+.seasonGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.seasonTile {
+  align-items: center;
+  padding: 13px 10px;
+  text-align: center;
+}
+
+/* Last checked: Now or Enter a date, then the date beside it. */
+.checkedRow {
+  display: flex;
+  gap: 10px;
+}
+
+.checkedMode {
+  width: auto;
+  min-width: 180px;
+}
+
+.checkedDate {
+  width: auto;
+}
+
+/* --- Before You Go's lists (PointList.jsx): each list's name, its points in
+   boxes with B and × beside them, and Add a point --- */
+
+.pointList {
+  margin-top: 18px;
+}
+
+.pointListTitle {
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pointItems {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.pointRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pointBox {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.pointButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pointBold,
+.pointRemove {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* B, in bold, like an editor's. */
+.pointBold {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.pointBold:hover {
+  border-color: var(--unfold-green);
+  color: var(--unfold-green);
+}
+
+.pointRemove {
+  font-size: 19px;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.pointRemove:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* How a point with bold in it will look in the app. */
+.pointPreview {
+  margin: 6px 40px 0 2px;
+  padding: 7px 10px;
+  background-color: var(--surface-low);
+  border-left: 2px solid var(--unfold-peach);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-body);
+}
+
+/* Dashed, like a space for the next point. */
+.pointAdd {
+  padding: 8px 14px;
+  background: none;
+  border: 1px dashed var(--outline);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pointAdd:hover {
+  border-color: var(--unfold-green);
+  color: var(--unfold-green);
+}
+
+/* Location (LocationField.jsx): a search bar, then the map, then the label
+   and the exact spot's coordinates under it. */
+.locationSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 4px 4px 4px 14px;
+  background-color: var(--surface-low);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  color: var(--ink-muted);
+}
+
+.locationSearch:focus-within {
+  border-color: var(--unfold-green);
+  box-shadow: 0 0 0 3px rgba(19, 57, 58, 0.12);
+}
+
+.locationSearch svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.locationSearch input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.locationSearch input::placeholder {
+  color: var(--ink-faint);
+}
+
+.locationSearchButton {
+  flex-shrink: 0;
+  padding: 7px 16px;
+  background-color: var(--unfold-green);
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+}
+
+.locationSearchButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.locationMap {
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  background-color: var(--surface-low);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* A step's map, in the narrower Step Editor. */
+.locationMap.isCompact {
+  height: 260px;
+}
+
+.locationMapFailed {
+  padding: 14px;
+  background-color: var(--surface-low);
+  border: 1px dashed var(--outline);
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.locationStatus {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.locationStatus.isProblem {
+  color: var(--danger);
+}
+
+/* LABEL and COORDINATES, smaller than the field's own name. */
+.locationSubLabel {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.locationCoordinates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 4px;
+}
+
+.locationCoordinates .locationSubLabel {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.locationNumbers {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.locationOpen {
+  font-size: 13px;
+  color: var(--unfold-green);
+}
+
+.locationNone {
+  font-size: 13.5px;
+  color: var(--ink-faint);
+}
+
+/* Hero image (HeroImageField.jsx): a large, dashed box, the shape of a wide
+   photo, with a picture symbol and ATTACH IMAGE in the middle. Once a picture
+   is attached it fills the box, and pointing at it offers to change it. */
+.heroBox {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--surface-low);
+  border: 1.5px dashed var(--outline);
+  border-radius: 14px;
+  font: inherit;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.heroBox:hover:not(:disabled),
+.heroBox.isDragging {
+  background-color: rgba(19, 57, 58, 0.04);
+  border-color: var(--unfold-green);
+  color: var(--unfold-green);
+}
+
+.heroBox:focus-visible {
+  outline: 2px solid var(--unfold-green);
+  outline-offset: 2px;
+}
+
+.heroBox:disabled {
+  cursor: default;
+}
+
+/* With a picture in it: no dashes, just the picture. */
+.heroBox.hasImage {
+  border-style: solid;
+  border-color: var(--line);
+}
+
+.heroBoxImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroBoxEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.heroBoxEmpty svg {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.4;
+}
+
+.heroBoxLabel {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.heroBoxHint {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.heroBoxLoading {
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+
+/* CHANGE IMAGE, on a dark pill in the corner when you point at the picture. */
+.heroBoxChange {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  background-color: rgba(10, 14, 22, 0.68);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.heroBox:hover .heroBoxChange,
+.heroBox:focus-visible .heroBoxChange {
+  opacity: 1;
+}
+
+/* Under the box: the file's name, and Remove. */
+.heroBoxActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.heroBoxName {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heroBoxRemove {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 12px;
+  background: none;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.heroBoxRemove:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.heroBoxProblem {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* Journey type: a tile for each kind, four across, with its symbol, name and
+   what it means. Picked ones turn forest green, and any number can be. */
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.typeTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 12px 11px;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.typeTile:hover {
+  border-color: var(--ink-faint);
+}
+
+/* The checkbox itself is hidden; the whole tile is what you click. */
+.typeCheck {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.typeTile:has(.typeCheck:checked) {
+  background-color: rgba(19, 57, 58, 0.06);
+  border-color: var(--unfold-green);
+}
+
+.typeTile:has(.typeCheck:focus-visible) {
+  outline: 2px solid var(--unfold-green);
+  outline-offset: 2px;
+}
+
+.typeIcon {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+}
+
+.typeName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.typeAbout {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.typeTile:has(.typeCheck:checked) .typeIcon,
+.typeTile:has(.typeCheck:checked) .typeName {
+  color: var(--unfold-green);
+}
+
+/* One of the app's journeys: its types can be seen, not changed. */
+.infoTypes:disabled .typeTile {
+  cursor: default;
+}
+
 /* It's made for a laptop, but it still fits a narrow window. */
 @media (max-width: 640px) {
   .studioHeader {
     padding: 12px 16px;
+  }
+
+  .editorTabs {
+    padding: 0 16px;
+  }
+
+  .infoForm {
+    padding: 20px 16px 56px;
+  }
+
+  .typeGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .library {

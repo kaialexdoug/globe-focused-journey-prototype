@@ -206,7 +206,7 @@ export default {
   startArea: 'Downtown Miami, Florida, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'Most of the day is indoors or in the shade of the bay walk. Summer afternoons bring heat and thunderstorms.',
     timeOfDay: 'From late morning to sunset',
     timeNote: 'Frost Science is open from around 10 AM to 6 PM. Arrive early in the day for the best choice of planetarium shows.',

@@ -44,7 +44,6 @@ const park = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re at Minnehaha Park.' },
     { kind: 'heading', text: 'Curling water' },
     { text: 'The name is Dakota, from mni, water, and ȟaȟa, curling: the falls and the creek were named long before the city grew up around them. Early soldiers and settlers called them Brown’s Falls, or Little Falls, but the Dakota name is the one that stuck.' },
     { kind: 'heading', text: 'A poem’s fame' },

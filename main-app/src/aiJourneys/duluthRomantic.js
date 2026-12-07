@@ -46,7 +46,6 @@ const lesterMouth = {
   stayMinutes: [15, 20],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re where the river meets the big lake.' },
     { kind: 'heading', text: 'The rocky canyon river' },
     { text: 'In Ojibwe, the Lester River is Basaabikaa-ziibi, the rocky canyon river, and it has earned it: it cuts a canyon through the rock on its way down from Lester Park to here, where it pours into Lake Superior. The low stone building by the shore is an old fish hatchery, built in 1882.' },
     { kind: 'heading', text: 'The long way home' },

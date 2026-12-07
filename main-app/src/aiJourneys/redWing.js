@@ -49,7 +49,6 @@ const depot = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Red Wing.' },
     { kind: 'heading', text: 'Wheat town' },
     { text: 'In the 1870s, Red Wing was one of the great wheat towns of America. In 1873 it led the whole country in wheat sold by farmers, and its warehouses on the river could hold more than a million bushels, waiting for the steamboats.' },
     { kind: 'heading', text: 'A depot and a park' },

@@ -46,7 +46,6 @@ const stadium = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Minneapolis.' },
     { kind: 'heading', text: 'The whirlpool' },
     { text: 'The city grew up around a waterfall, a few minutes’ walk north of here. The Dakota called it Owámniyomni, the whirlpool. In 1680 a French-speaking friar, Louis Hennepin, wrote about it for the world and named it the Falls of Saint Anthony, after his patron saint.' },
     { kind: 'heading', text: 'Mill City' },

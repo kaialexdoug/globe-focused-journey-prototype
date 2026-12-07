@@ -45,7 +45,6 @@ const depot = {
   stayMinutes: [15, 30],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re at the start of Bob Dylan Way.' },
     { kind: 'heading', text: 'A station for seven railways' },
     { text: 'The Union Depot opened in 1892, designed by Peabody and Stearns of Boston in a French Norman style that’s rare in America. At its busiest, seven railways ran through it, with some 5,000 passengers a day on fifty trains. Today it’s full of museums, and the old tracks behind it are lined with locomotives.' },
     { kind: 'heading', text: 'Bob Dylan Way' },

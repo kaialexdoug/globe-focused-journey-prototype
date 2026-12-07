@@ -58,7 +58,6 @@ const parliamentSquare = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Parliament Square.' },
     { kind: 'heading', text: 'A republic of pirates' },
     { text: 'Three hundred years ago, Nassau was the pirate capital of the Caribbean. Blackbeard, Calico Jack and Anne Bonny all sailed from the harbour just behind you. Then in 1718 a new governor, Woodes Rogers, arrived, offered the pirates a pardon, and hanged the ones who wouldn’t take it. The colony’s motto became “Expulsis piratis, restituta commercia”: pirates expelled, commerce restored.' },
     { kind: 'heading', text: 'Pink for a parliament' },

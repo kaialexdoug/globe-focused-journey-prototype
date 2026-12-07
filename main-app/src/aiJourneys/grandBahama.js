@@ -172,7 +172,7 @@ export default {
   startArea: 'East Grand Bahama, The Bahamas',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year, at the weekend',
+    season: 'All year, at the weekend',
     seasonNote: 'The park is only open on Saturdays and Sundays. In summer it’s hot and buggy in the mangroves, and bats shelter in the caves.',
     timeOfDay: 'From 9 in the morning',
     timeNote: 'The park is open 9 AM–4 PM. Mornings are cooler for the walk.',

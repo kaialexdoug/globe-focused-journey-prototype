@@ -61,7 +61,6 @@ const motomachi = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Yokohama.' },
     { kind: 'heading', text: 'The town that moved' },
     { text: 'Yokohama was a small fishing village until 1859, when Japan opened its ports to the world and a port was built here. The villagers were moved out to make room, and they settled right here: Motomachi means “the original town.” Once the foreign traders came, it became their shopping street.' },
     { kind: 'heading', text: 'A grave by the sea' },

@@ -193,7 +193,7 @@ export default {
   startArea: 'Little Havana, Miami, Florida, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'The Calle Ocho street festival each March is huge fun but very crowded.',
     timeOfDay: 'Afternoon into dinner',
     timeNote: 'Domino Park is liveliest in the daytime; finish at Versailles for an early dinner.',

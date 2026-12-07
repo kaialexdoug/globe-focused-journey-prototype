@@ -56,7 +56,6 @@ const douglasLodge = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Itasca State Park.' },
     { kind: 'heading', text: 'Saved by one vote' },
     { text: 'This is Minnesota’s oldest state park, and the second oldest in the country. In the 1880s, loggers were cutting their way through these pine forests, and a surveyor named Jacob Brower set out to save what was left around the lake. In 1891 the legislature made it a park, by a margin of one vote.' },
     { kind: 'heading', text: 'The first lodge' },

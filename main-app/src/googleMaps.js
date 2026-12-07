@@ -28,8 +28,8 @@ export function loadGoogleMaps() {
   return mapsLoading
 }
 
-// A stop's travelMode, in Google's words.
-const TRAVEL_MODES = { walking: 'WALKING', transit: 'TRANSIT', driving: 'DRIVING', bicycling: 'BICYCLING' }
+// A stop's travelMode, in Google's words (Unfold Studio uses them too).
+export const TRAVEL_MODES = { walking: 'WALKING', transit: 'TRANSIT', driving: 'DRIVING', bicycling: 'BICYCLING' }
 
 // The route-finding here has no train routes in Japan (Google Maps itself,
 // and so the embedded map, does). For a stop you'd get to by train, you get

@@ -76,7 +76,6 @@ const hibiyaPark = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Hibiya Park.' },
     { kind: 'heading', text: 'A promise kept' },
     { text: 'When Hibiya Park opened in 1903, it was Japan’s first Western-style park, laid out by a forestry professor named Honda Seiroku on an old army parade ground. The year before, the great ginkgo in front of you was about to be cut down to widen the road at Hibiya crossing. Honda said he’d stake his own neck on moving it instead. It took 25 days to bring it the 450 metres to here, and it lived. People still call it the Kubikake Ichō: the ginkgo he bet his neck on.' },
     { kind: 'heading', text: 'Tonight’s road' },

@@ -50,7 +50,6 @@ const yumoto = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Hakone.' },
     { kind: 'heading', text: 'Into the mountains' },
     { text: 'Hakone-Yumoto is where the mountains begin. From here, a little railway, opened in 1919, climbs into the hills. The slope is so steep that the train has to zigzag up it, stopping at switchbacks and setting off the other way.' },
     { kind: 'heading', text: 'A volcano’s country' },

@@ -16,6 +16,10 @@
 
 import { isImperial, toMiles, toYards, YARDS_UP_TO } from './units.js'
 
+// How you get to a stop, after how long it takes: "21 min walk". Unfold
+// Studio shows it the same way.
+export const TRAVEL_WORDS = { walking: 'walk', transit: 'by train', driving: 'drive', bicycling: 'by bike' }
+
 // A walking pace, in metres a minute, for turning extra distance into time.
 const METERS_A_MINUTE = 70
 

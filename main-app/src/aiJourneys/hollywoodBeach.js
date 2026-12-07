@@ -163,7 +163,7 @@ export default {
   startArea: 'Hollywood, Florida, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'Cooler from November to April; summer is hot but best for swimming.',
     timeOfDay: 'From mid-morning',
     timeNote: 'The beach first, then the nature center in the afternoon, before it closes.',

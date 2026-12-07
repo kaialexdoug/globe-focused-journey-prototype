@@ -47,7 +47,6 @@ const station = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Fujiyoshida.' },
     { kind: 'heading', text: 'At the foot of the mountain' },
     { text: 'This town sits right at the foot of Mount Fuji, built on the mountain’s old lava flows. On a clear day, Fuji fills the sky above the rooftops, and it follows you everywhere you go.' },
     { kind: 'heading', text: 'A mountain of pilgrims' },

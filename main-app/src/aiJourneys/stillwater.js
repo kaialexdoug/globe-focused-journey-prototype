@@ -44,7 +44,6 @@ const lowellPark = {
   stayMinutes: [10, 20],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Stillwater.' },
     { kind: 'heading', text: 'A town named for calm water' },
     { text: 'In 1843, John McKusick built the first sawmill here and suggested the name Stillwater. The town was founded that October, and it grew on lumber: logs cut in the forests to the north came floating down the St. Croix to its mills.' },
     { kind: 'heading', text: 'The log boom' },

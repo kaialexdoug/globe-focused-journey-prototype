@@ -59,7 +59,6 @@ const station = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Kamakura.' },
     { kind: 'heading', text: 'The samurai capital' },
     { text: 'From 1185 to 1333, this small town by the sea was where Japan was really ruled from. Minamoto no Yoritomo set up the first samurai government here, and today follows his town from the shrine he built, to the Buddha cast in its heyday, to the beach where it all ended.' },
     { kind: 'heading', text: 'Washing money' },

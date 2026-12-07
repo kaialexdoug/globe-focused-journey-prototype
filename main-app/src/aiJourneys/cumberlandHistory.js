@@ -51,7 +51,6 @@ const library = {
   stayMinutes: [10, 15],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Cumberland.' },
     { kind: 'heading', text: 'The Island City' },
     { text: 'Cumberland grew up on land almost surrounded by Beaver Dam Lake, which is why it’s called the Island City. The railroad came through in 1878, the town took its name from Cumberland, Maryland, in 1880, and it became a city in 1885.' },
     { kind: 'heading', text: 'A gift from Andrew Carnegie' },

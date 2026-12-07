@@ -47,7 +47,6 @@ const purgatoryCreek = {
   stayMinutes: [20, 30],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'Welcome to Purgatory!' },
     { kind: 'heading', text: 'Why “Purgatory”?' },
     { text: 'When the first settlers came here in the 1850s, they were so fed up with the swampy land along this stream that they compared it to purgatory, and the name stuck. Not everyone agreed: some called it Mill Creek, for the mill on it, and others called it Hennepin Creek.' },
     { kind: 'heading', text: 'A paradise for birds' },

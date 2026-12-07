@@ -162,7 +162,7 @@ export default {
   startArea: 'La Jolla, San Diego, California, USA',
   startNote: START_NOTE,
   bestTime: {
-    season: 'Any time of year',
+    season: 'All year',
     seasonNote: 'Seal pups are born in winter and spring, when the Children’s Pool beach is closed to people (you can still watch from above).',
     timeOfDay: 'Mid-afternoon until sunset',
     timeNote: 'The cave in the afternoon, and the cove at sunset.',

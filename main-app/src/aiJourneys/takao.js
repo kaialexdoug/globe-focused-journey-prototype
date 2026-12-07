@@ -58,7 +58,6 @@ const station = {
   ],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re at the foot of Mount Takao.' },
     { kind: 'heading', text: 'Still Tokyo' },
     { text: 'You’re still in Tokyo, but only just. The trains stop here, and the forest starts. Mount Takao is 599 meters high, less than an hour from the middle of the city, and more than two and a half million people climb it every year.' },
     { kind: 'heading', text: 'A holy mountain' },

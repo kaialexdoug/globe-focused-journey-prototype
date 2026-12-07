@@ -56,7 +56,6 @@ const takadanobaba = {
   stayMinutes: [5, 10],
   ...DEPARTURE,
   narration: [
-    { className: 'narrationLead', text: 'You’re in Takadanobaba.' },
     { kind: 'heading', text: 'The shogun’s riding ground' },
     { text: 'The name means “the riding ground at Takada”. In 1636 the shogun Tokugawa Iemitsu had one laid out here so his samurai could train on horseback, out where Edo gave way to fields. The station only borrowed the name, though. The real riding ground was about a kilometre east, on your way to the first stop.' },
     { kind: 'heading', text: 'Astro Boy’s hometown' },
