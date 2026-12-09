@@ -30,12 +30,13 @@ import kosenjiPhoto from '../assets/journey/kusatsu/kosenji.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const busTerminal = {
   id: 'kusatsuBusTerminal',
   name: 'Kusatsu Onsen Bus Terminal',
+  summary: 'The way into one of Japan’s most famous hot-spring towns.',
   mapName: 'Bus terminal',
   photo: busTerminalPhoto,
   photoAlt: 'The front of the Kusatsu Onsen Bus Terminal, a wooden-fronted building with tall windows, with the road wet from rain',
@@ -59,6 +60,7 @@ const busTerminal = {
 const sainokawaraDori = {
   id: 'sainokawaraDori',
   name: 'Sainokawara-dori',
+  summary: 'A lantern-hung street of snacks, sweets and warm onsen manju.',
   photo: sainokawaraDoriPhoto,
   photoAlt: 'Sainokawara-dori, a narrow sloping street of small shops hung with red lanterns',
   memory: 'Snacks on Sainokawara-dori.',
@@ -111,6 +113,7 @@ const netsunoyu = {
 const sainokawaraPark = {
   id: 'sainokawaraPark',
   name: 'Sainokawara Park',
+  summary: 'Warm, steaming streams running between the rocks and pines.',
   photo: sainokawaraParkPhoto,
   photoAlt: 'Steaming streams running between rocks and pine trees in Sainokawara Park, under a clear sky',
   memory: 'Steam rising in Sainokawara Park.',
@@ -148,6 +151,7 @@ const sainokawaraPark = {
 const yubatake = {
   id: 'yubatake',
   name: 'Yubatake',
+  summary: 'The town’s steaming hot water field, in milky blue-green.',
   photo: yubatakePhoto,
   photoAlt: 'The Yubatake, a pool of milky turquoise spring water at the end of long wooden channels, in the middle of Kusatsu',
   memory: 'The steam over the Yubatake.',
@@ -184,6 +188,7 @@ const yubatake = {
 const otakinoyu = {
   id: 'otakinoyu',
   name: 'Otakinoyu',
+  summary: 'A big public bath house, with baths of every temperature.',
   photo: otakinoyuPhoto,
   photoAlt: 'The entrance to Otakinoyu bath house, hung with a green noren curtain, under a bright blue sky',
   memory: 'A long soak at the end of the day.',
@@ -225,7 +230,6 @@ export default {
   peak: yubatake,
   afterglow: otakinoyu,
   startArea: 'Kusatsu, Gunma, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Winter',

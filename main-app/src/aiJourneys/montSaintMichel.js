@@ -25,11 +25,12 @@ import tombelainePhoto from '../assets/journey/mont-saint-michel/tombelaine.jpg'
 import grandeRuePhoto from '../assets/journey/mont-saint-michel/grande-rue.jpg'
 import terracePhoto from '../assets/journey/mont-saint-michel/terrace.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const bec = {
   id: 'becDAndaine',
   name: 'The Bec d’Andaine',
+  summary: 'The shore where the barefoot crossing to the Mount begins.',
   photo: becPhoto,
   photoAlt: 'Mont-Saint-Michel and the islet of Tombelaine far across the bay from the Bec d’Andaine',
   memory: 'Shoes off at the edge of the bay.',
@@ -53,6 +54,7 @@ const bec = {
 const sands = {
   id: 'baySands',
   name: 'Out on the Sands',
+  summary: 'Wide, wet sands, crossed with a guide.',
   photo: sandsPhoto,
   photoAlt: 'A small group of walkers far out on the wide, wet sands of the bay',
   memory: 'The ground that moves.',
@@ -75,6 +77,7 @@ const sands = {
 const tombelaine = {
   id: 'tombelaine',
   name: 'Tombelaine',
+  summary: 'A wild granite islet, halfway across the bay.',
   photo: tombelainePhoto,
   photoAlt: 'The rocky islet of Tombelaine with Mont-Saint-Michel beyond, across the sands',
   memory: 'The little island.',
@@ -97,6 +100,7 @@ const tombelaine = {
 const arrival = {
   id: 'grandeRue',
   name: 'Mont-Saint-Michel',
+  summary: 'The medieval street climbing the Mount to its abbey.',
   photo: grandeRuePhoto,
   photoAlt: 'The Grande Rue of Mont-Saint-Michel, a narrow street of old houses climbing the rock',
   memory: 'Arriving on foot.',
@@ -122,6 +126,7 @@ const arrival = {
 const terrace = {
   id: 'abbeyTerrace',
   name: 'The Abbey Terrace',
+  summary: 'The abbey’s terrace, looking back over the whole bay.',
   photo: terracePhoto,
   photoAlt: 'The wide bay and the islet of Tombelaine seen from high on Mont-Saint-Michel',
   memory: 'Looking back across the bay.',
@@ -161,7 +166,6 @@ export default {
   peak: arrival,
   afterglow: terrace,
   startArea: 'Genêts, Normandy, France',
-  startNote: START_NOTE,
   bestTime: {
     season: 'May to September',
     seasonNote: 'Warmer sand and water underfoot. Crossings run when the tides allow, so dates and times vary.',

@@ -28,12 +28,13 @@ import nelsonsPhoto from '../assets/journey/stillwater/nelsons-ice-cream.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const lowellPark = {
   id: 'lowellPark',
   name: 'Lowell Park',
+  summary: 'A riverfront park where the old lumber town began.',
   photo: lowellParkPhoto,
   photoAlt: 'A white pavilion on the riverfront in Lowell Park, with the St. Croix River and the Lift Bridge behind',
   memory: 'Where the day began.',
@@ -56,6 +57,7 @@ const lowellPark = {
 const mainStreet = {
   id: 'stillwaterMainStreet',
   name: 'Main Street',
+  summary: 'Old brick blocks in the birthplace of Minnesota.',
   photo: mainStreetPhoto,
   photoAlt: 'The old brick rooftops of downtown Stillwater, with wooded bluffs behind them, under a blue sky',
   memory: 'Browsing along Main Street.',
@@ -120,6 +122,7 @@ const wardensHouse = {
 const courthouse = {
   id: 'stillwaterCourthouse',
   name: 'Historic Courthouse',
+  summary: 'One of Minnesota’s oldest courthouses, on a hill above town.',
   photo: courthousePhoto,
   photoAlt: 'The old Washington County Courthouse, a brick building with a cupola on top, on a hill above a flowerbed',
   memory: 'Up the hill to the old courthouse.',
@@ -157,6 +160,7 @@ const courthouse = {
 const liftBridge = {
   id: 'stillwaterLiftBridge',
   name: 'Stillwater Lift Bridge',
+  summary: 'A steel bridge whose middle lifts straight up for boats.',
   mapName: 'Lift Bridge',
   photo: liftBridgePhoto,
   photoAlt: 'The Stillwater Lift Bridge, a steel bridge with two tall lifting towers, over the St. Croix River on a clear day',
@@ -183,6 +187,7 @@ const liftBridge = {
 const riverfront = {
   id: 'stillwaterRiverfront',
   name: 'The Riverfront at Dusk',
+  summary: 'The river at dusk, when the bridge’s lights come on.',
   mapName: 'Riverfront',
   photo: liftBridgeNightPhoto,
   photoAlt: 'The Stillwater Lift Bridge lit up at night, its lights reflected in red and gold on the river',
@@ -225,7 +230,6 @@ export default {
   peak: liftBridge,
   afterglow: riverfront,
   startArea: 'Stillwater, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Fall',

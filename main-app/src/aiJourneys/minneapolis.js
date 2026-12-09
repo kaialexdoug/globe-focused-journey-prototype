@@ -30,12 +30,13 @@ import nicolletIslandPhoto from '../assets/journey/minneapolis/nicollet-island.j
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const stadium = {
   id: 'usBankStadium',
   name: 'U.S. Bank Stadium',
+  summary: 'Downtown, a short walk from the falls the city grew up around.',
   photo: stadiumPhoto,
   photoAlt: 'U.S. Bank Stadium, a huge angular building of dark panels and glass, behind a wide green lawn',
   memory: 'Where the day began.',
@@ -58,6 +59,7 @@ const stadium = {
 const goldMedalPark = {
   id: 'goldMedalPark',
   name: 'Gold Medal Park',
+  summary: 'A park with a spiral hill, named after a famous flour.',
   photo: goldMedalParkPhoto,
   photoAlt: 'The grassy spiral hill in Gold Medal Park, with the dark blue Guthrie Theater rising behind it',
   memory: 'Up the spiral hill.',
@@ -111,6 +113,7 @@ const guthrie = {
 const millCity = {
   id: 'millCityMuseum',
   name: 'Mill City Museum',
+  summary: 'A museum in the ruins of the world’s biggest flour mill.',
   mapName: 'Mill City',
   photo: millCityPhoto,
   photoAlt: 'Mill City Museum, a modern glass building set inside the tall stone ruins of an old flour mill',
@@ -149,6 +152,7 @@ const millCity = {
 const stoneArchBridge = {
   id: 'stoneArchBridge',
   name: 'Stone Arch Bridge',
+  summary: 'The only stone arch bridge on the Mississippi, by the falls.',
   photo: stoneArchBridgePhoto,
   photoAlt: 'The long Stone Arch Bridge curving across the blue Mississippi, with the Minneapolis skyline beyond',
   memory: 'Across the river on the Stone Arch Bridge.',
@@ -174,6 +178,7 @@ const stoneArchBridge = {
 const stAnthonyMain = {
   id: 'stAnthonyMain',
   name: 'St. Anthony Main',
+  summary: 'The old main street of St. Anthony, among the city’s oldest buildings.',
   photo: stAnthonyMainPhoto,
   photoAlt: 'An old brick building lit up at night on St. Anthony Main, with a glowing neon sign beyond',
   memory: 'The evening on the old riverfront.',
@@ -236,7 +241,6 @@ export default {
   peak: stoneArchBridge,
   afterglow: stAnthonyMain,
   startArea: 'Minneapolis, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Summer or early fall',

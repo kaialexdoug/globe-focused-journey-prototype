@@ -28,12 +28,13 @@ import stevensHousePhoto from '../assets/journey/minnehaha/stevens-house.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const park = {
   id: 'minnehahaPark',
   name: 'Minnehaha Park',
+  summary: 'A city park around a waterfall with a Dakota name.',
   photo: parkPhoto,
   photoAlt: 'The words Minnehaha Park on the white wall of a park building, with autumn leaves on the path',
   memory: 'Where the day began.',
@@ -56,6 +57,7 @@ const park = {
 const depot = {
   id: 'minnehahaDepot',
   name: 'Minnehaha Depot',
+  summary: 'A little 1875 station that people called the Princess.',
   photo: depotPhoto,
   photoAlt: 'The historical marker for the Minnehaha Depot, telling the story of the little station called “the Princess”',
   memory: 'The little station called the Princess.',
@@ -120,6 +122,7 @@ const statue = {
 const longfellowHouse = {
   id: 'longfellowHouse',
   name: 'Longfellow House',
+  summary: 'A showman’s house, built in the style of Longfellow’s own.',
   photo: longfellowHousePhoto,
   photoAlt: 'The Longfellow House, a yellow two-storey house with a white picket fence and tall evergreens either side',
   memory: 'A copy of the poet’s house.',
@@ -146,6 +149,7 @@ const longfellowHouse = {
 const falls = {
   id: 'minnehahaFalls',
   name: 'Minnehaha Falls',
+  summary: 'A waterfall pouring over a limestone ledge into a green glen.',
   photo: fallsPhoto,
   photoAlt: 'Minnehaha Falls pouring over a limestone ledge into a green glen, with people on the path beside it',
   memory: 'At the foot of the falls.',
@@ -171,6 +175,7 @@ const falls = {
 const glen = {
   id: 'minnehahaGlen',
   name: 'Minnehaha Glen',
+  summary: 'A wooded glen carved by the falls, down toward the Mississippi.',
   photo: glenPhoto,
   photoAlt: 'Minnehaha Creek running through a wooded glen under an old stone bridge, among autumn trees',
   memory: 'Down the glen toward the river.',
@@ -213,7 +218,6 @@ export default {
   peak: falls,
   afterglow: glen,
   startArea: 'Minneapolis, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Spring',

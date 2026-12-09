@@ -32,11 +32,12 @@ import farmPhoto from '../assets/journey/eden-prairie/cummins-farm.jpg'
 import museumPhoto from '../assets/journey/eden-prairie/wings-of-the-north.jpg'
 import bryantPhoto from '../assets/journey/eden-prairie/bryant-lake.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const purgatoryCreek = {
   id: 'purgatoryCreek',
   name: 'Purgatory Creek',
+  summary: 'A marshy creek named by fed-up settlers.',
   photo: purgatoryPhoto,
   photoAlt: 'The marsh at Purgatory Creek Park, with reeds in front and a fountain beyond',
   memory: 'Bird-spotting in a marsh called Purgatory.',
@@ -59,6 +60,7 @@ const purgatoryCreek = {
 const jeanHarrisBridge = {
   id: 'jeanHarrisBridge',
   name: 'The Gathering Bridge',
+  summary: 'A footbridge named for the city’s first woman mayor.',
   mapName: 'Bridge',
   photo: bridgePhoto,
   photoAlt: 'The Jean Harris Gathering Bridge in Purgatory Creek Park, with a round design on its deck',
@@ -84,6 +86,7 @@ const jeanHarrisBridge = {
 const cumminsFarm = {
   id: 'cumminsFarm',
   name: 'The Cummins Farm',
+  summary: 'An 1880 brick farmhouse, later home to the Asparagus King.',
   photo: farmPhoto,
   photoAlt: 'The John R. Cummins Farmhouse, a brick house from 1880, in Silverness Park',
   memory: 'The farm where the airport began.',
@@ -108,6 +111,7 @@ const cumminsFarm = {
 const wingsOfTheNorth = {
   id: 'wingsOfTheNorth',
   name: 'Wings of the North',
+  summary: 'A hangar of vintage warplanes at Flying Cloud Airport.',
   photo: museumPhoto,
   photoAlt: 'A vintage warplane in the hangar of Wings of the North Air Museum',
   memory: 'The planes at Wings of the North.',
@@ -133,6 +137,7 @@ const wingsOfTheNorth = {
 const bryantLake = {
   id: 'bryantLake',
   name: 'Bryant Lake',
+  summary: 'A lakeside park with a sandy beach and boats to rent.',
   photo: bryantPhoto,
   photoAlt: 'The sandy swimming beach at Bryant Lake Regional Park',
   memory: 'The end of the day at Bryant Lake.',
@@ -174,7 +179,6 @@ export default {
   peak: wingsOfTheNorth,
   afterglow: bryantLake,
   startArea: 'Eden Prairie, Minnesota, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'June to August, at the weekend',
     seasonNote: 'The air museum is only open on Saturdays and Sundays; summer brings the beach and paddleboats, and early June the peonies.',

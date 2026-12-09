@@ -25,11 +25,12 @@ import trail2Photo from '../assets/journey/chiang-mai/trail-2.jpg'
 import phaLatPhoto from '../assets/journey/chiang-mai/pha-lat.jpg'
 import terracePhoto from '../assets/journey/chiang-mai/terrace.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const trailhead = {
   id: 'monksTrailhead',
   name: 'The Trailhead',
+  summary: 'The old monks’ path up the sacred mountain.',
   photo: trail1Photo,
   photoAlt: 'The start of the Monk’s Trail, a dirt path into the forest on Doi Suthep',
   memory: 'Into the forest.',
@@ -51,6 +52,7 @@ const trailhead = {
 const forest = {
   id: 'monksForest',
   name: 'The Forest Path',
+  summary: 'A forest trail once marked with strips of monks’ robes.',
   photo: trail3Photo,
   photoAlt: 'A narrow trail winding uphill through dense green forest',
   memory: 'Saffron in the trees.',
@@ -73,6 +75,7 @@ const forest = {
 const climb = {
   id: 'monksClimb',
   name: 'The Climb',
+  summary: 'A slow, steady climb through the trees.',
   photo: trail2Photo,
   photoAlt: 'The forest trail climbing between tall trees on Doi Suthep',
   memory: 'One step at a time.',
@@ -95,6 +98,7 @@ const climb = {
 const phaLat = {
   id: 'watPhaLat',
   name: 'Wat Pha Lat',
+  summary: 'A quiet forest temple on great slabs of rock.',
   photo: phaLatPhoto,
   photoAlt: 'A small temple of carved wood and stone among the trees at Wat Pha Lat',
   memory: 'The sloping rock monastery.',
@@ -118,6 +122,7 @@ const phaLat = {
 const terrace = {
   id: 'phaLatTerrace',
   name: 'The View Over the City',
+  summary: 'Chiang Mai spread out below, through the trees.',
   photo: terracePhoto,
   photoAlt: 'Temple buildings at Wat Pha Lat with the forest around them',
   memory: 'The city, far below and quiet.',
@@ -157,7 +162,6 @@ export default {
   peak: phaLat,
   afterglow: terrace,
   startArea: 'Chiang Mai, Thailand',
-  startNote: START_NOTE,
   bestTime: {
     season: 'November to February',
     seasonNote: 'The cool, dry season. The trail is slippery in the rainy season, and the air can be smoky in March and April.',

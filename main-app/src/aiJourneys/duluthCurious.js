@@ -30,11 +30,12 @@ import homePhoto from '../assets/journey/duluth-curious/dylan-home.jpg'
 import armoryPhoto from '../assets/journey/duluth-curious/armory.jpg'
 import roseGardenPhoto from '../assets/journey/duluth-curious/rose-garden.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const depot = {
   id: 'duluthDepot',
   name: 'The Depot',
+  summary: 'A turreted 1892 railway station, now full of museums.',
   photo: depotPhoto,
   photoAlt: 'The Duluth Union Depot, a turreted stone station from 1892',
   memory: 'Where Bob Dylan Way begins.',
@@ -57,6 +58,7 @@ const depot = {
 const memorial = {
   id: 'claytonJacksonMcGhie',
   name: 'Clayton Jackson McGhie Memorial',
+  summary: 'A memorial to three Black circus workers killed by a mob.',
   mapName: 'The Memorial',
   photo: memorialPhoto,
   photoAlt: 'The Clayton Jackson McGhie Memorial in downtown Duluth',
@@ -82,6 +84,7 @@ const memorial = {
 const dylanHome = {
   id: 'dylanFirstHome',
   name: 'Bob Dylan’s First Home',
+  summary: 'The yellow duplex where Bob Dylan lived as a small child.',
   mapName: 'First home',
   photo: homePhoto,
   photoAlt: 'The yellow duplex on North Third Avenue East where Bob Dylan lived as a small child',
@@ -107,6 +110,7 @@ const dylanHome = {
 const armory = {
   id: 'duluthArmory',
   name: 'The Duluth Armory',
+  summary: 'The hall where a teenage Dylan saw Buddy Holly play.',
   mapName: 'The Armory',
   photo: armoryPhoto,
   photoAlt: 'The old brick Duluth Armory on London Road',
@@ -133,6 +137,7 @@ const armory = {
 const roseGarden = {
   id: 'duluthRoseGarden',
   name: 'The Rose Garden',
+  summary: 'Thousands of rose bushes above the lake, on a tunnel’s roof.',
   photo: roseGardenPhoto,
   photoAlt: 'The Rose Garden in Leif Erikson Park, above Lake Superior',
   memory: 'The lake at the end of Bob Dylan Way.',
@@ -162,6 +167,7 @@ export default {
   city: 'Duluth',
   photo: heroPhoto,
   photoAlt: 'The old brick Duluth Armory on London Road',
+  photoStop: 'duluthArmory',
   blurb: 'A railway station, a hard truth, a yellow duplex, and the hall where a teenage Dylan saw Buddy Holly.',
   walking: 'Moderate walking',
   stops: '~5 stops',
@@ -174,7 +180,6 @@ export default {
   peak: armory,
   afterglow: roseGarden,
   startArea: 'Downtown Duluth, Minnesota, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Late May to September',
     seasonNote: 'For the roses at the end, and for Duluth Dylan Fest, around his birthday on 24 May.',

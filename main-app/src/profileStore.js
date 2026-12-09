@@ -12,6 +12,7 @@ const SAVED_KEY = 'unfold.saved'
 const OLD_LIKES_KEY = 'unfold.likes'
 const UNITS_KEY = 'unfold.units'
 const THEME_KEY = 'unfold.theme'
+const EXPERIMENTAL_KEY = 'unfold.experimental'
 
 // Browser storage can be switched off or full. Then nothing is kept, and the
 // app carries on without it.
@@ -63,6 +64,11 @@ export const storeUnits = (units) => write(UNITS_KEY, units)
 // theme under "unfold.settings", dark by default, which isn't read.)
 export const loadTheme = () => (read(THEME_KEY) === 'dark' ? 'dark' : 'light')
 export const storeTheme = (theme) => write(THEME_KEY, theme)
+
+// Whether the experimental journeys show (Settings), for this device, like
+// the theme: 'on', or 'off' unless it's been turned on.
+export const loadExperimental = () => (read(EXPERIMENTAL_KEY) === 'on' ? 'on' : 'off')
+export const storeExperimental = (experimental) => write(EXPERIMENTAL_KEY, experimental)
 
 // `units` is what you'd chosen before having a profile, carried onto it.
 export function newProfile(name, units = 'metric') {

@@ -38,11 +38,12 @@ import mapKeyPhoto from '../assets/journey/cumberland/map-1909-key.jpg'
 import townSignPhoto from '../assets/journey/cumberland/town-sign.jpg'
 import mapDowntownPhoto from '../assets/journey/cumberland/map-1909-downtown.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const elmStreet = {
   id: 'cbElmStreet',
   name: 'Elm Street and 1st Avenue',
+  summary: 'The start of a walk south along the lake the beavers made.',
   mapName: 'Elm Street',
   photo: elmStreetPhoto,
   photoAlt: 'Elm Street at Second Avenue, at the south end of downtown Cumberland, a block from where the walk begins',
@@ -66,6 +67,7 @@ const elmStreet = {
 const southBay = {
   id: 'cbSouthBay',
   name: 'The South Arm of the Lake',
+  summary: 'The lake’s long south arm, a resting place for water birds.',
   mapName: 'South Arm',
   photo: mapKeyPhoto,
   photoAlt: 'The index sheet of Cumberland’s 1909 fire-insurance map, with a little map of the town and Beaver Dam Lake on both sides of it',
@@ -91,6 +93,7 @@ const southBay = {
 const betweenLakes = {
   id: 'cbBetweenLakes',
   name: 'Between Two Lakes',
+  summary: 'A road running between two lakes.',
   photo: townSignPhoto,
   photoAlt: 'Autumn trees beside the road at the edge of Cumberland, by its green town sign, standing in for the road between the lakes',
   memory: 'A lake on each side.',
@@ -115,6 +118,7 @@ const betweenLakes = {
 const haySource = {
   id: 'cbHayRiver',
   name: 'The Start of the Hay River',
+  summary: 'Where Beaver Dam Lake narrows and becomes the Hay River.',
   mapName: 'Hay River',
   photo: lakePhoto,
   photoAlt: 'Beaver Dam Lake on a summer day, its wooded shores across blue water, from the edge of town',
@@ -142,6 +146,7 @@ const haySource = {
 const libraryLake = {
   id: 'cbLibraryLake',
   name: 'Library Lake',
+  summary: 'A small, quiet lake just behind the main street.',
   photo: mapDowntownPhoto,
   photoAlt: 'A sheet of Cumberland’s 1909 fire-insurance map, showing the downtown blocks near the lake, building by building',
   memory: 'Still water in the middle of town.',
@@ -166,6 +171,8 @@ const libraryLake = {
 export default {
   id: 'cumberlandNature',
   aiMade: true,
+  // Hidden unless Experimental Journeys is on, in Settings (see aiJourneys/index.js).
+  experimental: true,
   name: 'Where the Hay River Begins',
   location: 'CUMBERLAND · WISCONSIN, USA',
   city: 'Cumberland',
@@ -183,7 +190,6 @@ export default {
   peak: haySource,
   afterglow: libraryLake,
   startArea: 'Downtown Cumberland, Wisconsin, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Spring or fall',

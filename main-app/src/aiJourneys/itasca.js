@@ -29,12 +29,13 @@ import oldTimersCabinPhoto from '../assets/journey/itasca/old-timers-cabin.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const douglasLodge = {
   id: 'douglasLodge',
   name: 'Douglas Lodge',
+  summary: 'A log lodge in Minnesota’s oldest state park.',
   photo: douglasLodgePhoto,
   photoAlt: 'Douglas Lodge, a long log building among tall pines, with a wooden sign on the lawn in front',
   memory: 'Where the day began.',
@@ -68,6 +69,7 @@ const douglasLodge = {
 const preachersGrove = {
   id: 'preachersGrove',
   name: 'Preacher’s Grove',
+  summary: 'A grove of red pines older than the state itself.',
   photo: preachersGrovePhoto,
   photoAlt: 'Tall, straight red pine trunks rising from a grassy slope in Preacher’s Grove',
   memory: 'Among the old pines.',
@@ -132,6 +134,7 @@ const fireTower = {
 const headwatersCenter = {
   id: 'headwatersCenter',
   name: 'Mary Gibbs Headwaters Center',
+  summary: 'Where the Mississippi’s source was found and named.',
   mapName: 'Headwaters Center',
   photo: headwatersCenterPhoto,
   photoAlt: 'The entrance to the Mary Gibbs Mississippi Headwaters Center, with a wooden sign and a timber gateway',
@@ -161,6 +164,7 @@ const headwatersCenter = {
 const headwaters = {
   id: 'mississippiHeadwaters',
   name: 'Mississippi Headwaters',
+  summary: 'Stepping stones across the Mississippi, right at its start.',
   photo: headwatersPhoto,
   photoAlt: 'A line of stepping stones across the shallow stream flowing out of Lake Itasca, with forest beyond',
   memory: 'Crossing the Mississippi on foot.',
@@ -186,6 +190,7 @@ const headwaters = {
 const lakeItasca = {
   id: 'lakeItasca',
   name: 'Lake Itasca',
+  summary: 'Docks on a calm lake, for loons and the evening.',
   photo: lakeItascaPhoto,
   photoAlt: 'Wooden docks reaching out into the calm water of Lake Itasca under a grey evening sky',
   memory: 'Evening on the lake.',
@@ -230,7 +235,6 @@ export default {
   peak: headwaters,
   afterglow: lakeItasca,
   startArea: 'Itasca State Park, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Late summer to early fall',

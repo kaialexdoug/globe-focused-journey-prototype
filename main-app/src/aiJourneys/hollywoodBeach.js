@@ -25,11 +25,12 @@ import northPhoto from '../assets/journey/hollywood-beach/beach-2.jpg'
 import towerPhoto from '../assets/journey/hollywood-beach/tower-view.jpg'
 import boardwalkPhoto from '../assets/journey/hollywood-beach/boardwalk.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const johnsonStreet = {
   id: 'johnsonStreet',
   name: 'Hollywood Beach Theatre',
+  summary: 'An open-air theatre at the heart of the Broadwalk.',
   photo: theatrePhoto,
   photoAlt: 'The open-air Hollywood Beach Theatre on the Broadwalk at Johnson Street',
   memory: 'A dreamer’s beach.',
@@ -53,6 +54,7 @@ const johnsonStreet = {
 const broadwalk = {
   id: 'broadwalk',
   name: 'The Broadwalk',
+  summary: 'A wide seaside promenade for walkers, bikes and families.',
   photo: broadwalkPhoto,
   photoAlt: 'The beach and the sea beside the Broadwalk at Hollywood Beach',
   memory: 'Wheels, feet and sand.',
@@ -75,6 +77,7 @@ const broadwalk = {
 const northBroadwalk = {
   id: 'northBroadwalk',
   name: 'North Along the Sand',
+  summary: 'A good stretch of sand for a swim and a picnic.',
   photo: northPhoto,
   photoAlt: 'Palms and pale sand beside the sea at Hollywood Beach',
   memory: 'The edge of the built beach.',
@@ -97,6 +100,7 @@ const northBroadwalk = {
 const kolbTower = {
   id: 'kolbTower',
   name: 'The Observation Tower',
+  summary: 'A tower high above a whole forest of mangroves.',
   photo: towerPhoto,
   photoAlt: 'Mangroves and water seen from the observation tower at the Anne Kolb Nature Center',
   memory: 'Above the treetops.',
@@ -122,6 +126,7 @@ const kolbTower = {
 const kolbBoardwalk = {
   id: 'kolbBoardwalk',
   name: 'The Mangrove Boardwalk',
+  summary: 'A boardwalk in among the mangrove roots.',
   photo: boardwalkPhoto,
   photoAlt: 'A boardwalk winding through the mangroves below the Anne Kolb tower',
   memory: 'In among the roots.',
@@ -149,6 +154,7 @@ export default {
   city: 'Hollywood',
   photo: heroPhoto,
   photoAlt: 'Palms and pale sand beside the sea at Hollywood Beach',
+  photoStop: 'northBroadwalk',
   blurb: 'A 1920s promenade on the sand, a swim and a sandcastle, then a tower above a mangrove forest.',
   walking: 'Walk + drive',
   stops: '~5 stops',
@@ -161,7 +167,6 @@ export default {
   peak: kolbTower,
   afterglow: kolbBoardwalk,
   startArea: 'Hollywood, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'Cooler from November to April; summer is hot but best for swimming.',

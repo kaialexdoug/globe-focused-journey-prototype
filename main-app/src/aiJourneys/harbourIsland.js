@@ -16,21 +16,22 @@
 // Bahamas' tourism site (Dunmore Town, Bay Street and the golf carts, Pink
 // Sand Beach's length and width, St John's Anglican Church), Wikipedia (the
 // town's name and Lord Dunmore, the pink foraminifera, the population and
-// the water taxi). Dunmore Town's lanes have no licensed photo yet, so that
-// stop shows the "no image available" placeholder.
+// the water taxi). Dunmore Town's photo is the town from the harbour, as
+// there's no licensed photo of its lanes.
 
 import heroPhoto from '../assets/journey/harbour-island/hero.jpg'
 import harbourPhoto from '../assets/journey/harbour-island/harbour.jpg'
+import dunmoreTownPhoto from '../assets/journey/harbour-island/dunmore-town.jpg'
 import pinkSandsPhoto from '../assets/journey/harbour-island/pink-sands.jpg'
 import sunsetDockPhoto from '../assets/journey/harbour-island/sunset-dock.jpg'
 import bayStreetPhoto from '../assets/journey/harbour-island/bay-street.jpg'
-import noImage from '../assets/journey/no-image.svg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const harbourFront = {
   id: 'harbourFront',
   name: 'The Harbour',
+  summary: 'The calm harbour side, where the boats come in.',
   photo: harbourPhoto,
   photoAlt: 'A wooden dock and gazebo on the calm harbour of Harbour Island',
   memory: 'The quiet side, where the boats come in.',
@@ -54,8 +55,10 @@ const harbourFront = {
 const dunmoreTown = {
   id: 'dunmoreTown',
   name: 'Dunmore Town',
-  photo: noImage,
-  photoAlt: 'No photo yet of Dunmore Town',
+  summary: 'Narrow lanes of clapboard cottages and picket fences.',
+  photo: dunmoreTownPhoto,
+  photoAlt: 'White houses and palms along the waterfront of Dunmore Town at dusk, seen from the harbour',
+  photoPosition: '85% center',
   memory: 'A governor’s summer town.',
   mapPlace: 'St John’s Anglican Church, Dunmore Town, Harbour Island',
   mapPoint: { lat: 25.50009, lng: -76.63589 },
@@ -78,6 +81,7 @@ const dunmoreTown = {
 const pinkSands = {
   id: 'pinkSands',
   name: 'Pink Sands Beach',
+  summary: 'Three miles of soft, pale-pink sand on the Atlantic side.',
   photo: pinkSandsPhoto,
   photoAlt: 'A thatched shade and soft pale-pink sand on Pink Sands Beach',
   memory: 'The pink shore.',
@@ -102,6 +106,7 @@ const pinkSands = {
 const sunsetDock = {
   id: 'sunsetDock',
   name: 'The Sunset Side',
+  summary: 'A dock facing west, for the sun going down over the harbour.',
   photo: sunsetDockPhoto,
   photoAlt: 'The sun setting over the harbour beyond a wooden dock on Harbour Island',
   memory: 'Sunset over the harbour.',
@@ -125,6 +130,7 @@ const sunsetDock = {
 const bayStreet = {
   id: 'bayStreet',
   name: 'Bay Street',
+  summary: 'The harbour road in the evening, as the lights come on.',
   photo: bayStreetPhoto,
   photoAlt: 'Small boats resting on the shallow bay off Bay Street',
   memory: 'Back along the water, after dark.',
@@ -154,6 +160,7 @@ export default {
   city: 'Dunmore Town',
   photo: heroPhoto,
   photoAlt: 'The sun setting over the harbour beyond a wooden dock on Harbour Island',
+  photoStop: 'sunsetDock',
   blurb: 'A governor’s summer town, an afternoon on three miles of pink sand, and sunset over the harbour.',
   walking: 'Easy walking',
   stops: '~5 stops',
@@ -166,7 +173,6 @@ export default {
   peak: sunsetDock,
   afterglow: bayStreet,
   startArea: 'Harbour Island, The Bahamas',
-  startNote: START_NOTE,
   bestTime: {
     season: 'The cooler months, roughly November to May',
     seasonNote: 'Summer and early autumn are hotter, and are the Atlantic hurricane season.',

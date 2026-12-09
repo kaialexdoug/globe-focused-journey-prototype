@@ -25,11 +25,12 @@ import waleStreetPhoto from '../assets/journey/cape-town/wale-street.jpg'
 import dorpStreetPhoto from '../assets/journey/cape-town/dorp-street.jpg'
 import signalHillPhoto from '../assets/journey/cape-town/signal-hill.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const garden = {
   id: 'companysGarden',
   name: 'The Company’s Garden',
+  summary: 'The city’s first garden, now a shady public park.',
   photo: gardenPhoto,
   photoAlt: 'Paths and green lawns in the Company’s Garden, Cape Town',
   memory: 'A vegetable garden for ships.',
@@ -53,6 +54,7 @@ const garden = {
 const slaveLodge = {
   id: 'slaveLodge',
   name: 'The Slave Lodge',
+  summary: 'A museum telling the story of the people enslaved here.',
   photo: slaveLodgePhoto,
   photoAlt: 'The long white facade of the Iziko Slave Lodge in Cape Town',
   memory: 'Where the city’s builders were held.',
@@ -75,6 +77,7 @@ const slaveLodge = {
 const waleStreet = {
   id: 'waleStreet',
   name: 'Wale Street, Bo-Kaap',
+  summary: 'Brightly painted houses at the heart of Bo-Kaap.',
   photo: waleStreetPhoto,
   photoAlt: 'Brightly painted houses in pink, green and yellow along Wale Street in Bo-Kaap',
   memory: 'A neighbourhood of their own.',
@@ -99,6 +102,7 @@ const waleStreet = {
 const dorpStreet = {
   id: 'dorpStreet',
   name: 'Dorp Street and the Auwal Masjid',
+  summary: 'South Africa’s first mosque, among the painted houses.',
   mapName: 'The Auwal Masjid',
   photo: dorpStreetPhoto,
   photoAlt: 'Painted houses climbing Dorp Street in Bo-Kaap, with the mountain behind',
@@ -125,6 +129,7 @@ const dorpStreet = {
 const signalHill = {
   id: 'signalHill',
   name: 'Signal Hill',
+  summary: 'The whole city below, and the sun setting over the Atlantic.',
   photo: signalHillPhoto,
   photoAlt: 'The sun setting over the Atlantic from Signal Hill, Cape Town',
   memory: 'The whole city at sunset.',
@@ -164,7 +169,6 @@ export default {
   peak: dorpStreet,
   afterglow: signalHill,
   startArea: 'Cape Town city centre, Western Cape, South Africa',
-  startNote: START_NOTE,
   bestTime: {
     season: 'October to April',
     seasonNote: 'Summer brings long, dry, sunny days, though it can be windy.',

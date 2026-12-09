@@ -31,12 +31,13 @@ import tettegouchePhoto from '../assets/journey/north-shore/tettegouche.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const lighthouse = {
   id: 'twoHarborsLighthouse',
   name: 'Two Harbors Lighthouse',
+  summary: 'Minnesota’s oldest working lighthouse, in red brick.',
   mapName: 'Two Harbors Light',
   photo: lighthousePhoto,
   photoAlt: 'The red brick Two Harbors Lighthouse and keeper’s house, under a clear blue sky',
@@ -71,6 +72,7 @@ const lighthouse = {
 const ednaG = {
   id: 'ednaG',
   name: 'The Edna G',
+  summary: 'The last coal-fired steam tug on the Great Lakes.',
   mapName: 'Edna G',
   photo: ednaGPhoto,
   photoAlt: 'The Edna G, an old red and yellow tugboat, moored in front of the huge timber ore docks at Two Harbors',
@@ -142,6 +144,7 @@ const ionasBeach = {
 const gooseberryFalls = {
   id: 'gooseberryFalls',
   name: 'Gooseberry Falls',
+  summary: 'Waterfalls tumbling over old lava ledges toward the lake.',
   photo: gooseberryFallsPhoto,
   photoAlt: 'Gooseberry Falls pouring over dark rock ledges, framed by tall evergreens',
   memory: 'On the rocks by Gooseberry Falls.',
@@ -168,6 +171,7 @@ const gooseberryFalls = {
 const splitRock = {
   id: 'splitRock',
   name: 'Split Rock Lighthouse',
+  summary: 'A lighthouse on a sheer cliff, built after a deadly storm.',
   mapName: 'Split Rock',
   photo: splitRockPhoto,
   photoAlt: 'Split Rock Lighthouse on top of its sheer cliff above Lake Superior, with ice on the rocks and a pink dawn sky',
@@ -197,6 +201,7 @@ const splitRock = {
 const palisadeHead = {
   id: 'palisadeHead',
   name: 'Palisade Head',
+  summary: 'Tall cliffs of ancient lava, high above Lake Superior.',
   photo: palisadeHeadPhoto,
   photoAlt: 'The view from Palisade Head along tall rock cliffs above the deep blue water of Lake Superior',
   memory: 'The end of the day, high over the lake.',
@@ -251,7 +256,6 @@ export default {
   peak: splitRock,
   afterglow: palisadeHead,
   startArea: 'Two Harbors, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Early fall',

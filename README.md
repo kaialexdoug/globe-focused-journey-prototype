@@ -147,8 +147,8 @@ If an old photo, icon or style hangs on:
 
 ## Photo credits
 
-These photos are from Wikimedia Commons, used under their Creative Commons
-licences, which ask for the photographer to be credited. They've been resized
+These photos are from Wikimedia Commons (and a few from Flickr, marked so),
+used under their Creative Commons licences, which ask for the photographer to be credited. They've been resized
 for the app. Before a public launch, these credits should be shown in the app
 too.
 
@@ -439,9 +439,12 @@ too.
 | [Briland Dock - panoramio](https://commons.wikimedia.org/wiki/File:Briland_Dock_-_panoramio.jpg) | `harbour-island/harbour.jpg` | Oscar Flowers | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Pink Sands Beach - panoramio](https://commons.wikimedia.org/wiki/File:Pink_Sands_Beach_-_panoramio.jpg) | `harbour-island/pink-sands.jpg` | Oscar Flowers | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Resting on da Bay - panoramio](https://commons.wikimedia.org/wiki/File:Resting_on_da_Bay_-_panoramio.jpg) | `harbour-island/bay-street.jpg` | Oscar Flowers | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Bahamas 1989 (358) Eleuthera Dunmore Town, Harbour Island (23771905573)](https://commons.wikimedia.org/wiki/File:Bahamas_1989_%28358%29_Eleuthera_Dunmore_Town,_Harbour_Island_%2823771905573%29.jpg) | `harbour-island/dunmore-town.jpg` | Rüdiger Stehn | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [Disney Wish at Castaway Cay far](https://commons.wikimedia.org/wiki/File:Disney_Wish_at_Castaway_Cay_far.jpg) | `castaway-cay/hero.jpg`, `castaway-cay/pier.jpg` | Declan M. Martin | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
 | [Castaway Cay lagoon](https://commons.wikimedia.org/wiki/File:Castaway_Cay_lagoon.jpg) | `castaway-cay/lagoon.jpg` | Matt from Orlando | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [Disney Fantasy at Castaway Cay (34702733835)](https://commons.wikimedia.org/wiki/File:Disney_Fantasy_at_Castaway_Cay_%2834702733835%29.jpg) | `castaway-cay/family-beach.jpg` | Chad Sparkes | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [CastawayCayFlyingDutchman](https://commons.wikimedia.org/wiki/File:CastawayCayFlyingDutchman.jpg) | `castaway-cay/lagoon-above.jpg` | Warfieldian | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Castaway Cay](https://www.flickr.com/photos/65005341@N03/6622885783) (Flickr) | `castaway-cay/pier-beach.jpg` | pfarrell95 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [Fort Lauderdale-Stranahan House-waterside](https://commons.wikimedia.org/wiki/File:Fort_Lauderdale-Stranahan_House-waterside.jpg) | `ftl-river/hero.jpg` | Kolossos | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [View from the Broward Center For Performing Arts, Riverwalk, Fort-Lauderdale, Florida - panoramio](https://commons.wikimedia.org/wiki/File:View_from_the_Broward_Center_For_Performing_Arts,_Riverwalk,_Fort-Lauderdale,_Florida_-_panoramio.jpg) | `ftl-river/esplanade.jpg` | Richard Mc Neil | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | [New River Inn (Fort Lauderdale, Florida)](https://commons.wikimedia.org/wiki/File:New_River_Inn_%28Fort_Lauderdale,_Florida%29.jpg) | `ftl-river/new-river-inn.jpg` | Tamanoeconomico | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -453,10 +456,12 @@ too.
 | [Ardea Alba in Hugh Taylor Birch State Park](https://commons.wikimedia.org/wiki/File:Ardea_Alba_in_Hugh_Taylor_Birch_State_Park.JPG) | `bonnet-house/egret.jpg` | Korall | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | [Squirrel monkey- Bonnet House, Florida (4233058083)](https://commons.wikimedia.org/wiki/File:Squirrel_monkey-_Bonnet_House,_Florida_%284233058083%29.jpg) | `bonnet-house/monkey.jpg` | Mike's Birds | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [Florida-Fort Lauderdale-Bonnet House-1900-8](https://commons.wikimedia.org/wiki/File:Florida-Fort_Lauderdale-Bonnet_House-1900-8.jpg) | `bonnet-house/house.jpg` | Marine 69-71 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Fort Lauderdale Sunset](https://commons.wikimedia.org/wiki/File:Fort_Lauderdale_Sunset.jpg) | `bonnet-house/beach-sunset.jpg` | Beth Gabriel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [John U. Lloyd Beach State Park, Florida](https://commons.wikimedia.org/wiki/File:John_U._Lloyd_Beach_State_Park,_Florida.JPG) | `wade-ins/hero.jpg`, `wade-ins/park-beach.jpg` | Georgialh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Las Olas Beach, South Fort Lauderdale Beach Boulevard](https://commons.wikimedia.org/wiki/File:Las_Olas_Beach,_South_Fort_Lauderdale_Beach_Boulevard.jpg) | `wade-ins/las-olas-beach.jpg` | Tamanoeconomico | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Sign at Dr. Von D. Mizell-Eula Johnson State Park](https://commons.wikimedia.org/wiki/File:Sign_at_Dr._Von_D._Mizell-Eula_Johnson_State_Park.jpg) | `wade-ins/park-sign.jpg` | Rscooli | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Dania Beach FL John U. Lloyd SP beach south01](https://commons.wikimedia.org/wiki/File:Dania_Beach_FL_John_U._Lloyd_SP_beach_south01.jpg) | `wade-ins/beach-south.jpg` | Ebyabe | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Busy sunny day on the lagoon at John U. Lloyd Beach State Park, Florida,USA - panoramio](https://commons.wikimedia.org/wiki/File:Busy_sunny_day_on_the_lagoon_at_John_U._Lloyd_Beach_State_Park,_Florida,USA_-_panoramio.jpg) | `wade-ins/lagoon.jpg` | Richard Mc Neil | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | [Hillsboro Inlet Light Florida ](https://commons.wikimedia.org/wiki/File:Hillsboro_Inlet_Light_Florida_.jpg) | `barefoot-mailman/hero.jpg`, `barefoot-mailman/lighthouse.jpg` | MrBill3 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Pompano Pier - panoramio](https://commons.wikimedia.org/wiki/File:Pompano_Pier_-_panoramio.jpg) | `barefoot-mailman/pier.jpg` | DaSpader | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Pompano Beach, Florida](https://commons.wikimedia.org/wiki/File:Pompano_Beach,_Florida.jpg) | `barefoot-mailman/beach.jpg` | Quintin Soloviev | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
@@ -471,6 +476,7 @@ too.
 | [BoraBora Marae2](https://commons.wikimedia.org/wiki/File:BoraBora_Marae2.jpg) | `bora-bora/marae.jpg` | Makemake | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Faanuibay](https://commons.wikimedia.org/wiki/File:Faanuibay.jpg) | `bora-bora/faanui.jpg` | Makemake | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Matira Beach, Bora Bora, French Polynesia](https://commons.wikimedia.org/wiki/File:Matira_Beach,_Bora_Bora,_French_Polynesia.jpg) | `bora-bora/matira.jpg` | Sba2 | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
+| [Bora bora sunset](https://commons.wikimedia.org/wiki/File:Bora_bora_sunset.jpg) | `bora-bora/matira-sunset.jpg` | Grandmaster Huon | [CC0](https://creativecommons.org/publicdomain/zero/1.0) |
 | [Randonneurs traversée baie Mont Saint-Michel](https://commons.wikimedia.org/wiki/File:Randonneurs_traversée_baie_Mont_Saint-Michel.jpg) | `mont-saint-michel/hero.jpg` | Alexandre D. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Mont Saint-Michel et Tombelaine depuis le bec d'Andaine 1](https://commons.wikimedia.org/wiki/File:Mont_Saint-Michel_et_Tombelaine_depuis_le_bec_d%27Andaine_1.jpg) | `mont-saint-michel/bec-dandaine.jpg` | Tangopaso | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
 | [Traversée grève dans la baie du Mont-Saint-Michel-2009-10-30 02](https://commons.wikimedia.org/wiki/File:Traversée_grève_dans_la_baie_du_Mont-Saint-Michel-2009-10-30_02.JPG) | `mont-saint-michel/sands.jpg` | Crochet.david | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
@@ -517,6 +523,7 @@ too.
 | [Kedar Ghat-Varanasi India-Andres Larin](https://commons.wikimedia.org/wiki/File:Kedar_Ghat-Varanasi_India-Andres_Larin.jpg) | `varanasi/kedar.jpg` | Saaremees | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Ganga Aarti at Dashashwamedh Ghat, Varanasi](https://commons.wikimedia.org/wiki/File:Ganga_Aarti_at_Dashashwamedh_Ghat,_Varanasi.jpg) | `varanasi/aarti.jpg` | Chetanbtc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Diya Pujan at Ganga Aarti at Dashashwamedh Ghat, Varanasi](https://commons.wikimedia.org/wiki/File:Diya_Pujan_at_Ganga_Aarti_at_Dashashwamedh_Ghat,_Varanasi.jpg) | `varanasi/diya.jpg` | Chetanbtc | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Boats near Harishchandra Ghat.](https://commons.wikimedia.org/wiki/File:Boats_near_Harishchandra_Ghat..jpg) | `varanasi/misty-boats.jpg` | Rudolph.A.furtado | [CC0](https://creativecommons.org/publicdomain/zero/1.0) |
 | [Wat Pha Lat, Chiang Mai 20250116](https://commons.wikimedia.org/wiki/File:Wat_Pha_Lat,_Chiang_Mai_20250116.jpg) | `chiang-mai/hero.jpg` | Supanut Arunoprayote | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | [Doi Suthep Monk Trail 1](https://commons.wikimedia.org/wiki/File:Doi_Suthep_Monk_Trail_1.jpg) | `chiang-mai/trail-1.jpg` | Christophe95 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Doi Suthep Monk Trail 3](https://commons.wikimedia.org/wiki/File:Doi_Suthep_Monk_Trail_3.jpg) | `chiang-mai/trail-3.jpg` | Christophe95 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -538,6 +545,7 @@ too.
 | [SUNSET AT BISCAYNE BAY, MIAMI, FLORIDA. - panoramio](https://commons.wikimedia.org/wiki/File:SUNSET_AT_BISCAYNE_BAY,_MIAMI,_FLORIDA._-_panoramio.jpg) | `key-biscayne/sunset.jpg` | Rodolfo L. Hernandez | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [SUNSET AT BOATER'S GRILL - panoramio](https://commons.wikimedia.org/wiki/File:SUNSET_AT_BOATER%27S_GRILL_-_panoramio.jpg) | `key-biscayne/boaters-grill.jpg` | Rodolfo L. Hernandez | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Cape Florida Lighthouse from the beach](https://commons.wikimedia.org/wiki/File:Cape_Florida_Lighthouse_from_the_beach.JPG) | `key-biscayne/lighthouse.jpg` | Bradleyjs34 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Low Tide, Bear Cut, Key Biscayne](https://www.flickr.com/photos/25009018@N02/2361655985) (Flickr) | `key-biscayne/bear-cut.jpg` | artislifemiami | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | [20170829 Miami 1881 Frost Science Museum sRGB](https://commons.wikimedia.org/wiki/File:20170829_Miami_1881_Frost_Science_Museum_sRGB.jpg) | `miami-downtown/hero.jpg` | Dan Lundberg | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [Miami Circle 20110307](https://commons.wikimedia.org/wiki/File:Miami_Circle_20110307.jpg) | `miami-downtown/miami-circle.jpg` | Averette | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | [Miami FL Miami Circle from Brickell Ave Bridge01](https://commons.wikimedia.org/wiki/File:Miami_FL_Miami_Circle_from_Brickell_Ave_Bridge01.jpg) | `miami-downtown/bridge-view.jpg` | Ebyabe | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
@@ -560,16 +568,21 @@ too.
 | [Bobcat Boardwalk Opening with Sign (30810716888)](https://commons.wikimedia.org/wiki/File:Bobcat_Boardwalk_Opening_with_Sign_%2830810716888%29.jpg) | `miccosukee/boardwalk.jpg` | National Park Service (evergladesnps) | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
 | [Watching Sunset Over Marshes](https://commons.wikimedia.org/wiki/File:Watching_Sunset_Over_Marshes.jpg) | `miccosukee/marsh-sunset.jpg` | Wing-Chi Poon | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
 | [Watchful Alligator (6743023761)](https://commons.wikimedia.org/wiki/File:Watchful_Alligator_%286743023761%29.jpg) | `miccosukee/gator.jpg` | KimonBerlin | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [Tree island (53409283100)](https://commons.wikimedia.org/wiki/File:Tree_island_%2853409283100%29.jpg) | `miccosukee/tree-island.jpg` | National Park Service (evergladesnps) | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
+| [Miccosukee restaurant, Everglades](https://www.flickr.com/photos/96265651@N00/5285541054) (Flickr) | `miccosukee/restaurant.jpg` | Henrik Jagels | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
-Stops with no licensed photo yet show `journey/no-image.svg`, a plain
-"No image available" card made for the app (no credit needed): Dunmore Town on
-Harbour Island, the Observation Tower and post office on Castaway Cay, the
-beach at the end of the Bonnet House journey, the Alphonso Giles Boat Ramp, the
-evening stop at Matira on Bora Bora, Harishchandra Ghat in Varanasi (a
-cremation ghat, left without a photo on purpose), the nature center and fossil
-reef on Key Biscayne, and the Miccosukee museum and the Miccosukee Restaurant
-(a nearby spot) on the Tamiami Trail.
-Real photos can replace it later.
+`journey/no-image.svg` is a plain "No image available" card made for the
+app (no credit needed), for a stop with no licensed photo yet. Since 8
+December 2026 no stop uses it: the ten that did have photos now (above).
+Where there's no free photo of the spot itself, the photo is of the area
+around it, and its description says what it shows: the lagoon from above for
+Castaway Cay's Observation Tower, the beach by the pier for its post office,
+the same beach a little north of Bonnet House, the lagoon beside the
+Alphonso Giles Boat Ramp, the mangroves at Bear Cut for Key Biscayne's fossil
+reef, and a tree island in the sawgrass for the Miccosukee museum.
+Harishchandra Ghat in Varanasi is a cremation ghat, so its photo is of boats
+moored on the river beside it, cropped to leave out a pile of wood on the
+shore; the Miccosukee Restaurant's is its roadside sign.
 
 These five Cumberland photos were found in a web search in November 2026,
 for the Cumberland test. Who took them, where the sunset and the pond were

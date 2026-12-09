@@ -29,11 +29,12 @@ import raigoInPhoto from '../assets/journey/ohara/raigo-in.jpg'
 import hosenInPhoto from '../assets/journey/ohara/hosen-in.jpg'
 import jakkoInPhoto from '../assets/journey/ohara/jakko-in.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const approach = {
   id: 'oharaApproach',
   name: 'The Ōhara Valley',
+  summary: 'A quiet mountain valley where Buddhist chant took root.',
   photo: approachPhoto,
   photoAlt: 'The quiet lane of shops and trees leading up to Sanzen-in in Ōhara',
   memory: 'A valley named for chanting.',
@@ -57,6 +58,7 @@ const approach = {
 const sanzenIn = {
   id: 'sanzenIn',
   name: 'Sanzen-in',
+  summary: 'A temple of moss gardens and tall cedars.',
   photo: sanzenInPhoto,
   photoAlt: 'The moss garden and tall cedars at Sanzen-in in autumn',
   memory: 'A garden for sitting, and a ceiling full of music.',
@@ -81,6 +83,7 @@ const sanzenIn = {
 const raigoIn = {
   id: 'raigoIn',
   name: 'Raigō-in and the Silent Waterfall',
+  summary: 'A hall built for chanting, by a waterfall said to fall silent.',
   mapName: 'Raigō-in',
   photo: raigoInPhoto,
   photoAlt: 'The main hall of Raigō-in among cedars and clipped bushes',
@@ -106,6 +109,7 @@ const raigoIn = {
 const hosenIn = {
   id: 'hosenIn',
   name: 'Hōsen-in',
+  summary: 'A hall that frames its garden and 700-year-old pine like a painting.',
   photo: hosenInPhoto,
   photoAlt: 'An ancient pine framed by the pillars and red carpet of Hōsen-in’s hall',
   memory: 'Tea, a 700-year-old pine, and water music.',
@@ -133,6 +137,7 @@ const hosenIn = {
 const jakkoIn = {
   id: 'jakkoIn',
   name: 'Jakkō-in',
+  summary: 'The quiet temple where a grieving empress lived out her days.',
   photo: jakkoInPhoto,
   photoAlt: 'The rebuilt main hall of Jakkō-in, among autumn maples',
   memory: 'Where The Tale of the Heike ends.',
@@ -162,6 +167,7 @@ export default {
   city: 'Kyoto',
   photo: heroPhoto,
   photoAlt: 'An ancient pine framed by the pillars of Hōsen-in’s hall in Ōhara',
+  photoStop: 'hosenIn',
   blurb: 'A valley named for chanting, a waterfall that fell silent, and tea in front of a 700-year-old pine.',
   walking: 'Easy walking',
   stops: '~5 stops',
@@ -174,7 +180,6 @@ export default {
   peak: hosenIn,
   afterglow: jakkoIn,
   startArea: 'Ōhara, Kyoto, Japan',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Any season, on a weekday',
     seasonNote: 'Green moss in June, maples in November (busy at weekends), and snow some winter mornings. Ōhara is cooler than the city.',

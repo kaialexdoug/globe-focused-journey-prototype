@@ -1,6 +1,7 @@
 import { APP_LOGO, APP_NAME } from './config.js'
 
-// The app's name at the top of every screen, with its logo: the origami
+// The app's name at the top of the screen, with its logo (not once you're
+// looking at a journey, from its page to the survey at the end): the origami
 // fold with the path running through it, on its own (the app's icon on a
 // phone's home screen has it on a white tile). (It used to say JAPAN
 // underneath, until there were journeys elsewhere.)
@@ -25,8 +26,9 @@ export function VerifiedBadge() {
   return <span className="verifiedBadge">{APP_NAME} Verified</span>
 }
 
-// A photo right across the top of the screen, with the header sitting on it
-// and a title on its shaded bottom edge. The Memory page opens with it.
+// A photo right across the top of the screen, with a title on its shaded
+// bottom edge, and no logo (it's the end of a journey). The Memory page opens
+// with it.
 // `kicker` is the small red heading, `label` the line above the title, and
 // `size` is "isTall" or left out.
 export function PhotoHero({ photo, photoAlt, photoPosition, kicker, label, title, size }) {
@@ -38,7 +40,6 @@ export function PhotoHero({ photo, photoAlt, photoPosition, kicker, label, title
         alt={photoAlt}
         style={{ objectPosition: photoPosition }}
       />
-      <Header />
       <div className="photoHeroText">
         {kicker && <p className="heroKicker">{kicker}</p>}
         {label && <p className="heroLabel">{label}</p>}

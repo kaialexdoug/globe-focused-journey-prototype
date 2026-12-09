@@ -14,11 +14,13 @@ import { useUnits } from './units.js'
 
 // The whole journey before you start, in the Route tab on a journey's page
 // (JourneyPage.jsx), so you know how much walking is ahead: each stop in
-// order, in a card of its own with a little photo beside its name and the
-// time to spend there, and between the cards, on the line joining them, how
-// far it is to the next, how you get there, how long it takes, and how hard
-// it is. The first stop is where you start, with the area and the note about
-// getting there. Any detours are in the card of the stop they branch off. At
+// order, in a card of its own: its photo on the left, its number in the top
+// right corner, and beside the photo its part of the journey, its name, what it is in a sentence (`summary`, left out
+// if it hasn't one), and the time to spend there. Between the cards, on the
+// line joining them, how far it is to the next, how you get there, how long
+// it takes, and how hard it is. The first stop is where you start, with the
+// area under its name. Any detours are in the card of the stop they branch
+// off. At
 // the bottom, the walking altogether, and the whole journey's time, then the
 // route on a map (RouteMap.jsx), if every stop has its exact spot.
 //
@@ -58,27 +60,26 @@ function RouteDetails({ journey }) {
           return (
             <li key={stop.id} className="routeStop">
               <div className="routeStopCard">
-                <span className="routeNumber" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <div className="routeStopBody">
-                  <div className="routeStopHead">
-                    <div>
-                      <p className="routePart">{start ? 'Start here · Departure' : stop.directionsHeading}</p>
-                      <h3 className="routeName">{stop.name}</h3>
-                      {start && <p className="routeStartArea">{journey.startArea}</p>}
-                      <p className="routeStay">
-                        <ClockIcon />
-                        Stay about {stayRangeText(stop)}
-                      </p>
-                    </div>
-                    <Thumbnail stop={stop} />
+                <div className="routeStopMain">
+                  <Thumbnail stop={stop} />
+                  <div>
+                    {/* In the top right corner, with the words beside it going round it. */}
+                    <span className="routeNumber" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <p className="routePart">{start ? 'Start here · Departure' : stop.directionsHeading}</p>
+                    <h3 className="routeName">{stop.name}</h3>
+                    {start && <p className="routeStartArea">{journey.startArea}</p>}
+                    {stop.summary && <p className="routeSummary">{stop.summary}</p>}
+                    <p className="routeStay">
+                      <ClockIcon />
+                      Stay about {stayRangeText(stop)}
+                    </p>
                   </div>
-                  {start && <p className="routeStartNote">{journey.startNote}</p>}
-                  {stop.detours?.map((detour) => (
-                    <RouteDetour key={detour.id} detour={detour} />
-                  ))}
                 </div>
+                {stop.detours?.map((detour) => (
+                  <RouteDetour key={detour.id} detour={detour} />
+                ))}
               </div>
               {next && <RouteLeg to={next} />}
             </li>
@@ -167,8 +168,9 @@ function RouteDetour({ detour }) {
   )
 }
 
-// A little photo of a stop, beside its name. It's just a glimpse of the place,
-// so it's left out for screen readers, which read the name.
+// A photo of a stop, beside its name (small, for a detour). It's just a
+// glimpse of the place, so it's left out for screen readers, which read the
+// name.
 function Thumbnail({ stop, small = false }) {
   return (
     <img

@@ -19,9 +19,10 @@
 // from Google's Routes API (November 2026). Checked in November 2026 against
 // the Miccosukee Tribe's own sites (the airboat tour, its prices and hours,
 // the village's hours and museum), the National Park Service (Shark Valley's
-// hours and fees, drones) and Wikipedia (the tribe's history). The museum
-// and the restaurant have no licensed photo yet, so they show the "no image
-// available" placeholder.
+// hours and fees, drones) and Wikipedia (the tribe's history). There's no
+// licensed photo of the museum, so its photo is a tree island out in the
+// sawgrass, the kind of island home the museum tells of. The restaurant's is
+// its sign by the road.
 
 import heroPhoto from '../assets/journey/miccosukee/hero.jpg'
 import villagePhoto from '../assets/journey/miccosukee/village.jpg'
@@ -29,13 +30,15 @@ import babyGatorPhoto from '../assets/journey/miccosukee/baby-gator.jpg'
 import boardwalkPhoto from '../assets/journey/miccosukee/boardwalk.jpg'
 import marshSunsetPhoto from '../assets/journey/miccosukee/marsh-sunset.jpg'
 import gatorPhoto from '../assets/journey/miccosukee/gator.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import treeIslandPhoto from '../assets/journey/miccosukee/tree-island.jpg'
+import restaurantPhoto from '../assets/journey/miccosukee/restaurant.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const trail = {
   id: 'tamiamiTrail',
   name: 'The Village on the Trail',
+  summary: 'A Miccosukee village on the road across the Everglades.',
   photo: villagePhoto,
   photoAlt: 'The entrance to the Miccosukee Indian Village on the Tamiami Trail, with a big alligator statue',
   memory: 'Arriving on Miccosukee land.',
@@ -58,8 +61,9 @@ const trail = {
 const museum = {
   id: 'miccosukeeMuseum',
   name: 'The Miccosukee Museum',
-  photo: noImage,
-  photoAlt: 'No photo yet of the Miccosukee museum',
+  summary: 'How the Miccosukee made their homes deep in the Everglades.',
+  photo: treeIslandPhoto,
+  photoAlt: 'A tree island rising out of the Everglades sawgrass under a grey sky',
   memory: 'Life on the islands of the sawgrass.',
   mapPlace: 'Miccosukee Indian Village museum, Tamiami Trail (US-41), Miami',
   mapPoint: { lat: 25.7599, lng: -80.7748 },
@@ -81,6 +85,7 @@ const museum = {
 const alligatorShow = {
   id: 'alligatorShow',
   name: 'The Alligator Show',
+  summary: 'A Miccosukee show of how to handle alligators safely.',
   photo: babyGatorPhoto,
   photoAlt: 'A Miccosukee guide showing how to hold a young alligator safely',
   memory: 'Holding a baby alligator.',
@@ -104,6 +109,7 @@ const alligatorShow = {
 const airboat = {
   id: 'airboatRide',
   name: 'Into the River of Grass',
+  summary: 'An airboat ride across the sawgrass with tribal guides.',
   photo: heroPhoto,
   photoAlt: 'A Miccosukee airboat waiting on the canal at the edge of the sawgrass',
   memory: 'Flying over the sawgrass.',
@@ -120,8 +126,8 @@ const airboat = {
       kind: 'food',
       note: 'The tribe’s restaurant along the trail, known for Indian fry bread and pumpkin bread, with catfish and frog legs on the menu too. Check it’s open before you go.',
       meters: 690,
-      photo: noImage,
-      photoAlt: 'No photo yet of the Miccosukee Restaurant',
+      photo: restaurantPhoto,
+      photoAlt: 'The Miccosukee Restaurant’s sign by the road, with pictures of fry bread, frog legs and catfish',
       mapPlace: 'Miccosukee Restaurant, Tamiami Trail (US-41), Miami',
       mapPoint: { lat: 25.76214, lng: -80.7684 },
     },
@@ -141,6 +147,7 @@ const airboat = {
 const sharkValley = {
   id: 'sharkValley',
   name: 'Shark Valley',
+  summary: 'A boardwalk out into the river of grass.',
   photo: boardwalkPhoto,
   photoAlt: 'A visitor on the Bobcat Boardwalk through the sawgrass at Shark Valley',
   memory: 'Walking the river of grass.',
@@ -204,7 +211,6 @@ export default {
   peak: airboat,
   afterglow: sharkValley,
   startArea: 'Tamiami Trail, west of Miami, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'November to April',
     seasonNote: 'The dry season, with more wildlife near the water and fewer mosquitoes. Summer is hot, wet and buggy.',

@@ -35,11 +35,12 @@ import operaHousePhoto from '../assets/journey/cumberland/uecke-opera-house.jpg'
 import rectoryPhoto from '../assets/journey/cumberland/rectory.jpg'
 import towerPhoto from '../assets/journey/cumberland/second-avenue-tower.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const library = {
   id: 'cbLibrary',
   name: 'Thomas St. Angelo Public Library',
+  summary: 'A brick Carnegie library in the Island City.',
   mapName: 'Library',
   photo: libraryPhoto,
   photoAlt: 'The Thomas St. Angelo Public Library, a brick Carnegie library with stone columns either side of its door, steps up to it, and its sign out front',
@@ -63,6 +64,7 @@ const library = {
 const stateBank = {
   id: 'cbStateBank',
   name: 'The Old State Bank',
+  summary: 'A 1916 bank of brick and stone, later the town paper’s home.',
   mapName: 'Old State Bank',
   photo: shopsPhoto,
   photoAlt: 'Storefronts along Second Avenue under a blue sky, standing in for the old bank a few doors away',
@@ -88,6 +90,7 @@ const stateBank = {
 const operaHouse = {
   id: 'cbOperaHouse',
   name: 'Uecke’s Opera House',
+  summary: 'The town’s old opera house, with its stage upstairs.',
   mapName: 'Opera House',
   photo: operaHousePhoto,
   photoAlt: 'The former Uecke’s Opera House, a white two-storey building with a gable front, on a street corner',
@@ -113,6 +116,7 @@ const operaHouse = {
 const rectory = {
   id: 'cbRectory',
   name: 'St. Mary’s Rectory',
+  summary: 'A grand brick rectory from 1904.',
   mapName: 'Rectory',
   photo: rectoryPhoto,
   photoAlt: 'St. Mary’s Rectory, a big brick house with gables and a round-arched porch, behind a lawn and trees (a black-and-white photo)',
@@ -139,6 +143,7 @@ const rectory = {
 const towerHouse = {
   id: 'cbTowerHouse',
   name: 'The Tower House',
+  summary: 'The brick building with the little white tower, now a coffee shop.',
   mapName: 'Tower House',
   photo: towerPhoto,
   photoAlt: 'Second Avenue, looking north, with the Tower House’s little white tower on top of a brick building on the left',
@@ -164,6 +169,8 @@ const towerHouse = {
 export default {
   id: 'cumberlandHistory',
   aiMade: true,
+  // Hidden unless Experimental Journeys is on, in Settings (see aiJourneys/index.js).
+  experimental: true,
   name: 'The Island City’s Main Street',
   location: 'CUMBERLAND · WISCONSIN, USA',
   city: 'Cumberland',
@@ -181,7 +188,6 @@ export default {
   peak: rectory,
   afterglow: towerHouse,
   startArea: 'Downtown Cumberland, Wisconsin, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Late spring to fall',

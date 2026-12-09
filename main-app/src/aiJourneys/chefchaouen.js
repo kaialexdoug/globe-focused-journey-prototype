@@ -24,11 +24,12 @@ import rasElMaaPhoto from '../assets/journey/chefchaouen/ras-el-maa.jpg'
 import mosquePhoto from '../assets/journey/chefchaouen/mosque.jpg'
 import plazaPhoto from '../assets/journey/chefchaouen/plaza.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const kasbah = {
   id: 'kasbah',
   name: 'The Kasbah',
+  summary: 'The red-walled fortress the blue town grew up around.',
   photo: kasbahPhoto,
   photoAlt: 'The red-walled kasbah of Chefchaouen with the Rif mountains behind',
   memory: 'A fortress in the mountains.',
@@ -50,6 +51,7 @@ const kasbah = {
 const blueLanes = {
   id: 'blueLanes',
   name: 'The Blue Lanes',
+  summary: 'Narrow lanes of walls washed in every shade of blue.',
   photo: lanesPhoto,
   photoAlt: 'A narrow lane of blue-washed walls and steps in Chefchaouen’s medina',
   memory: 'Every shade of blue.',
@@ -72,6 +74,7 @@ const blueLanes = {
 const rasElMaa = {
   id: 'rasElMaa',
   name: 'Ras el-Maa',
+  summary: 'The mountain spring tumbling out at the top of the town.',
   photo: rasElMaaPhoto,
   photoAlt: 'Water spilling over rocks at Ras el-Maa, the spring at the top of Chefchaouen',
   memory: 'The spring the town was built by.',
@@ -94,6 +97,7 @@ const rasElMaa = {
 const mosque = {
   id: 'spanishMosque',
   name: 'The Spanish Mosque',
+  summary: 'A white hilltop mosque, with the whole town below.',
   photo: mosquePhoto,
   photoAlt: 'The white Spanish Mosque on its hill above Chefchaouen',
   memory: 'Sunset over the blue town.',
@@ -119,6 +123,7 @@ const mosque = {
 const plazaEvening = {
   id: 'plazaEvening',
   name: 'Outa el-Hammam at Night',
+  summary: 'The square by the kasbah, for mint tea under the lamps.',
   photo: plazaPhoto,
   photoAlt: 'The square of Outa el-Hammam and the kasbah in Chefchaouen',
   memory: 'Mint tea in the square.',
@@ -158,7 +163,6 @@ export default {
   peak: mosque,
   afterglow: plazaEvening,
   startArea: 'Chefchaouen, Morocco',
-  startNote: START_NOTE,
   bestTime: {
     season: 'March to June, and September to November',
     seasonNote: 'Mild in the mountains. Summer is hot; winter can be cold and wet.',

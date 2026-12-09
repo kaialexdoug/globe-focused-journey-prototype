@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { askForCompass, compassState, onCompassAnswer } from './compass.js'
-import { CompassIcon, LocateIcon } from './Icons.jsx'
+import { LocateIcon } from './Icons.jsx'
 import { MAP_ID } from './config.js'
+import { compassAllowed, locationAllowed, onAccessAnswer } from './locationAccess.js'
 import { isDark } from './theme.js'
 import { findRoute, loadGoogleMaps } from './googleMaps.js'
 import { makePin, namePlacer } from './mapPins.js'
@@ -24,9 +24,10 @@ import { makePin, namePlacer } from './mapPins.js'
 // the embedded map, with the trains.
 
 // Which way you're facing comes from the phone's compass, and shows as a
-// beam from your dot, like in Google Maps. On an iPhone, the app asks to use
-// it when you start the journey (compass.js), so it's there by the time the
-// map is. If it somehow hasn't asked yet, the map has a Show Direction button.
+// beam from your dot, like in Google Maps. Both it and where you are were
+// asked for when the app opened (locationAccess.js), and the map never asks
+// again: without where you are, it just shows the stop, and without the
+// compass, the beam shows the way you're walking.
 
 // `children` go on top of the map, like Open in Google Maps in the top corner
 // on a stop's directions screen (StopPages.jsx).
@@ -60,8 +61,6 @@ function LiveMap({ stop, onFail, children }) {
   const [lost, setLost] = useState(false)
   // You've moved the map off yourself, so it's stopped following you.
   const [wandered, setWandered] = useState(false)
-  // Only if the phone hasn't been asked about the compass yet.
-  const [askCompass, setAskCompass] = useState(() => compassState() === 'unasked')
 
   useEffect(() => {
     failRef.current = onFail
@@ -115,20 +114,17 @@ function LiveMap({ stop, onFail, children }) {
     // Android's reading measured from north has its own event. Elsewhere it's
     // the usual one, which says whether it's measured from north.
     const orientationEvent = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation'
+    // Straight away if it's allowed, or as soon as it is, if the answer to the
+    // question asked when the app opened is still to come.
+    let listening = false
     function listenToCompass() {
-      window.addEventListener(orientationEvent, onOrientation)
-    }
-    // Straight away if it's allowed, or else as soon as it is: the answer to
-    // the question asked when the journey started can come after the map.
-    if (compassState() === 'allowed') {
-      listenToCompass()
-    }
-    const stopWaiting = onCompassAnswer((state) => {
-      if (state === 'allowed') {
-        listenToCompass()
+      if (!listening && compassAllowed()) {
+        listening = true
+        window.addEventListener(orientationEvent, onOrientation)
       }
-      setAskCompass(state === 'unasked')
-    })
+    }
+    listenToCompass()
+    const stopWaiting = onAccessAnswer(listenToCompass)
 
     function fail(error) {
       console.error('Live map not shown:', error)
@@ -191,7 +187,7 @@ function LiveMap({ stop, onFail, children }) {
         }
       }
 
-      if (!('geolocation' in navigator)) {
+      if (!locationAllowed() || !('geolocation' in navigator)) {
         setLost(true)
         return
       }
@@ -285,12 +281,6 @@ function LiveMap({ stop, onFail, children }) {
       {lost && <p className="mapNote">We couldn't find your location — here's {stop.name}.</p>}
       <div className="liveMap">
         <div className="liveMapCanvas" ref={canvasRef}></div>
-        {askCompass && (
-          <button className="liveMapCompass" onClick={askForCompass}>
-            <CompassIcon />
-            Show direction
-          </button>
-        )}
         {wandered && (
           <button className="liveMapRecenter" onClick={() => recenterRef.current?.()} aria-label="Back to where you are">
             <LocateIcon />

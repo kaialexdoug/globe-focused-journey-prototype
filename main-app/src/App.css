@@ -342,7 +342,7 @@ button:focus-visible {
   object-fit: cover;
 }
 
-/* Shaded at the top so the header reads, and at the bottom for the title,
+/* Shaded at the top, and at the bottom for the title,
    where it fades into the page: dark or light, with the theme. */
 .photoHero::after {
   content: '';
@@ -493,15 +493,117 @@ button:focus-visible {
   flex: 1 1 auto;
   min-height: 0;
   margin-bottom: calc(-1 * var(--feed-overlap));
+  overflow: hidden;
   background-color: var(--placeholder-dim);
 }
 
-.feedPhoto img {
+/* Under the logo. */
+.feedPhoto .sliderDots {
+  top: calc(43px + var(--frame-top));
+}
+
+/* --- A journey's photos, to swipe through ---
+   PhotoSlider.jsx: at the top of Home's cards, and of See Your Journey. Its
+   photos swipe sideways; up and down is still the page's. Held down, it's a
+   swipe, not picking out text or the photo. */
+.photoSlider {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The photos side by side, the one you're on in view. It slides to the next
+   when you let go, and follows your finger while you swipe. */
+.sliderTrack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.sliderSlide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.sliderSlide img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The dots, one for each photo, on a faint grey strip that fades to nothing
+   at its edges (each page says how far down). The one you're on is in the
+   middle (each dot's place, size, colour and fade are worked out in
+   PhotoSlider.jsx). A few seconds after the last swipe they fade to very
+   faint, slowly; the next swipe brings them back quickly. */
+.sliderDots {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: 150px;
+  height: 22px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sliderDots.isAsleep {
+  opacity: 0.2;
+  transition: opacity 0.9s ease;
+}
+
+.sliderDots::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(48, 52, 60, 0),
+    rgba(48, 52, 60, 0.32) 32%,
+    rgba(48, 52, 60, 0.32) 68%,
+    rgba(48, 52, 60, 0)
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 35%, black 65%, transparent);
+}
+
+.sliderDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.8, 0.3, 1),
+    background-color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+/* While a finger's on it, the photos and dots follow it exactly. */
+.sliderTrack.isDragging,
+.sliderDotsRow.isDragging .sliderDot {
+  transition: none;
+}
+
+/* Back from the last photo to the first, by itself (See Your Journey):
+   further, so slower, and easing in as well as out. */
+.sliderTrack.isRewinding,
+.sliderDotsRow.isRewinding .sliderDot {
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliderTrack,
+  .sliderDot {
+    transition: none;
+  }
 }
 
 /* A little shade at the top, behind the logo and search, and at the bottom
@@ -861,8 +963,8 @@ button:focus-visible {
   animation: fadeUp 0.5s ease both;
 }
 
-/* The logo stays in the middle, as on every screen, with these either side of
-   it, level with it. */
+/* The logo in the middle (except during a journey), with these either side
+   of it, level with it. */
 .stepBar {
   position: relative;
   margin: 0 -22px;
@@ -893,8 +995,37 @@ button:focus-visible {
 
 .stepSkip {
   right: 22px;
+  gap: 3px;
   font-size: 14px;
   letter-spacing: 0;
+}
+
+.stepSkip svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ← BACK, worded like SKIP → opposite it (Get Ready, and the Detours page). */
+.stepBack.hasLabel {
+  gap: 3px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.stepBack.hasLabel svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* During a journey there's no logo (Get Ready, and the Detours page), but the
+   bar keeps the logo's height, so the page starts in the same place. */
+.stepBar.noLogo {
+  height: calc(45px + var(--frame-top));
+}
+
+/* On the Detours page, which runs right to the screen's edges. */
+.detoursPage .stepBar {
+  margin: 0;
 }
 
 .stepCount {
@@ -2305,16 +2436,17 @@ button.detailBar:active {
   background-color: var(--placeholder-dim);
 }
 
-.journeyHeroImg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* Its photos (PhotoSlider.jsx), under the shading. */
+.journeyHero .sliderTrack {
+  z-index: -2;
 }
 
-/* Shaded at the top, behind the logo and buttons, and darker at the bottom,
+/* The dots, level with back and save. */
+.journeyHero .sliderDots {
+  top: calc(14px + var(--frame-top));
+}
+
+/* Shaded at the top, behind the dots and buttons, and darker at the bottom,
    behind the name: the same in light mode, as the words on it are white. */
 .journeyHero::after {
   content: '';
@@ -2333,20 +2465,7 @@ button.detailBar:active {
   pointer-events: none;
 }
 
-/* The logo in the middle, as on Home. Taps go through it. */
-.journeyHero .header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-}
-
-.journeyHero .title {
-  color: white;
-}
-
-/* Back and save: plain white marks level with the logo, with a soft shadow
+/* Back and save: plain white marks level with the dots, with a soft shadow
    so they hold up over a pale sky, like Home's search. */
 .journeyHeroButton {
   position: absolute;
@@ -2575,35 +2694,30 @@ button.detailBar:active {
   color: var(--ink-muted);
 }
 
-/* Expectations (experienceLevels.js), in a panel of its own after the
-   mockup: the compass at the top left, the heading, and what kind of
-   experience the journey is in an orange pill at the top right (or under
-   the heading, when there isn't room beside it), with what to expect under
-   them. Mountains at sunset (at night in dark mode) fill the bottom of the
-   panel, fading up into their sky behind the words. */
+/* Expectations (experienceLevels.js), in a compact panel of its own after
+   Why It's Cool's, plain like it: the compass at the top left, the heading,
+   and what kind of experience the journey is in an orange pill at the top
+   right (or under the heading, when there isn't room beside it), with what
+   to expect under them. */
 .expectations {
   display: grid;
-  grid-template-columns: 31px 1fr;
+  grid-template-columns: 24px 1fr;
   column-gap: 8px;
   align-items: start;
-  margin: 22px -2px 0;
-  padding: 18px 12px 124px;
+  margin: 16px -2px 0;
+  padding: 12px 14px 13px;
   border: 1px solid var(--outline);
-  border-radius: 20px;
-  background:
-    linear-gradient(to bottom, var(--expect-sky) 0%, var(--expect-sky) 30%, var(--expect-sky-clear) 62%),
-    var(--expect-art) center bottom / cover no-repeat,
-    var(--expect-sky);
-  box-shadow: 0 6px 18px rgba(30, 36, 50, 0.08);
-  overflow: hidden;
+  border-radius: 18px;
+  background-color: var(--panel-inner);
+  box-shadow: 0 6px 18px rgba(30, 36, 50, 0.06);
 }
 
 .expectationsCompass {
   --needle: var(--orange-mark);
-  width: 31px;
-  height: 31px;
-  margin-top: 2px;
-  stroke-width: 1.5;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  stroke-width: 1.6;
   color: var(--ink-navy);
 }
 
@@ -2613,13 +2727,13 @@ button.detailBar:active {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  min-height: 34px;
+  min-height: 26px;
 }
 
 .expectationsTitle {
   margin: 0;
   font-family: var(--sans);
-  font-size: 20.5px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -2631,11 +2745,11 @@ button.detailBar:active {
   align-items: center;
   gap: 4px;
   margin: 0;
-  padding: 6px 9px 6px 7px;
+  padding: 4px 8px 4px 6px;
   border-radius: 999px;
   background: var(--expect-pill);
-  box-shadow: 0 2px 8px rgba(218, 102, 42, 0.28);
-  font-size: 12.5px;
+  box-shadow: 0 2px 6px rgba(218, 102, 42, 0.24);
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -2644,17 +2758,17 @@ button.detailBar:active {
 
 .expectationsLevel svg {
   flex-shrink: 0;
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   stroke-width: 2;
 }
 
 /* Across the whole panel, as far from its left edge as its right. */
 .expectationsText {
   grid-column: 1 / -1;
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.45;
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.42;
   color: var(--ink-body);
 }
 
@@ -2888,32 +3002,13 @@ button.detailBar:active {
 
 /* --- Get Ready (GetReadyPage.jsx) ---
    Between BEGIN JOURNEY and the first stop, laid out like Find My Journey's
-   steps: back on the left, the logo, and ✕ on the right to end the journey.
-   Today's conditions in faint gray boxes (the temperature, and sunrise and
-   sunset beside it), the next 24 hours in a strip you can swipe along, and
-   the verdict in green, yellow, orange or red. Then the walk and its effort,
-   and the question with its two buttons. The weather's pictures are in
-   orange, and a cloud in front of the sun is filled with the box's gray
+   steps: back on the left and the logo. Today's conditions in faint gray
+   boxes (the temperature, and sunrise and sunset beside it), the next 24
+   hours in a strip you can swipe along, and the verdict in green, yellow,
+   orange or red. Then the walk and its effort, and the question with its two
+   buttons, and END JOURNEY under them. The weather's pictures are in orange,
+   and a cloud in front of the sun is filled with the box's gray
    (--icon-fill). */
-
-.stepClose {
-  position: absolute;
-  top: calc(11px + var(--frame-top));
-  right: 22px;
-  display: flex;
-  align-items: center;
-  height: 24px;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--night);
-  cursor: pointer;
-}
-
-.stepClose svg {
-  width: 22px;
-  height: 22px;
-}
 
 .getReadyPage .stepTitle {
   margin-top: 22px;
@@ -3245,25 +3340,15 @@ button.detailBar:active {
   color: var(--ink-muted);
 }
 
-.readyQuestion {
-  margin: 26px 0 0;
-  font-family: var(--heading);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  text-align: center;
-  color: var(--night);
-}
-
-/* A little smaller than the usual button, so it fits on one line. */
+/* BEGIN JOURNEY, at the end of Get Ready. */
 .readyStart {
-  margin-top: 16px;
-  white-space: nowrap;
+  margin-top: 26px;
 }
 
-.readyDirections {
-  margin-top: 10px;
+/* I'M HERE – BEGIN JOURNEY in "Are you at the starting point?", kept on one
+   line. */
+.startPointHere {
+  white-space: nowrap;
 }
 
 /* Words for a screen reader only. */
@@ -3319,20 +3404,20 @@ button.detailBar:active {
 }
 
 /* Each stop in a light gray card of its own, so it stands out from the white
-   page and the walks between: the number on the left, and everything about
-   the stop beside it. */
+   page and the walks between: its photo on the left, everything about it
+   beside that, and its number in the top right corner. */
 .routeStopCard {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  column-gap: 12px;
-  padding: 14px 14px 14px 12px;
+  padding: 12px;
   border: 1px solid var(--outline);
   border-radius: 15px;
   background-color: var(--box-gray);
 }
 
+/* Floated, so it takes no room of its own: the part and name beside it wrap
+   round it, and everything under them has the card's full width. */
 .routeNumber {
-  position: relative;
+  float: right;
+  margin: 0 0 4px 8px;
   display: grid;
   place-items: center;
   width: 28px;
@@ -3353,10 +3438,6 @@ button.detailBar:active {
   color: var(--accent-ink);
 }
 
-.routeStopBody > .routePart {
-  margin-top: 1px;
-}
-
 .routeName {
   margin: 2px 0 0;
   font-family: var(--heading);
@@ -3366,7 +3447,24 @@ button.detailBar:active {
   color: var(--text-h);
 }
 
-/* A stop's name and details on the left, and its little photo on the right. */
+/* A stop's photo on the left, as tall as what's beside it (and at least
+   square), and its part, name, summary and time to spend there on the right. */
+.routeStopMain {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.routeStopMain .routeThumb {
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  min-height: 96px;
+  border-radius: 12px;
+}
+
+/* A detour's name and details on the left, and its little photo on the right. */
 .routeStopHead {
   display: flex;
   align-items: flex-start;
@@ -3390,18 +3488,20 @@ button.detailBar:active {
   border-radius: 8px;
 }
 
-/* On the first stop, which is where you start: the area under its name, and
-   the note about getting there under all that. */
+/* On the first stop, which is where you start: the area under its name. */
 .routeStartArea {
   margin-top: 2px;
   font-size: 13px;
   color: var(--ink-faint);
 }
 
-.routeStartNote {
-  margin-top: 8px;
+/* What the stop is, in a sentence. */
+.routeSummary {
+  margin-top: 4px;
   font-size: 13px;
-  line-height: 1.5;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: 0;
   color: var(--ink-body);
 }
 
@@ -3415,7 +3515,7 @@ button.detailBar:active {
 }
 
 .routeStay {
-  margin-top: 4px;
+  margin-top: 6px;
   color: var(--ink-muted);
 }
 
@@ -3427,7 +3527,7 @@ button.detailBar:active {
 }
 
 /* The walk on to the next stop, between the two cards and not in one: a
-   line runs down from one card's number to the next card's, in the route's
+   line runs down the left from one card to the next, in the route's
    blue (as on the map), with the walk beside it. */
 .routeLeg {
   position: relative;
@@ -3439,8 +3539,7 @@ button.detailBar:active {
   position: absolute;
   top: 0;
   bottom: 0;
-  /* Under the middle of the numbers: the card's edge and padding, then half
-     a number, less half the line. */
+  /* Down the left, from one card's photo to the next. */
   left: 26px;
   border-left: 2px solid color-mix(in srgb, var(--accent-ink) 45%, transparent);
 }
@@ -3817,7 +3916,7 @@ button.detailBar:active {
   animation: fadeIn 0.5s ease both;
 }
 
-/* The photo, with the header on it. */
+/* The photo (with no logo, during a journey). */
 .photoScreenPhoto {
   position: relative;
   flex: 0 0 36%;
@@ -3844,28 +3943,53 @@ button.detailBar:active {
   pointer-events: none;
 }
 
-/* ✕ in the top corner, level with the header: stops the journey. */
-.photoScreenClose {
+/* ← BACK and SKIP → in the top corners, level with the header: back to the
+   screen before, and past the rest of this step. Small and frosted, so
+   they're there without taking over the photo. */
+.photoScreenBack,
+.photoScreenSkip {
   position: absolute;
-  top: calc(7px + var(--frame-top));
-  right: 12px;
+  top: calc(8px + var(--frame-top));
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
+  gap: 3px;
+  height: 30px;
   background-color: var(--photo-panel-soft);
   backdrop-filter: blur(6px);
   border: 1px solid var(--photo-outline);
-  border-radius: 50%;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--photo-ink);
   cursor: pointer;
 }
 
-.photoScreenClose svg {
-  width: 16px;
-  height: 16px;
+.photoScreenBack {
+  left: 12px;
+  padding: 0 11px 0 9px;
+}
+
+.photoScreenSkip {
+  right: 12px;
+  padding: 0 9px 0 11px;
+}
+
+.photoScreenBack svg,
+.photoScreenSkip svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* END JOURNEY under the main button: a little closer to it on a stop's
+   directions screen, where the map needs the room. */
+.endJourney {
+  margin-top: 8px;
+}
+
+.directionsPage .endJourney {
+  margin-top: 2px;
 }
 
 /* What it is: its heading and which step it is ("Discovery · Step 2 of 5"),
@@ -3991,33 +4115,6 @@ button.detailBar:active {
   opacity: 1;
 }
 
-/* Show Direction, on an iPhone, which only lets the app use the compass
-   once you've said yes. A small white pill in the opposite corner to the
-   button for getting back to where you are. */
-.liveMapCompass {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px 0 10px;
-  background-color: var(--surface);
-  border: 1px solid var(--outline);
-  border-radius: 999px;
-  font-size: 13px;
-  letter-spacing: 0;
-  color: var(--accent-ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  cursor: pointer;
-}
-
-.liveMapCompass svg {
-  width: 18px;
-  height: 18px;
-}
-
 /* Back to following you, once you've moved the map off yourself. */
 .liveMapRecenter {
   position: absolute;
@@ -4101,10 +4198,11 @@ button.detailBar:active {
   );
 }
 
+/* Less room at the bottom than other screens: END JOURNEY has its own. */
 .directionsPage .photoScreenInfo {
   display: flex;
   flex-direction: column;
-  padding-bottom: 18px;
+  padding-bottom: 6px;
 }
 
 .directionsPage .liveMap,
@@ -4794,12 +4892,6 @@ button.detailBar:active {
   height: 16px;
 }
 
-/* SKIP THIS DETOUR, under I'M HERE on a detour's directions screen. */
-.pageTextLink {
-  display: block;
-  margin: 12px auto 0;
-}
-
 /* --- Detours ---
    The detours from a stop, one card each: photo and name, what it's about,
    and TAKE THIS DETOUR. Taken ones are greyed out. */
@@ -5129,7 +5221,9 @@ button.detailBar:active {
    The name, then one question at a time, then a thank-you
    (SurveyPage.jsx). */
 
+/* No logo at the top, as it's the end of a journey: just room for the notch. */
 .surveyPage {
+  padding-top: calc(24px + var(--frame-top));
   animation: fadeUp 0.5s ease both;
 }
 

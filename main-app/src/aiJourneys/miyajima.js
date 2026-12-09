@@ -32,11 +32,12 @@ import kuguriIwaPhoto from '../assets/journey/miyajima/kuguri-iwa.jpg'
 import summitPhoto from '../assets/journey/miyajima/summit.jpg'
 import toriiPhoto from '../assets/journey/miyajima/torii.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const shrine = {
   id: 'itsukushimaShrine',
   name: 'Itsukushima Shrine',
+  summary: 'A vermilion shrine built over the water, floating at high tide.',
   photo: shrinePhoto,
   photoAlt: 'The vermilion corridors of Itsukushima Shrine, standing over the water',
   memory: 'Sea level: where the climb begins.',
@@ -60,6 +61,7 @@ const shrine = {
 const daishoIn = {
   id: 'daishoIn',
   name: 'Daishō-in',
+  summary: 'An important mountain temple, lined with small stone statues.',
   photo: daishoInPhoto,
   photoAlt: 'Rows of small stone Buddhist disciples lining a stairway at Daishō-in',
   memory: 'Hundreds of stone faces at the foot of the mountain.',
@@ -84,6 +86,7 @@ const daishoIn = {
 const kuguriIwa = {
   id: 'kuguriIwa',
   name: 'The Halls and Kuguri-iwa',
+  summary: 'A path under huge granite boulders, near the top of the mountain.',
   mapName: 'Kuguri-iwa',
   photo: kuguriIwaPhoto,
   photoAlt: 'Stone steps leading under huge granite boulders at Kuguri-iwa, near the top of Mount Misen',
@@ -111,6 +114,7 @@ const kuguriIwa = {
 const summit = {
   id: 'misenSummit',
   name: 'The Summit of Misen',
+  summary: 'The island’s highest point, with the sea all around.',
   mapName: 'Misen summit',
   photo: summitPhoto,
   photoAlt: 'The summit observatory of Mount Misen on its granite rocks, with the sea beyond',
@@ -137,6 +141,7 @@ const summit = {
 const otorii = {
   id: 'otorii',
   name: 'The Great Torii',
+  summary: 'The great torii standing in the sea, at sunset.',
   photo: toriiPhoto,
   photoAlt: 'The Great Torii of Itsukushima Shrine standing in the sea at sunset',
   memory: 'Sunset behind the gate in the sea.',
@@ -178,7 +183,6 @@ export default {
   peak: summit,
   afterglow: otorii,
   startArea: 'Miyajima, Hatsukaichi, Hiroshima, Japan',
-  startNote: START_NOTE,
   bestTime: {
     season: 'October to May',
     seasonNote: 'The climb is hot and humid in summer. Autumn brings the maples of Momijidani Park, and spring the cherry blossom.',

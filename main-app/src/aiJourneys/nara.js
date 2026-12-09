@@ -28,11 +28,12 @@ import nandaimonPhoto from '../assets/journey/nara/nandaimon.jpg'
 import daibutsuPhoto from '../assets/journey/nara/daibutsu.jpg'
 import nigatsudoPhoto from '../assets/journey/nara/nigatsudo.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const gyoki = {
   id: 'gyokiStatue',
   name: 'Gyōki’s Statue',
+  summary: 'The monk who gathered the people to build the Great Buddha.',
   photo: gyokiPhoto,
   photoAlt: 'The bronze statue of the monk Gyōki at Kintetsu Nara Station',
   memory: 'The monk who gathered everyone’s help.',
@@ -56,6 +57,7 @@ const gyoki = {
 const deer = {
   id: 'naraDeer',
   name: 'The Deer of Nara Park',
+  summary: 'About 1,300 wild deer, treated as sacred messengers.',
   mapName: 'The deer',
   photo: deerPhoto,
   photoAlt: 'A stag with antlers resting on the stone path near Tōdai-ji',
@@ -81,6 +83,7 @@ const deer = {
 const nandaimon = {
   id: 'nandaimon',
   name: 'The Great South Gate',
+  summary: 'Japan’s largest temple gate, with giant wooden guardians.',
   photo: nandaimonPhoto,
   photoAlt: 'One of the giant wooden guardians inside Tōdai-ji’s Great South Gate',
   memory: 'Two giants, carved in 69 days.',
@@ -105,6 +108,7 @@ const nandaimon = {
 const daibutsuden = {
   id: 'daibutsuden',
   name: 'The Great Buddha Hall',
+  summary: 'A giant bronze Buddha inside a vast wooden hall.',
   photo: daibutsuPhoto,
   photoAlt: 'The Great Buddha of Tōdai-ji, seated inside its vast wooden hall',
   memory: 'The Buddha who lost his head, and the hole the size of his nostril.',
@@ -132,6 +136,7 @@ const daibutsuden = {
 const nigatsudo = {
   id: 'nigatsudo',
   name: 'Nigatsu-dō',
+  summary: 'A hillside hall whose balcony looks out over all of Nara.',
   photo: nigatsudoPhoto,
   photoAlt: 'The wooden balcony of Nigatsu-dō, looking out over Nara',
   memory: 'The whole city from the balcony.',
@@ -173,7 +178,6 @@ export default {
   peak: daibutsuden,
   afterglow: nigatsudo,
   startArea: 'Nara, Japan',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'June and July bring spotted fawns. In early March, during the Omizutori ceremony, monks carry huge torches along Nigatsu-dō’s balcony in the evenings: check the dates.',

@@ -34,12 +34,13 @@ import cupNoodlesPhoto from '../assets/journey/yokohama/cup-noodles-museum.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const motomachi = {
   id: 'motomachi',
   name: 'Motomachi',
+  summary: 'The original town’s shopping street, settled when the port opened.',
   photo: motomachiPhoto,
   photoAlt: 'The arch over the entrance to Motomachi shopping street, topped with a sculpted bird, between tall buildings',
   memory: 'Where the day began.',
@@ -73,6 +74,7 @@ const motomachi = {
 const chinatown = {
   id: 'yokohamaChinatown',
   name: 'Yokohama Chinatown',
+  summary: 'Japan’s biggest Chinatown: gates, lanterns and food stalls.',
   mapName: 'Chinatown',
   photo: chinatownPhoto,
   photoAlt: 'A narrow lane in Yokohama Chinatown hung with rows of red paper lanterns',
@@ -148,6 +150,7 @@ const hikawaMaru = {
 const harborViewPark = {
   id: 'harborViewPark',
   name: 'Harbor View Park',
+  summary: 'A rose garden up on the Bluff, looking out over the harbor.',
   photo: harborViewParkPhoto,
   photoAlt: 'A curving stone path through a garden of yellow and pink roses at Harbor View Park',
   memory: 'Looking out over the harbor from the Bluff.',
@@ -185,6 +188,7 @@ const harborViewPark = {
 const osanbashi = {
   id: 'osanbashi',
   name: 'Osanbashi Pier',
+  summary: 'A pier whose wooden roof rolls like waves, open to all.',
   photo: osanbashiPhoto,
   photoAlt: 'The rolling wooden deck on the roof of Osanbashi Pier, rising and falling like waves under a cloudy sky',
   memory: 'On the pier as the lights came on.',
@@ -221,6 +225,7 @@ const osanbashi = {
 const redBrick = {
   id: 'redBrickWarehouse',
   name: 'Red Brick Warehouse',
+  summary: 'Old customs warehouses, now shops that glow at night.',
   photo: redBrickPhoto,
   photoAlt: 'One of the Red Brick Warehouses lit up at night, with people walking past the entrance',
   memory: 'The evening at the old warehouses.',
@@ -273,7 +278,6 @@ export default {
   peak: osanbashi,
   afterglow: redBrick,
   startArea: 'Yokohama, Kanagawa, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Spring or fall',

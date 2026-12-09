@@ -5,12 +5,14 @@
 //
 // Where you are is looked up each time a page with journeys opens (useHere),
 // so it's never far out of date, and the journeys on one page share the one
-// look-up. It's worked out on the phone and never leaves it. Until it's in,
-// or if the phone won't say (location turned off, or not allowed), the
-// distances simply aren't shown.
+// look-up. It's worked out on the phone and never leaves it. It's only
+// looked up once you've allowed it, when the app opened (locationAccess.js),
+// so it never asks of its own. Until it's in, or if it's not allowed (or
+// location's turned off), the distances simply aren't shown.
 
 import { useEffect, useState } from 'react'
 
+import { locationAllowed, onAccessAnswer } from './locationAccess.js'
 import { isImperial, toMiles, toYards, YARDS_UP_TO } from './units.js'
 
 // Where you were last found ({ lat, lng }), or null, kept for as long as the
@@ -21,7 +23,7 @@ let looking = false
 const listeners = new Set()
 
 function lookAgain() {
-  if (looking || !('geolocation' in navigator)) {
+  if (looking || !locationAllowed() || !('geolocation' in navigator)) {
     return
   }
   looking = true
@@ -41,14 +43,17 @@ function lookAgain() {
 }
 
 // Where you are, for a page showing distances: looked up again when the page
-// opens, and null until it's known.
+// opens (or when it's allowed, if that's still to come), and null until it's
+// known.
 export function useHere() {
   const [found, setFound] = useState(here)
   useEffect(() => {
     listeners.add(setFound)
+    const stopWaiting = onAccessAnswer(lookAgain)
     lookAgain()
     return () => {
       listeners.delete(setFound)
+      stopWaiting()
     }
   }, [])
   return found

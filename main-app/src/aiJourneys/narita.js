@@ -29,12 +29,13 @@ import parkPhoto from '../assets/journey/narita/naritasan-park.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './parts.js'
 
 const station = {
   id: 'naritaStation',
   name: 'JR Narita Station',
+  summary: 'A temple town that welcomed travelers long before the airport.',
   photo: stationPhoto,
   photoAlt: 'The front of JR Narita Station on a sunny day, with a wide paved square before it',
   memory: 'Where the day began.',
@@ -57,6 +58,7 @@ const station = {
 const omotesando = {
   id: 'naritaOmotesando',
   name: 'Narita Omotesando',
+  summary: 'An old street of wooden shopfronts, famous for eel.',
   mapName: 'Omotesando',
   photo: omotesandoPhoto,
   photoAlt: 'Narita Omotesando in the evening, a quiet curving street of old wooden shopfronts',
@@ -111,6 +113,7 @@ const calligraphyMuseum = {
 const shinshoji = {
   id: 'naritasanShinshoji',
   name: 'Naritasan Shinshoji',
+  summary: 'A great temple with over a thousand years of pilgrims.',
   mapName: 'Shinshoji',
   photo: shinshojiPhoto,
   photoAlt: 'The great two-storey main gate of Naritasan Shinshoji, under a clear blue sky',
@@ -150,6 +153,7 @@ const shinshoji = {
 const pagoda = {
   id: 'naritaPeacePagoda',
   name: 'Great Pagoda of Peace',
+  summary: 'A red and white pagoda at the top of the temple grounds.',
   mapName: 'Pagoda of Peace',
   photo: pagodaPhoto,
   photoAlt: 'The Great Pagoda of Peace, a tall red and white pagoda with a golden spire, at the top of a flight of steps',
@@ -187,6 +191,7 @@ const pagoda = {
 const kawatoyo = {
   id: 'kawatoyo',
   name: 'Kawatoyo',
+  summary: 'An eel restaurant serving since 1910, in an old wooden building.',
   photo: kawatoyoPhoto,
   photoAlt: 'Kawatoyo, an old three-storey wooden eel restaurant on Narita Omotesando, with people outside',
   memory: 'Grilled eel to end the day.',
@@ -229,7 +234,6 @@ export default {
   peak: pagoda,
   afterglow: kawatoyo,
   startArea: 'Narita, Chiba, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Spring or late fall',

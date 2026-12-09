@@ -28,11 +28,12 @@ import burialMoundPhoto from '../assets/journey/grand-bahama/burial-mound.jpg'
 import goldRockBeachPhoto from '../assets/journey/grand-bahama/gold-rock-beach.jpg'
 import boardwalkPhoto from '../assets/journey/grand-bahama/boardwalk.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const entrance = {
   id: 'lucayanEntrance',
   name: 'Lucayan National Park',
+  summary: 'Pines and palmettos over a hidden world of underwater caves.',
   photo: pineyardsPhoto,
   photoAlt: 'Tall Caribbean pines and palmettos in Lucayan National Park',
   memory: 'The jewel of Grand Bahama.',
@@ -56,6 +57,7 @@ const entrance = {
 const bensCave = {
   id: 'bensCave',
   name: 'Ben’s Cave',
+  summary: 'A clear blue cave, with fresh water floating on salt.',
   photo: bensCavePhoto,
   photoAlt: 'Clear blue water at the bottom of Ben’s Cave, with roots hanging from the rock',
   memory: 'Fresh water floating on salt.',
@@ -80,6 +82,7 @@ const bensCave = {
 const burialMound = {
   id: 'burialMoundCave',
   name: 'Burial Mound Cave',
+  summary: 'A cave where remains of the island’s first people were found.',
   photo: burialMoundPhoto,
   photoAlt: 'Blue water in the shadow of the rock at Burial Mound Cave',
   memory: 'The first Bahamians.',
@@ -104,6 +107,7 @@ const burialMound = {
 const goldRockBeach = {
   id: 'goldRockBeach',
   name: 'Gold Rock Beach',
+  summary: 'A long, empty sweep of sand and turquoise water.',
   photo: goldRockBeachPhoto,
   photoAlt: 'Turquoise water and a long, empty sweep of sand at Gold Rock Beach',
   memory: 'Where the water ends up.',
@@ -129,6 +133,7 @@ const goldRockBeach = {
 const goldRockCreek = {
   id: 'goldRockCreek',
   name: 'Gold Rock Creek',
+  summary: 'A boardwalk through a mangrove creek full of young fish.',
   photo: boardwalkPhoto,
   photoAlt: 'The wooden boardwalk winding through the mangroves of Gold Rock Creek',
   memory: 'The nursery in the mangroves.',
@@ -158,6 +163,7 @@ export default {
   city: 'East Grand Bahama',
   photo: heroPhoto,
   photoAlt: 'Turquoise shallows and a long sweep of sand at Gold Rock Beach, Grand Bahama',
+  photoStop: 'goldRockBeach',
   blurb: 'Fresh water floating on salt in a cave, the first Bahamians, a mangrove nursery and an empty beach.',
   walking: 'Easy walking',
   stops: '~5 stops',
@@ -170,7 +176,6 @@ export default {
   peak: goldRockBeach,
   afterglow: goldRockCreek,
   startArea: 'East Grand Bahama, The Bahamas',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year, at the weekend',
     seasonNote: 'The park is only open on Saturdays and Sundays. In summer it’s hot and buggy in the mangroves, and bats shelter in the caves.',

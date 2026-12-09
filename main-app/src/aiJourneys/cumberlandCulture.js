@@ -40,11 +40,12 @@ import townSignPhoto from '../assets/journey/cumberland/town-sign.jpg'
 import churchPhoto from '../assets/journey/cumberland/st-anthony-church.webp'
 import cemeteryPhoto from '../assets/journey/cumberland/st-anthony-cemetery.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const chiodoBlock = {
   id: 'cbChiodoBlock',
   name: 'The Chiodo Block',
+  summary: 'A 1922 brick block bearing an Italian family’s name.',
   mapName: 'Chiodo Block',
   photo: autumnPhoto,
   photoAlt: 'Second Avenue in October, with brick storefronts, a flag and autumn trees under a blue sky',
@@ -68,6 +69,7 @@ const chiodoBlock = {
 const firstLutheran = {
   id: 'cbFirstLutheran',
   name: 'First Lutheran Church',
+  summary: 'A Lutheran congregation from the town’s earliest years.',
   mapName: 'First Lutheran',
   photo: elmStreetPhoto,
   photoAlt: 'Elm Street, the town’s main east–west road, at Second Avenue, standing in for the church further west along it',
@@ -93,6 +95,7 @@ const firstLutheran = {
 const highSchool = {
   id: 'cbHighSchool',
   name: 'Cumberland High School',
+  summary: 'The school of the Peterson brothers, Olympic wrestling champions.',
   mapName: 'High School',
   photo: townSignPhoto,
   photoAlt: 'The green Cumberland town sign beside Highway 63, with autumn trees behind, standing in for the school',
@@ -118,6 +121,7 @@ const highSchool = {
 const stAnthony = {
   id: 'cbStAnthony',
   name: 'St. Anthony the Abbot Church',
+  summary: 'The brick church Italian settlers built a mile south of town.',
   mapName: 'St. Anthony’s',
   photo: churchPhoto,
   photoAlt: 'St. Anthony the Abbot Church, red brick with a square bell tower and a statue in a niche above the door, beside its sign',
@@ -144,6 +148,7 @@ const stAnthony = {
 const cemetery = {
   id: 'cbStAnthonyCemetery',
   name: 'St. Anthony’s Cemetery',
+  summary: 'The parish cemetery, full of Italian family names.',
   mapName: 'Cemetery',
   photo: cemeteryPhoto,
   photoAlt: 'The sign of St. Anthony Abbot Catholic Cemetery on a summer lawn, with gravestones and tall evergreens behind it',
@@ -169,6 +174,8 @@ const cemetery = {
 export default {
   id: 'cumberlandCulture',
   aiMade: true,
+  // Hidden unless Experimental Journeys is on, in Settings (see aiJourneys/index.js).
+  experimental: true,
   name: 'A Church a Mile South',
   location: 'CUMBERLAND · WISCONSIN, USA',
   city: 'Cumberland',
@@ -186,7 +193,6 @@ export default {
   peak: stAnthony,
   afterglow: cemetery,
   startArea: 'Downtown Cumberland, Wisconsin, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Late spring to fall',
