@@ -18,6 +18,13 @@
 // Narration.jsx). The history in it was checked against published sources
 // (the wards' own pages, Waseda's, and others) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 10 Dec 2026.
+//
 // The photos are borrowed from other journeys for now, as stand-ins. The
 // times at each stop are estimates, like an AI journey's. To take it out,
 // remove it from ALL_JOURNEYS in journeyStops.js.
@@ -40,7 +47,7 @@ import todenWasedaPhoto from './assets/journey/waseda/toden-waseda.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './aiJourneys/parts.js'
 
 const takadanobaba = {
@@ -58,11 +65,13 @@ const takadanobaba = {
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The shogun’s riding ground' },
-    { text: 'The name means “the riding ground at Takada”. In 1636 the shogun Tokugawa Iemitsu had one laid out here so his samurai could train on horseback, out where Edo gave way to fields. The station only borrowed the name, though. The real riding ground was about a kilometre east, on your way to the first stop.' },
+    { text: 'The name means “the riding ground at Takada”. In 1636 the shogun Tokugawa Iemitsu had one laid out here so his samurai could train on horseback, out where Edo gave way to fields. The station only borrowed the name, though. The real riding ground was about a kilometre east.' },
     { kind: 'heading', text: 'Astro Boy’s hometown' },
     { text: 'In Osamu Tezuka’s manga, Astro Boy was built right here, at the Ministry of Science in Takadanobaba, in April 2003. Tezuka’s studio is here too, so when 2003 came round for real, the station gave him a birthday present: his theme tune now sends off every Yamanote Line train.' },
     { kind: 'find', text: 'Under the railway bridge by the station, find Astro Boy in the long mural of Tezuka’s characters. Then listen for his tune as the next Yamanote Line train pulls out.' },
-    { className: 'narrationClose', text: 'The first stop is a quiet garden, about twenty minutes east on foot. Follow the map, and tap “I’m Here” when you reach Kansen-en.' },
+    { kind: 'heading', text: 'To the edge of Edo', thread: true },
+    { text: 'Today’s walk follows the old edge of Edo, where the shogun’s city gave way to fields: a swordsman’s duel, a poet’s river and a clock tower. The real riding ground is on your way to the first stop, and it turns up more than once along the way.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is a quiet garden, about twenty minutes east on foot. Follow the map, and tap “I’m Here” when you reach Kansen-en.', thread: true },
   ],
 }
 
@@ -98,9 +107,11 @@ const kansenen = {
     { kind: 'heading', text: 'The sweet spring' },
     { text: 'Kansen-en means “the garden of the sweet spring”. It began as the country retreat of the Shimizu family, a branch of the Tokugawa shoguns, and the spring water here was said to be just right for making tea. Later it belonged to Waseda University, and since 1969 it’s been a park anyone can wander into.' },
     { kind: 'heading', text: 'A run to a duel' },
-    { text: 'In 1694, on the riding ground close by, a young swordsman named Nakayama Yasubei came running across the city to stand beside his sworn uncle in a duel. Legend says he gulped a cup of sake on the way and cut down eighteen men. The real count was far smaller, but the story made him a hero, and as Horibe Yasubei he went on to be one of the Forty-Seven Ronin, the samurai of Japan’s most famous tale of revenge.' },
+    { text: 'In 1694, on the shogun’s riding ground at Takadanobaba, close by, a young swordsman named Nakayama Yasubei came running across the city to stand beside his sworn uncle in a duel. Legend says he gulped a cup of sake on the way and cut down eighteen men. The real count was far smaller, but the story made him a hero, and as Horibe Yasubei he went on to be one of the Forty-Seven Ronin, the samurai of Japan’s most famous tale of revenge.' },
     { kind: 'find', text: 'Next door at Mizu Inari Shrine, find the stone monument to Yasubei. Its inscription starts with 堀部, Horibe, the name he took after the duel.' },
-    { className: 'narrationClose', text: 'Take your time around the pond. Next, a shrine on a hill, about ten minutes south.' },
+    { kind: 'heading', text: 'Yasubei’s riding ground', thread: true },
+    { text: 'That’s the riding ground Takadanobaba Station is named for, and you crossed where it stood on the way here. Keep Yasubei and his cup of sake in mind: his story turns up again further along. So does the Shimizu family, whose retreat this was.', thread: true },
+    { className: 'narrationClose', text: 'Take your time around the pond. Next, a shrine on a hill, about ten minutes south.', thread: true },
   ],
 }
 
@@ -127,8 +138,10 @@ const murakamiLibrary = {
     { kind: 'heading', text: 'A tunnel into the stories' },
     { text: 'This is Waseda’s library for Haruki Murakami, who started studying here in 1968. The architect, Kengo Kuma, made the way in a tunnel of wood, because that’s how he pictures Murakami’s stories: ordinary people slipping out of everyday life into somewhere stranger. Downstairs, an arch of wooden shelves curves over the stairs.' },
     { kind: 'heading', text: 'The long way through' },
-    { text: 'Murakami took seven years to graduate. His first home in Tokyo was a student dorm up the hill by this walk’s last stop, said to be the model for the one in Norwegian Wood. And before he finished, he had married and opened a jazz bar of his own.' },
+    { text: 'Murakami took seven years to graduate. His first home in Tokyo was a student dorm up the hill by the Higo Hosokawa Garden, said to be the model for the one in Norwegian Wood. And before he finished, he had married and opened a jazz bar of his own.' },
     { kind: 'find', text: 'Find one of his books in a language you can’t read. The library has his work in around fifty languages.' },
+    { kind: 'heading', text: 'Murakami’s old hill', thread: true },
+    { text: 'That hill is where this walk ends, so you’ll be close to Murakami’s old dorm again before the day is out.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -151,7 +164,7 @@ const anahachiman = {
   nearby: [
     {
       name: 'Natsume Sōseki’s birthplace',
-      note: 'A stone marks where the great novelist was born, at the foot of the slope his father named after the family: Natsume-zaka. The old sake shop beside it says it’s where Yasubei stopped for his sake on the way to the duel',
+      note: 'A stone marks where the great novelist was born, at the foot of the slope his father named after the family: Natsume-zaka. The old sake shop beside it says it’s where the swordsman Horibe Yasubei stopped for a cup of sake on his way to a famous duel, in 1694',
       meters: 468,
       photo: sosekiPhoto,
       photoAlt: 'The tall stone pillar marking Natsume Sōseki’s birthplace, carved with Japanese characters',
@@ -170,8 +183,10 @@ const anahachiman = {
     { text: 'Anahachiman means “the Hachiman of the cave”. The shrine is said to go back to 1062, but it got its name in 1641, when workers clearing this hillside found a cave with a small gilt Buddha inside.' },
     { kind: 'heading', text: 'A charm with strict rules' },
     { text: 'Every winter, from the solstice to early February, people queue here for Ichiyō Raifuku, a paper charm for money luck. It has to go up high on a wall at exactly midnight, on one of only three nights, facing that year’s lucky direction.' },
-    { kind: 'find', text: 'At the crossroads below the shrine, find the sign that says 馬場下町, Babashita-chō. It means “the town below the riding ground”. The riding ground is long gone, but the name stuck.' },
-    { className: 'narrationClose', text: 'The university is just across the road. There’s a library on the way, if you’d like a detour. Otherwise, head for the clock tower.' },
+    { kind: 'find', text: 'At the crossroads below the shrine, find the sign that says 馬場下町, Babashita-chō. It means “the town below the riding ground”, after the shogun’s riding ground at Takadanobaba. It’s long gone, but the name stuck.' },
+    { kind: 'heading', text: 'Still on Yasubei’s trail', thread: true },
+    { text: 'That’s the riding ground from the station, where Yasubei ran to his duel, turning up again in the sign at the crossroads. Down the slope, by Natsume Sōseki’s birthplace, an old sake shop even says it’s where he stopped for his famous cup on the way.', thread: true },
+    { className: 'narrationClose', text: 'The university is just across the road. There’s a library on the way, if you’d like a detour. Otherwise, head for the clock tower.', thread: true },
   ],
 }
 
@@ -202,12 +217,13 @@ const okumaAuditorium = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: '125, for a reason' },
     { text: 'This is the Okuma Auditorium, the symbol of Waseda. Its founder, Okuma Shigenobu, believed anyone who looked after themselves could live to 125. So when the hall was finished in 1927, five years after his death, its clock tower was built 125 shaku tall, about 38 metres: one shaku for every year.' },
     { kind: 'heading', text: 'The man who kept going' },
     { text: 'Okuma founded the school in 1882. Seven years later, while he was foreign minister, a man threw a bomb at his carriage, and he lost a leg. He carried on anyway, and went on to be prime minister twice, the second time at 76.' },
     { kind: 'find', text: 'Find Okuma himself: a statue of him in his university robe, on the main campus just across the road.' },
+    { kind: 'heading', text: 'People who kept going', thread: true },
+    { text: 'You made it. This is what the day was building toward. Yasubei ran across the city to stand beside his sworn uncle, and nearly two hundred years later, Okuma lost a leg and carried on. One stop is left: a lord’s garden, by a poet’s river.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -260,11 +276,13 @@ const higoHosokawa = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A lord’s garden' },
-    { text: 'Like Kansen-en, this started out as a retreat for the Shimizu branch of the Tokugawa family. Near the end of the Edo era it passed to the Hosokawa, the lords of Higo, far away in Kyushu, and it later became their main home in Tokyo. The family is still well known: one of them, Hosokawa Morihiro, became prime minister in 1993.' },
+    { text: 'This started out as a retreat for the Shimizu branch of the Tokugawa family. Near the end of the Edo era it passed to the Hosokawa, the lords of Higo, far away in Kyushu, and it later became their main home in Tokyo. The family is still well known: one of them, Hosokawa Morihiro, became prime minister in 1993.' },
     { kind: 'heading', text: 'The poet by the river' },
     { text: 'Just outside the south gate is Bashō-an. The haiku poet Matsuo Bashō lived here from 1677 for about three years, helping with work on the Kanda aqueduct, which carried this river’s water into Edo. A few years later he wrote his most famous poem: an old pond, a frog jumping in, the sound of water.' },
     { kind: 'find', text: 'Find Shōseikaku, the old wooden house in the garden, built for the Hosokawa family about a hundred years ago. If it’s open, you can sit inside with a bowl of matcha.' },
-    { className: 'narrationClose', text: 'In Bashō’s day, all this was the quiet edge of Edo. That’s the walk. Find a spot by the pond and let the day settle.' },
+    { kind: 'heading', text: 'The quiet edge of Edo', thread: true },
+    { text: 'You’ve met the Shimizu family before: Kansen-en, the first stop, was their retreat too. A swordsman’s duel, a clock tower, and now a poet’s river. In Bashō’s day, all this was the quiet edge of Edo.', thread: true },
+    { className: 'narrationClose', text: 'That’s the walk. Find a spot by the pond and let the day settle.', thread: true },
   ],
 }
 

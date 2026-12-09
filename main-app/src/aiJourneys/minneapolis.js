@@ -12,6 +12,13 @@
 // The history was checked against published sources (Wikipedia) in November
 // 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 10 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -30,7 +37,7 @@ import nicolletIslandPhoto from '../assets/journey/minneapolis/nicollet-island.j
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const stadium = {
@@ -51,8 +58,10 @@ const stadium = {
     { text: 'The city grew up around a waterfall, a few minutes’ walk north of here. The Dakota called it Owámniyomni, the whirlpool. In 1680 a French-speaking friar, Louis Hennepin, wrote about it for the world and named it the Falls of Saint Anthony, after his patron saint.' },
     { kind: 'heading', text: 'Mill City' },
     { text: 'Those falls turned the wheels of the mills. For a while in the 1800s, Minneapolis was the lumber and flour milling capital of the world, and it earned the nickname it still goes by: Mill City.' },
-    { kind: 'find', text: 'As you walk toward the river, look for the giant Gold Medal Flour sign on top of an old grain elevator. You’ll be standing under it soon.' },
-    { className: 'narrationClose', text: 'The first stop is a park with a hill you can climb, about fifteen minutes away. Tap “I’m Here” when you reach it.' },
+    { kind: 'find', text: 'As you walk toward the river, look for the giant Gold Medal Flour sign on top of an old grain elevator.' },
+    { kind: 'heading', text: 'Back to where it began', thread: true },
+    { text: 'This walk follows the city back to where it began: the mills by the river, and the falls that drove them. You’ll be standing under that Gold Medal sign soon.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is a park with a hill you can climb, about fifteen minutes away. Tap “I’m Here” when you reach it.', thread: true },
   ],
 }
 
@@ -73,11 +82,13 @@ const goldMedalPark = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Named for a flour' },
-    { text: 'The park takes its name from Gold Medal flour, the brand on that big sign by the river. It belonged to the Washburn-Crosby company, later General Mills, whose old mill is this walk’s next stop. Its hill, 32 feet high, was inspired by the ancient Native American mounds found all over Minnesota.' },
+    { text: 'The park takes its name from Gold Medal flour, the brand on the big sign by the river. It belonged to the Washburn-Crosby company, later General Mills, whose old mill still stands under that sign. Its hill, 32 feet high, was inspired by the ancient Native American mounds found all over Minnesota.' },
     { kind: 'heading', text: 'Three hundred trees' },
     { text: 'All of it is new: the lawn, the spiral path and some three hundred trees, some of them brought in fully grown from as far away as New Jersey.' },
     { kind: 'find', text: 'Walk the spiral path to the top of the mound, and find the Gold Medal Flour sign over the rooftops toward the river.' },
-    { className: 'narrationClose', text: 'The next stop is under that sign, about seven minutes away.' },
+    { kind: 'heading', text: 'The mill under the sign', thread: true },
+    { text: 'That mill under the sign is where you’re heading next: the heart of Mill City, and of the story you heard at the start.', thread: true },
+    { className: 'narrationClose', text: 'The next stop is under that sign, about seven minutes away.', thread: true },
   ],
 }
 
@@ -104,8 +115,10 @@ const guthrie = {
     { kind: 'heading', text: 'A bridge to nowhere' },
     { text: 'The Guthrie Theater moved to the riverfront in 2006, into this dark blue building by the French architect Jean Nouvel. Its Endless Bridge reaches 178 feet out from the building toward the river, held up only at one end.' },
     { kind: 'heading', text: 'Open to anyone' },
-    { text: 'You don’t need a ticket to walk out on it while the building’s open. From the end, the whole Mill District is laid out in front of you: the ruins, the falls and the bridge of stone arches you’re heading to next.' },
+    { text: 'You don’t need a ticket to walk out on it while the building’s open. From the end, the whole Mill District is laid out in front of you: the mill ruins, the falls and an old bridge of stone arches.' },
     { kind: 'find', text: 'Walk to the very end of the Endless Bridge and find the Stone Arch Bridge, curving across the river.' },
+    { kind: 'heading', text: 'The bridge ahead', thread: true },
+    { text: 'That bridge of stone arches is where you’re heading next, and halfway across it, you’ll be looking straight at the falls.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -145,7 +158,9 @@ const millCity = {
     { kind: 'heading', text: 'Built again' },
     { text: 'By 1880 a new Washburn A Mill stood here, the largest in the world once more, until a rival opened across the river the following year. It closed in 1965, a fire nearly destroyed it in 1991, and in 2003 the museum opened inside the ruins.' },
     { kind: 'find', text: 'Inside, take a ride in the Flour Tower, an old freight elevator that carries you up through the floors of a working mill.' },
-    { className: 'narrationClose', text: 'The theater next door has a bridge out over the river, if you’d like a detour. Otherwise, head for the falls.' },
+    { kind: 'heading', text: 'The rival across the river', thread: true },
+    { text: 'Remember that rival across the river: you’ll meet it at the end of the walk. First, the falls that drove them both.', thread: true },
+    { className: 'narrationClose', text: 'The theater next door has a bridge out over the river, if you’d like a detour. Otherwise, head for the falls.', thread: true },
   ],
 }
 
@@ -165,12 +180,13 @@ const stoneArchBridge = {
   stayMinutes: [20, 30],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Hill’s Folly' },
     { text: 'James J. Hill, the railroad baron, built this bridge in 1883 for his trains, at a cost of $650,000. People called it Hill’s Folly, until it proved its worth. It’s the only bridge of stone arches on the whole Mississippi.' },
     { kind: 'heading', text: 'Holding back the falls' },
-    { text: 'From here you can see the falls that started it all. The water was eating its way upstream, so in 1880 the face of the falls was covered with a sloping apron of timber to hold it in place. In the 1950s it was rebuilt in concrete, and that smooth slope is most of what you see today.' },
+    { text: 'From here you can see the falls the city grew up around. The water was eating its way upstream, so in 1880 the face of the falls was covered with a sloping apron of timber to hold it in place. In the 1950s it was rebuilt in concrete, and that smooth slope is most of what you see today.' },
     { kind: 'find', text: 'Halfway across, look upriver and find the falls: the smooth concrete apron, with the water sheeting over it.' },
+    { kind: 'heading', text: 'The falls that started it all', thread: true },
+    { text: 'You made it. This is what the day was building toward: the whirlpool the Dakota named, the falls that turned the wheels of Mill City. The old rival mill is just across the river, at the last stop.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -215,8 +231,10 @@ const stAnthonyMain = {
     { text: 'This side of the river was once a town of its own, St. Anthony, and this was its Main Street. Some of its buildings are among the oldest in the city: the Upton Block went up in 1855, the Pracna in 1890.' },
     { kind: 'heading', text: 'The rival' },
     { text: 'In 1881, Charles Pillsbury opened his A-Mill just along from here, after years of planning in secret. It was the largest flour mill in the world for forty years, driven by two of the most powerful waterwheels ever built. Today it’s artists’ lofts.' },
-    { kind: 'find', text: 'Find the sign on the old Pillsbury mill, Pillsbury’s Best Flour. Then look back across the river for Gold Medal: two old rivals, still facing each other.' },
-    DINNER,
+    { kind: 'find', text: 'Find the sign on the old Pillsbury mill, Pillsbury’s Best Flour. Then look across the river for the Gold Medal Flour sign: two old rivals, still facing each other.' },
+    { kind: 'heading', text: 'Where the city began', thread: true },
+    { text: 'Two towns grew up on either side of the falls: St. Anthony on this bank, Minneapolis on the other, with Washburn’s mill and Pillsbury’s facing each other across the water. In 1872 the two towns became one city. This is where it began.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 

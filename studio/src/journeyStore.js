@@ -268,9 +268,9 @@ export const BEFORE_YOU_GO = [
   { key: 'bring', title: 'What to bring' },
   { key: 'costs', title: 'Tickets and costs' },
   { key: 'getting', title: 'Parking and transportation' },
-  { key: 'access', title: 'Accessibility' },
-  { key: 'restrictions', title: 'Important restrictions' },
   { key: 'tips', title: 'Local insider tips' },
+  { key: 'restrictions', title: 'Important restrictions' },
+  { key: 'access', title: 'Accessibility' },
 ]
 
 export const MAX_POINTS = 15

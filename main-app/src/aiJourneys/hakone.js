@@ -17,6 +17,13 @@
 // The history was checked against published sources (Wikipedia, in English
 // and Japanese) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 10 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -34,7 +41,7 @@ import onshiParkPhoto from '../assets/journey/hakone/onshi-hakone-park.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const yumoto = {
@@ -54,9 +61,11 @@ const yumoto = {
     { kind: 'heading', text: 'Into the mountains' },
     { text: 'Hakone-Yumoto is where the mountains begin. From here, a little railway, opened in 1919, climbs into the hills. The slope is so steep that the train has to zigzag up it, stopping at switchbacks and setting off the other way.' },
     { kind: 'heading', text: 'A volcano’s country' },
-    { text: 'All of Hakone sits in an old volcano. Today you’ll ride up to where it still steams, down to the lake in its crater, and finish on the old Tokaido road, where travelers once walked over these mountains between Edo and Kyoto.' },
-    { kind: 'find', text: 'On the way up, watch for the switchbacks, where the driver walks to the other end of the train and it heads off the other way.' },
-    { className: 'narrationClose', text: 'Take the mountain railway up toward Gora, and get off at Chokoku-no-Mori. The first stop is just by the station.' },
+    { text: 'All of Hakone sits in an old volcano. There’s a lake in its crater, and in places the ground still steams.' },
+    { kind: 'find', text: 'When you ride the railway up, watch for the switchbacks, where the driver walks to the other end of the train and it heads off the other way.' },
+    { kind: 'heading', text: 'Up, then down', thread: true },
+    { text: 'Today you’ll ride up to where the volcano still steams, down to the lake in its crater, and finish on the old Tokaido road, where travelers once walked over these mountains between Edo and Kyoto.', thread: true },
+    { className: 'narrationClose', text: 'Take the mountain railway up toward Gora, and get off at Chokoku-no-Mori. The first stop is just by the station.', thread: true },
   ],
 }
 
@@ -95,7 +104,9 @@ const openAirMuseum = {
     { kind: 'heading', text: 'A hall of Picasso' },
     { text: 'There’s a whole pavilion of around 300 works by Picasso, too. Wander at your own pace. Some pieces are huge, some are easy to walk straight past, and a few you can step right inside.' },
     { kind: 'find', text: 'Find a sculpture you can step inside, and look out at the mountains from it.' },
-    { className: 'narrationClose', text: 'When you’re ready, head higher. The next stop is where the mountain is still smoking.' },
+    { kind: 'heading', text: 'Partway up', thread: true },
+    { text: 'You’re partway up the volcano now, with the railway’s zigzags below you. Higher up, the art gives way to bare, steaming ground.', thread: true },
+    { className: 'narrationClose', text: 'When you’re ready, head higher. The next stop is where the mountain is still smoking.', thread: true },
   ],
 }
 
@@ -136,8 +147,10 @@ const checkpoint = {
     { kind: 'heading', text: 'The gate on the road to Edo' },
     { text: 'From 1619 to 1869, every traveler on the Tokaido had to pass a checkpoint here. The guards watched above all for guns heading toward Edo, and for women leaving it. What you see has been rebuilt the way it once was.' },
     { kind: 'heading', text: 'Papers, please' },
-    { text: 'Walk through the gates and imagine arriving on foot after days on the road, hoping your papers were in order. Then follow the shore toward the shrine, under the cedars of the old road.' },
+    { text: 'Walk through the gates and imagine arriving on foot after days on the road, hoping your papers were in order.' },
     { kind: 'find', text: 'Climb up to the lookout above the checkpoint, and look down over the gates and the lake.' },
+    { kind: 'heading', text: 'On toward the shrine', thread: true },
+    { text: 'Travelers who made it through the gates walked on along the shore, and so can you: follow it toward the shrine, under the cedars of the old road.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -163,11 +176,13 @@ const owakudani = {
   detoursNote: ONE_DETOUR_NOTE,
   narration: [
     { kind: 'heading', text: 'Where the mountain steams' },
-    { text: 'From Gora, a cable car and then a ropeway carry you up over the ridge, and the ground below turns bare and grey. This is Owakudani, a valley blasted out by an eruption about 3,000 years ago, and the earth here still steams. You’ll smell the sulfur in the air.' },
+    { text: 'This is Owakudani, a valley blasted out by an eruption about 3,000 years ago. The ground is bare and grey, the earth here still steams, and you’ll smell the sulfur in the air.' },
     { kind: 'heading', text: 'Black eggs' },
     { text: 'Eggs boiled in the hot springs here come out with black shells, from the minerals in the water, and eating one is said to add seven years to your life. The valley is still active, and it was closed for a while in 2015. If access is limited, the view from the ropeway is still worth it.' },
     { kind: 'find', text: 'Find someone eating a black egg, or better still, eat one yourself, and count your seven extra years.' },
-    { className: 'narrationClose', text: 'The ropeway carries on down to Lake Ashi, and a boat takes you across. There’s an old checkpoint by the water, if you’d like a detour. Otherwise, the shrine is waiting.' },
+    { kind: 'heading', text: 'The top of the day', thread: true },
+    { text: 'From Gora, a cable car and then a ropeway carried you up over the ridge, and the ground below turned bare and grey. This is as high as the day goes. From here, it’s down to the lake in the volcano’s crater.', thread: true },
+    { className: 'narrationClose', text: 'The ropeway carries on down to Lake Ashi, and a boat takes you across. There’s an old checkpoint by the water, if you’d like a detour. Otherwise, the shrine is waiting.', thread: true },
   ],
 }
 
@@ -190,12 +205,13 @@ const hakoneShrine = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The samurai’s shrine' },
     { text: 'Hakone Shrine is said to have been founded in 757. Minamoto no Yoritomo, the first shogun, took refuge with its god after losing a battle, and when he came to power he became its patron. For centuries, it was a favorite of the samurai.' },
     { kind: 'heading', text: 'A gate in the water' },
     { text: 'Legend says a nine-headed dragon once lived at the bottom of the lake, until a priest named Mangan calmed it. The shrine’s red torii stands right out in the water. Climb up through the tall cedars to the shrine, then come back down to the gate by the lake.' },
     { kind: 'find', text: 'Find the red torii standing in the lake. On a clear day, look for Fuji over the hills across the water.' },
+    { kind: 'heading', text: 'Down to the lake', thread: true },
+    { text: 'You made it. This is what the day was building toward: up the mountain to where it still steams, and down to the lake in its crater. One stop is left, on the old road travelers walked over these mountains.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -218,11 +234,13 @@ const cedarAvenue = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Shade for the old road' },
-    { text: 'That’s the last stop. The old Tokaido ran right along here, and in 1618, the shogunate had these cedars planted to shade the travelers walking it. The oldest are said to be around 350 years old.' },
+    { text: 'The old Tokaido ran right along here, and in 1618, the shogunate had these cedars planted to shade the travelers walking it. The oldest are said to be around 350 years old.' },
     { kind: 'heading', text: 'What’s left' },
-    { text: 'There were once many more. Most of the old road’s trees were cut down about a century ago, to pay for a new road, and only these by the lake were left. Walk a little way under them. It’s quieter here than anywhere else today.' },
+    { text: 'There were once many more. Most of the old road’s trees were cut down about a century ago, to pay for a new road, and only these by the lake were left. Walk a little way under them, and listen to how quiet it is.' },
     { kind: 'find', text: 'Find the biggest cedar you can, and put your arms around it. See how far they reach.' },
-    DINNER,
+    { kind: 'heading', text: 'The end of the road', thread: true },
+    { text: 'That’s the last stop, on the old road you heard about at the start: the Tokaido, where travelers once walked over these mountains between Edo and Kyoto. After the steaming valley and the shrine, it’s quieter here than anywhere else today.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
