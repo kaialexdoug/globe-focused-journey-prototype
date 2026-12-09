@@ -33,12 +33,13 @@ import sheldonPhoto from '../assets/journey/red-wing/sheldon-theatre.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const depot = {
   id: 'redWingDepot',
   name: 'Red Wing Depot',
+  summary: 'The old depot of a town that once led America in wheat.',
   photo: depotPhoto,
   photoAlt: 'The Red Wing train depot, a long brick and stone station with a steep roof, in the evening sun',
   memory: 'Where the day began.',
@@ -61,6 +62,7 @@ const depot = {
 const shoeStore = {
   id: 'redWingShoeStore',
   name: 'Red Wing Shoe Store',
+  summary: 'The home of Red Wing boots, with old ones on show.',
   photo: shoeStorePhoto,
   photoAlt: 'Glass display cases of old work boots, posters and shoe boxes in the Red Wing Shoe museum',
   memory: 'Boots, and one very big boot.',
@@ -122,6 +124,7 @@ const potteryPlace = {
 const mainStreet = {
   id: 'redWingMainStreet',
   name: 'Downtown Red Wing',
+  summary: 'Old brick blocks and a central park in a river town.',
   mapName: 'Central Park',
   photo: mainStreetPhoto,
   photoAlt: 'A street of old brick buildings in downtown Red Wing at dusk, with lit shop windows under a sky of clouds',
@@ -160,6 +163,7 @@ const mainStreet = {
 const barnBluff = {
   id: 'barnBluff',
   name: 'Barn Bluff',
+  summary: 'A sacred bluff standing alone above the river and the town.',
   photo: barnBluffPhoto,
   photoAlt: 'The view from the top of Barn Bluff over the rooftops of downtown Red Wing, with wooded hills beyond',
   memory: 'On top of Barn Bluff.',
@@ -188,6 +192,7 @@ const barnBluff = {
 const riverfront = {
   id: 'redWingRiverfront',
   name: 'Levee Park',
+  summary: 'The old steamboat landing, with Barn Bluff over the town.',
   photo: riverfrontPhoto,
   photoAlt: 'The wide Mississippi at Red Wing under a big evening sky, with rocks along the shore and a bare tree',
   memory: 'Watching the Mississippi go by.',
@@ -232,7 +237,6 @@ export default {
   peak: barnBluff,
   afterglow: riverfront,
   startArea: 'Red Wing, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Fall',

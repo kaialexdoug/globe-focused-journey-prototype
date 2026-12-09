@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import Header, { SectionHeader } from './Header.jsx'
+import { SectionHeader } from './Header.jsx'
 import { SURVEY_URL } from './config.js'
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons.jsx'
 
@@ -108,7 +108,6 @@ function SurveyPage({ journey, detoursTaken, profileName, onBack, onHome }) {
   if (status === 'sent') {
     return (
       <div className="surveyPage">
-        <Header />
         <div className="pageBody">
           <SectionHeader text="Survey" />
           <div className="surveyDone">
@@ -130,8 +129,6 @@ function SurveyPage({ journey, detoursTaken, profileName, onBack, onHome }) {
 
   return (
     <div className="surveyPage">
-      <Header />
-
       <div className="pageBody">
         <SectionHeader text="Survey" />
 

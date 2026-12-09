@@ -24,11 +24,12 @@ import ceilingPhoto from '../assets/journey/new-york/ceiling.jpg'
 import galleryPhoto from '../assets/journey/new-york/whispering-gallery.jpg'
 import chryslerPhoto from '../assets/journey/new-york/chrysler.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const lions = {
   id: 'libraryLions',
   name: 'The Library Lions',
+  summary: 'The library’s marble lions, Patience and Fortitude.',
   photo: lionsPhoto,
   photoAlt: 'A marble lion guarding the steps of the New York Public Library on Fifth Avenue',
   memory: 'Patience and Fortitude.',
@@ -52,6 +53,7 @@ const lions = {
 const bryant = {
   id: 'bryantPark',
   name: 'Bryant Park',
+  summary: 'A lawn with hidden stacks of library books beneath it.',
   photo: bryantPhoto,
   photoAlt: 'The lawn and trees of Bryant Park behind the New York Public Library',
   memory: 'A park on the roof of the books.',
@@ -74,6 +76,7 @@ const bryant = {
 const concourse = {
   id: 'mainConcourse',
   name: 'Grand Central’s Ceiling',
+  summary: 'A painted sky of gold constellations, drawn the wrong way round.',
   photo: ceilingPhoto,
   photoAlt: 'The green-blue ceiling of Grand Central’s Main Concourse, painted with gold constellations',
   memory: 'Stars painted backwards.',
@@ -98,6 +101,7 @@ const concourse = {
 const gallery = {
   id: 'whisperingGallery',
   name: 'The Whispering Gallery',
+  summary: 'Tiled arches that carry a whisper across the room.',
   photo: galleryPhoto,
   photoAlt: 'The low tiled arches of the Whispering Gallery outside Grand Central’s Oyster Bar',
   memory: 'A whisper across the arch.',
@@ -121,6 +125,7 @@ const gallery = {
 const chrysler = {
   id: 'chryslerView',
   name: 'The Chrysler Building',
+  summary: 'The Chrysler Building’s steel crown, high over 42nd Street.',
   photo: chryslerPhoto,
   photoAlt: 'The Chrysler Building’s steel crown rising above 42nd Street',
   memory: 'A spire raised in secret.',
@@ -148,6 +153,7 @@ export default {
   city: 'New York',
   photo: heroPhoto,
   photoAlt: 'The tiled arches of the Whispering Gallery in Grand Central Terminal',
+  photoStop: 'whisperingGallery',
   blurb: 'Lions with names, a lawn over the library’s books, stars painted backwards, and an arch that carries whispers.',
   walking: 'Easy walking',
   stops: '~5 stops',
@@ -160,7 +166,6 @@ export default {
   peak: gallery,
   afterglow: chrysler,
   startArea: 'Midtown Manhattan, New York, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'It’s mostly indoors or a short walk between, so it works in any weather.',

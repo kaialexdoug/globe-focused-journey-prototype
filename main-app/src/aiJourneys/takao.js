@@ -31,12 +31,13 @@ import momijidaiPhoto from '../assets/journey/takao/momijidai.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
   id: 'takaosanguchi',
   name: 'Takaosanguchi Station',
+  summary: 'The foot of a forest mountain, still just inside Tokyo.',
   photo: stationPhoto,
   photoAlt: 'A red torii by the road near Takaosanguchi Station, with shops and wooded hills behind',
   memory: 'Where the day began.',
@@ -70,6 +71,7 @@ const station = {
 const cableCar = {
   id: 'takaoCableCar',
   name: 'Takao Cable Car',
+  summary: 'Japan’s steepest railway, climbing up through the forest.',
   mapName: 'Cable car',
   photo: cableCarPhoto,
   photoAlt: 'The cable car station at the foot of Mount Takao, with its tall pointed glass front, under a clear blue sky',
@@ -123,6 +125,7 @@ const monkeyPark = {
 const yakuoin = {
   id: 'yakuoin',
   name: 'Yakuoin',
+  summary: 'The mountain’s temple, up stone steps lined with red lanterns.',
   photo: yakuoinPhoto,
   photoAlt: 'A long flight of stone steps climbing through the trees at Yakuoin, lined with red lanterns',
   memory: 'Up the steps to the mountain temple.',
@@ -150,6 +153,7 @@ const yakuoin = {
 const summit = {
   id: 'takaoSummit',
   name: 'Mount Takao Summit',
+  summary: 'Layers of mountains to the west, and Fuji on a clear day.',
   mapName: 'Summit',
   photo: summitPhoto,
   photoAlt: 'People at the viewpoint on the summit of Mount Takao, looking out over layers of blue mountains',
@@ -187,6 +191,7 @@ const summit = {
 const gokurakuyu = {
   id: 'gokurakuyu',
   name: 'Gokurakuyu Hot Spring',
+  summary: 'A hot spring by the station, for a long soak after the climb.',
   mapName: 'Gokurakuyu',
   photo: gokurakuyuPhoto,
   photoAlt: 'The wooden front of the Gokurakuyu hot spring building, beside the station at the foot of the mountain',
@@ -231,7 +236,6 @@ export default {
   peak: summit,
   afterglow: gokurakuyu,
   startArea: 'Hachioji, Tokyo, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Mid–late fall',

@@ -25,11 +25,12 @@ import riverwalkPhoto from '../assets/journey/ftl-river/riverwalk.jpg'
 import stranahanPhoto from '../assets/journey/ftl-river/stranahan-house.jpg'
 import lasOlasPhoto from '../assets/journey/ftl-river/las-olas.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const esplanade = {
   id: 'esplanadePark',
   name: 'The New River',
+  summary: 'The river that was the city’s first road.',
   photo: esplanadePhoto,
   photoAlt: 'The Riverwalk and the New River beside the Broward Center for the Performing Arts',
   memory: 'The river the city grew from.',
@@ -53,6 +54,7 @@ const esplanade = {
 const historyFtl = {
   id: 'historyFortLauderdale',
   name: 'History Fort Lauderdale',
+  summary: 'The city’s history museum, in its oldest hotel.',
   photo: newRiverInnPhoto,
   photoAlt: 'The New River Inn of 1905, now the history museum, with its long verandas',
   memory: 'The schoolhouse where the story begins.',
@@ -77,6 +79,7 @@ const historyFtl = {
 const riverwalk = {
   id: 'riverwalk',
   name: 'The Riverwalk',
+  summary: 'A path along the river, past the moored boats.',
   photo: riverwalkPhoto,
   photoAlt: 'Boats moored along the New River beside the Riverwalk in Fort Lauderdale',
   memory: 'A ferry, a trading post and a courtship.',
@@ -101,6 +104,7 @@ const riverwalk = {
 const stranahan = {
   id: 'stranahanHouse',
   name: 'Stranahan House',
+  summary: 'A 1901 trading post that became the Stranahans’ home.',
   photo: stranahanPhoto,
   photoAlt: 'Stranahan House, a white two-storey wooden house with deep verandas, among palms',
   memory: 'The trading post that became a home.',
@@ -126,6 +130,7 @@ const stranahan = {
 const lasOlas = {
   id: 'lasOlas',
   name: 'Las Olas Boulevard',
+  summary: 'A boulevard of shops, galleries and restaurants.',
   photo: lasOlasPhoto,
   photoAlt: 'Shops and palms along Las Olas Boulevard in Fort Lauderdale',
   memory: 'Dinner in the city they started.',
@@ -165,7 +170,6 @@ export default {
   peak: stranahan,
   afterglow: lasOlas,
   startArea: 'Downtown Fort Lauderdale, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'October to May',
     seasonNote: 'The cooler, drier months make the Riverwalk pleasant all afternoon.',

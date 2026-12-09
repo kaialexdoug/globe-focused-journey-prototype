@@ -30,12 +30,13 @@ import ropewayPhoto from '../assets/journey/chichibu/hodosan-ropeway.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
   id: 'seibuChichibu',
   name: 'Seibu-Chichibu Station',
+  summary: 'A valley town where Tokyo’s suburbs give way to hills.',
   photo: stationPhoto,
   photoAlt: 'Seibu-Chichibu Station, a low modern station building with a tall glass front, under a blue sky',
   memory: 'Where the day began.',
@@ -58,6 +59,7 @@ const station = {
 const hitsujiyama = {
   id: 'hitsujiyama',
   name: 'Hitsujiyama Park',
+  summary: 'A hillside park, carpeted in moss phlox each spring.',
   photo: hitsujiyamaPhoto,
   photoAlt: 'A hillside at Hitsujiyama Park covered in bands of pink, white and red flowers, with people walking between them',
   memory: 'Looking out over the valley from Hitsujiyama.',
@@ -111,6 +113,7 @@ const festivalHall = {
 const chichibuShrine = {
   id: 'chichibuShrine',
   name: 'Chichibu Shrine',
+  summary: 'The heart of the town, and of its famous winter festival.',
   photo: chichibuShrinePhoto,
   photoAlt: 'The main hall of Chichibu Shrine, red with a sweeping roof, beside a weeping cherry tree in blossom',
   memory: 'Looking for the carvings at Chichibu Shrine.',
@@ -137,6 +140,7 @@ const chichibuShrine = {
 const iwadatami = {
   id: 'iwadatami',
   name: 'Nagatoro Iwadatami',
+  summary: 'Flat shelves of rock along the river, like stone tatami mats.',
   mapName: 'Iwadatami',
   photo: iwadatamiPhoto,
   photoAlt: 'Wide, flat shelves of grey rock along the still Arakawa River at Nagatoro, with hills beyond',
@@ -166,6 +170,7 @@ const iwadatami = {
 const hodosan = {
   id: 'hodosanShrine',
   name: 'Hodosan Shrine',
+  summary: 'A brightly carved shrine at the foot of Mount Hodo.',
   photo: hodosanPhoto,
   photoAlt: 'The main hall of Hodosan Shrine, with brightly painted carvings under its dark roof, among tall trees',
   memory: 'The painted shrine at the foot of the mountain.',
@@ -218,7 +223,6 @@ export default {
   peak: iwadatami,
   afterglow: hodosan,
   startArea: 'Chichibu, Saitama, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Spring',

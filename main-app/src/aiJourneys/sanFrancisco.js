@@ -23,11 +23,12 @@ import alcatrazPhoto from '../assets/journey/san-francisco/alcatraz.jpg'
 import museePhoto from '../assets/journey/san-francisco/musee.jpg'
 import seaLionsPhoto from '../assets/journey/san-francisco/sea-lions.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const powell = {
   id: 'powellMarket',
   name: 'The Cable Car Turntable',
+  summary: 'Where the cable cars are turned around for the climb.',
   photo: powellPhoto,
   photoAlt: 'A cable car on the turntable at Powell and Market Streets',
   memory: 'Turned round by hand.',
@@ -51,6 +52,7 @@ const powell = {
 const lombard = {
   id: 'lombardStreet',
   name: 'Lombard Street',
+  summary: 'Eight flower-lined hairpin bends down one steep block.',
   photo: lombardPhoto,
   photoAlt: 'The flower-lined hairpin bends of Lombard Street on Russian Hill',
   memory: 'The crooked street.',
@@ -73,6 +75,7 @@ const lombard = {
 const hyde = {
   id: 'hydeStreet',
   name: 'Hyde Street and Alcatraz',
+  summary: 'A steep drop toward the bay, with Alcatraz out in the water.',
   photo: alcatrazPhoto,
   photoAlt: 'A cable car climbing Hyde Street with Alcatraz Island out in the bay',
   memory: 'The island in the bay.',
@@ -95,6 +98,7 @@ const hyde = {
 const musee = {
   id: 'museeMecanique',
   name: 'Musée Mécanique',
+  summary: 'Hundreds of antique coin-operated machines, free to walk in.',
   photo: museePhoto,
   photoAlt: 'Rows of antique coin-operated arcade machines inside the Musée Mécanique',
   memory: 'A quarter a go.',
@@ -118,6 +122,7 @@ const musee = {
 const seaLions = {
   id: 'seaLions',
   name: 'The Sea Lions of Pier 39',
+  summary: 'Hundreds of sea lions barking and snoozing on the docks.',
   photo: seaLionsPhoto,
   photoAlt: 'California sea lions piled on the floating docks at Pier 39',
   memory: 'Uninvited guests.',
@@ -157,7 +162,6 @@ export default {
   peak: musee,
   afterglow: seaLions,
   startArea: 'Union Square, San Francisco, California, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'September and October are often the sunniest months by the bay.',

@@ -1,6 +1,6 @@
 import PromptBox from './PromptBox.jsx'
 
-// Asks before ending a journey with ✕. Ending clears where you were, so
+// Asks before ending a journey with END JOURNEY. Ending clears where you were, so
 // keeping going is the big button and ending is the quiet one, so it's hard to
 // end one by accident. Tapping outside the box, or pressing Escape, also keeps
 // going. (Going elsewhere with the navbar never ends a journey: it waits to be

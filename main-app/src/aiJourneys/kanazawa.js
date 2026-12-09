@@ -31,11 +31,12 @@ import kenrokuenPhoto from '../assets/journey/kanazawa/kenroku-en.jpg'
 import higashiChayaPhoto from '../assets/journey/kanazawa/higashi-chaya.jpg'
 import kazuemachiPhoto from '../assets/journey/kanazawa/kazuemachi.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const nagamachi = {
   id: 'nagamachi',
   name: 'Nagamachi',
+  summary: 'An old samurai district of earthen walls and canals.',
   photo: nagamachiPhoto,
   photoAlt: 'A canal beside the stone-based earthen walls of the Nagamachi samurai district',
   memory: 'The samurai’s streets.',
@@ -58,6 +59,7 @@ const nagamachi = {
 const oyamaShrine = {
   id: 'oyamaShrine',
   name: 'Oyama Shrine',
+  summary: 'A shrine to Kaga’s first lord, with an unusual three-storey gate.',
   photo: oyamaPhoto,
   photoAlt: 'The three-storey gate of Oyama Shrine, with its arched base and glass-windowed top',
   memory: 'A lord and his wife, and stained glass on a shrine gate.',
@@ -82,6 +84,7 @@ const oyamaShrine = {
 const kenrokuen = {
   id: 'kenrokuen',
   name: 'Kenroku-en',
+  summary: 'One of Japan’s great gardens, two centuries in the making.',
   photo: kenrokuenPhoto,
   photoAlt: 'The two-legged Kotoji lantern standing at the edge of the pond in Kenroku-en',
   memory: 'The garden of six qualities, and the marsh of gold.',
@@ -106,6 +109,7 @@ const kenrokuen = {
 const higashiChaya = {
   id: 'higashiChaya',
   name: 'Higashi Chaya',
+  summary: 'Kanazawa’s largest old teahouse district, all wood and lattice.',
   photo: higashiChayaPhoto,
   photoAlt: 'The wooden teahouses of Higashi Chaya lit up at night',
   memory: 'The teahouse street at dusk.',
@@ -133,6 +137,7 @@ const higashiChaya = {
 const kazuemachi = {
   id: 'kazuemachi',
   name: 'Kazuemachi',
+  summary: 'A smaller teahouse district along the river.',
   photo: kazuemachiPhoto,
   photoAlt: 'Red lanterns and wooden teahouses along the Asano River in Kazuemachi',
   memory: 'Dusk Hill by the river.',
@@ -162,6 +167,7 @@ export default {
   city: 'Kanazawa',
   photo: heroPhoto,
   photoAlt: 'The lantern-lit wooden teahouses of Higashi Chaya at night',
+  photoStop: 'higashiChaya',
   blurb: 'Samurai lanes, the garden of six qualities, gold beaten thinner than light, and the teahouse street at dusk.',
   walking: 'Easy walking',
   stops: '~5 stops',
@@ -174,7 +180,6 @@ export default {
   peak: higashiChaya,
   afterglow: kazuemachi,
   startArea: 'Kanazawa, Ishikawa, Japan',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Any season',
     seasonNote: 'From November to March, Kenroku-en’s trees are tied up with ropes against the snow, and spring brings cherry blossom along the river.',

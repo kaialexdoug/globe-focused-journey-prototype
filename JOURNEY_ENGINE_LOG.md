@@ -14,6 +14,18 @@ walk.
 Photo treatment for every journey: `main-app/photo-originals/` (see
 "Photo treatment" in the README).
 
+**Placeholder photos replaced (8 Dec 2026):** every stop below that showed
+the "no image available" placeholder now has a licensed photo, approved by
+the developer, treated like the rest, and credited in the README (three are
+from Flickr, the rest from Commons): Dunmore Town, Castaway Cay's
+Observation Tower and post office, the beach at the end of *A Wedding Gift by
+the Sea*, the Alphonso Giles Boat Ramp, Matira at night, Harishchandra Ghat,
+the Biscayne Nature Center and fossil reef, the Miccosukee museum, and the
+Miccosukee Restaurant (a nearby spot). Where there's no photo of the spot
+itself it's the area around it, and its description says so; Harishchandra
+Ghat's is boats on the river beside it, with no cremations. The notes on
+placeholders below are from before.
+
 ---
 
 ## 1. The Carriage Road at Dusk (`marunouchi`), the gold standard

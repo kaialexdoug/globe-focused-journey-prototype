@@ -44,6 +44,17 @@
 // `photoPosition` is optional: which part of a wide photo to keep when it's
 // cropped to fill a tall screen, if the middle would miss what it's a photo of.
 //
+// `photoStop` is the stop whose photo the journey's own photo is a copy of,
+// treated differently (see photo-originals/), so that its photos to
+// swipe through (journeyPhotos.js) show it once. A journey whose photo is the very same file
+// as a stop's doesn't need it.
+//
+// `experimental: true` hides a journey that isn't ready (the Cumberland ones,
+// for now: too many of their stops have no real photo) unless Experimental
+// Journeys is turned on in Settings. Hidden means left out of Home, Search
+// and Find My Journey; one you've already saved, started or finished still
+// shows where it did.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README).
 
@@ -68,7 +79,8 @@ import taylorsFalls from './taylorsFalls.js'
 import itasca from './itasca.js'
 import grandMarais from './grandMarais.js'
 // The Cumberland test (Dad's handoff): one journey for each kind of
-// experience the town could honestly support, each its own journey.
+// experience the town could honestly support, each its own journey. All four
+// are experimental (see above).
 import cumberlandHistory from './cumberlandHistory.js'
 import cumberlandCulture from './cumberlandCulture.js'
 import cumberlandScenic from './cumberlandScenic.js'

@@ -25,11 +25,12 @@ import teaHousePhoto from '../assets/journey/banff/tea-house.jpg'
 import beehivePhoto from '../assets/journey/banff/beehive.jpg'
 import backPhoto from '../assets/journey/banff/back.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const lakeLouise = {
   id: 'lakeLouise',
   name: 'Lake Louise',
+  summary: 'A milky turquoise lake beneath the glaciers.',
   photo: lakeLouisePhoto,
   photoAlt: 'The milky turquoise water of Lake Louise beneath glaciers and mountains',
   memory: 'The turquoise lake.',
@@ -53,6 +54,7 @@ const lakeLouise = {
 const mirrorLake = {
   id: 'mirrorLake',
   name: 'Mirror Lake',
+  summary: 'A small, still pool below the Big Beehive.',
   photo: mirrorLakePhoto,
   photoAlt: 'Small, still Mirror Lake beneath the rounded rock of the Big Beehive',
   memory: 'The Beehive in the water.',
@@ -75,6 +77,7 @@ const mirrorLake = {
 const lakeAgnes = {
   id: 'lakeAgnes',
   name: 'Lake Agnes Tea House',
+  summary: 'A hikers’ tea house from 1901, reached only on foot.',
   photo: teaHousePhoto,
   photoAlt: 'The wooden Lake Agnes Tea House among the trees by the lake',
   memory: 'Tea at the top of the trail.',
@@ -99,6 +102,7 @@ const lakeAgnes = {
 const bigBeehive = {
   id: 'bigBeehive',
   name: 'The Big Beehive',
+  summary: 'A rocky lookout with Lake Louise almost straight below.',
   photo: beehivePhoto,
   photoAlt: 'Lake Louise far below, seen from the top of the Big Beehive',
   memory: 'The lake from above.',
@@ -122,6 +126,7 @@ const bigBeehive = {
 const backToLouise = {
   id: 'backToLouise',
   name: 'Back to the Lake',
+  summary: 'Back on the shore, seeing the lake differently.',
   photo: backPhoto,
   photoAlt: 'Lake Louise and the mountains around it on a calm day',
   memory: 'Down to the water again.',
@@ -161,7 +166,6 @@ export default {
   peak: bigBeehive,
   afterglow: backToLouise,
   startArea: 'Lake Louise, Banff National Park, Alberta, Canada',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Late June to September',
     seasonNote: 'The trail can be snowy into June, and the tea house has opened in mid-June and closed in early October in recent years.',

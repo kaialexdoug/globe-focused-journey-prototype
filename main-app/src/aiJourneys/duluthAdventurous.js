@@ -29,11 +29,12 @@ import summitPhoto from '../assets/journey/duluth-adventurous/summit.jpg'
 import bridgePhoto from '../assets/journey/duluth-adventurous/swinging-bridge.jpg'
 import oldenburgPhoto from '../assets/journey/duluth-adventurous/oldenburg-point.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const trailhead = {
   id: 'elysPeakTrailhead',
   name: 'Ely’s Peak Trailhead',
+  summary: 'The trail up a rocky knob above West Duluth.',
   mapName: 'Trailhead',
   photo: trailheadPhoto,
   photoAlt: 'The trail toward Ely’s Peak through the woods above Duluth',
@@ -57,6 +58,7 @@ const trailhead = {
 const tunnel = {
   id: 'dwpTunnel',
   name: 'The Railway Tunnel',
+  summary: 'An old railway tunnel blasted right through the peak.',
   mapName: 'Tunnel',
   photo: tunnelPhoto,
   photoAlt: 'The old Duluth, Winnipeg and Pacific railway tunnel under Ely’s Peak',
@@ -82,6 +84,7 @@ const tunnel = {
 const summit = {
   id: 'elysPeakSummit',
   name: 'Ely’s Peak',
+  summary: 'A view all the way round, over the St. Louis River valley.',
   photo: summitPhoto,
   photoAlt: 'The view over the St. Louis River valley from Ely’s Peak',
   memory: 'On top of Ely’s Peak, with the river below.',
@@ -106,6 +109,7 @@ const summit = {
 const swingingBridge = {
   id: 'jayCookeSwingingBridge',
   name: 'The Swinging Bridge',
+  summary: 'A swinging footbridge over the wild St. Louis River.',
   mapName: 'Swinging Bridge',
   photo: bridgePhoto,
   photoAlt: 'The swinging bridge at Jay Cooke State Park, over the St. Louis River',
@@ -132,6 +136,7 @@ const swingingBridge = {
 const oldenburgPoint = {
   id: 'oldenburgPoint',
   name: 'Oldenburg Point',
+  summary: 'Rustic 1930s picnic grounds of dark stone and timber.',
   photo: oldenburgPhoto,
   photoAlt: 'Oldenburg Point in Jay Cooke State Park',
   memory: 'Catching our breath at Oldenburg Point.',
@@ -173,7 +178,6 @@ export default {
   peak: swingingBridge,
   afterglow: oldenburgPoint,
   startArea: 'West Duluth, Minnesota, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Late May to mid-October',
     seasonNote: 'For dry trails and open roads, with the best colour in late September and early October.',

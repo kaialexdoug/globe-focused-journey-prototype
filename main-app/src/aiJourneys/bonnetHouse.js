@@ -14,21 +14,22 @@
 // Google's Routes API (November 2026). Checked in November 2026 against
 // Florida State Parks' pages for Hugh Taylor Birch State Park (its history,
 // hours and fees) and Bonnet House's own pages (its history, hours and
-// admission). The beach at the end has no licensed photo yet, so it shows
-// the "no image available" placeholder.
+// admission). The beach at the end has no licensed photo of its own, so its
+// photo is the same beach a little to the north, at sunset.
 
 import heroPhoto from '../assets/journey/bonnet-house/hero.jpg'
 import terramarPhoto from '../assets/journey/bonnet-house/terramar.jpg'
 import egretPhoto from '../assets/journey/bonnet-house/egret.jpg'
 import monkeyPhoto from '../assets/journey/bonnet-house/monkey.jpg'
 import housePhoto from '../assets/journey/bonnet-house/house.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import beachSunsetPhoto from '../assets/journey/bonnet-house/beach-sunset.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const birchPark = {
   id: 'birchPark',
   name: 'Hugh Taylor Birch State Park',
+  summary: 'A beachside state park, once one man’s oceanfront land.',
   mapName: 'Birch State Park',
   photo: terramarPhoto,
   photoAlt: 'The white Terramar Visitor Center, Hugh Taylor Birch’s Art Deco house, among palms',
@@ -53,6 +54,7 @@ const birchPark = {
 const lagoon = {
   id: 'birchLagoon',
   name: 'The Park’s Quiet Side',
+  summary: 'A quiet green stretch, with herons and egrets in the shallows.',
   photo: egretPhoto,
   photoAlt: 'A great egret standing in the shallows in Hugh Taylor Birch State Park',
   memory: 'An island of green in the city.',
@@ -75,6 +77,7 @@ const lagoon = {
 const bonnetGardens = {
   id: 'bonnetGardens',
   name: 'Bonnet House Gardens',
+  summary: 'Tropical gardens, with monkeys in the trees.',
   photo: monkeyPhoto,
   photoAlt: 'A squirrel monkey in the trees of the Bonnet House grounds',
   memory: 'A wedding gift.',
@@ -99,6 +102,7 @@ const bonnetGardens = {
 const bonnetHouse = {
   id: 'bonnetHouseStop',
   name: 'Bonnet House',
+  summary: 'An artist’s colourful, whimsical winter home.',
   photo: housePhoto,
   photoAlt: 'The buildings of Bonnet House among tropical gardens',
   memory: 'Two artists’ winter home.',
@@ -124,8 +128,9 @@ const bonnetHouse = {
 const beach = {
   id: 'birchBeach',
   name: 'The Beach',
-  photo: noImage,
-  photoAlt: 'No photo yet of the beach across from Bonnet House',
+  summary: 'The beach Birch gave to the public, for the evening.',
+  photo: beachSunsetPhoto,
+  photoAlt: 'Waves washing up the beach in Fort Lauderdale under a pink evening sky, a little north of Bonnet House',
   memory: 'Three and a half miles of it, once.',
   mapPlace: 'Fort Lauderdale Beach at Sunrise Boulevard, Fort Lauderdale, FL',
   mapPoint: { lat: 26.1355, lng: -80.1015 },
@@ -163,7 +168,6 @@ export default {
   peak: bonnetHouse,
   afterglow: beach,
   startArea: 'Fort Lauderdale, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'November to April',
     seasonNote: 'The cooler months, when the Bartletts came too.',

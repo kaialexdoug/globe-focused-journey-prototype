@@ -4,6 +4,7 @@ import findPicture from './assets/find-my-journey.jpg'
 
 import DistanceAway from './DistanceAway.jsx'
 import Header from './Header.jsx'
+import PhotoSlider from './PhotoSlider.jsx'
 import StopConfirmation from './StopConfirmation.jsx'
 import SkipDetourPrompt from './SkipDetourPrompt.jsx'
 import { DirectionsPage, ArrivedPage, DetoursPage } from './StopPages.jsx'
@@ -14,7 +15,8 @@ import SearchPage from './SearchPage.jsx'
 import GetReadyPage from './GetReadyPage.jsx'
 import JourneyFacts from './JourneyFacts.jsx'
 import JourneyPage from './JourneyPage.jsx'
-import { askForCompass } from './compass.js'
+import LocationPrompt from './LocationPrompt.jsx'
+import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
 import {
   NavBar,
   MyJourneysPage,
@@ -29,7 +31,7 @@ import {
   ExitCurrentPrompt,
 } from './ProfilePages.jsx'
 import { ArrowRightIcon, BookmarkIcon, SearchIcon, SolidPinIcon } from './Icons.jsx'
-import { ALL_JOURNEYS, townAndCountry } from './journeyStops'
+import { ALL_JOURNEYS, journeysToShow, townAndCountry } from './journeyStops'
 import {
   loadProfile,
   storeProfile,
@@ -41,6 +43,8 @@ import {
   storeUnits,
   loadTheme,
   storeTheme,
+  loadExperimental,
+  storeExperimental,
   newProfile,
   withJourneyStarted,
   withJourneyCompleted,
@@ -68,14 +72,20 @@ preloadImages([findPicture])
 // Every page has a navbar along the bottom, for moving between Home, Find My
 // Journey, My Journeys and Profile. On a journey, it leaves the journey where
 // it is, to pick up again with RESUME (on the journey's page, or its card on
-// My Journeys). A journey only ends with ✕, or by beginning another one.
+// My Journeys). A journey only ends with END JOURNEY (under each screen's main
+// button), or by beginning another one.
+//
+// On the journey's screens, ← (top left) goes back to the screen before, the
+// way you came, and SKIP (top right) past the rest of the part of the journey
+// you're on: from the build stop's directions or its narration alike, to the
+// directions to the peak.
 
 // The pages of the journey itself, and which part of the journey each one is
 // about (a detour's pages are about whichever detour you're on). Used to
-// keep where you are, and to say where you left off.
+// keep where you are, and to say where you left off. Get Ready
+// (GetReadyPage.jsx) isn't one: the journey begins after it, with BEGIN
+// JOURNEY.
 const JOURNEY_PAGES = {
-  // Get Ready (GetReadyPage.jsx), before the first stop.
-  getReady: 'departure',
   departure: 'departure',
   departureInfo: 'departure',
   discovery: 'discovery',
@@ -88,6 +98,35 @@ const JOURNEY_PAGES = {
   peak: 'peak',
   peakInfo: 'peak',
   afterglow: 'afterglow',
+  afterglowInfo: 'afterglow',
+}
+
+// Where SKIP goes from each part of the journey: the directions to the next
+// part, or after the last one, the end of the journey (null).
+const NEXT_PART = {
+  departure: 'discovery',
+  discovery: 'build',
+  build: 'peak',
+  peak: 'afterglow',
+  afterglow: null,
+}
+
+// Where ← goes when there's no record of the way you came (a journey left
+// partway before ← was added): the screen before, in the usual order. Back
+// to Get Ready leaves the journey where it is, to pick up again.
+const SCREEN_BEFORE = {
+  departure: 'getReady',
+  departureInfo: 'departure',
+  discovery: 'departureInfo',
+  discoveryInfo: 'discovery',
+  build: 'discoveryInfo',
+  buildInfo: 'build',
+  detours: 'buildInfo',
+  detour: 'detours',
+  detourInfo: 'detour',
+  peak: 'buildInfo',
+  peakInfo: 'peak',
+  afterglow: 'peakInfo',
   afterglowInfo: 'afterglow',
 }
 
@@ -139,6 +178,17 @@ function journeyWithId(id) {
 
 // Where a saved journey was left off, in words, and how many of its stops are
 // done (detours aren't counted, as they're not on every run).
+// Where you were on a journey, as kept on this device. Until 9 Dec 2026, Get
+// Ready was the journey's first screen, so a journey left there is picked up
+// on the way to the first stop instead, with ← back to Get Ready.
+function keptProgress() {
+  const kept = loadProgress()
+  if (kept?.page !== 'getReady') {
+    return kept
+  }
+  return { ...kept, page: 'departure', trail: [{ page: 'getReady', detourId: null }] }
+}
+
 function whereLeftOff(progress) {
   const journey = journeyWithId(progress.journeyId)
   const part = JOURNEY_PAGES[progress.page]
@@ -190,7 +240,7 @@ function App() {
   // on, while you're somewhere else in the app (or it's been closed). Both
   // are kept on this device.
   const [profile, setProfile] = useState(loadProfile)
-  const [progress, setProgress] = useState(loadProgress)
+  const [progress, setProgress] = useState(keptProgress)
 
   // The journey you're looking at or on: the one left partway, to begin
   // with, or else the featured one.
@@ -205,12 +255,33 @@ function App() {
   const [detoursTaken, setDetoursTaken] = useState([])
   const [showSkipDetour, setShowSkipDetour] = useState(false)
 
+  // The journey's screens you came through to reach this one, oldest first:
+  // each one's page, and on a detour, which detour. ← goes back along it. It's
+  // kept with where you are, so it still works after picking the journey up
+  // again.
+  const [trail, setTrail] = useState(() => progress?.trail ?? [])
+
   // The page a journey will start on, while "Make a profile?" asks first.
   const [pendingStart, setPendingStart] = useState(null)
   // The same, while "End your current journey?" asks first.
   const [pendingSwitch, setPendingSwitch] = useState(null)
   // Looking back at a finished journey's Memory page, from My Journeys.
   const [revisitingMemory, setRevisitingMemory] = useState(false)
+
+  // Where you are and which way you're facing, asked for once, as the app
+  // opens, and nowhere else (locationAccess.js). Mostly that's just the
+  // phone's own box, but an iPhone needs a tap to ask for the compass, so it
+  // gets the app's own box (LocationPrompt.jsx), asking for both at once.
+  const [askingAccess, setAskingAccess] = useState(false)
+  useEffect(() => {
+    let current = true
+    checkAccess().then((needsTap) => {
+      if (current) setAskingAccess(needsTap)
+    })
+    return () => {
+      current = false
+    }
+  }, [])
 
   // The profile is kept on this device whenever it changes.
   useEffect(() => {
@@ -258,15 +329,26 @@ function App() {
     setPage('settings')
   }
 
+  // Experimental Journeys (Settings), kept on this device: whether the
+  // journeys still being tested show on Home, in Search and in Find My
+  // Journey (`shownJourneys`). The pages for what you've saved, started or
+  // finished go by every journey, so nothing you've done goes missing.
+  const [experimental, setExperimental] = useState(loadExperimental)
+  const shownJourneys = journeysToShow(experimental)
+
+  useEffect(() => {
+    storeExperimental(experimental)
+  }, [experimental])
+
   // On a journey, where you are, at every step, so it can be picked up again
   // after going elsewhere in the app, or even after closing it. With or
   // without a profile.
   const onJourney = page in JOURNEY_PAGES
   useEffect(() => {
     if (onJourney) {
-      storeProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken })
+      storeProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail })
     }
-  }, [onJourney, page, detour, detoursTaken, journey.id])
+  }, [onJourney, page, detour, detoursTaken, trail, journey.id])
 
   function createProfile(name) {
     setProfile(newProfile(name, units))
@@ -285,8 +367,54 @@ function App() {
     setSaved(saved.includes(journeyId) ? saved.filter((each) => each !== journeyId) : [...saved, journeyId])
   }
 
-  // ✕ on a journey: "End your journey?" asks first.
+  // END JOURNEY on a journey: "End your journey?" asks first.
   const stopJourney = () => setShowStopConfirmation(true)
+
+  // On to another of the journey's screens (and on a detour, which one),
+  // with this one remembered for ←.
+  function goOn(next, nextDetour = detour) {
+    setTrail([...trail, { page, detourId: detour?.id ?? null }])
+    setDetour(nextDetour)
+    setPage(next)
+  }
+
+  // ← on the journey's screens: back to the one before, the way you came.
+  // From the first one, that's Get Ready, before the journey, so the journey
+  // is left where it is, as the one you're on, as when going to a tab.
+  function goBack() {
+    const last = trail.at(-1)
+    const before = last?.page ?? SCREEN_BEFORE[page]
+    if (!(before in JOURNEY_PAGES)) {
+      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail })
+      setPage(before)
+    } else if (last) {
+      setTrail(trail.slice(0, -1))
+      setDetour(ALL_DETOURS.find((each) => each.id === last.detourId) ?? null)
+      setPage(last.page)
+    } else {
+      setPage(SCREEN_BEFORE[page])
+    }
+  }
+
+  // SKIP on the journey's screens: past the rest of this part of the journey,
+  // whichever of its screens you're on, to the directions to the next part.
+  // From the last part, that's the end of the journey. On a detour, "Skip
+  // this detour?" asks first, as it can go to another detour instead.
+  function skipPart() {
+    if (page === 'detour' || page === 'detourInfo') {
+      setShowSkipDetour(true)
+      return
+    }
+    const next = NEXT_PART[JOURNEY_PAGES[page]]
+    if (next) {
+      goOn(next)
+    } else {
+      finishJourney()
+    }
+  }
+
+  // What every one of the journey's stop screens has: ←, SKIP and END JOURNEY.
+  const journeyControls = { onBack: goBack, onSkip: skipPart, onStopJourney: stopJourney }
 
   // A tab on the navbar. On a journey, it leaves the journey where it is, as
   // the one you're on, to pick up again later. A page with changes still to
@@ -306,7 +434,7 @@ function App() {
 
   function leaveForTab(tab) {
     if (onJourney) {
-      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken })
+      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail })
     }
     setPage(tab)
   }
@@ -330,15 +458,12 @@ function App() {
     setPage('seeJourney')
   }
 
-  // You can only be on one journey at a time, so with another left partway,
-  // you're asked first whether to end it. Otherwise, with a profile, it's
-  // started on it. Without one, you're asked first whether to make one.
-  //
-  // This is straight from tapping BEGIN, so it's when an iPhone can ask to use
-  // the compass, for which way you're facing on the live map (compass.js). So
-  // is resumeJourney.
+  // BEGIN JOURNEY on Get Ready, once it knows which screen to begin on (the
+  // first stop, or the way there). You can only be on one journey at a time,
+  // so with another left partway, you're asked first whether to end it.
+  // Otherwise, with a profile, it's started on it. Without one, you're asked
+  // first whether to make one.
   function beginJourney(firstPage) {
-    askForCompass()
     if (underWay && underWay.journeyId !== journey.id) {
       setPendingSwitch(firstPage)
     } else if (profile) {
@@ -348,12 +473,14 @@ function App() {
     }
   }
 
-  // Every run starts with no detours taken, and ends any other: there's only
-  // ever one journey you're on. `saveTo` is the profile to record it on, or
-  // null without one.
+  // Every run starts with no detours taken, and ends any other (or where you
+  // were on this one): there's only ever one journey you're on. It starts from
+  // Get Ready, so ← from its first screen goes back there. `saveTo` is the
+  // profile to record it on, or null without one.
   function startJourney(firstPage, saveTo) {
     setDetour(null)
     setDetoursTaken([])
+    setTrail([{ page: 'getReady', detourId: null }])
     setRevisitingMemory(false)
     setProgress(null)
     if (saveTo) {
@@ -363,10 +490,10 @@ function App() {
   }
 
   function resumeJourney() {
-    askForCompass()
     setJourneyId(progress.journeyId)
     setDetour(ALL_DETOURS.find((each) => each.id === progress.detourId) ?? null)
     setDetoursTaken(progress.detoursTaken)
+    setTrail(progress.trail ?? [])
     setRevisitingMemory(false)
     setPage(progress.page)
   }
@@ -380,17 +507,19 @@ function App() {
     }
     storeProgress(null)
     setProgress(null)
+    setTrail([])
     setRevisitingMemory(false)
     setPage('memory')
   }
 
-  // Ending a journey partway, from ✕: where you were is cleared, and it's
-  // back to Home.
+  // Ending a journey partway, from END JOURNEY: where you were is cleared,
+  // and it's back to Home.
   function endJourney() {
     storeProgress(null)
     setProgress(null)
     setDetour(null)
     setDetoursTaken([])
+    setTrail([])
     setPage('home')
   }
 
@@ -472,17 +601,24 @@ function App() {
       />
     )
   } else if (page === 'settings') {
-    // The same: DONE goes back to Profile, saving the units and the theme if
-    // you say so. A theme tapped shows straight away, to see what it's like.
+    // The same: DONE goes back to Profile, saving the units, the theme and
+    // Experimental Journeys if you say so. A theme tapped shows straight away,
+    // to see what it's like.
     content = (
       <SettingsPage
         units={units}
         theme={theme}
+        experimental={experimental}
         onTryTheme={setThemePreview}
         guardLeaving={guardLeaving}
-        onSave={(chosenUnits, chosenTheme) => {
+        onSave={(chosenUnits, chosenTheme, chosenExperimental) => {
           changeUnits(chosenUnits)
           setTheme(chosenTheme)
+          if (chosenExperimental !== experimental) {
+            // Home's journeys have changed, so it starts again from the top.
+            feedPositionRef.current = 0
+            setExperimental(chosenExperimental)
+          }
           setPage('profile')
         }}
         onClose={() => setPage('profile')}
@@ -556,7 +692,7 @@ function App() {
         stop={journey.afterglow}
         continueLabel="Finish Journey"
         onContinue={finishJourney}
-        onStopJourney={stopJourney}
+        {...journeyControls}
       />
     )
   } else if (page === 'afterglow') {
@@ -564,27 +700,17 @@ function App() {
       <DirectionsPage
         journey={journey}
         stop={journey.afterglow}
-        onImHere={() => setPage('afterglowInfo')}
-        onStopJourney={stopJourney}
+        onImHere={() => goOn('afterglowInfo')}
+        {...journeyControls}
       />
     )
   } else if (page === 'peakInfo') {
     content = (
-      <ArrivedPage
-        journey={journey}
-        stop={journey.peak}
-        onContinue={() => setPage('afterglow')}
-        onStopJourney={stopJourney}
-      />
+      <ArrivedPage journey={journey} stop={journey.peak} onContinue={() => goOn('afterglow')} {...journeyControls} />
     )
   } else if (page === 'peak') {
     content = (
-      <DirectionsPage
-        journey={journey}
-        stop={journey.peak}
-        onImHere={() => setPage('peakInfo')}
-        onStopJourney={stopJourney}
-      />
+      <DirectionsPage journey={journey} stop={journey.peak} onImHere={() => goOn('peakInfo')} {...journeyControls} />
     )
   } else if (page === 'detourInfo') {
     content = (
@@ -593,22 +719,24 @@ function App() {
         stop={detour}
         detoursLeft={detoursLeft}
         detoursFrom={journey.build}
-        onSeeDetours={() => setPage('detours')}
-        onContinue={() => setPage('peak')}
-        onStopJourney={stopJourney}
+        onSeeDetours={() => goOn('detours')}
+        onContinue={() => goOn('peak')}
+        {...journeyControls}
       />
     )
   } else if (page === 'detour') {
+    // Counted as taken once, however many times you come back to it with ←.
     content = (
       <DirectionsPage
         journey={journey}
         stop={detour}
         onImHere={() => {
-          setDetoursTaken([...detoursTaken, detour.id])
-          setPage('detourInfo')
+          if (!detoursTaken.includes(detour.id)) {
+            setDetoursTaken([...detoursTaken, detour.id])
+          }
+          goOn('detourInfo')
         }}
-        onSkip={() => setShowSkipDetour(true)}
-        onStopJourney={stopJourney}
+        {...journeyControls}
       />
     )
   } else if (page === 'detours') {
@@ -616,12 +744,9 @@ function App() {
       <DetoursPage
         from={journey.build}
         done={detoursTaken}
-        onTakeDetour={(chosen) => {
-          setDetour(chosen)
-          setPage('detour')
-        }}
-        onContinue={() => setPage('peak')}
-        onStopJourney={stopJourney}
+        onTakeDetour={(chosen) => goOn('detour', chosen)}
+        onContinue={() => goOn('peak')}
+        {...journeyControls}
       />
     )
   } else if (page === 'buildInfo') {
@@ -630,37 +755,27 @@ function App() {
         journey={journey}
         stop={journey.build}
         detoursLeft={detoursLeft}
-        onSeeDetours={() => setPage('detours')}
+        onSeeDetours={() => goOn('detours')}
         // Skipping the detours.
-        onContinue={() => setPage('peak')}
-        onStopJourney={stopJourney}
+        onContinue={() => goOn('peak')}
+        {...journeyControls}
       />
     )
   } else if (page === 'build') {
     content = (
-      <DirectionsPage
-        journey={journey}
-        stop={journey.build}
-        onImHere={() => setPage('buildInfo')}
-        onStopJourney={stopJourney}
-      />
+      <DirectionsPage journey={journey} stop={journey.build} onImHere={() => goOn('buildInfo')} {...journeyControls} />
     )
   } else if (page === 'discoveryInfo') {
     content = (
-      <ArrivedPage
-        journey={journey}
-        stop={journey.discovery}
-        onContinue={() => setPage('build')}
-        onStopJourney={stopJourney}
-      />
+      <ArrivedPage journey={journey} stop={journey.discovery} onContinue={() => goOn('build')} {...journeyControls} />
     )
   } else if (page === 'discovery') {
     content = (
       <DirectionsPage
         journey={journey}
         stop={journey.discovery}
-        onImHere={() => setPage('discoveryInfo')}
-        onStopJourney={stopJourney}
+        onImHere={() => goOn('discoveryInfo')}
+        {...journeyControls}
       />
     )
   } else if (page === 'departureInfo') {
@@ -668,8 +783,8 @@ function App() {
       <ArrivedPage
         journey={journey}
         stop={journey.departure}
-        onContinue={() => setPage('discovery')}
-        onStopJourney={stopJourney}
+        onContinue={() => goOn('discovery')}
+        {...journeyControls}
       />
     )
   } else if (page === 'departure') {
@@ -677,22 +792,15 @@ function App() {
       <DirectionsPage
         journey={journey}
         stop={journey.departure}
-        onImHere={() => setPage('departureInfo')}
-        onStopJourney={stopJourney}
+        onImHere={() => goOn('departureInfo')}
+        {...journeyControls}
       />
     )
   } else if (page === 'getReady') {
-    // I'M HERE goes straight to the first stop, and GET DIRECTIONS to the way
-    // there. Back is to the journey's page, with it still the one you're on.
-    content = (
-      <GetReadyPage
-        journey={journey}
-        onBack={() => setPage('seeJourney')}
-        onStopJourney={stopJourney}
-        onImHere={() => setPage('departureInfo')}
-        onDirections={() => setPage('departure')}
-      />
-    )
+    // Before the journey: BEGIN JOURNEY starts it, on the first stop or the
+    // way there. Back is to the journey's page, with nothing started (and any
+    // journey you're on still the one you're on).
+    content = <GetReadyPage journey={journey} onBack={() => setPage('seeJourney')} onBegin={beginJourney} />
   } else if (page === 'seeJourney') {
     // The journey's page, in three tabs (JourneyPage.jsx). Back is to where
     // it was opened from.
@@ -702,7 +810,7 @@ function App() {
         saved={saved.includes(journey.id)}
         onToggleSaved={() => toggleSaved(journey.id)}
         onClose={() => setPage(journeyOpenedFrom)}
-        onBeginJourney={() => beginJourney('getReady')}
+        onGetReady={() => setPage('getReady')}
         onResume={resumeJourney}
         onViewMemory={viewMemory}
         completed={journeyRecord?.timesCompleted > 0}
@@ -713,7 +821,7 @@ function App() {
   } else if (page === 'search') {
     content = (
       <SearchPage
-        journeys={ALL_JOURNEYS}
+        journeys={shownJourneys}
         query={searchQuery}
         onQueryChange={setSearchQuery}
         saved={saved}
@@ -726,7 +834,7 @@ function App() {
   } else if (page === 'findMatches') {
     content = (
       <MatchesPage
-        journeys={ALL_JOURNEYS}
+        journeys={shownJourneys}
         answers={findAnswers}
         saved={saved}
         positionRef={matchesPositionRef}
@@ -756,7 +864,7 @@ function App() {
   } else if (page === 'findDetails') {
     content = (
       <DetailsPage
-        journeys={ALL_JOURNEYS}
+        journeys={shownJourneys}
         answers={findAnswers}
         onAnswer={(change) => setFindAnswers((answers) => ({ ...answers, ...change }))}
         onMore={() => setPage('findPreferences')}
@@ -808,7 +916,7 @@ function App() {
   } else {
     content = (
       <HomePage
-        journeys={ALL_JOURNEYS}
+        journeys={shownJourneys}
         saved={saved}
         onSelect={openJourney}
         onToggleSaved={toggleSaved}
@@ -827,7 +935,8 @@ function App() {
     navbarTab = 'myJourneys'
   }
 
-  const boxOpen = showStopConfirmation || showSkipDetour || pendingStart !== null || pendingSwitch !== null
+  const boxOpen =
+    askingAccess || showStopConfirmation || showSkipDetour || pendingStart !== null || pendingSwitch !== null
 
   // On a phone this is the whole screen. On a laptop it's drawn as a phone
   // in the middle of the window — see the bottom of App.css.
@@ -851,16 +960,30 @@ function App() {
           inert={boxOpen}
         />
 
+        {askingAccess && (
+          <LocationPrompt
+            // Straight from the tap, as an iPhone needs.
+            onAllow={() => {
+              askForAccess()
+              setAskingAccess(false)
+            }}
+            onNotNow={() => {
+              declineAccess()
+              setAskingAccess(false)
+            }}
+          />
+        )}
+
         {showSkipDetour && (
           <SkipDetourPrompt
             hasOtherDetours={otherDetoursLeft.length > 0}
             onSeeOtherDetours={() => {
               setShowSkipDetour(false)
-              setPage('detours')
+              goOn('detours')
             }}
             onContinueJourney={() => {
               setShowSkipDetour(false)
-              setPage('peak')
+              goOn('peak')
             }}
             onStay={() => setShowSkipDetour(false)}
           />
@@ -919,7 +1042,9 @@ function App() {
 }
 
 // Home is a feed: every journey, one screen at a time, after the feed's
-// mockup. The logo and search stay at the top, over the photo; lower down,
+// mockup. The logo and search stay at the top, over the photo, which swipes
+// left and right through the journey's photos and its stops' (PhotoSlider.jsx,
+// with its dots under the logo). Lower down,
 // the photo fades into the page (white, or dark in dark mode) and ends there,
 // and on the page: where it is (in a bubble), its name with the bookmark
 // beside it, what it's about, its three facts, and Unfold This Journey. `positionRef` remembers which one
@@ -980,15 +1105,7 @@ function HomePage({ journeys, saved, onSelect, onToggleSaved, onSearch, position
       <div className="feed" ref={feedRef} onScroll={rememberPosition}>
         {journeys.map((journey, index) => (
           <div key={journey.id} className="feedCard" onClick={() => onSelect(journey)}>
-            <div className="feedPhoto">
-              <img
-                src={journey.photo}
-                alt={journey.photoAlt}
-                style={{ objectPosition: journey.photoPosition }}
-                // Fetched as you get near it, so opening the app doesn't download them all.
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-            </div>
+            <PhotoSlider className="feedPhoto" journey={journey} first={index === 0} remember />
             <div className="feedInfo">
               <div className="feedPlaceRow">
                 <p className="feedPlace">

@@ -29,11 +29,12 @@ import towerTheaterPhoto from '../assets/journey/little-havana/tower-theater.jpg
 import dominoParkPhoto from '../assets/journey/little-havana/domino-park.jpg'
 import versaillesPhoto from '../assets/journey/little-havana/versailles.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const memorial = {
   id: 'cubanMemorial',
   name: 'Cuban Memorial Boulevard',
+  summary: 'A shady boulevard of monuments to Cuba.',
   photo: memorialPhoto,
   photoAlt: 'Flags and monuments on Cuban Memorial Boulevard in Little Havana',
   memory: 'Remembering home.',
@@ -67,6 +68,7 @@ const memorial = {
 const walkOfFame = {
   id: 'walkOfFame',
   name: 'The Walk of Fame',
+  summary: 'Pink marble stars for Latin stars, and giant painted roosters.',
   photo: starPhoto,
   photoAlt: 'A pink marble star for the singer Thalía set into the pavement on Calle Ocho',
   memory: 'Stars on the pavement.',
@@ -103,6 +105,7 @@ const walkOfFame = {
 const towerTheater = {
   id: 'towerTheater',
   name: 'The Tower Theater',
+  summary: 'A 1926 Art Deco theater that showed films in Spanish.',
   photo: towerTheaterPhoto,
   photoAlt: 'The cream Art Deco Tower Theater with its tall tower on Calle Ocho',
   memory: 'Movies in Spanish.',
@@ -125,6 +128,7 @@ const towerTheater = {
 const dominoPark = {
   id: 'dominoPark',
   name: 'Domino Park',
+  summary: 'Shaded tables where older Cubans play dominoes.',
   photo: dominoParkPhoto,
   photoAlt: 'Men playing dominoes at shaded tables in Domino Park, Little Havana',
   memory: 'The click of the tiles.',
@@ -150,6 +154,7 @@ const dominoPark = {
 const versailles = {
   id: 'versailles',
   name: 'Versailles',
+  summary: 'The famous Cuban restaurant on Calle Ocho, since 1971.',
   photo: versaillesPhoto,
   photoAlt: 'Versailles Restaurant on Calle Ocho, with its sign over the entrance',
   memory: 'Dinner at the Cuban table.',
@@ -191,7 +196,6 @@ export default {
   peak: dominoPark,
   afterglow: versailles,
   startArea: 'Little Havana, Miami, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'The Calle Ocho street festival each March is huge fun but very crowded.',

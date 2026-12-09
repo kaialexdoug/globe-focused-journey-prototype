@@ -15,21 +15,21 @@
 // Exact spots from OpenStreetMap; drives from Google's Routes API (November
 // 2026). Checked in November 2026 against Pacific Wrecks and Wikipedia (the
 // 1943 airfield), Bora Bora's own site (Operation Bobcat) and visitor
-// listings for Matira Beach. The evening stop has no licensed photo yet, so
-// it shows the "no image available" placeholder.
+// listings for Matira Beach.
 
 import heroPhoto from '../assets/journey/bora-bora/hero.jpg'
 import vaitapePhoto from '../assets/journey/bora-bora/vaitape.jpg'
 import maraePhoto from '../assets/journey/bora-bora/marae.jpg'
 import faanuiPhoto from '../assets/journey/bora-bora/faanui.jpg'
 import matiraPhoto from '../assets/journey/bora-bora/matira.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import matiraSunsetPhoto from '../assets/journey/bora-bora/matira-sunset.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const vaitape = {
   id: 'vaitape',
   name: 'Vaitape',
+  summary: 'The island’s main village, where the boats come in.',
   photo: vaitapePhoto,
   photoAlt: 'The main street of Vaitape, Bora Bora’s village, with stalls under the trees',
   memory: 'Arriving on the island.',
@@ -53,6 +53,7 @@ const vaitape = {
 const marae = {
   id: 'maraeFareOpu',
   name: 'Marae Fare Opu',
+  summary: 'An ancient Polynesian sacred site of stones by the shore.',
   photo: maraePhoto,
   photoAlt: 'An ancient marae stone by the shore on Bora Bora',
   memory: 'A sacred place of stone.',
@@ -77,6 +78,7 @@ const marae = {
 const faanui = {
   id: 'faanuiBay',
   name: 'Faanui Bay',
+  summary: 'A calm bay under the mountains, once a secret wartime base.',
   photo: faanuiPhoto,
   photoAlt: 'Faanui Bay, a calm inlet beneath Bora Bora’s green mountains',
   memory: 'A secret base called Bobcat.',
@@ -101,6 +103,7 @@ const faanui = {
 const matira = {
   id: 'matiraBeach',
   name: 'Matira Beach',
+  summary: 'The island’s public beach, with soft white sand and clear shallows.',
   photo: matiraPhoto,
   photoAlt: 'White sand and clear turquoise water at Matira Beach, Bora Bora',
   memory: 'Sunset in the lagoon.',
@@ -126,8 +129,9 @@ const matira = {
 const evening = {
   id: 'matiraEvening',
   name: 'Matira at Night',
-  photo: noImage,
-  photoAlt: 'No photo yet of Matira after dark',
+  summary: 'Sunset over the water at Matira, with dinner by the beach.',
+  photo: matiraSunsetPhoto,
+  photoAlt: 'Sunset over the water at Matira, a hilly island in silhouette and the water glowing gold',
   memory: 'Dinner by the lagoon.',
   mapPlace: 'Matira, Bora Bora',
   mapPoint: { lat: -16.53835, lng: -151.73884 },
@@ -165,7 +169,6 @@ export default {
   peak: matira,
   afterglow: evening,
   startArea: 'Vaitape, Bora Bora, French Polynesia',
-  startNote: START_NOTE,
   bestTime: {
     season: 'May to October',
     seasonNote: 'The drier, cooler season in French Polynesia.',

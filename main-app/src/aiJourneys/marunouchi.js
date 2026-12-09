@@ -41,11 +41,12 @@ import intermediathequePhoto from '../assets/journey/marunouchi/intermediatheque
 import stationDomePhoto from '../assets/journey/marunouchi/station-dome.jpg'
 import nakadoriPhoto from '../assets/journey/marunouchi/nakadori.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const hibiyaPark = {
   id: 'hibiyaGinkgo',
   name: 'Hibiya Park',
+  summary: 'Japan’s first Western-style park, with a ginkgo saved from the axe.',
   photo: ginkgoPhoto,
   photoAlt: 'The great ginkgo in Hibiya Park, gold with autumn leaves',
   memory: 'Under the ginkgo saved by a promise.',
@@ -88,6 +89,7 @@ const hibiyaPark = {
 const nijubashi = {
   id: 'nijubashi',
   name: 'Nijūbashi',
+  summary: 'The famous double bridge at the Imperial Palace’s main gate.',
   photo: nijubashiPhoto,
   photoAlt: 'The stone bridge at the Imperial Palace’s main gate, with the white Fushimi-yagura watchtower above it',
   memory: 'The bridges at the palace gate.',
@@ -114,6 +116,7 @@ const nijubashi = {
 const wadakura = {
   id: 'wadakuraFountains',
   name: 'Wadakura Fountain Park',
+  summary: 'Fountains built to celebrate an imperial wedding.',
   mapName: 'Wadakura Fountains',
   photo: wadakuraPhoto,
   photoAlt: 'The fountains of Wadakura Fountain Park, with Marunouchi’s towers behind',
@@ -139,6 +142,7 @@ const wadakura = {
 const kitte = {
   id: 'kitteGarden',
   name: 'KITTE Garden',
+  summary: 'A rooftop garden on the old central post office, over the station.',
   mapName: 'KITTE',
   photo: kitteGardenPhoto,
   photoAlt: 'KITTE Garden, the rooftop garden of the old Tokyo Central Post Office, at night',
@@ -178,6 +182,7 @@ const kitte = {
 const stationDome = {
   id: 'tokyoStationDome',
   name: 'Tokyo Station',
+  summary: 'The station’s restored dome, with its eagles and zodiac animals.',
   mapName: 'Station dome',
   photo: stationDomePhoto,
   photoAlt: 'Inside the restored dome at Tokyo Station’s Marunouchi entrance, looking up',
@@ -233,7 +238,6 @@ export default {
   peak: kitte,
   afterglow: stationDome,
   startArea: 'Hibiya, Tokyo, Japan',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Late November to December',
     seasonNote: 'For the golden ginkgos, and the winter lights along Naka-dōri.',

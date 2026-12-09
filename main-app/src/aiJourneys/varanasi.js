@@ -15,22 +15,24 @@
 // Exact spots from OpenStreetMap; distances from Google's Routes API and
 // along the ghats (November 2026). Checked in November 2026 against India's
 // tourism ministry (Dashashwamedh Ghat), Wikipedia's Ghats in Varanasi, and
-// guides to the aarti's timing and etiquette. Harishchandra Ghat, a
-// cremation ghat, deliberately has no photo: it shows the "no image
-// available" placeholder.
+// guides to the aarti's timing and etiquette. Harishchandra Ghat is a
+// cremation ghat, so its photo shows no cremations: just boats moored on the
+// misty river beside it, from its left side (the rest of the photo has a
+// pile of wood on the shore).
 
 import heroPhoto from '../assets/journey/varanasi/hero.jpg'
 import assiPhoto from '../assets/journey/varanasi/assi.jpg'
 import kedarPhoto from '../assets/journey/varanasi/kedar.jpg'
 import aartiPhoto from '../assets/journey/varanasi/aarti.jpg'
 import diyaPhoto from '../assets/journey/varanasi/diya.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import mistyBoatsPhoto from '../assets/journey/varanasi/misty-boats.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const assi = {
   id: 'assiGhat',
   name: 'Assi Ghat',
+  summary: 'Wide stone steps down to the Ganges, busy with students and visitors.',
   photo: assiPhoto,
   photoAlt: 'Temples and wide steps at Assi Ghat beside the Ganges',
   memory: 'Where the walk begins.',
@@ -52,8 +54,10 @@ const assi = {
 const harishchandra = {
   id: 'harishchandraGhat',
   name: 'Harishchandra Ghat',
-  photo: noImage,
-  photoAlt: 'No photo of Harishchandra Ghat: it is a cremation ghat',
+  summary: 'One of the city’s two sacred cremation ghats.',
+  photo: mistyBoatsPhoto,
+  photoAlt: 'Wooden boats moored on the Ganges in the mist, beside Harishchandra Ghat',
+  photoPosition: 'left center',
   memory: 'Life and death on the same river.',
   mapPlace: 'Harishchandra Ghat, Varanasi',
   mapPoint: { lat: 25.29831, lng: 83.00719 },
@@ -74,6 +78,7 @@ const harishchandra = {
 const kedar = {
   id: 'kedarGhat',
   name: 'Kedar Ghat',
+  summary: 'Red and white striped steps up to a temple of Shiva.',
   photo: kedarPhoto,
   photoAlt: 'The red and white striped steps of Kedar Ghat rising from the Ganges',
   memory: 'The striped steps.',
@@ -98,6 +103,7 @@ const kedar = {
 const dashashwamedh = {
   id: 'dashashwamedh',
   name: 'Dashashwamedh Ghat',
+  summary: 'An ancient ghat, home to the nightly Ganga Aarti.',
   photo: aartiPhoto,
   photoAlt: 'A priest raising a tiered brass lamp of fire during the Ganga Aarti',
   memory: 'Fire offered to the river.',
@@ -123,6 +129,7 @@ const dashashwamedh = {
 const diya = {
   id: 'diya',
   name: 'A Lamp on the River',
+  summary: 'A small lamp set floating on the river with a wish.',
   photo: diyaPhoto,
   photoAlt: 'A small flame offered at Dashashwamedh Ghat during the evening aarti',
   memory: 'A small flame on the dark water.',
@@ -162,7 +169,6 @@ export default {
   peak: dashashwamedh,
   afterglow: diya,
   startArea: 'Varanasi, Uttar Pradesh, India',
-  startNote: START_NOTE,
   bestTime: {
     season: 'October to March',
     seasonNote: 'Cooler and dry. Summer is very hot, and in the monsoon the river can flood the lower ghats.',

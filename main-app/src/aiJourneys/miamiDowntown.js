@@ -28,11 +28,12 @@ import baysidePhoto from '../assets/journey/miami-downtown/bayside.jpg'
 import pammTerracePhoto from '../assets/journey/miami-downtown/pamm-terrace.jpg'
 import verdePhoto from '../assets/journey/miami-downtown/verde.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const miamiCircle = {
   id: 'miamiCircle',
   name: 'The Miami Circle',
+  summary: 'An ancient Tequesta circle cut into the bedrock.',
   photo: miamiCirclePhoto,
   photoAlt: 'The outline of the Miami Circle on a lawn at the mouth of the Miami River',
   memory: 'Where Miami began.',
@@ -68,6 +69,7 @@ const miamiCircle = {
 const metromover = {
   id: 'metromoverRide',
   name: 'The Free Train',
+  summary: 'A free, driverless train looping over downtown.',
   photo: metromoverPhoto,
   photoAlt: 'The elevated Metromover track curving over the Miami River between towers',
   memory: 'Over the river with no driver.',
@@ -91,6 +93,7 @@ const metromover = {
 const bayfrontPark = {
   id: 'bayfrontPark',
   name: 'Bayfront Park',
+  summary: 'A palm-lined park on Biscayne Bay, facing the port.',
   photo: bayfrontPhoto,
   photoAlt: 'A palm-lined path along the water at Bayfront Park, downtown Miami',
   memory: 'The bay opens up.',
@@ -127,6 +130,7 @@ const bayfrontPark = {
 const frost = {
   id: 'frostAquarium',
   name: 'Frost Science',
+  summary: 'A three-storey aquarium you can look up into from below.',
   photo: heroPhoto,
   photoAlt: 'Looking up through the great round window under the Gulf Stream Aquarium at Frost Science',
   memory: 'Standing under the Gulf Stream.',
@@ -151,6 +155,7 @@ const frost = {
 const pammTerrace = {
   id: 'pammTerrace',
   name: 'The Hanging Gardens',
+  summary: 'An art museum’s terrace of hanging gardens over the bay.',
   photo: pammTerracePhoto,
   photoAlt: 'Hanging gardens and slender columns on the terrace of the Pérez Art Museum, facing the bay',
   memory: 'Sunset over the bay.',
@@ -204,7 +209,6 @@ export default {
   peak: frost,
   afterglow: pammTerrace,
   startArea: 'Downtown Miami, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'Most of the day is indoors or in the shade of the bay walk. Summer afternoons bring heat and thunderstorms.',

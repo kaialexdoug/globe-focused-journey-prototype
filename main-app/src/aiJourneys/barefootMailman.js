@@ -22,11 +22,12 @@ import beachPhoto from '../assets/journey/barefoot-mailman/beach.jpg'
 import lighthousePhoto from '../assets/journey/barefoot-mailman/lighthouse.jpg'
 import inletPhoto from '../assets/journey/barefoot-mailman/inlet.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const pier = {
   id: 'pompanoPier',
   name: 'Pompano Beach Pier',
+  summary: 'A long fishing pier, with the day’s lighthouse up the coast.',
   photo: pierPhoto,
   photoAlt: 'The long fishing pier at Pompano Beach stretching out over the sea',
   memory: 'Shoes off.',
@@ -48,6 +49,7 @@ const pier = {
 const mailmansBeach = {
   id: 'mailmansBeach',
   name: 'The Mail Route',
+  summary: 'The beach where the mail was once carried barefoot.',
   photo: beachPhoto,
   photoAlt: 'The long beach at Pompano Beach from the air, with the pier and the ocean',
   memory: 'Sixty-eight miles on foot.',
@@ -70,6 +72,7 @@ const mailmansBeach = {
 const inletPark = {
   id: 'hillsboroInletPark',
   name: 'Hillsboro Inlet Park',
+  summary: 'The inlet where a barefoot mailman was lost in 1887.',
   photo: inletPhoto,
   photoAlt: 'Hillsboro Inlet and its lighthouse from the air, with boats in the channel',
   memory: 'Where James Hamilton was lost.',
@@ -92,6 +95,7 @@ const inletPark = {
 const lighthouse = {
   id: 'hillsboroLighthouse',
   name: 'Hillsboro Inlet Lighthouse',
+  summary: 'A black-and-white iron lighthouse over the inlet.',
   mapName: 'The lighthouse',
   photo: lighthousePhoto,
   photoAlt: 'The black-and-white iron Hillsboro Inlet Lighthouse among palms',
@@ -116,6 +120,7 @@ const lighthouse = {
 const walkBack = {
   id: 'walkBack',
   name: 'Back to the Pier',
+  summary: 'The walk back along the water’s edge, toward the pier lights.',
   photo: pierPhoto,
   photoAlt: 'The long fishing pier at Pompano Beach stretching out over the sea',
   memory: 'The mail delivered.',
@@ -143,6 +148,7 @@ export default {
   city: 'Pompano Beach',
   photo: heroPhoto,
   photoAlt: 'The Hillsboro Inlet Lighthouse rising above palms',
+  photoStop: 'hillsboroLighthouse',
   blurb: 'Walk a piece of the old barefoot mail route up the beach to the inlet where a mailman was lost, and its lighthouse.',
   walking: 'Moderate walking',
   stops: '~5 stops',
@@ -155,7 +161,6 @@ export default {
   peak: lighthouse,
   afterglow: walkBack,
   startArea: 'Pompano Beach, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'October to May',
     seasonNote: 'Cooler for a long beach walk. Walk near low tide, when the hard sand is widest.',

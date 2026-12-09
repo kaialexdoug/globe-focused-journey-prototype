@@ -32,12 +32,13 @@ import shoyoenPhoto from '../assets/journey/nikko/shoyoen.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
   id: 'tobuNikko',
   name: 'Tobu-Nikko Station',
+  summary: 'The way into a sacred place in the mountains.',
   photo: stationPhoto,
   photoAlt: 'Tobu-Nikko Station, a station building with a steep roof, under a sky of white clouds',
   memory: 'Where the day began.',
@@ -71,6 +72,7 @@ const station = {
 const shinkyo = {
   id: 'shinkyo',
   name: 'Shinkyo Bridge',
+  summary: 'A sacred red bridge arching over the Daiya River.',
   photo: shinkyoPhoto,
   photoAlt: 'The red Shinkyo Bridge arching over the clear Daiya River, among trees in autumn colour',
   memory: 'The red bridge over the river.',
@@ -144,6 +146,7 @@ const taiyuin = {
 const rinnoji = {
   id: 'rinnoji',
   name: 'Rinnoji',
+  summary: 'Nikko’s great temple, with three huge gilded statues inside.',
   photo: rinnojiPhoto,
   photoAlt: 'The great red hall of Rinnoji, with its green-tiled roofs, against a blue sky',
   memory: 'Under the great hall at Rinnoji.',
@@ -181,6 +184,7 @@ const rinnoji = {
 const toshogu = {
   id: 'toshogu',
   name: 'Toshogu',
+  summary: 'The lavishly carved shrine of the first Tokugawa shogun.',
   photo: toshoguPhoto,
   photoAlt: 'The Yomeimon Gate at Toshogu, covered in white, gold and coloured carvings, at the top of stone steps',
   memory: 'In front of the Yomeimon Gate.',
@@ -206,6 +210,7 @@ const toshogu = {
 const kanmangafuchi = {
   id: 'kanmangafuchi',
   name: 'Kanmangafuchi Abyss',
+  summary: 'A small gorge lined with stone Jizo statues in red caps.',
   mapName: 'Kanmangafuchi',
   photo: kanmangafuchiPhoto,
   photoAlt: 'A long row of mossy stone Jizo statues in red caps along a forest path at Kanmangafuchi',
@@ -249,7 +254,6 @@ export default {
   peak: toshogu,
   afterglow: kanmangafuchi,
   startArea: 'Nikko, Tochigi, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Mid-fall',

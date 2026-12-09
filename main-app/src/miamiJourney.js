@@ -31,12 +31,13 @@ import joesPhoto from './assets/journey/miami-beach/joes-stone-crab.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './aiJourneys/parts.js'
 
 const lincolnRoad = {
   id: 'lincolnRoad',
   name: 'Lincoln Road',
+  summary: 'A street of shops for walking, under swooping white shades.',
   photo: lincolnRoadPhoto,
   photoAlt: 'One of Morris Lapidus’s white, swooping shade structures on Lincoln Road, among palms and shops',
   memory: 'Where Carl Fisher’s dream began.',
@@ -70,6 +71,7 @@ const lincolnRoad = {
 const espanolaWay = {
   id: 'espanolaWay',
   name: 'Española Way',
+  summary: 'A little Mediterranean village street of stucco and awnings.',
   photo: espanolaWayPhoto,
   photoAlt: 'A cream Mediterranean-style building with balconies and striped awnings on Española Way, framed by palm trees',
   memory: 'The village built for artists.',
@@ -124,6 +126,7 @@ const wolfsonian = {
 const welcomeCenter = {
   id: 'artDecoWelcomeCenter',
   name: 'Art Deco Welcome Center',
+  summary: 'The way into the Art Deco district on Ocean Drive.',
   mapName: 'Welcome Center',
   photo: welcomeCenterPhoto,
   photoAlt: 'The white Art Deco Welcome Center on Ocean Drive, under an Ocean Dr street sign and palm trees',
@@ -171,6 +174,7 @@ const welcomeCenter = {
 const colonyHotel = {
   id: 'colonyHotel',
   name: 'The Colony Hotel',
+  summary: 'The Art Deco hotel from the postcards, glowing in neon.',
   mapName: 'Colony Hotel',
   photo: colonyHotelPhoto,
   photoAlt: 'The Colony Hotel on Ocean Drive at night, its tall sign and trim glowing blue, beside the red neon of the Boulevard Hotel',
@@ -209,6 +213,7 @@ const colonyHotel = {
 const southPointe = {
   id: 'southPointePark',
   name: 'South Pointe Park',
+  summary: 'The island’s southern tip, with a pier and the whole beach in view.',
   photo: southPointePhoto,
   photoAlt: 'The wide beach and Miami Beach skyline seen from South Pointe Park Pier, with a lifeguard tower on the sand',
   memory: 'Watching the ships at the end of the island.',
@@ -264,7 +269,6 @@ export default {
   peak: colonyHotel,
   afterglow: southPointe,
   startArea: 'Lincoln Road, Miami Beach, Florida',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Winter to early spring',

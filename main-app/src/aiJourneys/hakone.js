@@ -34,12 +34,13 @@ import onshiParkPhoto from '../assets/journey/hakone/onshi-hakone-park.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const yumoto = {
   id: 'hakoneYumoto',
   name: 'Hakone-Yumoto Station',
+  summary: 'Where a little zigzagging mountain railway climbs into the hills.',
   photo: yumotoPhoto,
   photoAlt: 'Hakone-Yumoto Station in the evening, with a small red mountain train at the platform below the wooded hillside',
   memory: 'Where the day began.',
@@ -62,6 +63,7 @@ const yumoto = {
 const openAirMuseum = {
   id: 'hakoneOpenAirMuseum',
   name: 'Hakone Open-Air Museum',
+  summary: 'Sculptures out on the lawns, with the mountains behind them.',
   mapName: 'Open-Air Museum',
   photo: openAirMuseumPhoto,
   photoAlt: 'A rounded pavilion built from stacked wooden beams, on a grassy slope at the Hakone Open-Air Museum',
@@ -143,6 +145,7 @@ const checkpoint = {
 const owakudani = {
   id: 'owakudani',
   name: 'Owakudani',
+  summary: 'A bare volcanic valley where the ground still steams.',
   photo: owakudaniPhoto,
   photoAlt: 'The bare, snow-streaked slopes of Owakudani, with steam rising from the volcanic ground below a rocky peak',
   memory: 'Steam, sulphur and black eggs.',
@@ -171,6 +174,7 @@ const owakudani = {
 const hakoneShrine = {
   id: 'hakoneShrine',
   name: 'Hakone Shrine',
+  summary: 'An old samurai shrine, with a red torii standing in the lake.',
   photo: hakoneShrinePhoto,
   photoAlt: 'The red torii of Hakone Shrine standing in the clear water of Lake Ashi, with wooded hills behind',
   memory: 'The red gate in the lake.',
@@ -199,6 +203,7 @@ const hakoneShrine = {
 const cedarAvenue = {
   id: 'hakoneCedarAvenue',
   name: 'Old Tokaido Cedar Avenue',
+  summary: 'Centuries-old cedars shading a stretch of the old Tokaido.',
   mapName: 'Cedar Avenue',
   photo: cedarAvenuePhoto,
   photoAlt: 'A quiet path running between rows of huge old cedar trees, with sunlight on the ground',
@@ -241,7 +246,6 @@ export default {
   peak: hakoneShrine,
   afterglow: cedarAvenue,
   startArea: 'Hakone, Kanagawa, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Mid–late fall',

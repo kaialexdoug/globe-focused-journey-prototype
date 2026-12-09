@@ -20,20 +20,23 @@
 // (Gorda Cay's history, the treasure, the 1997 lease, the dredging, the
 // submarines in the lagoon, the post office). The all-aboard time, the
 // tower and bike rentals, and the post office's hours come from guests'
-// reports, and are marked so. Three stops have no licensed photo yet, so
-// they show the "no image available" placeholder.
+// reports, and are marked so. There's no licensed photo of the tower or the
+// post office, so the tower's is the lagoon from above, and the post
+// office's is the beach beside the pier, from the ship.
 
 import heroPhoto from '../assets/journey/castaway-cay/hero.jpg'
 import pierPhoto from '../assets/journey/castaway-cay/pier.jpg'
+import lagoonAbovePhoto from '../assets/journey/castaway-cay/lagoon-above.jpg'
 import lagoonPhoto from '../assets/journey/castaway-cay/lagoon.jpg'
 import pelicanPlungePhoto from '../assets/journey/castaway-cay/family-beach.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import pierBeachPhoto from '../assets/journey/castaway-cay/pier-beach.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const pier = {
   id: 'castawayPier',
   name: 'The Pier',
+  summary: 'Where the ship docks, on an island of shipwreck legends.',
   photo: pierPhoto,
   photoAlt: 'A Disney cruise ship docked at the Castaway Cay pier, seen through palms',
   memory: 'Ashore on a castaway island.',
@@ -57,9 +60,11 @@ const pier = {
 const tower = {
   id: 'observationTower',
   name: 'The Observation Tower',
+  summary: 'A tower looking down over the turquoise lagoon.',
   mapName: 'The Tower',
-  photo: noImage,
-  photoAlt: 'No photo yet of the Observation Tower',
+  photo: lagoonAbovePhoto,
+  photoAlt: 'The turquoise lagoon at Castaway Cay from high above, with a pirate ship moored off the beach',
+  photoPosition: 'right center',
   memory: 'The whole island from the lookout.',
   mapPlace: 'Observation Tower, Castaway Cay, Bahamas',
   mapPoint: { lat: 26.09622, lng: -77.53682 },
@@ -82,6 +87,7 @@ const tower = {
 const lagoon = {
   id: 'snorkelLagoon',
   name: 'Family Beach and the Lagoon',
+  summary: 'A shallow lagoon for snorkelling, hiding two old submarines.',
   mapName: 'The lagoon',
   photo: lagoonPhoto,
   photoAlt: 'The shallow turquoise lagoon at Castaway Cay, seen from a distance',
@@ -107,6 +113,7 @@ const lagoon = {
 const pelicanPlunge = {
   id: 'pelicanPlunge',
   name: 'Pelican Plunge',
+  summary: 'A floating platform with two waterslides into the lagoon.',
   photo: pelicanPlungePhoto,
   photoAlt: 'Turquoise water and palms at Family Beach, with a cruise ship beyond',
   memory: 'Two slides into the lagoon.',
@@ -130,8 +137,9 @@ const pelicanPlunge = {
 const postOffice = {
   id: 'castawayPostOffice',
   name: 'The Post Office',
-  photo: noImage,
-  photoAlt: 'No photo yet of the Castaway Cay post office',
+  summary: 'A real post office by the ship, with its own postmark.',
+  photo: pierBeachPhoto,
+  photoAlt: 'Bright umbrellas along the white beach by the pier at Castaway Cay, seen from the ship',
   memory: 'A postcard from a castaway.',
   mapPlace: 'Post Office, Arrival Plaza, Castaway Cay, Bahamas',
   mapPoint: { lat: 26.08026, lng: -77.53647 },
@@ -159,6 +167,7 @@ export default {
   city: 'Castaway Cay',
   photo: heroPhoto,
   photoAlt: 'Palms on Castaway Cay, with a Disney cruise ship docked beyond',
+  photoStop: 'castawayPier',
   blurb: 'Treasure and smugglers, a lookout tower, submarines in the lagoon, two waterslides, and a postcard home.',
   walking: 'Moderate walking',
   stops: '~5 stops',
@@ -171,7 +180,6 @@ export default {
   peak: pelicanPlunge,
   afterglow: postOffice,
   startArea: 'Castaway Cay, The Bahamas',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Your ship’s day at Castaway Cay',
     seasonNote: 'The island is only open to Disney Cruise Line guests, on the days their ship calls.',

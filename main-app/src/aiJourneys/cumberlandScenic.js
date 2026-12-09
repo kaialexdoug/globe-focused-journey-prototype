@@ -35,11 +35,12 @@ import mapLumberPhoto from '../assets/journey/cumberland/map-1909-lumber.jpg'
 import mapNorthPhoto from '../assets/journey/cumberland/map-1909-north.jpg'
 import mapKeyPhoto from '../assets/journey/cumberland/map-1909-key.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const downtown = {
   id: 'cbGroveStreet',
   name: 'Second Avenue and Grove Street',
+  summary: 'The heart of a town on an island in Beaver Dam Lake.',
   mapName: 'Grove Street',
   photo: mapDowntownPhoto,
   photoAlt: 'A sheet of Cumberland’s 1909 fire-insurance map, showing the downtown blocks building by building, in yellow and pink',
@@ -63,6 +64,7 @@ const downtown = {
 const eastShore = {
   id: 'cbEastShore',
   name: 'The East Shore at Grove Street',
+  summary: 'The lakeshore where the lumber mills once stood.',
   mapName: 'East Shore',
   photo: mapLumberPhoto,
   photoAlt: 'The Beaver Dam Lumber Company’s sawmill, planing mill and lumberyards beside the lake, on Cumberland’s 1909 fire-insurance map',
@@ -88,6 +90,7 @@ const eastShore = {
 const arcade = {
   id: 'cbArcadeAvenue',
   name: 'Arcade Avenue',
+  summary: 'A quiet street where the lake keeps appearing between the houses.',
   photo: mapNorthPhoto,
   photoAlt: 'The north end of the island on Cumberland’s 1909 fire-insurance map, its streets and houses drawn in yellow',
   memory: 'Glimpses of the lake between the houses.',
@@ -112,6 +115,7 @@ const arcade = {
 const causeway = {
   id: 'cbTouristPark',
   name: 'Tourist Park and the Causeway',
+  summary: 'A lakeside park by the causeway, with water both ways.',
   mapName: 'Tourist Park',
   photo: sunsetPhoto,
   photoAlt: 'A summer sunset over a lake, with a wooden dock running out into the still water',
@@ -140,6 +144,7 @@ const causeway = {
 const eaglePoint = {
   id: 'cbEaglePoint',
   name: 'Eagle Point Park',
+  summary: 'A quiet point of land, looking back across the water at the island.',
   mapName: 'Eagle Point',
   photo: mapKeyPhoto,
   photoAlt: 'The index sheet of Cumberland’s 1909 fire-insurance map, with a little map of the island and Beaver Dam Lake on both sides of it',
@@ -165,6 +170,8 @@ const eaglePoint = {
 export default {
   id: 'cumberlandScenic',
   aiMade: true,
+  // Hidden unless Experimental Journeys is on, in Settings (see aiJourneys/index.js).
+  experimental: true,
   name: 'Water on Every Side',
   location: 'CUMBERLAND · WISCONSIN, USA',
   city: 'Cumberland',
@@ -183,7 +190,6 @@ export default {
   peak: causeway,
   afterglow: eaglePoint,
   startArea: 'Downtown Cumberland, Wisconsin, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Late spring to mid-fall',

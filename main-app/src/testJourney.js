@@ -40,12 +40,13 @@ import todenWasedaPhoto from './assets/journey/waseda/toden-waseda.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './aiJourneys/parts.js'
 
 const takadanobaba = {
   id: 'takadanobabaStation',
   name: 'Takadanobaba Station',
+  summary: 'A busy station named after a shogun’s old riding ground.',
   photo: stationPhoto,
   photoAlt: 'A stand-in photo of a Tokyo station, borrowed from another journey',
   memory: 'Where the day began.',
@@ -68,6 +69,7 @@ const takadanobaba = {
 const kansenen = {
   id: 'kansenen',
   name: 'Kansen-en Garden',
+  summary: 'A quiet garden that was once a Tokugawa family’s retreat.',
   mapName: 'Kansen-en',
   photo: gardenPhoto,
   photoAlt: 'A stand-in photo of a garden pond, borrowed from another journey',
@@ -134,6 +136,7 @@ const murakamiLibrary = {
 const anahachiman = {
   id: 'anahachiman',
   name: 'Anahachiman Shrine',
+  summary: 'A hillside shrine named for a Buddha found in a cave.',
   mapName: 'Anahachiman',
   photo: shrinePhoto,
   photoAlt: 'A stand-in photo of a red shrine, borrowed from another journey',
@@ -175,6 +178,7 @@ const anahachiman = {
 const okumaAuditorium = {
   id: 'okumaAuditorium',
   name: 'Okuma Auditorium',
+  summary: 'Waseda’s symbol, with a clock tower that stands for a 125-year life.',
   photo: auditoriumPhoto,
   photoAlt: 'A stand-in photo of a Tokyo street, borrowed from another journey',
   memory: 'Under the clock tower at Waseda.',
@@ -211,6 +215,7 @@ const okumaAuditorium = {
 const higoHosokawa = {
   id: 'higoHosokawa',
   name: 'Higo Hosokawa Garden',
+  summary: 'A garden that became a lord’s family home in Tokyo.',
   mapName: 'Higo Hosokawa',
   photo: hosokawaPhoto,
   photoAlt: 'A stand-in photo of a green path, borrowed from another journey',
@@ -287,7 +292,6 @@ export default {
   peak: okumaAuditorium,
   afterglow: higoHosokawa,
   startArea: 'Takadanobaba, Tokyo, Japan',
-  startNote: START_NOTE,
   // For Weather & Best Time to Go on See Your Journey (BestTime.jsx): the
   // best season and time of day to go, and why. Today's weather there is
   // looked up when it's shown.

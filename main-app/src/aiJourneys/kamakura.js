@@ -32,12 +32,13 @@ import hasederaPhoto from '../assets/journey/kamakura/hasedera.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
   id: 'kamakuraStation',
   name: 'Kamakura Station',
+  summary: 'The gateway to Japan’s first samurai capital.',
   photo: stationPhoto,
   photoAlt: 'The front of Kamakura Station, with its small clock tower, under a clear sky',
   memory: 'Where the day began.',
@@ -71,6 +72,7 @@ const station = {
 const komachiDori = {
   id: 'komachiDori',
   name: 'Komachi-dori',
+  summary: 'A busy, narrow street of snack stalls and sweet shops.',
   photo: komachiDoriPhoto,
   photoAlt: 'The sign over the entrance to Komachi-dori, a narrow shopping street hung with paper streamers',
   memory: 'Snacks in hand on Komachi-dori.',
@@ -134,6 +136,7 @@ const hokokuji = {
 const hachimangu = {
   id: 'tsurugaokaHachimangu',
   name: 'Tsurugaoka Hachimangu',
+  summary: 'Kamakura’s great shrine, at the head of an avenue to the sea.',
   mapName: 'Hachimangu',
   photo: hachimanguPhoto,
   photoAlt: 'The red main hall of Tsurugaoka Hachimangu at the top of its stone steps, among green hills',
@@ -172,6 +175,7 @@ const hachimangu = {
 const greatBuddha = {
   id: 'greatBuddha',
   name: 'The Great Buddha',
+  summary: 'A giant bronze Buddha from around 1252, sitting in the open air.',
   mapName: 'Great Buddha',
   photo: greatBuddhaPhoto,
   photoAlt: 'The bronze Great Buddha of Kamakura, seated in the open air before a wooded hill',
@@ -213,6 +217,7 @@ const greatBuddha = {
 const yuigahama = {
   id: 'yuigahama',
   name: 'Yuigahama Beach',
+  summary: 'The beach at the end of the shrine’s avenue, for the sunset.',
   photo: yuigahamaPhoto,
   photoAlt: 'The sun setting over the sea at Yuigahama Beach, with someone crouched at the water’s edge',
   memory: 'Sunset on Yuigahama.',
@@ -254,7 +259,6 @@ export default {
   peak: greatBuddha,
   afterglow: yuigahama,
   startArea: 'Kamakura, Kanagawa, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Early summer',

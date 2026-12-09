@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 
 import BeforeYouGo from './BeforeYouGo.jsx'
 import BestTime from './BestTime.jsx'
-import Header from './Header.jsx'
 import JourneyFacts from './JourneyFacts.jsx'
+import PhotoSlider from './PhotoSlider.jsx'
 import RouteDetails from './RoutePreview.jsx'
 import {
   ArrowRightIcon,
@@ -25,16 +25,21 @@ import { fullPlaceName } from './journeyStops'
 // See Your Journey: a journey's page, after its mockup, opened from Home,
 // Search, Find My Journey or My Journeys:
 //
-// - Its photo across the top, with back (to wherever it was opened from) on
-//   the left, the logo, and save on the right, and its name in the serif
-//   with where it is under it, on the photo's shaded bottom edge.
+// - Its photos across the top, to swipe through (PhotoSlider.jsx, as on
+//   Home's cards), turning by themselves every 7 seconds and going back to
+//   the first after the last. Back (to wherever it was opened from) on the
+//   left, the photos' dots in the middle where the logo used to be (no logo
+//   once you're looking at a journey, through to its end), and save on the
+//   right, and its name in the serif with where it is under it, on the
+//   photos' shaded bottom edge.
 // - Three tabs: Overview (its facts, then Why It's Cool: what it's about,
 //   and The Discovery, The Significance and The Feeling, then Expectations:
 //   what kind of experience it is, experienceLevels.js), Route (each stop
 //   and the walk between them, then the map: RoutePreview.jsx), and Details
 //   (the weather and the best time to go: BestTime.jsx, then Before You Go:
 //   BeforeYouGo.jsx).
-// - Whichever tab it's on, BEGIN JOURNEY at the end (JourneyButtons).
+// - Whichever tab it's on, GET READY FOR YOUR JOURNEY at the end
+//   (JourneyButtons).
 //
 // The photo and the tabs stay put; what's under them scrolls.
 //
@@ -97,14 +102,7 @@ function JourneyPage({ journey, saved, onToggleSaved, onClose, ...buttons }) {
 
   return (
     <div className="journeyTabsPage">
-      <div className="journeyHero">
-        <img
-          className="journeyHeroImg"
-          src={journey.photo}
-          alt={journey.photoAlt}
-          style={{ objectPosition: journey.photoPosition }}
-        />
-        <Header />
+      <PhotoSlider className="journeyHero" journey={journey} first autoTurn={7000}>
         <button className="journeyHeroButton journeyBack" onClick={onClose} aria-label="Back">
           <ChevronLeftIcon />
         </button>
@@ -120,7 +118,7 @@ function JourneyPage({ journey, saved, onToggleSaved, onClose, ...buttons }) {
           <h1 className="journeyName">{journey.name}</h1>
           <p className="journeyPlace">{fullPlaceName(journey.location)}</p>
         </div>
-      </div>
+      </PhotoSlider>
 
       <div className="journeyTabs" role="tablist" aria-label="About this journey">
         {TABS.map(({ key, name }) => (
@@ -238,19 +236,20 @@ function StartHere({ journey }) {
         <div>
           <p className="startCardName">{journey.departure.name}</p>
           <p className="startCardArea">{journey.startArea}</p>
-          <p className="startCardNote">{journey.startNote}</p>
         </div>
       </div>
     </div>
   )
 }
 
-// The buttons at the end of each tab. Just the one, BEGIN JOURNEY, whether or not you're at the start already: it
-// begins with Get Ready (today's conditions), which asks whether you're there
-// yet. After a finished run, a quiet way back to its memory too. On a journey
-// left partway (`underWay`, where you left it), RESUME JOURNEY instead, or
-// start over.
-function JourneyButtons({ onBeginJourney, onResume, onViewMemory, completed, underWay }) {
+// The buttons at the end of each tab. Just the one, GET READY FOR YOUR
+// JOURNEY, to Get Ready (GetReadyPage.jsx: today's conditions), where BEGIN
+// JOURNEY starts it. Opening Get Ready starts nothing. After a finished run, a
+// quiet way back to its memory too. On a journey left partway (`underWay`,
+// where you left it), RESUME JOURNEY instead, straight back to where you
+// were, or START OVER, to Get Ready, with where you were kept until BEGIN
+// JOURNEY starts it again.
+function JourneyButtons({ onGetReady, onResume, onViewMemory, completed, underWay }) {
   return (
     <div className="testTakeBtnContainer">
       {underWay ? (
@@ -264,7 +263,7 @@ function JourneyButtons({ onBeginJourney, onResume, onViewMemory, completed, und
           </button>
           <div className="alreadyThere">
             <p>Rather start again from the beginning?</p>
-            <button className="textLink" onClick={onBeginJourney}>
+            <button className="textLink" onClick={onGetReady}>
               Start Over ➜
             </button>
           </div>
@@ -272,8 +271,8 @@ function JourneyButtons({ onBeginJourney, onResume, onViewMemory, completed, und
       ) : (
         <>
           {completed && <p className="completedNote">✓ You’ve completed this journey</p>}
-          <button className="introBtn" onClick={onBeginJourney}>
-            Begin Journey
+          <button className="introBtn" onClick={onGetReady}>
+            Get Ready for Your Journey
             <ArrowRightIcon />
           </button>
           {completed && (

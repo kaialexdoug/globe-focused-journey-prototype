@@ -25,11 +25,12 @@ import rosesPhoto from '../assets/journey/florence/roses.jpg'
 import sanMiniatoPhoto from '../assets/journey/florence/san-miniato.jpg'
 import piazzalePhoto from '../assets/journey/florence/piazzale.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const duomo = {
   id: 'duomo',
   name: 'The Duomo',
+  summary: 'The cathedral under Brunelleschi’s great red dome.',
   photo: duomoPhoto,
   photoAlt: 'Brunelleschi’s red-tiled dome rising over the rooftops of Florence',
   memory: 'The dome that began a new age.',
@@ -51,6 +52,7 @@ const duomo = {
 const ponteVecchio = {
   id: 'ponteVecchio',
   name: 'Ponte Vecchio',
+  summary: 'The old bridge, lined with jewellers’ shops.',
   photo: pontePhoto,
   photoAlt: 'The Ponte Vecchio lit up at dusk, its shops reflected in the Arno',
   memory: 'The bridge that was spared.',
@@ -75,6 +77,7 @@ const ponteVecchio = {
 const roses = {
   id: 'roseGarden',
   name: 'The Rose Garden',
+  summary: 'Terraces of roses, with a view across the rooftops.',
   photo: rosesPhoto,
   photoAlt: 'A view over Florence’s rooftops and the dome from the terraces of the Rose Garden',
   memory: 'The city at your feet.',
@@ -97,6 +100,7 @@ const roses = {
 const sanMiniato = {
   id: 'sanMiniato',
   name: 'San Miniato al Monte',
+  summary: 'A green and white marble church where monks still sing vespers.',
   photo: sanMiniatoPhoto,
   photoAlt: 'The green and white marble facade of San Miniato al Monte',
   memory: 'Monks singing at dusk.',
@@ -122,6 +126,7 @@ const sanMiniato = {
 const piazzale = {
   id: 'piazzale',
   name: 'Piazzale Michelangelo',
+  summary: 'The great terrace over Florence, for the sunset.',
   photo: piazzalePhoto,
   photoAlt: 'Florence and the Ponte Vecchio at sunset from Piazzale Michelangelo',
   memory: 'The lights of Florence.',
@@ -161,7 +166,6 @@ export default {
   peak: sanMiniato,
   afterglow: piazzale,
   startArea: 'Florence, Tuscany, Italy',
-  startNote: START_NOTE,
   bestTime: {
     season: 'April to October',
     seasonNote: 'The Rose Garden is at its best in May.',

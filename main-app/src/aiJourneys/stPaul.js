@@ -28,12 +28,13 @@ import mickeysDinerPhoto from '../assets/journey/st-paul/mickeys-diner.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const grandAvenue = {
   id: 'grandAvenue',
   name: 'Grand Avenue',
+  summary: 'A lively street of local shops, cafés and bakeries.',
   photo: grandAvenuePhoto,
   photoAlt: 'A bakery on Grand Avenue with a dark blue awning, and someone stopping to read the sign outside',
   memory: 'Where the day began.',
@@ -56,6 +57,7 @@ const grandAvenue = {
 const summitAvenue = {
   id: 'summitAvenue',
   name: 'Summit Avenue',
+  summary: 'A grand avenue of mansions, where Fitzgerald wrote his first novel.',
   photo: summitAvenuePhoto,
   photoAlt: 'A grand limestone mansion on Summit Avenue, with a long path leading up to its arched front door',
   memory: 'Walking past the mansions on Summit Avenue.',
@@ -110,6 +112,7 @@ const capitol = {
 const hillHouse = {
   id: 'jamesJHillHouse',
   name: 'James J. Hill House',
+  summary: 'The railroad baron’s huge red sandstone mansion.',
   mapName: 'Hill House',
   photo: hillHousePhoto,
   photoAlt: 'The James J. Hill House, a huge red sandstone mansion with steep slate roofs, on a green lawn',
@@ -137,6 +140,7 @@ const hillHouse = {
 const cathedral = {
   id: 'cathedralOfSaintPaul',
   name: 'Cathedral of Saint Paul',
+  summary: 'A vast granite cathedral under a great copper dome.',
   mapName: 'Cathedral',
   photo: cathedralPhoto,
   photoAlt: 'The Cathedral of Saint Paul, a huge pale granite church with a great copper dome, against a clear blue sky',
@@ -163,6 +167,7 @@ const cathedral = {
 const ricePark = {
   id: 'ricePark',
   name: 'Rice Park',
+  summary: 'A fountain square ringed by the city’s grand old buildings.',
   photo: riceParkPhoto,
   photoAlt: 'Rice Park, a paved square with a fountain, in front of the Landmark Center’s turrets and clock tower',
   memory: 'The evening in Rice Park.',
@@ -224,7 +229,6 @@ export default {
   peak: cathedral,
   afterglow: ricePark,
   startArea: 'St. Paul, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Fall',

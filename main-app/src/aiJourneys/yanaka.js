@@ -32,12 +32,13 @@ import ameyokoPhoto from '../assets/journey/yanaka/ameyoko.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const nippori = {
   id: 'nippori',
   name: 'Nippori Station',
+  summary: 'The way into Yanaka, an old temple town Tokyo never lost.',
   photo: nipporiPhoto,
   photoAlt: 'Nippori Station from above, with trains passing below and tall apartment towers behind',
   memory: 'Where the day began.',
@@ -60,6 +61,7 @@ const nippori = {
 const cemetery = {
   id: 'yanakaCemetery',
   name: 'Yanaka Cemetery',
+  summary: 'A quiet, park-like cemetery under old cherry trees.',
   photo: cemeteryPhoto,
   photoAlt: 'People walking down the wide avenue through Yanaka Cemetery, under cherry trees in full blossom',
   memory: 'A slow walk through Yanaka Cemetery.',
@@ -123,6 +125,7 @@ const scai = {
 const yanakaGinza = {
   id: 'yanakaGinza',
   name: 'Yanaka Ginza',
+  summary: 'A family-run shopping street at the foot of the sunset steps.',
   photo: yanakaGinzaPhoto,
   photoAlt: 'Looking down the Yuyake Dandan steps toward the busy Yanaka Ginza shopping street',
   memory: 'Down the sunset steps to Yanaka Ginza.',
@@ -160,6 +163,7 @@ const yanakaGinza = {
 const nezuShrine = {
   id: 'nezuShrine',
   name: 'Nezu Shrine',
+  summary: 'An old shrine with a winding path of small red torii.',
   photo: nezuShrinePhoto,
   photoAlt: 'A stone torii at Nezu Shrine, with a path of small red torii gates leading away behind it among green shrubs',
   memory: 'Through the red gates at Nezu.',
@@ -185,6 +189,7 @@ const nezuShrine = {
 const shinobazu = {
   id: 'shinobazuPond',
   name: 'Shinobazu Pond',
+  summary: 'A pond of lotus leaves at the edge of Ueno Park.',
   photo: shinobazuPhoto,
   photoAlt: 'Shinobazu Pond covered in green lotus leaves, with a small temple hall and city towers beyond',
   memory: 'The end of the day by the lotus pond.',
@@ -247,7 +252,6 @@ export default {
   peak: nezuShrine,
   afterglow: shinobazu,
   startArea: 'Yanaka, Tokyo, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Spring',

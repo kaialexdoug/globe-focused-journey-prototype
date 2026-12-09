@@ -19,8 +19,8 @@
 // Parks (Crandon Park: fees, the sandbar, the carousel, the zoo's start),
 // Florida State Parks (Bill Baggs: fees, the lighthouse closure, drones),
 // Wikipedia (the 1940 gift and the 1947 causeway) and an FIU geology guide
-// (the fossil reef's age). The nature center has no licensed photo yet, so
-// it shows the "no image available" placeholder.
+// (the fossil reef's age). The nature center has no licensed photo, so its
+// photo is the mangroves at Bear Cut at low tide, where the reef is.
 
 import heroPhoto from '../assets/journey/key-biscayne/hero.jpg'
 import skylinePhoto from '../assets/journey/key-biscayne/skyline.jpg'
@@ -31,13 +31,14 @@ import peacockPhoto from '../assets/journey/key-biscayne/peacock.jpg'
 import sunsetPhoto from '../assets/journey/key-biscayne/sunset.jpg'
 import boatersGrillPhoto from '../assets/journey/key-biscayne/boaters-grill.jpg'
 import lighthousePhoto from '../assets/journey/key-biscayne/lighthouse.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import bearCutPhoto from '../assets/journey/key-biscayne/bear-cut.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const hobie = {
   id: 'hobieSkyline',
   name: 'The Causeway View',
+  summary: 'Downtown Miami across the water, from the causeway.',
   photo: skylinePhoto,
   photoAlt: 'Downtown Miami’s towers across the water from Virginia Key',
   memory: 'The bridge that bought a park.',
@@ -71,8 +72,9 @@ const hobie = {
 const natureCenter = {
   id: 'biscayneNatureCenter',
   name: 'The Fossil Reef',
-  photo: noImage,
-  photoAlt: 'No photo yet of the Biscayne Nature Center or the fossil reef',
+  summary: 'A fossil reef made of ancient mangrove roots.',
+  photo: bearCutPhoto,
+  photoAlt: 'Mangroves standing on their roots over the sand flats at Bear Cut, at low tide',
   memory: 'Roots that turned to stone.',
   mapPlace: 'Marjory Stoneman Douglas Biscayne Nature Center, 6767 Crandon Blvd, Key Biscayne',
   mapPoint: { lat: 25.71541, lng: -80.15145 },
@@ -94,6 +96,7 @@ const natureCenter = {
 const beach = {
   id: 'crandonBeach',
   name: 'Crandon Beach',
+  summary: 'A wide beach of calm, shallow water, with a sandbar offshore.',
   photo: beachPhoto,
   photoAlt: 'Calm, shallow water and a wide beach at Crandon Park',
   memory: 'Wading out to the sandbar.',
@@ -130,6 +133,7 @@ const beach = {
 const gardens = {
   id: 'crandonGardens',
   name: 'The Gardens at Crandon Park',
+  summary: 'Gardens where the old zoo stood, with peacocks still about.',
   photo: peacockPhoto,
   photoAlt: 'A blue peacock walking among the trees in Crandon Park',
   memory: 'The peacocks that stayed.',
@@ -155,6 +159,7 @@ const gardens = {
 const noNameHarbor = {
   id: 'noNameHarbor',
   name: 'No Name Harbor',
+  summary: 'A sheltered little bay facing the sunset.',
   photo: sunsetPhoto,
   photoAlt: 'The sun setting over Biscayne Bay from Key Biscayne',
   memory: 'Sunset on the bay side.',
@@ -218,7 +223,6 @@ export default {
   peak: gardens,
   afterglow: noNameHarbor,
   startArea: 'Key Biscayne, Miami, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'November to April',
     seasonNote: 'The drier, cooler months. Summer afternoons bring heat and thunderstorms.',

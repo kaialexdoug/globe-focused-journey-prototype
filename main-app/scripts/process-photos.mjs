@@ -5,6 +5,8 @@
 //
 //   npm run photos                       every photo in the manifest
 //   npm run photos -- --only marunouchi  one journey's
+//   npm run photos -- --only a,b         just these journeys' or photos'
+//                                        (a journey id or an image_id each)
 //   npm run photos -- --compare <dir>    also save each original beside its
 //                                        treated copy in <dir>, to look over
 //   npm run photos -- --fetch            first download any original that
@@ -37,7 +39,7 @@ const looks = JSON.parse(fs.readFileSync(path.join(originalsDir, 'looks.json'), 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
 
 const args = process.argv.slice(2)
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null
 const compareDir = args.includes('--compare') ? args[args.indexOf('--compare') + 1] : null
 const fetchMissing = args.includes('--fetch')
 
@@ -180,7 +182,7 @@ const round = (value) => Math.round(value * 10000) / 10000
 
 let count = 0
 for (const image of manifest.images) {
-  if (only && image.journey_id !== only) continue
+  if (only && !only.includes(image.journey_id) && !only.includes(image.image_id)) continue
   const mood = looks.moods[image.primary_mood]
   if (!mood) throw new Error(`${image.image_id}: no recipe for the mood "${image.primary_mood}"`)
   const { longEdge, quality } = looks.export[image.role]

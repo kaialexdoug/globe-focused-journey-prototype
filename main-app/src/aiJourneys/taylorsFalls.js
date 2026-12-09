@@ -29,12 +29,13 @@ import libraryPhoto from '../assets/journey/taylors-falls/library.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const angelHill = {
   id: 'angelHill',
   name: 'Angel Hill',
+  summary: 'White wooden churches and houses, like a New England village.',
   photo: angelHillPhoto,
   photoAlt: 'A white wooden church with a square bell tower and a picket fence on Angel Hill, under a blue sky',
   memory: 'Where the day began.',
@@ -69,6 +70,7 @@ const angelHill = {
 const benchStreet = {
   id: 'benchStreet',
   name: 'Bench Street',
+  summary: 'The town’s main street, along the foot of the bluff.',
   photo: benchStreetPhoto,
   photoAlt: 'The main street of Taylors Falls in autumn, with shops along one side and a wooded bluff behind',
   memory: 'Down the main street.',
@@ -132,6 +134,7 @@ const riverboat = {
 const potholes = {
   id: 'glacialPotholes',
   name: 'Glacial Potholes',
+  summary: 'Deep, round holes drilled into the rock by ice-age floods.',
   photo: potholesPhoto,
   photoAlt: 'A deep, smooth, round hole worn into dark rock, with ferns growing around its rim',
   memory: 'Peering into the potholes.',
@@ -159,6 +162,7 @@ const potholes = {
 const dalles = {
   id: 'dallesOfTheStCroix',
   name: 'The Dalles of the St. Croix',
+  summary: 'Ancient lava cliffs above the river, winding through its gorge.',
   mapName: 'The Dalles',
   photo: dallesPhoto,
   photoAlt: 'Looking down from the cliffs at the St. Croix River winding through a rocky gorge, among autumn trees',
@@ -186,6 +190,7 @@ const dalles = {
 const franconia = {
   id: 'franconia',
   name: 'Franconia Sculpture Park',
+  summary: 'A free meadow of more than 100 sculptures, some huge, some funny.',
   photo: franconiaPhoto,
   photoAlt: 'A road sign in a meadow at Franconia Sculpture Park that reads “I saw that worrying came to nothing”',
   memory: 'Wandering among the sculptures.',
@@ -228,7 +233,6 @@ export default {
   peak: dalles,
   afterglow: franconia,
   startArea: 'Taylors Falls, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Early fall',

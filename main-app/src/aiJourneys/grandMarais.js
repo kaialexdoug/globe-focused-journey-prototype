@@ -32,12 +32,13 @@ import fishhousePhoto from '../assets/journey/grand-marais/jim-scott-fishhouse.j
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const harbor = {
   id: 'grandMaraisHarbor',
   name: 'Grand Marais Harbor',
+  summary: 'A sheltered harbor that was once a busy fur-trading post.',
   photo: harborPhoto,
   photoAlt: 'Sailboats moored in the calm water of Grand Marais harbor in soft evening light, with a gull flying overhead',
   memory: 'Where the day began.',
@@ -71,6 +72,7 @@ const harbor = {
 const donuts = {
   id: 'worldsBestDonuts',
   name: 'World’s Best Donuts',
+  summary: 'A little red donut shop, run by one family since 1969.',
   photo: donutsPhoto,
   photoAlt: 'The little red World’s Best Donuts shop with white trim and window boxes of flowers',
   memory: 'A donut by the harbor.',
@@ -134,6 +136,7 @@ const cascadeRiver = {
 const northHouse = {
   id: 'northHouse',
   name: 'North House Folk School',
+  summary: 'A folk school teaching the old crafts of the north.',
   mapName: 'North House',
   photo: northHousePhoto,
   photoAlt: 'A workbench with hand tools and a half-made piece of wood, under frosted windows in a workshop at North House Folk School',
@@ -172,6 +175,7 @@ const northHouse = {
 const artistsPoint = {
   id: 'artistsPoint',
   name: 'Artist’s Point',
+  summary: 'Broad rock ledges with Lake Superior on both sides.',
   photo: artistsPointPhoto,
   photoAlt: 'Broad, flat ledges of pinkish rock at Artist’s Point, with the lake on either side and trees beyond',
   memory: 'On the rocks at Artist’s Point.',
@@ -197,6 +201,7 @@ const artistsPoint = {
 const lighthouse = {
   id: 'grandMaraisLighthouse',
   name: 'Grand Marais Lighthouse',
+  summary: 'A small white light at the end of the breakwall.',
   mapName: 'Lighthouse',
   photo: lighthousePhoto,
   photoAlt: 'The small white Grand Marais Lighthouse at the end of the breakwall, against a pink evening sky',
@@ -241,7 +246,6 @@ export default {
   peak: artistsPoint,
   afterglow: lighthouse,
   startArea: 'Grand Marais, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Summer to early fall',

@@ -1,34 +1,40 @@
 import { useEffect, useState } from 'react'
 
-import Header from './Header.jsx'
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CloseIcon,
-  EffortIcon,
-  InfoIcon,
-  NavigateIcon,
-  WalkIcon,
-} from './Icons.jsx'
+import { ArrowLeftIcon, ArrowRightIcon, EffortIcon, InfoIcon, NavigateIcon, WalkIcon } from './Icons.jsx'
+import PromptBox from './PromptBox.jsx'
 import WeatherReport from './WeatherReport.jsx'
+import { metersAway, useHere } from './distance.js'
 import { journeyPlaceName } from './journeyPlaces.js'
 import { durationText, journeyHours, metersText, rideTotals, walkingTotals } from './journeyTimes.js'
 import { forecastSummary, lookUpConditions, savedConditions } from './weather.js'
 import { useUnits } from './units.js'
 
-// Get Ready, between BEGIN JOURNEY and the first stop: today's conditions
-// where the journey starts (weather.js), so you know what to expect. The
-// temperature now, sunrise and sunset, the next 24 hours an hour at a time,
-// and a summary of the weather from now until the journey would end (all in
-// WeatherReport.jsx). Then how long it takes and
-// how hard it is, and whether you're at the starting point: I'M HERE goes
-// straight to the first stop, and GET DIRECTIONS to the way there.
+// Get Ready, from GET READY FOR YOUR JOURNEY on the journey's page, before
+// the journey begins: today's conditions where the journey starts
+// (weather.js), so you know what to expect. The temperature now, sunrise and
+// sunset, the next 24 hours an hour at a time, and a summary of the weather
+// from now until the journey would end (all in WeatherReport.jsx). Then how
+// long it takes and how hard it is, and BEGIN JOURNEY.
+//
+// Just looking at it starts nothing: the journey only begins with BEGIN
+// JOURNEY. Within a kilometer of the first stop, that goes straight to it,
+// arrived, and further away, to the way there. Only if where you are isn't
+// known does "Are you at the starting point?" ask (StartPointPrompt, below).
+// `onBegin` gets the screen to begin on: the first stop, arrived
+// ('departureInfo'), or the way there ('departure').
 
 // How hard the journey is, as bars on its effort icon.
 const EFFORT_LEVELS = { Easy: 1, Moderate: 2, Active: 3 }
 
-function GetReadyPage({ journey, onBack, onStopJourney, onImHere, onDirections }) {
+// How close to the first stop counts as being there already. Where you are
+// is only roughly known (distance.js), so it's generous.
+const NEAR_START_METERS = 1000
+
+function GetReadyPage({ journey, onBack, onBegin }) {
   const units = useUnits()
+  const here = useHere()
+  const metersToStart = metersAway(here, journey)
+  const [askingWhere, setAskingWhere] = useState(false)
   const point = journey.departure.mapPoint
   const [conditions, setConditions] = useState(() => (point ? savedConditions(point) : null))
   const [failed, setFailed] = useState(!point)
@@ -56,6 +62,14 @@ function GetReadyPage({ journey, onBack, onStopJourney, onImHere, onDirections }
     }
   }, [point, tries])
 
+  function begin() {
+    if (metersToStart === null) {
+      setAskingWhere(true)
+    } else {
+      onBegin(metersToStart <= NEAR_START_METERS ? 'departureInfo' : 'departure')
+    }
+  }
+
   // Back to "Checking today's weather…", and look again.
   function tryAgain() {
     setFailed(false)
@@ -70,13 +84,11 @@ function GetReadyPage({ journey, onBack, onStopJourney, onImHere, onDirections }
 
   return (
     <div className="stepPage getReadyPage">
-      <div className="stepBar">
-        <button className="stepBack" onClick={onBack} aria-label="Back to the journey">
+      {/* No logo, as on the journey's own screens. */}
+      <div className="stepBar noLogo">
+        <button className="stepBack hasLabel" onClick={onBack} aria-label="Back to the journey">
           <ArrowLeftIcon />
-        </button>
-        <Header />
-        <button className="stepClose" onClick={onStopJourney} aria-label="End journey">
-          <CloseIcon />
+          Back
         </button>
       </div>
 
@@ -126,16 +138,52 @@ function GetReadyPage({ journey, onBack, onStopJourney, onImHere, onDirections }
         </div>
       </div>
 
-      <h2 className="readyQuestion">Are you at the starting point?</h2>
-      <button className="introBtn readyStart" onClick={onImHere}>
-        I’m Here – Start Journey
+      <button className="introBtn readyStart" onClick={begin}>
+        Begin Journey
         <ArrowRightIcon />
       </button>
-      <button className="introBtn isGhost hasIcon readyDirections" onClick={onDirections}>
+
+      {askingWhere && (
+        <StartPointPrompt
+          stop={journey.departure}
+          onImHere={() => {
+            setAskingWhere(false)
+            onBegin('departureInfo')
+          }}
+          onDirections={() => {
+            setAskingWhere(false)
+            onBegin('departure')
+          }}
+          onCancel={() => setAskingWhere(false)}
+        />
+      )}
+    </div>
+  )
+}
+
+// "Are you at the starting point?", from BEGIN JOURNEY when where you are
+// isn't known (location off, refused, or not found yet): I'M HERE (straight
+// to the first stop, arrived) or GET DIRECTIONS (the way there). CANCEL,
+// tapping outside or Escape stays on Get Ready, with nothing started.
+function StartPointPrompt({ stop, onImHere, onDirections, onCancel }) {
+  return (
+    <PromptBox
+      title="Are you at the starting point?"
+      text={`We can’t tell where you are right now. The journey starts at ${stop.name}.`}
+      onDismiss={onCancel}
+    >
+      <button className="introBtn startPointHere" onClick={onImHere}>
+        I’m Here – Begin Journey
+        <ArrowRightIcon />
+      </button>
+      <button className="introBtn isGhost hasIcon" onClick={onDirections}>
         <NavigateIcon />
         Get Directions
       </button>
-    </div>
+      <button className="backBtn" onClick={onCancel}>
+        Cancel
+      </button>
+    </PromptBox>
   )
 }
 

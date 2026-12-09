@@ -31,11 +31,12 @@ import lesterPhoto from '../assets/journey/duluth-romantic/lester-park.jpg'
 import bridgesPhoto from '../assets/journey/duluth-romantic/seven-bridges.jpg'
 import hawkRidgePhoto from '../assets/journey/duluth-romantic/hawk-ridge.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const lesterMouth = {
   id: 'lesterRiverMouth',
   name: 'The Lester River',
+  summary: 'Where a rocky canyon river pours into Lake Superior.',
   photo: mouthPhoto,
   photoAlt: 'The stone arch bridge over the Lester River, just above its mouth on Lake Superior',
   memory: 'Where the rocky river meets the big lake.',
@@ -58,6 +59,7 @@ const lesterMouth = {
 const lesterPark = {
   id: 'lesterPark',
   name: 'Lester Park',
+  summary: 'Woodland trails along a tumbling river.',
   photo: lesterPhoto,
   photoAlt: 'The Lester River tumbling over rocks in Lester Park',
   memory: 'The sound of the falls in Lester Park.',
@@ -82,6 +84,7 @@ const lesterPark = {
 const sevenBridges = {
   id: 'sevenBridgesRoad',
   name: 'Seven Bridges Road',
+  summary: 'A winding road of stone arch bridges up Amity Creek.',
   mapName: 'Seven Bridges',
   photo: bridgesPhoto,
   photoAlt: 'One of the stone arch bridges on Seven Bridges Road over Amity Creek',
@@ -107,6 +110,7 @@ const sevenBridges = {
 const hawkRidge = {
   id: 'hawkRidge',
   name: 'Hawk Ridge',
+  summary: 'A high ridge looking out over the lake and the North Shore.',
   photo: hawkRidgePhoto,
   photoAlt: 'Lake Superior and the North Shore from Hawk Ridge',
   memory: 'The whole shore at golden hour.',
@@ -132,6 +136,7 @@ const hawkRidge = {
 const brightonBeach = {
   id: 'brightonBeach',
   name: 'Brighton Beach',
+  summary: 'A rocky beach where the Lakewalk ends and the open lake begins.',
   photo: brightonPhoto,
   photoAlt: 'The rocky shore of Brighton Beach on Lake Superior',
   memory: 'The lake going pink at Brighton Beach.',
@@ -173,7 +178,6 @@ export default {
   peak: hawkRidge,
   afterglow: brightonBeach,
   startArea: 'Lakeside, Duluth, Minnesota, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'Late August to October',
     seasonNote: 'For the autumn colour along Amity Creek, and the hawks on the ridge.',

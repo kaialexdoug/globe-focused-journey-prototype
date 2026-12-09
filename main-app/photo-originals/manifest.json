@@ -10744,6 +10744,556 @@
       },
       "quality_status": "passed",
       "processed_at": "2026-11-27T15:43:38.672Z"
+    },
+    {
+      "image_id": "harbour-island-dunmore-town",
+      "journey_id": "harbourIsland",
+      "stop_id": "dunmoreTown",
+      "role": "stop",
+      "primary_mood": "Romantic",
+      "title": "Bahamas 1989 (358) Eleuthera Dunmore Town, Harbour Island (23771905573).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bahamas_1989_(358)_Eleuthera_Dunmore_Town,_Harbour_Island_(23771905573).jpg",
+      "creator": "Rüdiger Stehn",
+      "license": "CC BY-SA 2.0",
+      "location_verified": "Commons title: Dunmore Town, Harbour Island (the town across the harbour, from the water)",
+      "original": "harbour-island/dunmore-town.jpg",
+      "processed": "src/assets/journey/harbour-island/dunmore-town.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bahamas%201989%20(358)%20Eleuthera%20Dunmore%20Town%2C%20Harbour%20Island%20(23771905573).jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "romantic",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.015,
+          "saturation": -0.04,
+          "brightness": 0.01,
+          "warmth": 0.0275,
+          "green": 0,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 839,
+        "bytes": 187900
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0015,
+          "after": 0.0012
+        },
+        "crushed": {
+          "before": 0.0059,
+          "after": 0.0057
+        },
+        "saturation": {
+          "before": 0.3901,
+          "after": 0.3671
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:39:36.200Z"
+    },
+    {
+      "image_id": "castaway-cay-lagoon-above",
+      "journey_id": "castawayCay",
+      "stop_id": "observationTower",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "CastawayCayFlyingDutchman.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:CastawayCayFlyingDutchman.jpg",
+      "creator": "Warfieldian",
+      "license": "CC BY-SA 3.0",
+      "location_verified": "Commons title and description: the lagoon at Castaway Cay, from above (the view, not the tower itself)",
+      "original": "castaway-cay/lagoon-above.jpg",
+      "processed": "src/assets/journey/castaway-cay/lagoon-above.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/CastawayCayFlyingDutchman.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 856,
+        "bytes": 148572
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0.0004
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.5873,
+          "after": 0.5817
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:39:39.113Z"
+    },
+    {
+      "image_id": "castaway-cay-pier-beach",
+      "journey_id": "castawayCay",
+      "stop_id": "castawayPostOffice",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Castaway Cay (Flickr 6622885783)",
+      "source_url": "https://www.flickr.com/photos/65005341@N03/6622885783",
+      "creator": "pfarrell95 (Anthony)",
+      "license": "CC BY-SA 2.0",
+      "location_verified": "Flickr title: Castaway Cay, and the view (the beach by the pier, from the ship) matches; its map pin says South Andros, which it is not",
+      "original": "castaway-cay/pier-beach.jpg",
+      "processed": "src/assets/journey/castaway-cay/pier-beach.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://live.staticflickr.com/7160/6622885783_f22c266c2d_o.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 190291
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0026,
+          "after": 0.007
+        },
+        "crushed": {
+          "before": 0.0025,
+          "after": 0.0056
+        },
+        "saturation": {
+          "before": 0.4258,
+          "after": 0.4509
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:39:46.240Z"
+    },
+    {
+      "image_id": "bonnet-house-beach-sunset",
+      "journey_id": "bonnetHouse",
+      "stop_id": "birchBeach",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Fort Lauderdale Sunset.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Lauderdale_Sunset.jpg",
+      "creator": "Beth Gabriel",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons GPS 26.1582,-80.0993: Fort Lauderdale Beach, about 2.5 km north of Bonnet House, on the same beach",
+      "original": "bonnet-house/beach-sunset.jpg",
+      "processed": "src/assets/journey/bonnet-house/beach-sunset.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fort%20Lauderdale%20Sunset.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 960,
+        "height": 1280,
+        "bytes": 212936
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0005,
+          "after": 0.0001
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.2262,
+          "after": 0.2128
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:39:53.931Z"
+    },
+    {
+      "image_id": "wade-ins-lagoon",
+      "journey_id": "wadeIns",
+      "stop_id": "gilesBoatRamp",
+      "role": "stop",
+      "primary_mood": "Cultural",
+      "title": "Busy sunny day on the lagoon at John U. Lloyd Beach State Park, Florida,USA - panoramio.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Busy_sunny_day_on_the_lagoon_at_John_U._Lloyd_Beach_State_Park,_Florida,USA_-_panoramio.jpg",
+      "creator": "Richard Mc Neil",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons GPS 26.0813,-80.1110: the park’s lagoon (Whiskey Creek), where the boat ramp is",
+      "original": "wade-ins/lagoon.jpg",
+      "processed": "src/assets/journey/wade-ins/lagoon.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Busy%20sunny%20day%20on%20the%20lagoon%20at%20John%20U.%20Lloyd%20Beach%20State%20Park%2C%20Florida%2CUSA%20-%20panoramio.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "cultural",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.06,
+          "saturation": -0.02,
+          "brightness": 0,
+          "warmth": 0.0175,
+          "green": 0,
+          "sharpen": 0.75
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 721,
+        "bytes": 257252
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0014,
+          "after": 0.0026
+        },
+        "crushed": {
+          "before": 0.0001,
+          "after": 0.0005
+        },
+        "saturation": {
+          "before": 0.3202,
+          "after": 0.3165
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:39:58.755Z"
+    },
+    {
+      "image_id": "bora-bora-matira-sunset",
+      "journey_id": "boraBora",
+      "stop_id": "matiraEvening",
+      "role": "stop",
+      "primary_mood": "Romantic",
+      "title": "Bora bora sunset.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bora_bora_sunset.jpg",
+      "creator": "Grandmaster Huon",
+      "license": "CC0",
+      "location_verified": "Commons GPS -16.5244,-151.7366 (Matira), taken 2025-03-26",
+      "original": "bora-bora/matira-sunset.jpg",
+      "processed": "src/assets/journey/bora-bora/matira-sunset.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bora%20bora%20sunset.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "romantic",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.015,
+          "saturation": -0.04,
+          "brightness": 0.01,
+          "warmth": 0.0275,
+          "green": 0,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 145095
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0114,
+          "after": 0.0077
+        },
+        "crushed": {
+          "before": 0.0003,
+          "after": 0.0005
+        },
+        "saturation": {
+          "before": 0.2096,
+          "after": 0.2194
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:40:03.247Z"
+    },
+    {
+      "image_id": "key-biscayne-bear-cut",
+      "journey_id": "keyBiscayne",
+      "stop_id": "biscayneNatureCenter",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Low Tide, Bear Cut, Key Biscayne (Flickr 2361655985)",
+      "source_url": "https://www.flickr.com/photos/25009018@N02/2361655985",
+      "creator": "artislifemiami",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title: Bear Cut, Key Biscayne, at low tide (the flats where the fossil reef is)",
+      "original": "key-biscayne/bear-cut.jpg",
+      "processed": "src/assets/journey/key-biscayne/bear-cut.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://live.staticflickr.com/3017/2361655985_ba94954be3_o.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 250105
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0.0002
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.2568,
+          "after": 0.2787
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:40:10.370Z"
+    },
+    {
+      "image_id": "miccosukee-tree-island",
+      "journey_id": "miccosukee",
+      "stop_id": "miccosukeeMuseum",
+      "role": "stop",
+      "primary_mood": "Adventurous",
+      "title": "Tree island (53409283100).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tree_island_(53409283100).jpg",
+      "creator": "National Park Service (evergladesnps)",
+      "license": "Public domain",
+      "location_verified": "Commons description: a tree island in the Everglades sawgrass (the landscape the museum is about; there is no free photo of the museum)",
+      "original": "miccosukee/tree-island.jpg",
+      "processed": "src/assets/journey/miccosukee/tree-island.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tree%20island%20(53409283100).jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.08,
+          "saturation": 0,
+          "brightness": 0,
+          "warmth": 0.0125,
+          "green": 0,
+          "sharpen": 0.85
+        }
+      },
+      "processed_size": {
+        "width": 853,
+        "height": 1280,
+        "bytes": 178479
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.3348,
+          "after": 0.3645
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:40:18.748Z"
+    },
+    {
+      "image_id": "miccosukee-restaurant",
+      "journey_id": "miccosukee",
+      "stop_id": "airboatRide",
+      "role": "nearby",
+      "primary_mood": "Adventurous",
+      "title": "Miccosukee restaurant, Everglades (Flickr 5285541054)",
+      "source_url": "https://www.flickr.com/photos/96265651@N00/5285541054",
+      "creator": "Henrik Jagels",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title: the Miccosukee restaurant, Everglades (its roadside sign on the Tamiami Trail)",
+      "original": "miccosukee/restaurant.jpg",
+      "processed": "src/assets/journey/miccosukee/restaurant.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://live.staticflickr.com/5284/5285541054_74b7578e82_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.08,
+          "saturation": 0,
+          "brightness": 0,
+          "warmth": 0.0125,
+          "green": 0,
+          "sharpen": 0.85
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 182361
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0765,
+          "after": 0.0815
+        },
+        "crushed": {
+          "before": 0.002,
+          "after": 0.0028
+        },
+        "saturation": {
+          "before": 0.2653,
+          "after": 0.2932
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:40:20.963Z"
+    },
+    {
+      "image_id": "varanasi-misty-boats",
+      "journey_id": "varanasi",
+      "stop_id": "harishchandraGhat",
+      "role": "stop",
+      "primary_mood": "Cultural",
+      "title": "Boats near Harishchandra Ghat..jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Boats_near_Harishchandra_Ghat..jpg",
+      "creator": "Rudolph.A.furtado",
+      "license": "CC0",
+      "location_verified": "Commons title: boats near Harishchandra Ghat (moored boats on a misty river; no cremations in view)",
+      "original": "varanasi/misty-boats.jpg",
+      "processed": "src/assets/journey/varanasi/misty-boats.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-08",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Boats%20near%20Harishchandra%20Ghat..jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "cultural",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.06,
+          "saturation": -0.02,
+          "brightness": 0,
+          "warmth": 0.0175,
+          "green": 0,
+          "sharpen": 0.75
+        }
+      },
+      "processed_size": {
+        "width": 1120,
+        "height": 840,
+        "bytes": 98437
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0.0005
+        },
+        "saturation": {
+          "before": 0.1251,
+          "after": 0.1522
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-08T14:40:25.818Z"
     }
   ]
 }

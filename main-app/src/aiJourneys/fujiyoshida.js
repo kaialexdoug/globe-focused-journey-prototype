@@ -31,12 +31,13 @@ import ropewayPhoto from '../assets/journey/fujiyoshida/panoramic-ropeway.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
   id: 'shimoyoshida',
   name: 'Shimoyoshida Station',
+  summary: 'A town at the foot of Mount Fuji, where pilgrims once set out.',
   photo: stationPhoto,
   photoAlt: 'Shimoyoshida Station, a small cream-coloured station building with a red canopy, before green hills',
   memory: 'Where the day began.',
@@ -59,6 +60,7 @@ const station = {
 const honchoDori = {
   id: 'honchoDori',
   name: 'Honcho-dori',
+  summary: 'The old main street, running straight toward Fuji.',
   photo: honchoDoriPhoto,
   photoAlt: 'Honcho-dori, a long straight street lined with old-fashioned lamps, with Mount Fuji half hidden in cloud at the far end',
   memory: 'Fuji at the end of the street.',
@@ -112,6 +114,7 @@ const kitaguchiHongu = {
 const arakuraShrine = {
   id: 'arakuraShrine',
   name: 'Arakura Fuji Sengen Shrine',
+  summary: 'A quiet shrine at the foot of almost 400 steps.',
   mapName: 'Arakura Shrine',
   photo: arakuraShrinePhoto,
   photoAlt: 'A red torii at the top of stone steps at Arakura Fuji Sengen Shrine, with stone lanterns and autumn leaves',
@@ -139,6 +142,7 @@ const arakuraShrine = {
 const chureito = {
   id: 'chureito',
   name: 'Chureito Pagoda',
+  summary: 'The famous red pagoda, with Fuji rising behind it.',
   photo: chureitoPhoto,
   photoAlt: 'The red five-storey Chureito Pagoda, with snow-capped Mount Fuji rising behind it',
   memory: 'The pagoda and the mountain.',
@@ -164,6 +168,7 @@ const chureito = {
 const lakeKawaguchi = {
   id: 'lakeKawaguchi',
   name: 'Lake Kawaguchi',
+  summary: 'A lake at Fuji’s foot, for one last look at the mountain.',
   photo: lakeKawaguchiPhoto,
   photoAlt: 'Mount Fuji across the blue water of Lake Kawaguchi, with a bare tree and golden grass on the shore',
   memory: 'Fuji over the lake at the end of the day.',
@@ -222,7 +227,6 @@ export default {
   peak: chureito,
   afterglow: lakeKawaguchi,
   startArea: 'Fujiyoshida, Yamanashi, Japan',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Mid-spring',

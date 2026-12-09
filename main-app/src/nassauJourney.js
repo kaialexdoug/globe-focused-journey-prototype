@@ -31,12 +31,13 @@ import graycliffPhoto from './assets/journey/nassau/graycliff.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './aiJourneys/parts.js'
 
 const parliamentSquare = {
   id: 'parliamentSquare',
   name: 'Parliament Square',
+  summary: 'Pink government buildings in the old pirate capital.',
   photo: parliamentPhoto,
   photoAlt: 'The pink Senate building on Parliament Square in Nassau, with a white statue of Queen Victoria in front',
   memory: 'Where the pirates’ story began.',
@@ -70,6 +71,7 @@ const parliamentSquare = {
 const queensStaircase = {
   id: 'queensStaircase',
   name: 'The Queen’s Staircase',
+  summary: 'A staircase cut into the limestone by enslaved people.',
   mapName: 'Queen’s Staircase',
   photo: staircasePhoto,
   photoAlt: 'The Queen’s Staircase in Nassau, a long flight of steps climbing between high walls of cut limestone',
@@ -138,6 +140,7 @@ const watlingsDistillery = {
 const governmentHouse = {
   id: 'governmentHouse',
   name: 'Government House',
+  summary: 'The governors’ pink mansion, with Columbus on the stairs.',
   photo: governmentHousePhoto,
   photoAlt: 'Government House in Nassau, a pink mansion on a hill at the top of a grand white stairway between stone gateposts',
   memory: 'Columbus on the steps.',
@@ -175,6 +178,7 @@ const governmentHouse = {
 const fortCharlotte = {
   id: 'fortCharlotte',
   name: 'Fort Charlotte',
+  summary: 'A grand old fort with a moat, dungeons and cannons.',
   photo: fortCharlottePhoto,
   photoAlt: 'The thick white walls of Fort Charlotte in Nassau, with a grassy rampart and steps beside them',
   memory: 'On the walls of the fort that never fired.',
@@ -200,6 +204,7 @@ const fortCharlotte = {
 const fishFry = {
   id: 'arawakCayFishFry',
   name: 'Arawak Cay Fish Fry',
+  summary: 'Where Nassau comes to eat conch salad and fried fish.',
   mapName: 'Fish Fry',
   photo: fishFryPhoto,
   photoAlt: 'Two bowls of fresh conch salad with orange and lime on a counter, as a cook works behind them',
@@ -245,7 +250,6 @@ export default {
   peak: fortCharlotte,
   afterglow: fishFry,
   startArea: 'Bay Street, Nassau, The Bahamas',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Winter to early spring',

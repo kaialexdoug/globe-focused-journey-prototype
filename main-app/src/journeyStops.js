@@ -6,7 +6,9 @@
 //   directions: the photo, then a map from wherever you are to the stop,
 //               and I'M HERE once you've got there.
 //   arrived:    the photo again, then the narration to listen to or read.
-// And a line on the Memory page's timeline, at the end of the journey.
+// And a line on the Memory page's timeline, at the end of the journey
+// (`memory`), and what it is in a sentence (`summary`) for its card in the
+// Route tab (RoutePreview.jsx), written from its narration.
 //
 // Every journey has the same five parts: Departure, Discovery, Build (with
 // its optional detours), Peak and Afterglow. Its card says which stop is
@@ -66,6 +68,7 @@ export const kawagoeStation = {
   // A short name the app uses to tell the stops apart.
   id: 'kawagoeStation',
   name: 'Kawagoe Station',
+  summary: 'A plain station, a short walk from Kawagoe’s old town.',
   photo: kawagoeStationPhoto,
   photoAlt: 'Kawagoe Station and its rail lines, seen from above',
   // Its line on the Memory page's timeline.
@@ -117,6 +120,7 @@ export const kawagoeStation = {
 export const imofukudo = {
   id: 'imofukudo',
   name: 'Imofukudo',
+  summary: 'Sweet potato treats, in a town famous for them since Edo.',
   photo: imofukudoPhoto,
   photoAlt: 'A torched grilled sweet potato on a patterned plate, with bowls of sweet potato chips',
   memory: 'A sweet potato, torched right in front of you.',
@@ -237,6 +241,7 @@ export const kawagoeCastle = {
 export const tokiNoKane = {
   id: 'tokiNoKane',
   name: 'Toki no Kane',
+  summary: 'A wooden bell tower that has rung out the hours for four centuries.',
   photo: tokiNoKanePhoto,
   photoAlt: 'The wooden Toki no Kane bell tower rising above an old street of shops in Kawagoe',
   memory: 'Four centuries of ringing out the hours.',
@@ -284,6 +289,7 @@ export const tokiNoKane = {
 export const hikawaShrine = {
   id: 'hikawaShrine',
   name: 'Hikawa Shrine',
+  summary: 'A shrine said to date from 541, honouring two divine couples.',
   photo: hikawaShrinePhoto,
   photoAlt: 'The main hall of Kawagoe Hikawa Shrine, under a wide green roof among tall trees',
   memory: 'Fifteen hundred years of wishes, overhead.',
@@ -315,6 +321,7 @@ export const hikawaShrine = {
 export const maruya = {
   id: 'maruya',
   name: 'MARUYA',
+  summary: 'A small restaurant known for its charcoal-grilled oyakodon.',
   photo: maruyaPhoto,
   photoAlt: 'A lacquered bowl of oyakodon topped with charcoal-grilled chicken and an egg yolk',
   memory: 'Charcoal-grilled oyakodon, eaten slowly.',
@@ -382,7 +389,6 @@ export const kawagoeJourney = {
 
   // Under the first stop, in the Route tab on See Your Journey (JourneyPage.jsx).
   startArea: 'Kawagoe, Saitama, Japan',
-  startNote: 'Travel to the start is separate from journey time.',
 
   // For matching it to your answers on Find My Journey (journeyMatch.js): how
   // well it suits each answer, out of 100, and how many hours it takes, which
@@ -501,6 +507,7 @@ export const kawagoeJourney = {
 export const odawaraStation = {
   id: 'odawaraStation',
   name: 'Odawara Station',
+  summary: 'A busy station, with a samurai and his legendary oxen outside.',
   photo: odawaraStationPhoto,
   photoAlt: 'The concourse at Odawara Station, under a giant paper lantern reading 小田原',
   memory: 'Where the day began.',
@@ -540,6 +547,7 @@ export const odawaraStation = {
 export const kamabokoDori = {
   id: 'kamabokoDori',
   name: 'Kamaboko-dori',
+  summary: 'An old Tokaido street of shops making kamaboko for generations.',
   photo: kamabokoDoriPhoto,
   photoAlt: 'Kamaboko-dori, a quiet paved street of old shops, with its tall wooden street sign',
   memory: 'Hot kamaboko, eaten on the old Tokaido road.',
@@ -621,6 +629,7 @@ export const ninjaMuseum = {
 export const cultureMuseum = {
   id: 'cultureMuseum',
   name: 'Odawara Local Culture Museum',
+  summary: 'The town’s history in small pieces, in a 1945 wooden building.',
   mapName: 'Culture Museum',
   photo: cultureMuseumPhoto,
   photoAlt: 'Stone steps up through the trees to the museum, beside its signpost',
@@ -666,6 +675,7 @@ export const cultureMuseum = {
 export const odawaraCastle = {
   id: 'odawaraCastle',
   name: 'Odawara Castle',
+  summary: 'The Hōjō family’s castle, with views to the bay from its keep.',
   photo: odawaraCastlePhoto,
   photoAlt: 'The white keep of Odawara Castle above its stone walls, under a blue summer sky',
   // The photo is tall: in a wide space, keep the keep in view rather than the
@@ -701,6 +711,7 @@ export const odawaraCastle = {
 export const miyukinohama = {
   id: 'miyukinohama',
   name: 'Miyuki-no-Hama',
+  summary: 'A pebble beach on the bay, where the day ends by the waves.',
   photo: miyukinohamaPhoto,
   photoAlt: 'The sun setting over the sea from a pebble beach, with waves rolling in',
   memory: 'The end of the day, by the sea.',
@@ -763,7 +774,6 @@ export const odawaraJourney = {
   afterglow: miyukinohama,
 
   startArea: 'Odawara, Kanagawa, Japan',
-  startNote: 'Travel to the start is separate from journey time.',
 
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
@@ -886,6 +896,19 @@ export const ALL_JOURNEYS = [
   miamiJourney,
   nassauJourney,
 ]
+
+// Experimental Journeys, in Settings: whether the journeys that aren't ready
+// yet (`experimental: true`, see aiJourneys/index.js) show on Home, in
+// Search and in Find My Journey. Off unless it's been turned on, kept on this
+// device.
+export const EXPERIMENTAL_CHOICES = [
+  { value: 'off', label: 'Off', means: 'Only the journeys that are ready' },
+  { value: 'on', label: 'On', means: 'Also the ones still being tested' },
+]
+
+export function journeysToShow(experimental) {
+  return experimental === 'on' ? ALL_JOURNEYS : ALL_JOURNEYS.filter((journey) => !journey.experimental)
+}
 
 // Each journey's time, "~4 hours" on its card and 4 for matching, is worked
 // out from its stops' times (journeyTimes.js) rather than written in, so the

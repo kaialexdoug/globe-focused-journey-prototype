@@ -34,7 +34,7 @@ import {
   TrainIcon,
   WalkIcon,
 } from './Icons.jsx'
-import { placeName } from './journeyStops'
+import { EXPERIMENTAL_CHOICES, placeName } from './journeyStops'
 import { THEME_CHOICES } from './theme.js'
 import { UNIT_CHOICES } from './units.js'
 import { useShrinkToFit } from './shrinkToFit.js'
@@ -789,7 +789,8 @@ export function TravelPreferencesPage(page) {
 }
 
 // Two choices side by side, the one picked filled in, with its name and what
-// it means beside them: Units and Appearance on Settings.
+// it means beside them: Units, Appearance and Experimental Journeys on
+// Settings.
 function SettingsChoice({ id, name, choices, value, onChoose }) {
   const chosen = choices.find((choice) => choice.value === value) ?? choices[0]
   return (
@@ -815,9 +816,10 @@ function SettingsChoice({ id, name, choices, value, onChoose }) {
 }
 
 // Settings, from the cog on Profile: metric or imperial, for every distance
-// and temperature in the app (units.js), light or dark (theme.js), and which
-// version of the app this is, so you can tell whether a phone has picked up
-// the latest. Deleting your profile is on Edit Profile.
+// and temperature in the app (units.js), light or dark (theme.js), whether
+// the journeys still being tested show (Experimental Journeys, journeyStops.js),
+// and which version of the app this is, so you can tell whether a phone has
+// picked up the latest. Deleting your profile is on Edit Profile.
 // Like Edit Profile, nothing's saved until DONE, which asks whether to save,
 // if anything's been changed. A theme tapped shows straight away
 // (`onTryTheme`), so you can see it before saving it.
@@ -827,13 +829,14 @@ function SettingsChoice({ id, name, choices, value, onChoose }) {
 // gets the way to go on (`leave`) and keeps hold of it while it asks. Saving
 // or not then goes on to wherever the navbar was taking you; tapping outside
 // the box stays here, with the changes still there.
-export function SettingsPage({ units, theme, onTryTheme, onSave, onClose, guardLeaving }) {
+export function SettingsPage({ units, theme, experimental, onTryTheme, onSave, onClose, guardLeaving }) {
   const [chosenUnits, setChosenUnits] = useState(units)
   const [chosenTheme, setChosenTheme] = useState(theme)
+  const [chosenExperimental, setChosenExperimental] = useState(experimental)
   const [askToSave, setAskToSave] = useState(false)
   // Where the navbar was taking you, while it asks: a function to go there.
   const [leaving, setLeaving] = useState(null)
-  const changed = chosenUnits !== units || chosenTheme !== theme
+  const changed = chosenUnits !== units || chosenTheme !== theme || chosenExperimental !== experimental
 
   useEffect(() => {
     guardLeaving(
@@ -861,7 +864,7 @@ export function SettingsPage({ units, theme, onTryTheme, onSave, onClose, guardL
   }
 
   function save() {
-    onSave(chosenUnits, chosenTheme)
+    onSave(chosenUnits, chosenTheme, chosenExperimental)
     leaving?.()
   }
 
@@ -900,6 +903,13 @@ export function SettingsPage({ units, theme, onTryTheme, onSave, onClose, guardL
           choices={THEME_CHOICES}
           value={chosenTheme}
           onChoose={chooseTheme}
+        />
+        <SettingsChoice
+          id="settingsExperimentalLabel"
+          name="Experimental Journeys"
+          choices={EXPERIMENTAL_CHOICES}
+          value={chosenExperimental}
+          onChoose={setChosenExperimental}
         />
         <div className="settingsRow">
           <span>Version</span>

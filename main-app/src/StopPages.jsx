@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-import Header, { SectionHeader } from './Header.jsx'
+import { SectionHeader } from './Header.jsx'
 import {
+  ArrowLeftIcon,
   ArrowRightIcon,
   CameraIcon,
   ChevronRightIcon,
@@ -17,6 +18,7 @@ import PhotoScreen from './PhotoScreen.jsx'
 import StopWeather from './StopWeather.jsx'
 import { MAPS_API_KEY } from './config.js'
 import { detourAddsText, stayText } from './journeyTimes.js'
+import { locationAllowed } from './locationAccess.js'
 import { isImperial, toMiles, toYards, useUnits, YARDS_UP_TO } from './units.js'
 
 // The two screens every stop on the journey uses, and the Detours page for a
@@ -29,11 +31,13 @@ function numberWord(count) {
   return NUMBER_WORDS[count] ?? String(count)
 }
 
-// A stop: its photo across the top, with ✕ for stopping the journey, then its
-// heading and which step of the journey it is ("Discovery · Step 2 of 5"),
-// its label and its name. What to do there (`children`) is under that, and
-// scrolls. A detour isn't one of the journey's steps, so it just says Detour.
-function StopScreen({ className, journey, stop, heading, label, onStopJourney, children }) {
+// A stop: its photo across the top, with ← (back to the screen before) and
+// SKIP → (past the rest of this step) in its top corners, then its heading
+// and which step of the journey it is ("Discovery · Step 2 of 5"), its label
+// and its name. What to do there (`children`) is under that, and scrolls,
+// with a small END JOURNEY under its main button. A detour isn't one of the
+// journey's steps, so it just says Detour.
+function StopScreen({ className, journey, stop, heading, label, onBack, onSkip, onStopJourney, children }) {
   const step = journey.route.indexOf(stop)
   const kicker = step === -1 ? heading : `${heading} · Step ${step + 1} of ${journey.route.length}`
 
@@ -46,11 +50,23 @@ function StopScreen({ className, journey, stop, heading, label, onStopJourney, c
       kicker={kicker}
       label={label}
       title={stop.name}
-      onClose={onStopJourney}
-      closeLabel="Stop journey"
+      onBack={onBack}
+      onSkip={onSkip}
+      skipLabel={step === -1 ? 'Skip this detour' : 'Skip this step'}
     >
       {children}
+      <EndJourney onStopJourney={onStopJourney} />
     </PhotoScreen>
+  )
+}
+
+// END JOURNEY, small and quiet under a screen's main button. "End your
+// journey?" asks first (StopConfirmation.jsx).
+export function EndJourney({ onStopJourney }) {
+  return (
+    <button className="backBtn pageEndLink endJourney" onClick={onStopJourney}>
+      End Journey
+    </button>
   )
 }
 
@@ -68,12 +84,12 @@ function googleMapsUrl(stop) {
 // top of the placeholder while it loads, so they can be used straight away.
 function EmbedMap({ stop, children }) {
   const [origin, setOrigin] = useState(null)
-  // No location (denied, unavailable, or too slow) still gets a map: just the
-  // stop on its own, without directions to it.
-  const [locationFailed, setLocationFailed] = useState(() => !('geolocation' in navigator))
+  // No location (not allowed when the app opened, unavailable, or too slow)
+  // still gets a map: just the stop on its own, without directions to it.
+  const [locationFailed, setLocationFailed] = useState(() => !locationAllowed() || !('geolocation' in navigator))
 
   useEffect(() => {
-    if (!('geolocation' in navigator)) {
+    if (!locationAllowed() || !('geolocation' in navigator)) {
       return
     }
     navigator.geolocation.getCurrentPosition(
@@ -130,11 +146,10 @@ function EmbedMap({ stop, children }) {
 // small Open in Google Maps in its top corner, for following it in Google
 // Maps itself, then I'M HERE. The map's the live one, following you, if the
 // stop's card has its exact spot (and it loads). Above the map, the weather
-// there (StopWeather.jsx), for a stop with its exact spot. A detour also gets
-// Skip This Detour (with `onSkip`), for changing your mind. The photo is
+// there (StopWeather.jsx), for a stop with its exact spot. The photo is
 // shorter here than on other stop screens, and the map takes whatever room is
 // left, so it all fits on the screen without scrolling (see App.css).
-export function DirectionsPage({ journey, stop, onImHere, onSkip, onStopJourney }) {
+export function DirectionsPage({ journey, stop, onImHere, onBack, onSkip, onStopJourney }) {
   const [liveFailed, setLiveFailed] = useState(false)
   const live = Boolean(stop.mapPoint) && !liveFailed
   const weather = Boolean(stop.mapPoint)
@@ -153,6 +168,8 @@ export function DirectionsPage({ journey, stop, onImHere, onSkip, onStopJourney 
       stop={stop}
       heading={stop.directionsHeading}
       label={stop.directionsLabel}
+      onBack={onBack}
+      onSkip={onSkip}
       onStopJourney={onStopJourney}
     >
       {/* A new one for each stop (the key), folded and with its own place. */}
@@ -169,12 +186,6 @@ export function DirectionsPage({ journey, stop, onImHere, onSkip, onStopJourney 
         I’m Here
         <ArrowRightIcon />
       </button>
-
-      {onSkip && (
-        <button className="textLink pageTextLink" onClick={onSkip}>
-          Skip This Detour
-        </button>
-      )}
     </StopScreen>
   )
 }
@@ -383,6 +394,8 @@ export function ArrivedPage({
   onSeeDetours,
   continueLabel = 'Continue',
   onContinue,
+  onBack,
+  onSkip,
   onStopJourney,
 }) {
   const offer = onSeeDetours ? detourOffer(stop, detoursLeft, detoursFrom) : null
@@ -394,6 +407,8 @@ export function ArrivedPage({
       stop={stop}
       heading={stop.arrivedHeading}
       label={stop.arrivedLabel}
+      onBack={onBack}
+      onSkip={onSkip}
       onStopJourney={onStopJourney}
     >
       <Narration paragraphs={stop.narration} />
@@ -428,8 +443,8 @@ export function ArrivedPage({
 // The detours you can take from a stop, each with its photo, what it's
 // about, how much time it adds, and TAKE THIS DETOUR. Ones already taken on
 // this run of the journey (their ids are in `done`) are greyed out. CONTINUE
-// skips the rest.
-export function DetoursPage({ from, done, onTakeDetour, onContinue, onStopJourney }) {
+// skips the rest, as SKIP → does at the top. ← goes back to the screen before.
+export function DetoursPage({ from, done, onTakeDetour, onContinue, onBack, onSkip, onStopJourney }) {
   const count = from.detours.length
   const anyTaken = from.detours.some((detour) => done.includes(detour.id))
 
@@ -444,7 +459,17 @@ export function DetoursPage({ from, done, onTakeDetour, onContinue, onStopJourne
 
   return (
     <div className="detoursPage">
-      <Header />
+      {/* No logo, as it's during a journey. */}
+      <div className="stepBar noLogo">
+        <button className="stepBack hasLabel" onClick={onBack}>
+          <ArrowLeftIcon />
+          Back
+        </button>
+        <button className="stepSkip" onClick={onSkip} aria-label="Skip the detours">
+          Skip
+          <ArrowRightIcon />
+        </button>
+      </div>
       <div className="pageBody">
         <SectionHeader text="Detours" />
         <p className="detoursIntro">{intro}</p>
@@ -484,9 +509,7 @@ export function DetoursPage({ from, done, onTakeDetour, onContinue, onStopJourne
           <ArrowRightIcon />
         </button>
 
-        <button className="backBtn pageEndLink" onClick={onStopJourney}>
-          Stop Journey
-        </button>
+        <EndJourney onStopJourney={onStopJourney} />
       </div>
     </div>
   )

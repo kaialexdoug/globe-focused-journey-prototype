@@ -26,11 +26,12 @@ import seaLionsPhoto from '../assets/journey/la-jolla/sea-lions.jpg'
 import cavePhoto from '../assets/journey/la-jolla/cave.jpg'
 import napPhoto from '../assets/journey/la-jolla/nap.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
 
 const pool = {
   id: 'childrensPool',
   name: 'The Children’s Pool',
+  summary: 'A sea wall built to make a safe pool for children.',
   photo: poolPhoto,
   photoAlt: 'The curving sea wall and sheltered beach of the Children’s Pool in La Jolla',
   memory: 'A beach built for children.',
@@ -52,6 +53,7 @@ const pool = {
 const seals = {
   id: 'harborSeals',
   name: 'The Harbor Seals',
+  summary: 'Shy harbor seals, who took over the children’s beach.',
   photo: sealPhoto,
   photoAlt: 'A spotted harbor seal resting on the rocks at the Children’s Pool',
   memory: 'The seals moved in.',
@@ -74,6 +76,7 @@ const seals = {
 const cove = {
   id: 'laJollaCove',
   name: 'La Jolla Cove',
+  summary: 'Noisy sea lions sprawled on the rocks.',
   photo: seaLionsPhoto,
   photoAlt: 'California sea lions sprawled on the rocks at La Jolla Cove',
   memory: 'The sea lions’ rocks.',
@@ -96,6 +99,7 @@ const cove = {
 const cave = {
   id: 'sunnyJimCave',
   name: 'Sunny Jim Cave',
+  summary: 'Steps through a hand-dug tunnel, down into a sea cave.',
   photo: cavePhoto,
   photoAlt: 'Inside Sunny Jim Cave, looking out through its opening to the ocean',
   memory: 'Down the tunnel to the sea.',
@@ -121,6 +125,7 @@ const cave = {
 const coveSunset = {
   id: 'coveSunset',
   name: 'Sunset at the Cove',
+  summary: 'The cliffs above the cove, as the sun goes down.',
   photo: napPhoto,
   photoAlt: 'A California sea lion napping on a rock at La Jolla Cove',
   memory: 'Sunset with the sea lions.',
@@ -160,7 +165,6 @@ export default {
   peak: cave,
   afterglow: coveSunset,
   startArea: 'La Jolla, San Diego, California, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'Seal pups are born in winter and spring, when the Children’s Pool beach is closed to people (you can still watch from above).',

@@ -30,12 +30,13 @@ import fitgersPhoto from '../assets/journey/duluth/fitgers.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, START_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const canalPark = {
   id: 'canalPark',
   name: 'Canal Park',
+  summary: 'The harbor’s edge, where the big lake freighters come in.',
   photo: canalParkPhoto,
   photoAlt: 'A big red lake freighter moored in the harbor at Canal Park, in the evening light',
   memory: 'Where the day began.',
@@ -58,6 +59,7 @@ const canalPark = {
 const liftBridge = {
   id: 'liftBridge',
   name: 'Aerial Lift Bridge',
+  summary: 'The steel bridge that lifts to let the ships through.',
   mapName: 'Lift Bridge',
   photo: liftBridgePhoto,
   photoAlt: 'Duluth’s Aerial Lift Bridge, a tall steel frame over the ship canal, against a blue sky',
@@ -132,6 +134,7 @@ const glensheen = {
 const lakewalk = {
   id: 'lakewalk',
   name: 'The Lakewalk',
+  summary: 'A boardwalk along the rocky shore of Lake Superior.',
   mapName: 'Lakewalk',
   photo: lakewalkPhoto,
   photoAlt: 'The Lakewalk boardwalk along the rocky shore of Lake Superior, with the Lift Bridge in the distance',
@@ -171,6 +174,7 @@ const lakewalk = {
 const engerTower = {
   id: 'engerTower',
   name: 'Enger Tower',
+  summary: 'An eight-sided stone tower, looking out over the city and lake.',
   photo: engerTowerPhoto,
   photoAlt: 'Enger Tower, a tall eight-sided stone lookout tower, against a deep blue sky',
   memory: 'The city, the harbor and the lake, all at once.',
@@ -196,6 +200,7 @@ const engerTower = {
 const parkPoint = {
   id: 'parkPoint',
   name: 'Park Point Beach',
+  summary: 'A long sandy beach on the sandbar across the bridge.',
   photo: parkPointPhoto,
   photoAlt: 'A long sandy beach on Lake Superior at Park Point, with driftwood on the sand',
   memory: 'The end of the day, on the sand.',
@@ -239,7 +244,6 @@ export default {
   peak: engerTower,
   afterglow: parkPoint,
   startArea: 'Duluth, Minnesota, USA',
-  startNote: START_NOTE,
   // When to go (Weather & Best Time to Go, BestTime.jsx).
   bestTime: {
     season: 'Summer to early fall',

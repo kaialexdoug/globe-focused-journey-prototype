@@ -16,20 +16,21 @@
 // Google's Routes API (November 2026). Checked in November 2026 against
 // Florida State Parks' own pages for the park (its history, the new names,
 // hours, fees and current closures). The boat ramp has no licensed photo
-// yet, so it shows the "no image available" placeholder.
+// of its own, so its photo is boats on the park's lagoon, beside it.
 
 import heroPhoto from '../assets/journey/wade-ins/hero.jpg'
 import lasOlasBeachPhoto from '../assets/journey/wade-ins/las-olas-beach.jpg'
 import parkSignPhoto from '../assets/journey/wade-ins/park-sign.jpg'
 import parkBeachPhoto from '../assets/journey/wade-ins/park-beach.jpg'
 import beachSouthPhoto from '../assets/journey/wade-ins/beach-south.jpg'
-import noImage from '../assets/journey/no-image.svg'
+import lagoonPhoto from '../assets/journey/wade-ins/lagoon.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, START_NOTE, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
 
 const lasOlasBeach = {
   id: 'lasOlasBeach',
   name: 'Las Olas Beach',
+  summary: 'A city beach that was once closed to Black families.',
   photo: lasOlasBeachPhoto,
   photoAlt: 'Palms along the beach road at Las Olas Beach, Fort Lauderdale',
   memory: 'Where the wade-ins began.',
@@ -53,6 +54,7 @@ const lasOlasBeach = {
 const parkEntrance = {
   id: 'parkEntrance',
   name: 'Dr. Von D. Mizell-Eula Johnson State Park',
+  summary: 'A park now named for the two who fought for it.',
   mapName: 'The park entrance',
   photo: parkSignPhoto,
   photoAlt: 'The sign at the entrance to Dr. Von D. Mizell-Eula Johnson State Park',
@@ -78,9 +80,10 @@ const parkEntrance = {
 const boatRamp = {
   id: 'gilesBoatRamp',
   name: 'Alphonso Giles Boat Ramp',
+  summary: 'Where one man ferried people to the beach in his own boat.',
   mapName: 'The boat ramp',
-  photo: noImage,
-  photoAlt: 'No photo yet of the Alphonso Giles Boat Ramp',
+  photo: lagoonPhoto,
+  photoAlt: 'Boats heading out along the lagoon at the state park, past mangroves, on a sunny day',
   memory: 'The man who ferried people to the beach.',
   mapPlace: 'Boat ramp, Dr. Von D. Mizell-Eula Johnson State Park, Dania Beach, FL',
   mapPoint: { lat: 26.0813, lng: -80.11262 },
@@ -103,6 +106,7 @@ const boatRamp = {
 const parkBeach = {
   id: 'parkBeach',
   name: 'The Beach',
+  summary: 'Dunes and sea oats on Broward’s last wild stretch of coast.',
   photo: parkBeachPhoto,
   photoAlt: 'Sea oats and dunes above the beach at the state park in Dania Beach',
   memory: 'A beach for everyone.',
@@ -126,6 +130,7 @@ const parkBeach = {
 const beachSouth = {
   id: 'beachSouth',
   name: 'Along the Shore',
+  summary: 'A long, empty shore the barefoot mailmen once walked.',
   photo: beachSouthPhoto,
   photoAlt: 'The long, empty beach at the state park, looking south',
   memory: 'The barefoot mail route.',
@@ -153,6 +158,7 @@ export default {
   city: 'Dania Beach',
   photo: heroPhoto,
   photoAlt: 'Sea oats and dunes above the beach at Dr. Von D. Mizell-Eula Johnson State Park',
+  photoStop: 'parkBeach',
   blurb: 'A wade-in on the Fourth of July, a beach you could only reach by boat, and the leaders it’s named for.',
   walking: 'Walk + drive',
   stops: '~5 stops',
@@ -165,7 +171,6 @@ export default {
   peak: parkBeach,
   afterglow: beachSouth,
   startArea: 'Fort Lauderdale, Florida, USA',
-  startNote: START_NOTE,
   bestTime: {
     season: 'All year',
     seasonNote: 'Cooler and drier from November to April. The Fourth of July is the wade-ins’ anniversary.',
