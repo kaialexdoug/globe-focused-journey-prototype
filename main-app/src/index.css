@@ -112,7 +112,7 @@
   --stage-build: #a9d1ca;
   --stage-peak: #f4c39a;
   --stage-afterglow: #ebc3b7;
-  --stage-strength: 100%;
+  --stage-strength: 60%;
   --ink-link: rgb(70, 72, 80);
   --ink-placeholder: rgb(150, 145, 140);
   --accent-ink: var(--unfold-blue);
@@ -304,7 +304,7 @@
   --accent-ink: rgb(118, 196, 216);
   --stage-ink: rgb(112, 200, 200);
   --tab-pill: rgb(14, 92, 112);
-  --stage-strength: 30%;
+  --stage-strength: 20%;
   --green-ink: rgb(110, 200, 140);
   --surface: rgb(26, 30, 39);
   --surface-low: rgb(32, 37, 47);

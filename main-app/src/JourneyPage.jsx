@@ -149,8 +149,6 @@ function JourneyPage({ journey, saved, onToggleSaved, onClose, ...buttons }) {
               {name}
             </button>
           ))}
-          {/* The orange bar under the tab you're on, sliding along to the next. */}
-          <span className="journeyTabBar" style={{ '--tab': current }} aria-hidden="true" />
         </div>
 
         <div className="journeyBody" ref={bodyRef}>
