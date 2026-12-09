@@ -2529,8 +2529,8 @@ button.detailBar:active {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 60px;
-  padding: 12px 4px 16px;
+  min-height: 58px;
+  padding: 12px 4px;
   background: none;
   border: none;
   font: var(--type-body-large);
@@ -2552,12 +2552,11 @@ button.detailBar:active {
 }
 
 /* The blue pill behind the tab you're on: a third as wide as the tabs, less
-   a little either side, moved along to the one you're on, like the orange
-   bar under it. */
+   a little either side, moved along to the one you're on. */
 .journeyTabPill {
   position: absolute;
-  top: 8px;
-  bottom: 14px;
+  top: 9px;
+  bottom: 9px;
   left: 0;
   width: calc(100% / 3);
   transform: translateX(calc(var(--tab) * 100%));
@@ -2575,30 +2574,7 @@ button.detailBar:active {
   box-shadow: 0 3px 10px color-mix(in srgb, var(--tab-pill) 30%, transparent);
 }
 
-/* A third as wide as the tabs, moved along to the one you're on, with a
-   short orange bar in the middle, under the pill, as in the mockup. */
-.journeyTabBar {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: calc(100% / 3);
-  transform: translateX(calc(var(--tab) * 100%));
-  transition: transform 0.3s ease;
-  pointer-events: none;
-}
-
-.journeyTabBar::before {
-  content: '';
-  display: block;
-  width: 36px;
-  height: 3px;
-  margin: 0 auto;
-  border-radius: 3px;
-  background-color: var(--orange-mark);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .journeyTabBar,
   .journeyTabPill,
   .journeyTab {
     transition: none;
@@ -3395,7 +3371,7 @@ button.detailBar:active {
    palette), fully in light mode, and only a little in dark mode
    (--stage-strength). */
 .routeStopCard {
-  padding: 12px;
+  padding: 5px;
   border: 1px solid var(--outline);
   border-radius: 16px;
   background-color: var(--surface);
@@ -3422,21 +3398,30 @@ button.detailBar:active {
   letter-spacing: 0;
 }
 
-/* A stop's photo on the left, landscape as in the mockup, in the middle of
-   the card's height, and its number and part, name, summary and time to
-   spend there on the right. */
+/* A stop's photo on the left, landscape as in the mockup, filling the card
+   but for a thin border, and its number and part, name, summary and time to
+   spend there on the right, in the middle of its height. */
 .routeStopMain {
   display: grid;
-  grid-template-columns: 122px 1fr;
+  grid-template-columns: 156px 1fr;
   column-gap: 12px;
-  align-items: center;
 }
 
+/* The words in from the card's edges a little more than the photo. */
+.routeStopMain > div {
+  align-self: center;
+  padding: 6px 7px 6px 0;
+}
+
+/* As tall as the card (less its border), and at least 4:3. Its corners
+   follow the card's, a border's width in. Its own shape never makes the
+   card taller (contain: size): the words beside it set the height. */
 .routeStopMain .routeThumb {
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  height: 100%;
+  min-height: 117px;
+  contain: size;
+  border-radius: 11px;
 }
 
 /* A detour's name and details on the left, and its little photo on the right. */
@@ -3515,9 +3500,17 @@ button.detailBar:active {
   position: absolute;
   top: 0;
   bottom: 0;
-  /* Down the left, from one card's photo to the next. */
+  /* Down the left, from one card's photo to the next, in round dots, as in
+     the mockup. */
   left: 26px;
-  border-left: 2px solid color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  width: 3px;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-ink) 55%, transparent) 1.3px,
+    transparent 1.6px
+  );
+  background-size: 3px 8px;
+  background-repeat: repeat-y;
 }
 
 .routeLegWay {
@@ -3563,9 +3556,10 @@ button.detailBar:active {
   color: var(--effort-hard-ink);
 }
 
-/* A detour off a stop, in a dashed box: it's optional. */
+/* A detour off a stop, in a dashed box: it's optional. A little in from
+   the card's edges, like the words. */
 .routeDetour {
-  margin-top: 12px;
+  margin: 10px 3px 3px;
   padding: 10px 12px;
   border: 1px dashed var(--outline);
   border-radius: 10px;
