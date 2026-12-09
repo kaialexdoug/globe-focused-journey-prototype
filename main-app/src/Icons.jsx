@@ -265,8 +265,18 @@ export function SunsetIcon({ className }) {
   )
 }
 
+// A page with lines of writing on it: the Overview tab on a journey's page.
+export function DocumentIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <rect x="5" y="3.5" width="14" height="17" rx="2" />
+      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" />
+    </Icon>
+  )
+}
+
 // An "i" in a circle, for when the weather couldn't be had (Get Ready, and a
-// stop's weather).
+// stop's weather), and the Details tab on a journey's page.
 export function InfoIcon({ className }) {
   return (
     <Icon className={className}>

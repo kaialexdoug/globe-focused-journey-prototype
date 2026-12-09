@@ -7,7 +7,8 @@ import { ArrowLeftIcon, ArrowRightIcon } from './Icons.jsx'
 //   top left corner (`onBack`) and SKIP → in the top right (`onSkip`, read
 //   out as `skipLabel`).
 // - What this screen is about: a small heading (`kicker`), `label` if there is
-//   one, and `title`, starting on the photo's faded bottom edge.
+//   one, and `title`, on a sheet with rounded top corners lifted over the
+//   photo's bottom edge, as on the journey's page.
 // - Everything else (`children`), which scrolls on its own. The photo and
 //   the title stay where they are.
 //

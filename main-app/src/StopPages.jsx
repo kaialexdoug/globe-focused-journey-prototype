@@ -224,7 +224,7 @@ function StayCard({ stop }) {
       <div className="startCardRow">
         <ClockIcon />
         <div>
-          <p className="startCardName">{stayText(stop)}</p>
+          <p className="startCardName isTime">{stayText(stop)}</p>
           <p className="startCardNote">Just a guide for planning your day. There’s no rush.</p>
         </div>
       </div>
