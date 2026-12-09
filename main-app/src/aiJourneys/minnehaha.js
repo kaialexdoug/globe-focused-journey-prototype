@@ -12,6 +12,13 @@
 // have carved on their way back from the river. The history was checked
 // against published sources (Wikipedia) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 10 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -28,7 +35,7 @@ import stevensHousePhoto from '../assets/journey/minnehaha/stevens-house.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const park = {
@@ -50,7 +57,9 @@ const park = {
     { kind: 'heading', text: 'A poem’s fame' },
     { text: 'In 1855, Henry Wadsworth Longfellow published The Song of Hiawatha, about an Ojibwe hero and his love for Minnehaha, a Dakota woman. It made these falls famous across the world. Longfellow himself never came to see them.' },
     { kind: 'find', text: 'Listen for the falls as you walk into the park. You’ll hear them before you see them.' },
-    { className: 'narrationClose', text: 'The first stop is an old railroad station, a few minutes’ walk into the park.' },
+    { kind: 'heading', text: 'Before the falls', thread: true },
+    { text: 'You’ll reach the falls soon enough. First comes the old station that brought the visitors out here, then a house built to look like the poet’s own.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is an old railroad station, a few minutes’ walk into the park.', thread: true },
   ],
 }
 
@@ -86,7 +95,9 @@ const depot = {
     { kind: 'heading', text: 'A house carried by children' },
     { text: 'Just along from here is a house with an even better journey. The John H. Stevens House, from 1849, was the first authorized house on the west bank of what became Minneapolis. In 1896 it was moved here, pulled by ten horses and thousands of schoolchildren taking turns.' },
     { kind: 'find', text: 'Find the depot’s deep, overhanging roof and its fancy wooden trim, the details that earned it its nickname.' },
-    { className: 'narrationClose', text: 'Next, a house built to look like the poet’s own, a short walk away.' },
+    { kind: 'heading', text: 'The poem’s pull', thread: true },
+    { text: 'The crowds this station brought came for the falls Longfellow made famous, though he never saw them himself. The poem’s pull reached further than the station, as the next stop shows.', thread: true },
+    { className: 'narrationClose', text: 'Next, a house built to look like the poet’s own, a short walk away.', thread: true },
   ],
 }
 
@@ -113,8 +124,10 @@ const statue = {
     { kind: 'heading', text: 'The lovers of the poem' },
     { text: 'Here they are, the two from Longfellow’s poem: Hiawatha, an Ojibwe hero, carrying Minnehaha across the water. In the poem she dies in a hard winter, and Hiawatha mourns her.' },
     { kind: 'heading', text: 'Paid for by children' },
-    { text: 'Like the Stevens House, this statue owes a lot to schoolchildren. The sculptor, Jacob Fjelde, made it in plaster, and Minnesota children gave small donations toward it. It was finally cast in bronze and unveiled here in 1912, while local children sang and recited parts of the poem.' },
+    { text: 'This statue owes a lot to schoolchildren. The sculptor, Jacob Fjelde, made it in plaster, and Minnesota children gave small donations toward it. It was finally cast in bronze and unveiled here in 1912, while local children sang and recited parts of the poem.' },
     { kind: 'find', text: 'Look at how Hiawatha holds Minnehaha, and find which way they’re facing: toward the falls, or away?' },
+    { kind: 'heading', text: 'Children, again', thread: true },
+    { text: 'That’s twice on this walk: the Stevens House by the old depot was pulled here by schoolchildren, and this statue was paid for by them.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -140,9 +153,11 @@ const longfellowHouse = {
     { kind: 'heading', text: 'A showman’s zoo' },
     { text: 'Robert “Fish” Jones was a Minneapolis businessman and showman who collected animals. In 1906 he opened a zoo here, with zebras, monkeys and a polar bear said to have come from Norway, and he built himself this house, styled after Longfellow’s own home in Cambridge, Massachusetts.' },
     { kind: 'heading', text: 'The guest who never came' },
-    { text: 'In 1908, Alice Longfellow, the poet’s daughter, wrote to say she hoped to visit the gardens one day. She never did, just like her father. The zoo is long gone, but the house still stands.' },
+    { text: 'In 1908, Alice Longfellow, the poet’s daughter, wrote to say she hoped to visit the gardens one day. She never did, and neither did her father. The zoo is long gone, but the house still stands.' },
     { kind: 'find', text: 'Find the white picket fence, and imagine zebras grazing just beyond it.' },
-    { className: 'narrationClose', text: 'There’s a statue of the poem’s lovers by the creek, if you’d like a detour. Otherwise, follow the sound of the water.' },
+    { kind: 'heading', text: 'Unseen by the Longfellows', thread: true },
+    { text: 'Neither the poet nor his daughter ever saw the falls the poem made famous. You’re about to.', thread: true },
+    { className: 'narrationClose', text: 'There’s a statue of the poem’s lovers by the creek, if you’d like a detour. Otherwise, follow the sound of the water.', thread: true },
   ],
 }
 
@@ -162,12 +177,13 @@ const falls = {
   stayMinutes: [20, 30],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Falls on the move' },
     { text: 'Ten thousand years ago, at the end of the last ice age, these falls poured straight into the Mississippi. Since then the water has worn its way back, several thousand feet upstream, carving out the glen below you as it went.' },
     { kind: 'heading', text: 'Frozen in winter' },
     { text: 'In winter the falls freeze into a wall of ice, and people come out to see them all year round: in 2024, the park had an estimated 2.3 million visits.' },
     { kind: 'find', text: 'Take the steps down into the glen and stand at the foot of the falls. Find the spot where the spray reaches you.' },
+    { kind: 'heading', text: 'The falls at last', thread: true },
+    { text: 'You made it. This is what the day was building toward: the curling water the Dakota named, and the falls Longfellow made famous without ever seeing them. One stop is left, down in the glen they carved.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -194,7 +210,9 @@ const glen = {
     { kind: 'heading', text: 'An old mill dam' },
     { text: 'People tried to put the creek to work, too. In 1853 or 1854 a mill dam of stone and earth was built down here, and what’s left of it is still beside the creek.' },
     { kind: 'find', text: 'Find the remains of the old mill dam beside the creek. Then follow the water to where it meets the Mississippi.' },
-    DINNER,
+    { kind: 'heading', text: 'Where the creek meets the river', thread: true },
+    { text: 'That’s the walk: a station, a poem and a showman’s house, and at the heart of it all, the falls the city grew up around. The creek ends where it meets the Mississippi, and so does today.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 

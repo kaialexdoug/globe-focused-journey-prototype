@@ -26,9 +26,9 @@ import {
 //     bring: [],         // What to bring: shoes, water, sunscreen, a jacket, anything special
 //     costs: [],         // Tickets and costs: admission, reservations, parking fees, cash
 //     getting: [],       // Parking and transportation: where to park, and getting back
-//     access: [],        // Accessibility: strollers, wheelchairs, stairs, restrooms
-//     restrictions: [],  // Important restrictions: hours, closures, ages, pets
 //     tips: [],          // Local insider tips: shade, crowds, the best photo
+//     restrictions: [],  // Important restrictions: hours, closures, ages, pets
+//     access: [],        // Accessibility: strollers, wheelchairs, stairs, restrooms
 //   }
 //
 // A point is a sentence, or { lead, text } to start it with a place's name in
@@ -41,9 +41,9 @@ const SECTIONS = [
   { key: 'bring', title: 'What to bring', Icon: BackpackIcon },
   { key: 'costs', title: 'Tickets and costs', Icon: TicketIcon },
   { key: 'getting', title: 'Parking and transportation', Icon: TrainIcon },
-  { key: 'access', title: 'Accessibility', Icon: AccessibilityIcon },
-  { key: 'restrictions', title: 'Important restrictions', Icon: ClockIcon },
   { key: 'tips', title: 'Local insider tips', Icon: LightbulbIcon },
+  { key: 'restrictions', title: 'Important restrictions', Icon: ClockIcon },
+  { key: 'access', title: 'Accessibility', Icon: AccessibilityIcon },
 ]
 
 // The cards a journey has something for.

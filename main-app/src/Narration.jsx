@@ -9,7 +9,9 @@ import { SearchIcon } from './Icons.jsx'
 // sections, or something to look for while you're there ({ kind: 'find',
 // text }), in a box headed Can you find it?. Both are read aloud too, in
 // their place; the box's heading isn't, so the text should make sense on
-// its own ("Find the…", "Look for…").
+// its own ("Find the…", "Look for…"). An entry marked `thread: true` is part
+// of the Thread (storyThread.js), only there when a journey is walked in its
+// standard order; it looks and is read aloud like the rest.
 //
 // The browser's own pause() and resume() aren't used: Android Chrome ignores
 // pause(), and desktop Chrome can cut a long utterance off after about 15

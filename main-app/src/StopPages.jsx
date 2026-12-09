@@ -19,6 +19,7 @@ import StopWeather from './StopWeather.jsx'
 import { MAPS_API_KEY } from './config.js'
 import { detourAddsText, stayText } from './journeyTimes.js'
 import { locationAllowed } from './locationAccess.js'
+import { narrationFor } from './storyThread.js'
 import { isImperial, toMiles, toYards, useUnits, YARDS_UP_TO } from './units.js'
 
 // The two screens every stop on the journey uses, and the Detours page for a
@@ -411,7 +412,7 @@ export function ArrivedPage({
       onSkip={onSkip}
       onStopJourney={onStopJourney}
     >
-      <Narration paragraphs={stop.narration} />
+      <Narration paragraphs={narrationFor(stop)} />
 
       {stop.stayMinutes && <StayCard stop={stop} />}
 
