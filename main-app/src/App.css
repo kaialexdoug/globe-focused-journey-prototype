@@ -24,12 +24,9 @@
 /* UNFOLD beside the logo: part of the logo, so it keeps its own font and
    spaced-out capitals. */
 .title {
-  font-family: var(--logo-font);
-  font-size: 15px;
+  font: var(--type-brand);
   color: var(--ink);
-  font-weight: 300;
-  letter-spacing: 2px;
-  line-height: 1.2;
+  letter-spacing: 0.2em;
 }
 
 /* "AI GENERATED" on a journey made with AI, or "UNFOLD VERIFIED" on one
@@ -50,11 +47,8 @@
 }
 
 .mainHook {
-  font-family: var(--heading);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font: var(--type-section-heading);
+  letter-spacing: 0;
   color: var(--text-h);
   margin: 0 0 5px;
 }
@@ -70,6 +64,7 @@
 .findStart,
 .stepFind,
 .feedDiscover {
+  font: var(--type-button);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -81,11 +76,7 @@
   border: none;
   border-radius: 999px;
   box-shadow: var(--button-edge);
-  font-family: var(--heading);
-  font-size: 17.5px;
-  font-weight: 600;
   letter-spacing: 0;
-  line-height: 1.2;
   text-decoration: none;
   color: var(--button-ink);
   cursor: pointer;
@@ -222,7 +213,6 @@ button:focus-visible {
 }
 
 .testTakeBtnContainer .mainHook {
-  font-size: 20px;
   margin-bottom: 15px;
   text-wrap: balance;
 }
@@ -292,11 +282,8 @@ button:focus-visible {
 }
 
 .sectionTitle {
-  font-family: var(--heading);
-  font-size: 17px;
-  font-weight: 700;
+  font: var(--type-section-heading);
   letter-spacing: 0;
-  line-height: 1.2;
   color: var(--text-h);
   text-align: left;
   margin: 0 0 12px;
@@ -308,8 +295,7 @@ button:focus-visible {
 }
 
 .bodyText p {
-  font-size: 15px;
-  line-height: 1.65;
+  font: var(--type-body-large);
   color: var(--ink-body);
   margin-bottom: 14px;
 }
@@ -362,14 +348,14 @@ button:focus-visible {
 
 /* The small blue heading: the phase of the journey, or "Your journey". */
 .heroKicker {
+  font: var(--type-stage-label);
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--photo-accent);
+  letter-spacing: var(--stage-tracking);
+  color: var(--stage-ink);
+  text-transform: uppercase;
 }
 
 /* A small blue dot before it. */
@@ -390,12 +376,9 @@ button:focus-visible {
 }
 
 .heroTitle {
+  font: var(--type-hero);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: 0;
   color: var(--photo-ink);
   /* Two even lines rather than one long one and a word on its own. */
   text-wrap: balance;
@@ -745,17 +728,14 @@ button:focus-visible {
   margin-top: 12px;
 }
 
-/* The serif, Times New Roman, kept for the journey titles: here, and at the
+/* The journey's name in the hero type style (Libre Baskerville), as at the
    top of a journey's page (.journeyName). */
 .feedTitle {
+  font: var(--type-hero);
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-family: var(--serif);
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  letter-spacing: 0;
   color: var(--text-h);
   text-wrap: balance;
 }
@@ -845,20 +825,12 @@ button:focus-visible {
 
 /* A little smaller on a narrower phone. */
 @media (max-width: 389px) {
-  .feedTitle {
-    font-size: 33px;
-  }
-
   .feedFactValue {
     font-size: 13px;
   }
 }
 
 @media (max-width: 350px) {
-  .feedTitle {
-    font-size: 30px;
-  }
-
   .feedTeaser {
     font-size: 14px;
   }
@@ -883,14 +855,11 @@ button:focus-visible {
 }
 
 .findTitle {
+  font: var(--type-page-title);
   margin: 22px 0 0;
-  font-family: var(--heading);
   /* In step with the width of the screen, so "What kind of day" stays on one
      line on narrower phones. */
-  font-size: min(25.5px, 6.51vw);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--night);
 }
 
@@ -1060,14 +1029,11 @@ button:focus-visible {
 }
 
 .stepTitle {
+  font: var(--type-page-title);
   margin: 16px 0 0;
-  font-family: var(--heading);
   /* In step with the width of the screen, so that "A few quick details" stays
      on one line on narrower phones. */
-  font-size: min(22px, 5.54vw);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--night);
 }
 
@@ -1092,9 +1058,8 @@ button:focus-visible {
    line, as in the mockup. */
 .moodPage .stepTitle,
 .whoPage .stepTitle {
-  font-size: min(22px, 5.54vw);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: min(1.625rem, 5.2vw);
+  line-height: 1.3;
 }
 
 .moodPage .stepText {
@@ -1152,7 +1117,7 @@ button:focus-visible {
 /* The name, with room on its right for the arrow. */
 .moodChoiceName {
   margin-right: 32px;
-  font-family: var(--heading);
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.15;
@@ -1317,7 +1282,7 @@ button:focus-visible {
 
 .whoChoiceName {
   margin-top: 12px;
-  font-family: var(--heading);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.15;
@@ -1409,10 +1374,7 @@ button:focus-visible {
 /* As wide as the mockup's, which leaves room for the pagoda. */
 .detailsPage .stepTitle {
   margin-top: 20px;
-  font-size: min(22px, 5.54vw);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .detailsPage .stepText {
@@ -1644,12 +1606,11 @@ button.detailBar:active {
 }
 
 .calendarTitle {
+  font: var(--type-body-large);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 16px;
-  font-weight: 700;
   letter-spacing: 0;
   color: var(--night);
+  font-weight: 700;
 }
 
 .calendarClose {
@@ -1899,7 +1860,7 @@ button.detailBar:active {
 }
 
 .moreTitle {
-  font-family: var(--heading);
+  font-family: var(--font-sans);
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.2;
@@ -2163,12 +2124,10 @@ button.detailBar:active {
 
 /* Clear of the bookmark, on its right. */
 .matchTitle {
+  font: var(--type-experience-title);
   padding-right: 42px;
-  font-size: 16.5px;
-  line-height: 1.2;
   letter-spacing: 0;
   text-wrap: balance;
-  font-weight: 600;
 }
 
 /* Sized in em, from 12.5px, so a journey whose facts don't fit can make
@@ -2263,7 +2222,6 @@ button.detailBar:active {
 
 .searchTop .stepTitle {
   margin-top: 6px;
-  font-size: min(24px, 6.2vw);
 }
 
 /* On one line on most phones. */
@@ -2365,14 +2323,12 @@ button.detailBar:active {
 }
 
 .heroTagline {
+  font: var(--type-lead);
   margin: 4px 0 18px;
-  font-family: var(--heading);
-  font-size: 20px;
-  line-height: 1.25;
   color: var(--text-h);
   text-align: left;
   text-wrap: balance;
-  font-weight: 600;
+  letter-spacing: 0;
 }
 
 /* Time, walking and stops, each with its icon, split by thin lines (on the
@@ -2430,7 +2386,7 @@ button.detailBar:active {
 .journeyHero {
   position: relative;
   flex-shrink: 0;
-  height: calc(250px + var(--frame-top));
+  height: calc(250px + var(--frame-top) + var(--sheet-overlap));
   overflow: hidden;
   isolation: isolate;
   background-color: var(--placeholder-dim);
@@ -2515,18 +2471,15 @@ button.detailBar:active {
   position: absolute;
   left: 18px;
   right: 18px;
-  bottom: 16px;
+  bottom: calc(16px + var(--sheet-overlap));
   text-align: left;
 }
 
 /* The name in the serif, as on Home's feed. */
 .journeyName {
+  font: var(--type-hero);
   margin: 0;
-  font-family: var(--serif);
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  line-height: 1.06;
+  letter-spacing: 0;
   color: white;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
   text-wrap: balance;
@@ -2542,6 +2495,22 @@ button.detailBar:active {
 
 /* Overview, Route and Details, side by side over a faint line, with the
    orange bar under the one you're on. */
+/* The tabs and what's under them, on a sheet with rounded top corners
+   lifted over the photo's bottom edge, as in the mockup. The photo is taller
+   by as much, so as much of it shows as before. */
+.journeySheet {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(-1 * var(--sheet-overlap));
+  background-color: var(--bg);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  box-shadow: var(--sheet-shadow);
+}
+
 .journeyTabs {
   position: relative;
   flex-shrink: 0;
@@ -2551,26 +2520,63 @@ button.detailBar:active {
   border-bottom: 1px solid var(--line);
 }
 
+/* Each tab's symbol, then its name, in the navbar's navy; the one you're on
+   in white, on the blue pill (.journeyTabPill), as in the mockup. */
 .journeyTab {
-  min-height: 52px;
-  padding: 12px 4px 10px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 60px;
+  padding: 12px 4px 16px;
   background: none;
   border: none;
-  font: inherit;
-  font-size: 16px;
+  font: var(--type-body-large);
   font-weight: 500;
-  line-height: 1.2;
-  color: var(--ink-faint);
+  color: var(--nav-ink);
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
+}
+
+.journeyTab svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
 }
 
 .journeyTab.isCurrent {
   font-weight: 600;
-  color: var(--text-h);
+  color: white;
 }
 
-/* A third as wide as the tabs, moved along to the one you're on. */
+/* The blue pill behind the tab you're on: a third as wide as the tabs, less
+   a little either side, moved along to the one you're on, like the orange
+   bar under it. */
+.journeyTabPill {
+  position: absolute;
+  top: 8px;
+  bottom: 14px;
+  left: 0;
+  width: calc(100% / 3);
+  transform: translateX(calc(var(--tab) * 100%));
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.journeyTabPill::before {
+  content: '';
+  display: block;
+  height: 100%;
+  margin: 0 3px;
+  border-radius: 999px;
+  background-color: var(--tab-pill);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--tab-pill) 30%, transparent);
+}
+
+/* A third as wide as the tabs, moved along to the one you're on, with a
+   short orange bar in the middle, under the pill, as in the mockup. */
 .journeyTabBar {
   position: absolute;
   left: 0;
@@ -2584,14 +2590,17 @@ button.detailBar:active {
 .journeyTabBar::before {
   content: '';
   display: block;
+  width: 36px;
   height: 3px;
-  margin: 0 6px;
+  margin: 0 auto;
   border-radius: 3px;
   background-color: var(--orange-mark);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .journeyTabBar {
+  .journeyTabBar,
+  .journeyTabPill,
+  .journeyTab {
     transition: none;
   }
 }
@@ -2623,15 +2632,12 @@ button.detailBar:active {
 }
 
 .whyCoolTitle {
+  font: var(--type-section-heading);
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-family: var(--heading);
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: 0;
   color: var(--text-h);
 }
 
@@ -2643,9 +2649,8 @@ button.detailBar:active {
 }
 
 .whyCoolText p {
+  font: var(--type-body-large);
   margin: 12px 0 0;
-  font-size: 15.5px;
-  line-height: 1.5;
   color: var(--ink-body);
 }
 
@@ -2679,12 +2684,10 @@ button.detailBar:active {
 }
 
 .whyCoolItemTitle {
+  font: var(--type-experience-title);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
   color: var(--text-h);
+  letter-spacing: 0;
 }
 
 .whyCoolItemText {
@@ -2731,12 +2734,9 @@ button.detailBar:active {
 }
 
 .expectationsTitle {
+  font: var(--type-experience-title);
   margin: 0;
-  font-family: var(--sans);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: 0;
   color: var(--text-h);
 }
 
@@ -2779,15 +2779,13 @@ button.detailBar:active {
 }
 
 .journeySectionTitle {
+  font: var(--type-section-heading);
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-family: var(--heading);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.25;
   color: var(--text-h);
+  letter-spacing: 0;
 }
 
 .journeySectionTitle svg {
@@ -2845,12 +2843,10 @@ button.detailBar:active {
 }
 
 .bestTimeValue {
+  font: var(--type-body-large);
   margin: 3px 0 0;
-  font-family: var(--heading);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.25;
   color: var(--text-h);
+  font-weight: 600;
 }
 
 .bestTimeNote {
@@ -3048,11 +3044,8 @@ button.detailBar:active {
 }
 
 .readyTempValue {
+  font: var(--type-statistic);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.05;
   color: var(--night);
 }
 
@@ -3195,12 +3188,10 @@ button.detailBar:active {
 }
 
 .readyNoticeTitle {
+  font: var(--type-body-large);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
   color: var(--night);
+  font-weight: 600;
 }
 
 .readyNoticeText {
@@ -3248,6 +3239,7 @@ button.detailBar:active {
    columns, in the middle, outlined in the deep blue like the app's second
    choices, but smaller, to sit inside the box. */
 .readyRetry {
+  font: var(--type-button-small);
   grid-column: 1 / -1;
   justify-self: center;
   min-height: 40px;
@@ -3256,11 +3248,7 @@ button.detailBar:active {
   background-color: var(--surface);
   border: 1.5px solid var(--accent-ink);
   border-radius: 999px;
-  font-family: var(--heading);
-  font-size: 14px;
-  font-weight: 600;
   letter-spacing: 0;
-  line-height: 1.2;
   color: var(--accent-ink);
   cursor: pointer;
   transition:
@@ -3325,11 +3313,8 @@ button.detailBar:active {
 }
 
 .readyWalkValue {
+  font: var(--type-route-metric);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.3;
   color: var(--night);
 }
 
@@ -3403,64 +3388,54 @@ button.detailBar:active {
   list-style: none;
 }
 
-/* Each stop in a light gray card of its own, so it stands out from the white
-   page and the walks between: its photo on the left, everything about it
-   beside that, and its number in the top right corner. */
+/* Each stop in a white card of its own (the card colour in dark mode), with
+   a soft shadow, as in the mockup: its photo on the left, everything about
+   it beside that. From white, its right side fades into its part of the
+   journey's colour (--stage-colour, set on the card: one of the --stage-*
+   palette), fully in light mode, and only a little in dark mode
+   (--stage-strength). */
 .routeStopCard {
   padding: 12px;
   border: 1px solid var(--outline);
-  border-radius: 15px;
-  background-color: var(--box-gray);
+  border-radius: 16px;
+  background-color: var(--surface);
+  background-image: linear-gradient(
+    100deg,
+    var(--surface) 42%,
+    color-mix(in srgb, var(--stage-colour, var(--surface)) var(--stage-strength), var(--surface)) 100%
+  );
+  box-shadow: 0 2px 10px rgba(23, 23, 23, 0.06);
 }
 
-/* Floated, so it takes no room of its own: the part and name beside it wrap
-   round it, and everything under them has the card's full width. */
-.routeNumber {
-  float: right;
-  margin: 0 0 4px 8px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: var(--unfold-blue);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: white;
-}
-
-/* Departure, Discovery, Build... (and Optional detour), small, above a name. */
+/* 01 · DEPARTURE, 02 · DISCOVERY... (and Optional detour), above a name. */
 .routePart {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--accent-ink);
+  font: var(--type-stage-label);
+  letter-spacing: var(--stage-tracking);
+  color: var(--stage-ink);
+  text-transform: uppercase;
 }
 
 .routeName {
+  font: var(--type-experience-title);
   margin: 2px 0 0;
-  font-family: var(--heading);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.2;
   color: var(--text-h);
+  letter-spacing: 0;
 }
 
-/* A stop's photo on the left, as tall as what's beside it (and at least
-   square), and its part, name, summary and time to spend there on the right. */
+/* A stop's photo on the left, landscape as in the mockup, in the middle of
+   the card's height, and its number and part, name, summary and time to
+   spend there on the right. */
 .routeStopMain {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 122px 1fr;
   column-gap: 12px;
-  align-items: start;
+  align-items: center;
 }
 
 .routeStopMain .routeThumb {
-  align-self: stretch;
   width: 100%;
   height: auto;
-  min-height: 96px;
+  aspect-ratio: 4 / 3;
   border-radius: 12px;
 }
 
@@ -3490,17 +3465,15 @@ button.detailBar:active {
 
 /* On the first stop, which is where you start: the area under its name. */
 .routeStartArea {
+  font: var(--type-body-small);
   margin-top: 2px;
-  font-size: 13px;
   color: var(--ink-faint);
 }
 
 /* What the stop is, in a sentence. */
 .routeSummary {
+  font: var(--type-body-small);
   margin-top: 4px;
-  font-size: 13px;
-  font-style: italic;
-  line-height: 1.4;
   letter-spacing: 0;
   color: var(--ink-body);
 }
@@ -3514,9 +3487,12 @@ button.detailBar:active {
   letter-spacing: 0;
 }
 
+/* The time to spend there, as in the mockup: just the time, beside a clock
+   ("Stay about" is there for a screen reader). */
 .routeStay {
   margin-top: 6px;
-  color: var(--ink-muted);
+  font: var(--type-duration);
+  color: var(--ink-body);
 }
 
 .routeStay svg,
@@ -3596,9 +3572,10 @@ button.detailBar:active {
 }
 
 .routeDetourName {
+  font: var(--type-experience-title);
   margin-top: 2px;
-  font-size: 15px;
   color: var(--text-h);
+  letter-spacing: 0;
 }
 
 .routeDetourFacts {
@@ -3619,11 +3596,8 @@ button.detailBar:active {
 }
 
 .routeTotal {
-  font-family: var(--heading);
-  font-size: 16.5px;
-  line-height: 1.2;
+  font: var(--type-route-metric);
   color: var(--text-h);
-  font-weight: 600;
 }
 
 .routeTotalNote {
@@ -3840,10 +3814,15 @@ button.detailBar:active {
 }
 
 .startCardName {
-  font-family: var(--heading);
-  font-size: 17px;
-  line-height: 1.2;
+  font: var(--type-experience-title);
   color: var(--text-h);
+  letter-spacing: 0;
+}
+
+/* A time in its place (the time to spend at a stop): a value, in Inter, like
+   the other values in these boxes. */
+.startCardName.isTime {
+  font: var(--type-body-large);
   font-weight: 600;
 }
 
@@ -3919,7 +3898,7 @@ button.detailBar:active {
 /* The photo (with no logo, during a journey). */
 .photoScreenPhoto {
   position: relative;
-  flex: 0 0 36%;
+  flex: 0 0 32%;
   overflow: hidden;
   isolation: isolate;
 }
@@ -3933,7 +3912,7 @@ button.detailBar:active {
   object-fit: cover;
 }
 
-/* Fading into the page at the bottom, where the title starts. */
+/* Clear in light mode; in dark mode, shaded at the top for the header. */
 .photoScreenPhoto::after {
   content: '';
   position: absolute;
@@ -3995,12 +3974,17 @@ button.detailBar:active {
 /* What it is: its heading and which step it is ("Discovery · Step 2 of 5"),
    its label, and its name. It's pulled up onto the photo's faded bottom
    edge, and has a faint line under it, which the rest scrolls up behind. */
+/* On a sheet with rounded top corners, lifted over the photo's bottom
+   edge, as on the journey's page. */
 .photoScreenTitle {
   position: relative;
   z-index: 1;
   flex-shrink: 0;
-  margin-top: -60px;
-  padding: 0 18px 12px;
+  margin-top: calc(-1 * var(--sheet-overlap));
+  padding: 18px 18px 12px;
+  background-color: var(--bg);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  box-shadow: var(--sheet-shadow);
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
@@ -4014,12 +3998,9 @@ button.detailBar:active {
 }
 
 .photoScreenName {
+  font: var(--type-page-title);
   margin: 0;
-  font-family: var(--heading);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: 0;
   color: var(--text-h);
   text-wrap: balance;
 }
@@ -4180,22 +4161,13 @@ button.detailBar:active {
    weather open above it, the map stops shrinking at 200px and the rest
    scrolls instead. */
 .directionsPage .photoScreenPhoto {
-  flex-basis: max(24%, 150px);
+  flex-basis: max(20%, 140px);
 }
 
-/* The fade measured from the bottom, rather than as a share of the photo,
-   so however short the photo is, the words pulled up onto it (60px of them,
-   from "Discovery · Step 2 of 5" down) still have the page's colour behind
-   them. In dark mode, the top is shaded too, for the header. */
+/* In dark mode, the top shaded for the header, measured in pixels rather
+   than as a share of the photo, as it's short here. */
 .directionsPage .photoScreenPhoto::after {
-  background: linear-gradient(
-    to bottom,
-    var(--photo-top-shade) 0%,
-    transparent 60px,
-    transparent calc(100% - 100px),
-    color-mix(in srgb, var(--bg) 90%, transparent) calc(100% - 40px),
-    var(--bg) 100%
-  );
+  background: linear-gradient(to bottom, var(--photo-top-shade) 0%, transparent 60px);
 }
 
 /* Less room at the bottom than other screens: END JOURNEY has its own. */
@@ -4479,8 +4451,7 @@ button.detailBar:active {
 }
 
 .nearbyName {
-  font-size: 16px;
-  line-height: 1.35;
+  font: var(--type-experience-title);
   letter-spacing: 0;
   color: var(--text-h);
 }
@@ -4589,9 +4560,7 @@ button.detailBar:active {
 }
 
 .nearbyCardName {
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.2;
+  font: var(--type-experience-title);
   letter-spacing: 0;
   text-wrap: balance;
 }
@@ -4831,27 +4800,22 @@ button.detailBar:active {
 }
 
 .narration .narrationLead {
-  font-family: var(--heading);
-  font-size: 23px;
-  line-height: 1.25;
+  font: var(--type-lead);
   color: var(--ink);
-  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .narration .narrationClose {
-  font-family: var(--heading);
+  font: var(--type-body-large);
   font-style: italic;
-  font-size: 17px;
   color: var(--ink-soft);
+  font-family: var(--font-serif);
 }
 
 /* A little subheading, breaking the narration into short sections. */
 .narration .narrationHeading {
+  font: var(--type-experience-title);
   margin: 26px 0 6px;
-  font-family: var(--heading);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
   color: var(--text-h);
   letter-spacing: 0;
 }
@@ -4944,11 +4908,12 @@ button.detailBar:active {
 }
 
 .detourOptionPhoto .heroTitle {
+  font: var(--type-page-title);
   position: absolute;
   left: 16px;
   right: 16px;
   bottom: 12px;
-  font-size: 27px;
+  letter-spacing: 0;
 }
 
 /* In a frosted pill so it reads over a busy photo, like IN PROGRESS. */
@@ -5011,9 +4976,8 @@ button.detailBar:active {
 }
 
 .memoryStory p {
+  font: var(--type-body-large);
   margin-bottom: 14px;
-  font-size: 15px;
-  line-height: 1.65;
   color: var(--ink-body);
 }
 
@@ -5023,14 +4987,12 @@ button.detailBar:active {
 
 /* The peak, made the most of: larger and bolder, with a blue line beside it. */
 .memoryStory .memoryStoryPeak {
+  font: var(--type-experience-title);
   margin: 22px 0;
   padding-left: 16px;
   border-left: 2px solid var(--accent-ink);
-  font-family: var(--heading);
-  font-size: 18px;
-  line-height: 1.4;
   color: var(--text-h);
-  font-weight: 600;
+  letter-spacing: 0;
 }
 
 /* The timeline: a blue line down the left, with a dot for each stop. */
@@ -5102,19 +5064,17 @@ button.detailBar:active {
 }
 
 .timelinePhase {
+  font: var(--type-stage-label);
   margin-bottom: 3px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--accent-ink);
+  letter-spacing: var(--stage-tracking);
+  color: var(--stage-ink);
+  text-transform: uppercase;
 }
 
 .timelineName {
-  font-family: var(--heading);
-  font-size: 16px;
-  line-height: 1.2;
+  font: var(--type-experience-title);
   color: var(--text-h);
-  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .timelineNote {
@@ -5147,7 +5107,8 @@ button.detailBar:active {
 }
 
 .timelineStop.isPeak .timelineName {
-  font-size: 24px;
+  font: var(--type-section-heading);
+  letter-spacing: 0;
 }
 
 /* The detours off a stop, set in from the line, each joined to it by a
@@ -5183,7 +5144,9 @@ button.detailBar:active {
 }
 
 .timelineBranch .timelineName {
-  font-size: 16px;
+
+  font-size: 1rem;
+  line-height: 1.375rem;
 }
 
 /* A detour you didn't take. */
@@ -5246,14 +5209,12 @@ button.detailBar:active {
 }
 
 .surveyPrompt {
+  font: var(--type-card-title);
   display: block;
   margin-bottom: 16px;
-  font-family: var(--heading);
-  font-size: 20px;
-  line-height: 1.25;
   color: var(--text-h);
   text-wrap: balance;
-  font-weight: 600;
+  letter-spacing: 0;
 }
 
 /* 16px text, so phones don't zoom in when you tap into it. */
@@ -5351,8 +5312,9 @@ button.detailBar:active {
 }
 
 .surveyDone .mainHook {
+  font: var(--type-hero);
   margin-bottom: 10px;
-  font-size: 32px;
+  letter-spacing: 0;
 }
 
 .surveyDone p {
@@ -5387,6 +5349,7 @@ button.detailBar:active {
 }
 
 .navTab {
+  font: var(--type-navigation);
   position: relative;
   flex: 1;
   display: flex;
@@ -5397,7 +5360,6 @@ button.detailBar:active {
   padding: 0;
   background-color: transparent;
   border: none;
-  font-size: 12px;
   letter-spacing: 0;
   color: var(--nav-ink);
   cursor: pointer;
@@ -5501,12 +5463,9 @@ button.detailBar:active {
 
 /* As wide as the mockup's, so "Journeys" ends before the mountain. */
 .myTitle {
+  font: var(--type-page-title);
   margin: 4px 0 0;
-  font-family: var(--heading);
-  font-size: min(26.5px, 6.78vw);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--night);
 }
 
@@ -5632,11 +5591,8 @@ button.detailBar:active {
 }
 
 .myCurrentTitle {
-  font-family: var(--heading);
-  font-size: 14px;
-  line-height: 1.3;
+  font: var(--type-experience-title);
   letter-spacing: 0;
-  font-weight: 600;
 }
 
 .myCurrentProgress {
@@ -5704,12 +5660,9 @@ button.detailBar:active {
 }
 
 .mySectionTitle {
+  font: var(--type-section-heading);
   margin: 0;
-  font-family: var(--heading);
-  font-size: min(15px, 3.87vw);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--night);
 }
 
@@ -5896,10 +5849,7 @@ button.detailBar:active {
 }
 
 .journeyCardTitle {
-  font-family: var(--heading);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.25;
+  font: var(--type-compact-title);
   letter-spacing: 0;
 }
 
@@ -5958,7 +5908,9 @@ button.detailBar:active {
   }
 
   .journeyCardTitle {
-    font-size: 12.5px;
+
+    font-size: 0.875rem;
+    line-height: 1.125rem;
   }
 
   .journeyCardFacts {
@@ -6005,11 +5957,8 @@ button.detailBar:active {
 }
 
 .myLatestTitle {
+  font: var(--type-compact-title);
   display: block;
-  font-family: var(--heading);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.25;
   letter-spacing: 0;
 }
 
@@ -6163,12 +6112,9 @@ button.detailBar:active {
 
 /* As wide as the mockup's. */
 .profileTitle {
+  font: var(--type-page-title);
   margin: 22px 0 0;
-  font-family: var(--heading);
-  font-size: min(24px, 6.07vw);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   color: var(--night);
 }
 
@@ -6213,12 +6159,9 @@ button.detailBar:active {
 }
 
 .profileName {
+  font: var(--type-section-heading);
   overflow: hidden;
-  font-family: var(--heading);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--night);
@@ -6272,12 +6215,9 @@ button.detailBar:active {
 }
 
 .profileStatsTitle {
+  font: var(--type-experience-title);
   margin: 0;
   padding: 0 14px;
-  font-family: var(--heading);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.2;
   letter-spacing: 0;
   color: var(--night);
 }
@@ -6298,10 +6238,7 @@ button.detailBar:active {
 }
 
 .profileStatValue {
-  font-family: var(--heading);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.15;
+  font: var(--type-statistic);
   letter-spacing: 0;
   color: var(--night);
 }
@@ -6351,11 +6288,9 @@ button.profileRow {
 }
 
 .profileRowTitle {
-  font-family: var(--heading);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
+  font: var(--type-body-large);
   letter-spacing: 0;
+  font-weight: 600;
 }
 
 .profileRowText {
@@ -6384,9 +6319,6 @@ button.profileRow {
     height: 68px;
   }
 
-  .profileName {
-    font-size: 19.5px;
-  }
 
   .profileEdit {
     padding: 0 9px 0 8px;
@@ -6554,8 +6486,9 @@ button.profileRow {
 }
 
 .promptBox .mainHook {
-  font-size: 26px;
+  font: var(--type-page-title);
   margin-bottom: 10px;
+  letter-spacing: 0;
 }
 
 .promptBox p {

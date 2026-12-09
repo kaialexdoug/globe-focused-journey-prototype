@@ -22,8 +22,8 @@
   --find-violet: rgb(98, 94, 140);
   --globe-green: rgb(116, 191, 63);
 
-  --text: rgb(92, 88, 83);
-  --text-h: rgb(20, 24, 33);
+  --text: #626b70;
+  --text-h: #171717;
   /* Every page is white, as in the newer mockups. */
   --bg: white;
   /* A very light gray for the boxes on the white (a journey's route details,
@@ -32,27 +32,87 @@
   --box-gray: rgb(245, 246, 248);
   --border: rgb(228, 223, 217);
 
-  /* Inter, after the feed's mockup (close to the iPhone's own font), for all
-     the words, headings too; the serif, Times New Roman, only for the journey
-     titles (on Home's feed, and at the top of a journey's page); and
-     Montserrat only for UNFOLD beside the logo. Tinos is drawn to match Times
-     New Roman, for phones without it (Android): a browser only fetches it if
-     it gets that far down the list. */
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --heading: var(--sans);
-  --serif: 'Times New Roman', Tinos, Times, serif;
-  --logo-font: 'Montserrat', system-ui, sans-serif;
+  /* Typography, from the Unfold typography handoff (9 Dec 2026): "a modern
+     travel journal meets Japanese paper craftsmanship".
+     - Libre Baskerville, the serif, tells the story: journey and stop names,
+       page titles, section headings, card titles, Memory.
+     - Inter makes things clear: everything else (words, buttons, labels,
+       the navbar, weather, distances, times, stats, forms).
+     - Montserrat only for UNFOLD beside the logo.
+     All three are bundled with the app (main.jsx). After each come the
+     phone's own fonts for Japanese, Chinese and Korean, which these don't
+     have, so a name like 小田原 still looks at home. */
+  --font-serif:
+    'Libre Baskerville', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', 'Songti SC',
+    'Noto Serif KR', Georgia, serif;
+  --font-sans:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP',
+    'Noto Sans CJK JP', 'PingFang SC', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-brand: 'Montserrat', system-ui, sans-serif;
+  /* The older names, kept so nothing has to change: headings are the serif. */
+  --sans: var(--font-sans);
+  --serif: var(--font-serif);
+  --heading: var(--font-serif);
+  --logo-font: var(--font-brand);
   --mono: ui-monospace, Consolas, monospace;
 
-  /* Words: near-black with a hint of navy for headings, warm greys for
-     everything quieter. Words and marks on top of a photo have their own
-     colours further down. */
-  --ink: rgb(20, 24, 33);
-  --ink-soft: rgb(50, 52, 58);
-  --ink-body: rgb(68, 66, 66);
-  --ink-muted: rgb(92, 88, 83);
-  --ink-faint: rgb(112, 108, 103);
-  --ink-label: rgb(100, 98, 104);
+  /* The handoff's type styles, one for each kind of words: use them with
+     `font: var(--type-…)` rather than setting a font, size, weight and line
+     height of your own. In rem, so they grow with the phone's text size
+     (16px unless it's been changed).
+     Size / line height in px: hero 30/38, page title 26/34, section heading
+     22/28, card title 20/26, experience title 18/24, body large 16/24,
+     body 14/21, body small 12/18, stage label 12/16, button 16/22, small
+     button 14/20, navigation 12/16, statistic 24/30, route metric 14/20,
+     duration 14/20, caption 11/16, wordmark 20/26. */
+  --type-hero: 700 1.875rem/2.375rem var(--font-serif);
+  --type-page-title: 700 1.625rem/2.125rem var(--font-serif);
+  --type-section-heading: 700 1.375rem/1.75rem var(--font-serif);
+  --type-card-title: 700 1.25rem/1.625rem var(--font-serif);
+  --type-experience-title: 700 1.125rem/1.5rem var(--font-serif);
+  --type-body-large: 400 1rem/1.5rem var(--font-sans);
+  --type-body: 400 0.875rem/1.3125rem var(--font-sans);
+  --type-body-small: 400 0.75rem/1.125rem var(--font-sans);
+  --type-stage-label: 600 0.75rem/1rem var(--font-sans);
+  --type-button: 600 1rem/1.375rem var(--font-sans);
+  --type-button-small: 600 0.875rem/1.25rem var(--font-sans);
+  --type-navigation: 500 0.75rem/1rem var(--font-sans);
+  --type-statistic: 700 1.5rem/1.875rem var(--font-sans);
+  --type-route-metric: 700 0.875rem/1.25rem var(--font-sans);
+  --type-duration: 600 0.875rem/1.25rem var(--font-sans);
+  --type-caption: 400 0.6875rem/1rem var(--font-sans);
+  --type-brand: 300 1.25rem/1.625rem var(--font-brand);
+  /* Two of the app's own, not in the handoff: an opening or closing line of
+     a story (the narration, the Memory page), and a journey's name on the
+     small cards (My Journeys), where a card title wouldn't fit. */
+  --type-lead: 400 1.25rem/1.75rem var(--font-serif);
+  --type-compact-title: 700 0.9375rem/1.25rem var(--font-serif);
+  /* Stage labels (01 · DISCOVERY) are in capitals, a little spaced out. */
+  --stage-tracking: 0.06em;
+
+  /* Words, from the typography handoff: near-black for headings (#171717)
+     and the words (#242424), and a cool grey for everything quieter
+     (#626B70), with --ink-faint a touch lighter. Words and marks on top of a
+     photo have their own colours further down. */
+  --ink: #171717;
+  --ink-soft: #242424;
+  --ink-body: #242424;
+  --ink-muted: #626b70;
+  --ink-faint: #687075;
+  --ink-label: #626b70;
+  /* The teal of a journey's stage labels (01 · DISCOVERY), and the pill
+     behind the tab you're on, on a journey's page. */
+  --stage-ink: #00636b;
+  --tab-pill: #00636b;
+  /* The card colour palette: a colour for each part of a journey, which its
+     stop's card in the Route tab fades into on the right. In dark mode, only
+     a little of it shows (--stage-strength). */
+  --stage-departure: #dceced;
+  --stage-discovery: #f2d6a2;
+  --stage-build: #a9d1ca;
+  --stage-peak: #f4c39a;
+  --stage-afterglow: #ebc3b7;
+  --stage-strength: 100%;
   --ink-link: rgb(70, 72, 80);
   --ink-placeholder: rgb(150, 145, 140);
   --accent-ink: var(--unfold-blue);
@@ -66,7 +126,7 @@
   --nav-line: rgb(236, 231, 225);
   /* The navbar's slate blue lines and words, and the darker orange of the tab
      you're on, both from the same mockup. */
-  --nav-ink: rgb(64, 70, 98);
+  --nav-ink: #10243d;
   --nav-current: rgb(188, 58, 20);
   --placeholder-dim: rgb(240, 235, 229);
   --placeholder-lit: rgb(231, 225, 218);
@@ -83,15 +143,16 @@
     rgba(255, 255, 255, 0.88) 74%,
     rgb(255, 255, 255) 100%
   );
-  /* A journey stop's photo, across the top of the screen: clear, then fading
-     into the page at the bottom, where the stop's name starts on it. */
-  --stop-fade: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0) 60%,
-    rgba(255, 255, 255, 0.9) 85%,
-    rgb(255, 255, 255) 100%
-  );
+  /* A journey stop's photo, across the top of the screen: clear all the way
+     down (the page's sheet comes up over its bottom edge), with no shade in
+     light mode. */
+  --stop-fade: none;
+  /* The sheet the page is on, under a photo at the top of a journey's
+     screens (its page, and each stop's): its rounded top corners, how far
+     it comes up over the photo, and its soft shadow on the photo. */
+  --sheet-radius: 26px;
+  --sheet-overlap: 26px;
+  --sheet-shadow: 0 -6px 18px rgba(23, 23, 23, 0.1);
   /* A journey on the Home feed, after its mockup: a little shade at the top
      of its photo, behind the logo and search (the photo's fade into the page
      at the bottom is on .feedPhoto in App.css). */
@@ -141,18 +202,19 @@
      mode, where the header's words are dark. */
   --photo-top-shade: transparent;
 
-  /* The bluish black of Find My Journey's words and the fade along its bottom,
-     sampled from the mockup. */
-  --night: rgb(12, 23, 43);
+  /* Find My Journey's words (the typography handoff's near-black for
+     headings), and the fade along its bottom. */
+  --night: #171717;
   /* The word being read aloud: picked out with a soft peach highlight. */
   --spoken-bg: rgba(249, 195, 165, 0.55);
 
-  /* The rest of the words and lines on the white pages: the navy and slate
-     greys of Find My Journey, My Journeys and Profile, their lines, and red
-     for the things that can't be undone. */
-  --ink-navy: rgb(38, 46, 66);
-  --ink-slate: rgb(80, 88, 109);
-  --ink-slate-deep: rgb(52, 60, 82);
+  /* The rest of the words and lines on the white pages: the words and greys
+     of Find My Journey, My Journeys and Profile (the typography handoff's,
+     as everywhere else), their lines, and red for the things that can't be
+     undone. */
+  --ink-navy: #242424;
+  --ink-slate: #626b70;
+  --ink-slate-deep: #3e464a;
   --rule: rgb(208, 208, 216);
   --card-edge: rgb(226, 226, 232);
   --danger-ink: rgb(180, 40, 45);
@@ -197,7 +259,9 @@
      My Journey's), as they are. Dark mode turns them to night. */
   --art-filter: none;
 
-  font: 18px/145% var(--sans);
+  /* The phone's own text size (16px unless it's been made bigger), so the
+     type styles above grow with it. */
+  font: 100%/145% var(--font-sans);
   letter-spacing: normal;
   color-scheme: light;
   color: var(--text);
@@ -206,10 +270,6 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
 /* Dark mode (Profile → Settings, theme.js): the same colours for the dark,
@@ -242,6 +302,9 @@
   --ink-link: rgb(205, 209, 218);
   --ink-placeholder: rgb(118, 124, 136);
   --accent-ink: rgb(118, 196, 216);
+  --stage-ink: rgb(112, 200, 200);
+  --tab-pill: rgb(14, 92, 112);
+  --stage-strength: 30%;
   --green-ink: rgb(110, 200, 140);
   --surface: rgb(26, 30, 39);
   --surface-low: rgb(32, 37, 47);
@@ -264,15 +327,9 @@
     rgba(16, 19, 26, 0.88) 74%,
     rgb(16, 19, 26) 100%
   );
-  /* With some shade at the top too, for the light words of the header. */
-  --stop-fade: linear-gradient(
-    to bottom,
-    var(--photo-top-shade) 0%,
-    rgba(16, 19, 26, 0) 24%,
-    rgba(16, 19, 26, 0) 60%,
-    rgba(16, 19, 26, 0.9) 85%,
-    rgb(16, 19, 26) 100%
-  );
+  /* Just some shade at the top, for the light words of the header. */
+  --stop-fade: linear-gradient(to bottom, var(--photo-top-shade) 0%, rgba(16, 19, 26, 0) 24%);
+  --sheet-shadow: 0 -6px 18px rgba(0, 0, 0, 0.4);
   --card-fade: linear-gradient(
     to bottom,
     rgba(26, 30, 39, 0.7) 0%,

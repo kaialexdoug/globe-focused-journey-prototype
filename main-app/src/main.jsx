@@ -1,14 +1,18 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Inter for everything (every weight in one file), after the feed's mockup,
-// and Montserrat only for the UNFOLD beside the logo, which stays as it was.
-// The journey titles are in Times New Roman, which phones and computers
-// mostly have already; Tinos is drawn to match it, for the ones that don't
-// (Android), and is only fetched there (--serif in index.css).
+// The fonts of the typography handoff (index.css), bundled with the app so
+// they work offline and never wait on another site: Libre Baskerville for
+// the story (regular, bold, and italic for a narration's closing line),
+// Inter for everything else (every weight in one file), and Montserrat
+// (light and medium) only for UNFOLD beside the logo. Each is only fetched
+// once a page uses it.
+import '@fontsource/libre-baskerville/400.css'
+import '@fontsource/libre-baskerville/700.css'
+import '@fontsource/libre-baskerville/400-italic.css'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/inter/wght-italic.css'
-import '@fontsource/tinos/700.css'
-import '@fontsource/montserrat/400.css'
+import '@fontsource/montserrat/300.css'
+import '@fontsource/montserrat/500.css'
 import './index.css'
 import App from './App.jsx'
 import { loadTheme } from './profileStore.js'

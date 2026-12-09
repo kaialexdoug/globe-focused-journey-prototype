@@ -11,10 +11,13 @@ import {
   BookmarkIcon,
   ChecklistIcon,
   ChevronLeftIcon,
+  DocumentIcon,
   ExpectationsIcon,
   HeartIcon,
+  InfoIcon,
   LayersIcon,
   PinIcon,
+  RouteIcon,
   SparkleIcon,
   WeatherIcon,
 } from './Icons.jsx'
@@ -49,10 +52,11 @@ import { fullPlaceName } from './journeyStops'
 // without the walk to every stop gets where to start in the Route tab, and
 // one without `bestTime` or `beforeYouGo` leaves that part of Details out.
 
+// The three tabs, each with its symbol, as in the mockup.
 const TABS = [
-  { key: 'overview', name: 'Overview' },
-  { key: 'route', name: 'Route' },
-  { key: 'details', name: 'Details' },
+  { key: 'overview', name: 'Overview', Icon: DocumentIcon },
+  { key: 'route', name: 'Route', Icon: RouteIcon },
+  { key: 'details', name: 'Details', Icon: InfoIcon },
 ]
 
 const WHY_COOL = [
@@ -120,57 +124,67 @@ function JourneyPage({ journey, saved, onToggleSaved, onClose, ...buttons }) {
         </div>
       </PhotoSlider>
 
-      <div className="journeyTabs" role="tablist" aria-label="About this journey">
-        {TABS.map(({ key, name }) => (
-          <button
-            key={key}
-            ref={(element) => {
-              tabRefs.current[key] = element
-            }}
-            className={tab === key ? 'journeyTab isCurrent' : 'journeyTab'}
-            role="tab"
-            id={`journeyTab-${key}`}
-            aria-selected={tab === key}
-            aria-controls={`journeyPanel-${key}`}
-            tabIndex={tab === key ? 0 : -1}
-            onClick={() => showTab(key)}
-            onKeyDown={moveAlong}
-          >
-            {name}
-          </button>
-        ))}
-        {/* The orange bar under the tab you're on, sliding along to the next. */}
-        <span className="journeyTabBar" style={{ '--tab': current }} aria-hidden="true" />
-      </div>
+      {/* Everything under the photo, on a sheet with rounded top corners
+          lifted over the photo's bottom edge, as in the mockup. */}
+      <div className="journeySheet">
+        <div className="journeyTabs" role="tablist" aria-label="About this journey">
+          {/* The blue pill behind the tab you're on, sliding along to the next. */}
+          <span className="journeyTabPill" style={{ '--tab': current }} aria-hidden="true" />
+          {TABS.map(({ key, name, Icon }) => (
+            <button
+              key={key}
+              ref={(element) => {
+                tabRefs.current[key] = element
+              }}
+              className={tab === key ? 'journeyTab isCurrent' : 'journeyTab'}
+              role="tab"
+              id={`journeyTab-${key}`}
+              aria-selected={tab === key}
+              aria-controls={`journeyPanel-${key}`}
+              tabIndex={tab === key ? 0 : -1}
+              onClick={() => showTab(key)}
+              onKeyDown={moveAlong}
+            >
+              <Icon />
+              {name}
+            </button>
+          ))}
+          {/* The orange bar under the tab you're on, sliding along to the next. */}
+          <span className="journeyTabBar" style={{ '--tab': current }} aria-hidden="true" />
+        </div>
 
-      <div className="journeyBody" ref={bodyRef}>
-        {panel('overview', <Overview journey={journey} />)}
-        {panel('route', hasRoutePreview(journey) ? <RouteDetails journey={journey} /> : <StartHere journey={journey} />)}
-        {panel(
-          'details',
-          <>
-            {journey.bestTime && (
-              <section className="journeySection" aria-labelledby="journeyWeatherTitle">
-                <h2 className="journeySectionTitle" id="journeyWeatherTitle">
-                  <WeatherIcon />
-                  Weather &amp; Best Time to Go
-                </h2>
-                <BestTime journey={journey} />
-              </section>
-            )}
-            {journey.beforeYouGo && (
-              <section className="journeySection" aria-labelledby="journeyBeforeTitle">
-                <h2 className="journeySectionTitle" id="journeyBeforeTitle">
-                  <ChecklistIcon />
-                  Before You Go
-                </h2>
-                <BeforeYouGo journey={journey} />
-              </section>
-            )}
-          </>
-        )}
+        <div className="journeyBody" ref={bodyRef}>
+          {panel('overview', <Overview journey={journey} />)}
+          {panel(
+            'route',
+            hasRoutePreview(journey) ? <RouteDetails journey={journey} /> : <StartHere journey={journey} />,
+          )}
+          {panel(
+            'details',
+            <>
+              {journey.bestTime && (
+                <section className="journeySection" aria-labelledby="journeyWeatherTitle">
+                  <h2 className="journeySectionTitle" id="journeyWeatherTitle">
+                    <WeatherIcon />
+                    Weather &amp; Best Time to Go
+                  </h2>
+                  <BestTime journey={journey} />
+                </section>
+              )}
+              {journey.beforeYouGo && (
+                <section className="journeySection" aria-labelledby="journeyBeforeTitle">
+                  <h2 className="journeySectionTitle" id="journeyBeforeTitle">
+                    <ChecklistIcon />
+                    Before You Go
+                  </h2>
+                  <BeforeYouGo journey={journey} />
+                </section>
+              )}
+            </>,
+          )}
 
-        <JourneyButtons {...buttons} />
+          <JourneyButtons {...buttons} />
+        </div>
       </div>
     </div>
   )

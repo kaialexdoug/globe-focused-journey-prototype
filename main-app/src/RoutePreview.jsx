@@ -14,9 +14,12 @@ import { useUnits } from './units.js'
 
 // The whole journey before you start, in the Route tab on a journey's page
 // (JourneyPage.jsx), so you know how much walking is ahead: each stop in
-// order, in a card of its own: its photo on the left, its number in the top
-// right corner, and beside the photo its part of the journey, its name, what it is in a sentence (`summary`, left out
-// if it hasn't one), and the time to spend there. Between the cards, on the
+// order, in a card of its own, after the Route tab's mockup: a landscape
+// photo on the left, and beside it its number and part of the journey
+// (02 · DISCOVERY), its name, what it is in a sentence (`summary`, left out
+// if it hasn't one), and the time to spend there. Its right side fades into
+// its part's colour, from the card colour palette (--stage-* in index.css).
+// Between the cards, on the
 // line joining them, how far it is to the next, how you get there, how long
 // it takes, and how hard it is. The first stop is where you start, with the
 // area under its name. Any detours are in the card of the stop they branch
@@ -30,6 +33,22 @@ import { useUnits } from './units.js'
 // It needs the walk to every stop (`distanceMeters` and `effort` on each
 // stop's card), which every journey has (hasRoutePreview in journeyTimes.js).
 // One without it gets just where to start instead (JourneyPage.jsx).
+
+// A journey's five parts, in order, and what each is called on its card.
+const PARTS = ['departure', 'discovery', 'build', 'peak', 'afterglow']
+const PART_NAMES = {
+  departure: 'Departure',
+  discovery: 'Discovery',
+  build: 'Build',
+  peak: 'Peak',
+  afterglow: 'Afterglow',
+}
+
+// Which part of the journey a stop is: the part whose stop it is, or else
+// the one at its place in the route.
+function partOf(journey, stop, index) {
+  return PARTS.find((part) => journey[part] === stop) ?? PARTS[index] ?? 'build'
+}
 
 // How hard the walk to a stop is.
 const EFFORT_LABELS = { easy: 'Easy', moderate: 'Moderate', hard: 'Hard' }
@@ -56,24 +75,23 @@ function RouteDetails({ journey }) {
       <ol className="routeStops">
         {journey.route.map((stop, index) => {
           const next = journey.route[index + 1]
-          const start = index === 0
+          const part = partOf(journey, stop, index)
           return (
             <li key={stop.id} className="routeStop">
-              <div className="routeStopCard">
+              <div className="routeStopCard" style={{ '--stage-colour': `var(--stage-${part})` }}>
                 <div className="routeStopMain">
                   <Thumbnail stop={stop} />
                   <div>
-                    {/* In the top right corner, with the words beside it going round it. */}
-                    <span className="routeNumber" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <p className="routePart">{start ? 'Start here · Departure' : stop.directionsHeading}</p>
+                    <p className="routePart">
+                      {String(index + 1).padStart(2, '0')} · {PART_NAMES[part]}
+                    </p>
                     <h3 className="routeName">{stop.name}</h3>
-                    {start && <p className="routeStartArea">{journey.startArea}</p>}
+                    {index === 0 && <p className="routeStartArea">{journey.startArea}</p>}
                     {stop.summary && <p className="routeSummary">{stop.summary}</p>}
                     <p className="routeStay">
                       <ClockIcon />
-                      Stay about {stayRangeText(stop)}
+                      <span className="visuallyHidden">Stay about </span>
+                      {stayRangeText(stop)}
                     </p>
                   </div>
                 </div>
