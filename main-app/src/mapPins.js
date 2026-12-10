@@ -1,3 +1,9 @@
+// Whether a journey's whole route can go on a map (RouteMap.jsx): every
+// stop and detour needs its exact spot (`mapPoint`).
+export function canMapRoute(journey) {
+  return journey.route.every((stop) => stop.mapPoint && (stop.detours ?? []).every((detour) => detour.mapPoint))
+}
+
 // The pins for a stop on Google's maps, shared by the map of the whole route
 // on See Your Journey (RouteMap.jsx) and the live map on a stop's directions
 // screen (LiveMap.jsx): the stop's photo in a circle, with its number on the

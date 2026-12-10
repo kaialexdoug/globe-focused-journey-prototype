@@ -3,13 +3,16 @@ import { useEffect, useRef, useState } from 'react'
 import { MAP_ID } from './config.js'
 import { isDark } from './theme.js'
 import { findRoute, loadGoogleMaps } from './googleMaps.js'
-import { makePin, namePlacer } from './mapPins.js'
+import { canMapRoute, makePin, namePlacer } from './mapPins.js'
 
 // The whole route on a map, at the bottom of the route preview on See Your
 // Journey (RoutePreview.jsx): a pin at each stop, with a little photo, its
 // number and its name (mapPins.js), joined up in order by the walking route
 // in a solid line. A detour hangs off the stop it branches from in a dotted line, out
-// to the detour and on to the next stop.
+// to the detour and on to the next stop. With `full`, it fills the screen
+// instead, for PREVIEW ROUTE on Get Ready (RouteMapScreen.jsx): one finger
+// moves it there, as there's no page to scroll past it, and if it can't
+// load, it says so.
 //
 // It needs every stop's exact spot (`mapPoint`), so for now only the Waseda
 // journey has it. If Google's map doesn't load, it isn't shown at all. A
@@ -75,11 +78,11 @@ async function routeFor(Route, line) {
 // for the photos and names, in pixels.
 const FIT_PADDING = { top: 56, bottom: 56, left: 30, right: 30 }
 
-function RouteMap({ journey }) {
+function RouteMap({ journey, full = false }) {
   const canvasRef = useRef(null)
   const [failed, setFailed] = useState(false)
   const pins = mapPins(journey)
-  const canShow = pins.every((pin) => pin.stop.mapPoint)
+  const canShow = canMapRoute(journey)
   const hasDetours = pins.some((pin) => pin.detour)
 
   useEffect(() => {
@@ -119,8 +122,9 @@ function RouteMap({ journey }) {
         mapId: MAP_ID,
         colorScheme: isDark() ? 'DARK' : 'LIGHT',
         disableDefaultUI: true,
-        // The page scrolls past it with one finger; two move the map.
-        gestureHandling: 'cooperative',
+        // The page scrolls past it with one finger; two move the map. On a
+        // screen of its own, one does.
+        gestureHandling: full ? 'greedy' : 'cooperative',
         clickableIcons: false,
         // So the stops can fill the map, rather than the nearest whole zoom.
         isFractionalZoomEnabled: true,
@@ -224,14 +228,21 @@ function RouteMap({ journey }) {
       watcher.disconnect()
       resizing?.disconnect()
     }
-  }, [journey, canShow])
+  }, [journey, canShow, full])
 
-  if (!canShow || failed) {
+  if (!canShow) {
     return null
+  }
+  if (failed) {
+    return full ? (
+      <p className="routeMapFailed" role="status">
+        The map couldn’t load. Check your connection, and try again later.
+      </p>
+    ) : null
   }
 
   return (
-    <div className="routeMap">
+    <div className={full ? 'routeMap isFull' : 'routeMap'}>
       <div className="routeMapCanvas" ref={canvasRef}></div>
       <div className="routeMapKey" aria-hidden="true">
         <span className="routeMapKeyItem">

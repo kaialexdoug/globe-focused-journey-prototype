@@ -257,6 +257,28 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'standoutJourney',
+  // One of the four journeys being readied for changing its steps (see
+  // storyThread.js): Get Ready shows EDIT JOURNEY, which for now says it's
+  // coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Hakone Open-Air Museum': { hours: '09:00-17:00', lastEntry: 30 },
+    'Gora Park': { hours: '09:00-17:00; Dec-Feb 09:30-16:30; Jan 01 off; Jan Mo[3] off; Sep Mo[1] off', lastEntry: 30 },
+    // Stops in bad weather and when the volcanic gas is high. Its winter
+    // maintenance closures run replacement buses in the same hours.
+    'Hakone Ropeway': '09:00-16:45; Dec-Jan 09:00-16:15',
+    // The black-egg shop closes around 4 PM.
+    Owakudani: '09:00-17:00',
+    'Lake Ashi boats': '09:30-17:00; Dec 01-Mar 19 09:30-16:00',
+    'Hakone Checkpoint': { hours: '09:00-17:00; Dec-Feb 09:00-16:30', lastEntry: 30 },
+    'Onshi-Hakone Park': '24/7',
+    // The grounds. The shrine office is open 8:15 AM–5 PM.
+    'Hakone Shrine': '24/7',
+    'Old Tokaido Cedar Avenue': '24/7',
+  },
   experiences: ['Scenic', 'Nature', 'Historical', 'Cultural', 'Adventure'],
   departure: yumoto,
   discovery: openAirMuseum,
@@ -276,7 +298,7 @@ export default {
   // the Hakone Checkpoint's published fees and hours, and Odakyu's Hakone
   // Navi for the Free Pass and the ropeway.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A warm layer: Owakudani is about 1,000 metres up, and much cooler than the valley.',
       'Comfortable shoes, for the steps up to Hakone Shrine and the old cedar avenue.',
@@ -291,9 +313,11 @@ export default {
     ],
     getting: [
       'Start at Hakone-Yumoto Station, on the Odakyu Line from Shinjuku (the Romancecar goes straight through).',
-      'Most of the way is by Hakone’s own transport: the mountain railway, the cable car, the ropeway over Owakudani and the boat across Lake Ashi.',
+      { lead: 'Up the mountain', text: 'The Hakone Tozan Train climbs from Hakone-Yumoto to Gora. From there, the cable car goes up to Sounzan, and the ropeway carries on over Owakudani to Togendai, by the lake.' },
+      { lead: 'Across the lake', text: 'From Togendai, the sightseeing boats cross Lake Ashi to Moto-Hakone, and to Hakone-machi for the Hakone Checkpoint.' },
       'The walk ends by the lake at Moto-Hakone, about 8 km from where it starts. Hakone Tozan buses run from there back down to Hakone-Yumoto.',
-      'Driving doesn’t suit this route, and Hakone’s roads jam at weekends: come by train.',
+      { lead: 'If you drive', text: 'The route only goes one way, by ropeway and boat, so a car doesn’t suit it, and Hakone’s roads jam at weekends. If you do drive, park in a paid lot near Hakone-Yumoto Station, and take the bus back to it at the end.' },
+      { lead: 'Parking along the way', text: 'Owakudani’s lot (about 145 spaces) is open 9 AM–4:20 PM, or to 4 PM in December and January, and the road up to it is closed from 5 PM to 9 AM. The first 2 hours cost ¥500 on weekdays and ¥1,000 at weekends and on holidays, and it fills early. By the lake, the Moto-Hakone lot costs ¥320 an hour.' },
     ],
     access: [
       'Most of it is sitting on trains, cable cars and boats, with short walks between them.',
@@ -301,10 +325,19 @@ export default {
       'The Open-Air Museum’s grounds are outdoors and hilly in places.',
     ],
     restrictions: [
-      { lead: 'Hakone Ropeway', text: 'Stops for volcanic gas, strong wind or bad weather, and for inspections, sometimes with no warning. Free Pass holders can take the replacement bus. Check its status on the morning you go.' },
-      { lead: 'Owakudani', text: 'People with asthma or heart conditions, pregnant women and small children are advised not to stop there because of the volcanic gas.' },
-      { lead: 'Hakone Open-Air Museum', text: '9 AM–5 PM every day, last entry 4:30 PM.' },
+      { lead: 'Hakone Open-Air Museum', text: '9 AM–5 PM every day of the year, last entry 4:30 PM.' },
+      { lead: 'Gora Park', text: '9 AM–5 PM, last entry 4:30 PM, or 9:30 AM–4:30 PM from December to February (last entry 4 PM). Closed for maintenance on January 1, the third Monday of January and the first Monday of September.' },
+      { lead: 'Hakone Ropeway', text: '9 AM–4:45 PM, or to 4:15 PM in December and January. It stops for volcanic gas, strong wind, bad weather and inspections, sometimes with no warning, so check its status on the morning you go. Free Pass holders can take the replacement bus.' },
+      { lead: 'Ropeway closures this winter', text: 'For maintenance, the Owakudani–Sounzan section is closed December 7–24, 2026, and the Togendai–Owakudani section January 12–February 26, 2027. Replacement buses run about every 15 minutes in the ropeway’s hours, and the Free Pass covers them, but they get very crowded.' },
+      { lead: 'Owakudani', text: 'Closes in the evening: the black-egg shop shuts around 4 PM, and the road up is closed from 5 PM to 9 AM. The whole area can close at short notice when volcanic activity rises.' },
+      { lead: 'Lake Ashi boats', text: 'Every 30–40 minutes from about 9:30 AM, until about 5 PM from late March to November, and about 4 PM from December to mid-March. Not every boat stops at both Moto-Hakone and Hakone-machi, so check the timetable for the last one.' },
       { lead: 'Hakone Checkpoint', text: '9 AM–5 PM (to 4:30 PM, December to February), last entry 30 minutes before closing. Open every day.' },
+      { lead: 'Onshi-Hakone Park', text: 'Open day and night (its path lights go off at 9 PM). The lakeside lookout building is open 9 AM–4:30 PM, and closed over New Year.' },
+      { lead: 'Hakone Shrine', text: 'The grounds are open day and night. The shrine office, for charms and seals, is open 8:15 AM–5 PM, and the treasure hall 9 AM–4:30 PM (last entry 4 PM), closing between exhibitions.' },
+      { lead: 'Old Tokaido cedar avenue', text: 'An open path, so any time works, but it’s best walked in daylight.' },
+    ],
+    rules: [
+      { lead: 'Owakudani', text: 'People with asthma or heart conditions, pregnant women and small children are advised not to stop there because of the volcanic gas.' },
     ],
     tips: [
       'Set off early: it’s a long day, and the ropeway and boats get busy by late morning.',

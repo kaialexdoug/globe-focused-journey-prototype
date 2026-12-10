@@ -229,6 +229,25 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'simpleEscape',
+  // One of the four journeys being readied for changing its steps (see
+  // storyThread.js): Get Ready shows EDIT JOURNEY, which for now says it's
+  // coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    'Minnehaha Park': '06:00-24:00',
+    // Summer only; the dates change each year.
+    'Minnehaha Depot': 'May 24-Sep 07 Su 13:00-17:00; May Mo[-1] 13:00-17:00; Jul 04 13:00-17:00; Sep Mo[1] 13:00-17:00',
+    'John H. Stevens House': 'unknown',
+    'Longfellow House': 'unknown',
+    'Hiawatha and Minnehaha': '06:00-24:00',
+    'Minnehaha Falls': '06:00-24:00',
+    // The stairs down are roped off in winter, for as long as the weather needs.
+    'Minnehaha Glen': '06:00-22:00; Dec-Mar off',
+    'Sea Salt Eatery': 'Dec-Mar off; Apr-Nov unknown',
+  },
   experiences: ['Nature', 'Scenic', 'Historical'],
   departure: park,
   discovery: depot,
@@ -246,7 +265,7 @@ export default {
   // the shape). Checked in November 2026 against Metro Transit's fares and
   // the Minneapolis Park Board's information on the park.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Shoes with a good grip, for the steps down into the glen and the creek path.',
       'A warm layer in spring and fall, and proper winter gear if you go to see the frozen falls.',
@@ -256,12 +275,14 @@ export default {
     costs: [
       'The park, the falls, the Longfellow House grounds and the statue are free.',
       { lead: 'Light rail', text: '$2 a ride ($1 for seniors and youth), all day.' },
-      'Parking in the park’s lots is paid, at meters.',
+      'Parking in the park’s pay lots is paid at pay stations, or with the MPLS Parking app.',
     ],
     getting: [
-      'Start at 50th Street/Minnehaha Park Station, on the Blue Line light rail, at the edge of the park.',
-      'The walk ends in Minnehaha Glen, about 1 km from the station, so it’s a short walk back.',
-      'If you drive, the lots fill on summer weekends: come early.',
+      { lead: 'Parking', text: 'The park has pay lots, plus pay-station parking along Minnehaha Parkway and Minnehaha Avenue, close to the falls. Pay at a pay station or with the MPLS Parking app. Rates are posted at the pay stations.' },
+      { lead: 'Paid every day', text: 'Unlike the city’s meters, the park’s parking is paid every day of the year, holidays included.' },
+      { lead: 'Free parking', text: 'The park also has a free lot, but it’s the first to fill.' },
+      { lead: 'Summer weekends', text: 'The lots fill on warm weekends, when Sea Salt’s lines add to the crowds. Come early, or take the light rail.' },
+      { lead: 'By light rail', text: 'Start at 50th Street/Minnehaha Park Station, on the Blue Line, at the edge of the park. The walk ends in Minnehaha Glen, about 1 km from the station, so it’s a short walk back.' },
     ],
     access: [
       'Flat and paved through the park to the top of the falls, which you can see from above.',
@@ -269,11 +290,20 @@ export default {
       'There are restrooms in the park.',
     ],
     restrictions: [
-      { lead: 'Minnehaha Depot and the Stevens House', text: 'Only open on some summer days: check before you go if you want to see inside.' },
-      'Stay on the paths around the falls: the rocks are slippery, and the edges are steep.',
+      { lead: 'Minnehaha Park', text: 'Open every day, 6 AM to midnight (to 10 PM in its wilder, undeveloped areas).' },
+      { lead: 'Minnehaha Depot', text: 'Only open in summer, from late May to early September: on Sunday afternoons (1–5 PM), and on Memorial Day, Independence Day and Labor Day. Free. The dates change each year, so check before you go.' },
+      { lead: 'John H. Stevens House', text: 'Only open on some summer weekends, and listings don’t agree on when, so check before you go if you want to see inside. You can see the outside any time.' },
+      { lead: 'Longfellow House', text: 'Now the park’s information center, it opens at irregular times. Its grounds are open whenever the park is.' },
+      { lead: 'Hiawatha and Minnehaha', text: 'The statue is outdoors, so you can see it whenever the park is open.' },
+      { lead: 'Stairs down to the glen', text: 'Closed in winter: they aren’t cleared, and they’re roped off. You can still see the falls, frozen or not, from above.' },
+      { lead: 'Sea Salt Eatery', text: 'Open from spring to fall (in recent years, from April), usually every day from 11 AM. Closed all winter.' },
+    ],
+    rules: [
+      { lead: 'Around the falls', text: 'Stay on the paths: the rocks are slippery, and the edges are steep.' },
+      { lead: 'Frozen falls', text: 'Going behind or below the falls in winter is trespassing, and dangerous: the ice shifts and falls.' },
     ],
     tips: [
-      'Sea Salt Eatery, by the falls, is a local favorite in summer, with long lines at weekends. It closes for the winter.',
+      'Sea Salt Eatery, by the falls, is a local favorite in summer, with long lines at weekends.',
       'The falls are at their fullest in spring. In a dry late summer they can slow to a trickle.',
       'In a cold winter, the falls freeze into a wall of ice, worth the trip on its own.',
     ],

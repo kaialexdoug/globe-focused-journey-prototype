@@ -1,20 +1,44 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-import { ArrowLeftIcon, ArrowRightIcon, EffortIcon, InfoIcon, NavigateIcon, WalkIcon } from './Icons.jsx'
+import { BeforeGoCheck, BeforeGoPoints } from './BeforeYouGo.jsx'
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChevronRightIcon,
+  EffortIcon,
+  InfoIcon,
+  NavigateIcon,
+  RouteIcon,
+  SlidersIcon,
+  WalkIcon,
+} from './Icons.jsx'
 import PromptBox from './PromptBox.jsx'
+import RouteMapScreen from './RouteMapScreen.jsx'
+import TodaysHours from './TodaysHours.jsx'
 import WeatherReport from './WeatherReport.jsx'
+import { sectionsOf } from './beforeYouGoSections.js'
 import { metersAway, useHere } from './distance.js'
 import { journeyPlaceName } from './journeyPlaces.js'
 import { durationText, journeyHours, metersText, rideTotals, walkingTotals } from './journeyTimes.js'
+import { canMapRoute } from './mapPins.js'
 import { forecastSummary, lookUpConditions, savedConditions } from './weather.js'
 import { useUnits } from './units.js'
 
 // Get Ready, from GET READY FOR YOUR JOURNEY on the journey's page, before
-// the journey begins: today's conditions where the journey starts
-// (weather.js), so you know what to expect. The temperature now, sunrise and
-// sunset, the next 24 hours an hour at a time, and a summary of the weather
-// from now until the journey would end (all in WeatherReport.jsx). Then how
-// long it takes and how hard it is, and BEGIN JOURNEY.
+// the journey begins, laid out after the developer's mockup (10 Dec 2026):
+// - how long the journey takes, how far it is on foot, and how hard;
+// - the weather where it starts (weather.js), in a box of its own
+//   (WeatherReport.jsx): a summary from now until the journey would end,
+//   the temperature now, sunrise and sunset, and the next 24 hours under
+//   HOURLY WEATHER;
+// - Hours & closures and Transportation & parking from Before You Go
+//   (BeforeYouGo.jsx), each opening on its own. On journeys with a chart of
+//   their places' hours (`openingHours`), Hours & closures shows just
+//   today's hours, live (TodaysHours.jsx), instead of the full write-up;
+// - PREVIEW ROUTE, the map of the stops filling the screen
+//   (RouteMapScreen.jsx), and, on the journeys being readied for it
+//   (`editable`), EDIT JOURNEY, which for now just says it's coming soon;
+// - and BEGIN JOURNEY.
 //
 // Just looking at it starts nothing: the journey only begins with BEGIN
 // JOURNEY. Within a kilometer of the first stop, that goes straight to it,
@@ -35,6 +59,9 @@ function GetReadyPage({ journey, onBack, onBegin }) {
   const here = useHere()
   const metersToStart = metersAway(here, journey)
   const [askingWhere, setAskingWhere] = useState(false)
+  const [previewing, setPreviewing] = useState(false)
+  const [editSoon, setEditSoon] = useState(false)
+  const previewRef = useRef(null)
   const point = journey.departure.mapPoint
   const [conditions, setConditions] = useState(() => (point ? savedConditions(point) : null))
   const [failed, setFailed] = useState(!point)
@@ -76,11 +103,18 @@ function GetReadyPage({ journey, onBack, onBegin }) {
     setTries((count) => count + 1)
   }
 
+  // Back from the map, to PREVIEW ROUTE.
+  function closePreview() {
+    setPreviewing(false)
+    previewRef.current?.focus()
+  }
+
   const place = journeyPlaceName(journey)
   const hours = journeyHours(journey)
   const walking = walkingTotals(journey)
   const ride = rideTotals(journey)
   const summary = conditions ? forecastSummary(conditions, hours, units) : null
+  const canPreview = canMapRoute(journey)
 
   return (
     <div className="stepPage getReadyPage">
@@ -93,29 +127,6 @@ function GetReadyPage({ journey, onBack, onBegin }) {
       </div>
 
       <h1 className="stepTitle">Get Ready for Your Journey</h1>
-      <p className="stepText">Today’s conditions for {place}</p>
-
-      {conditions ? (
-        <WeatherReport conditions={conditions} summary={summary} place={place} units={units} />
-      ) : failed ? (
-        // With TRY AGAIN in the middle, under the words.
-        <div className="readyNotice isUnknown" role="status">
-          <InfoIcon className="readyNoticeIcon" />
-          <div>
-            <p className="readyNoticeTitle">Couldn’t get today’s weather</p>
-            <p className="readyNoticeText">Have a look at the sky, and the forecast, before you set off.</p>
-          </div>
-          {point && (
-            <button className="readyRetry" onClick={tryAgain}>
-              Try Again
-            </button>
-          )}
-        </div>
-      ) : (
-        <p className="readyLoading" role="status">
-          Checking today’s weather…
-        </p>
-      )}
 
       {/* How long it takes, and how hard it is. */}
       <div className="readyWalk">
@@ -138,6 +149,53 @@ function GetReadyPage({ journey, onBack, onBegin }) {
         </div>
       </div>
 
+      {conditions ? (
+        <WeatherReport
+          conditions={conditions}
+          summary={summary}
+          heading={`Current conditions for ${place}`}
+          place={place}
+          units={units}
+        />
+      ) : failed ? (
+        // With TRY AGAIN in the middle, under the words.
+        <div className="readyNotice isUnknown" role="status">
+          <InfoIcon className="readyNoticeIcon" />
+          <div>
+            <p className="readyNoticeTitle">Couldn’t get today’s weather</p>
+            <p className="readyNoticeText">Have a look at the sky, and the forecast, before you set off.</p>
+          </div>
+          {point && (
+            <button className="readyRetry" onClick={tryAgain}>
+              Try Again
+            </button>
+          )}
+        </div>
+      ) : (
+        <p className="readyLoading" role="status">
+          Checking today’s weather…
+        </p>
+      )}
+
+      <ReadyFolds journey={journey} />
+
+      {(canPreview || journey.editable) && (
+        <div className="readyActions">
+          {canPreview && (
+            <button ref={previewRef} className="readyAction" onClick={() => setPreviewing(true)}>
+              <RouteIcon className="readyActionIcon" />
+              Preview Route
+            </button>
+          )}
+          {journey.editable && (
+            <button className="readyAction" onClick={() => setEditSoon(true)}>
+              <SlidersIcon className="readyActionIcon" />
+              Edit Journey
+            </button>
+          )}
+        </div>
+      )}
+
       <button className="introBtn readyStart" onClick={begin}>
         Begin Journey
         <ArrowRightIcon />
@@ -157,7 +215,76 @@ function GetReadyPage({ journey, onBack, onBegin }) {
           onCancel={() => setAskingWhere(false)}
         />
       )}
+
+      {previewing && <RouteMapScreen journey={journey} onDone={closePreview} />}
+
+      {editSoon && (
+        <PromptBox
+          title="Editing journeys is coming soon"
+          text="Soon you’ll be able to change this journey’s steps to suit your day."
+          onDismiss={() => setEditSoon(false)}
+        >
+          <button className="introBtn" onClick={() => setEditSoon(false)}>
+            OK
+          </button>
+        </PromptBox>
+      )}
     </div>
+  )
+}
+
+// Hours & closures and Transportation & parking, from Before You Go in the
+// Details tab (BeforeYouGo.jsx): a plain line each, with its symbol and a
+// chevron, that opens on its own to show the same points (or, for Hours &
+// closures on a journey with an hours chart, today's hours, live), and the
+// note to check them. Only the ones the journey has something for.
+function ReadyFolds({ journey }) {
+  const { beforeYouGo } = journey
+  const [openKeys, setOpenKeys] = useState([])
+  const sections = sectionsOf(beforeYouGo, ['restrictions', 'getting'])
+  if (sections.length === 0) {
+    return null
+  }
+
+  function toggle(key) {
+    setOpenKeys((keys) => (keys.includes(key) ? keys.filter((each) => each !== key) : [...keys, key]))
+  }
+
+  return (
+    <ul className="readyFolds">
+      {sections.map(({ key, title, Icon }) => {
+        const isOpen = openKeys.includes(key)
+        return (
+          <li key={key} className={isOpen ? 'readyFold isOpen' : 'readyFold'}>
+            <h2 className="readyFoldHeading">
+              <button
+                className="readyFoldToggle"
+                onClick={() => toggle(key)}
+                aria-expanded={isOpen}
+                aria-controls={`ready-${key}`}
+              >
+                <Icon className="readyFoldIcon" />
+                <span className="readyFoldTitle">{title}</span>
+                <ChevronRightIcon className="readyFoldChevron" />
+              </button>
+            </h2>
+            {/* Opens out smoothly (the routeFold classes in App.css). */}
+            <div className={isOpen ? 'routeFold isOpen' : 'routeFold'} id={`ready-${key}`} inert={!isOpen}>
+              <div className="routeFoldInner">
+                <div className="readyFoldBody">
+                  {key === 'restrictions' && journey.openingHours ? (
+                    <TodaysHours journey={journey} />
+                  ) : (
+                    <BeforeGoPoints points={beforeYouGo[key]} />
+                  )}
+                  <BeforeGoCheck checked={beforeYouGo.checked} />
+                </div>
+              </div>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 

@@ -2973,117 +2973,214 @@ button.detailBar:active {
 }
 
 /* --- Get Ready (GetReadyPage.jsx) ---
-   Between BEGIN JOURNEY and the first stop, laid out like Find My Journey's
-   steps: back on the left and the logo. Today's conditions in faint gray
-   boxes (the temperature, and sunrise and sunset beside it), the next 24
-   hours in a strip you can swipe along, and the verdict in green, yellow,
-   orange or red. Then the walk and its effort, and the question with its two
-   buttons, and END JOURNEY under them. The weather's pictures are in orange,
-   and a cloud in front of the sun is filled with the box's gray
+   After the developer's mockup (10 Dec 2026): back on the left, the title,
+   then the walk and its effort between lines, the weather in a box of its
+   own (WeatherReport.jsx), Hours & closures and Transportation & parking as
+   plain lines that open, PREVIEW ROUTE and EDIT JOURNEY side by side, and
+   BEGIN JOURNEY. A cloud in front of the sun is filled with what's behind it
    (--icon-fill). */
 
 .getReadyPage .stepTitle {
   margin-top: 22px;
 }
 
-.getReadyPage .stepText {
-  margin-top: 8px;
+/* The weather, in a box of its own (WeatherReport.jsx): white, fading into
+   the colour of its summary on the right, like the route cards, but softer:
+   blue for rain and storms, light blue for snow and cold, red-orange for
+   heat, gray for wind, fog and cloud, and peach for a clear or partly
+   cloudy sky (--wx-wash). Its symbol and CURRENT CONDITIONS FOR… are in the
+   summary's colour too (--wx-ink). */
+.weatherBox {
+  --wx-wash: var(--wx-fair-wash);
+  --wx-ink: var(--unfold-orange);
+  --wx-edge: color-mix(in srgb, var(--wx-wash) 50%, var(--outline));
+  --icon-fill: var(--surface);
+  margin-top: 18px;
+  padding: 14px 16px 0;
+  border: 1px solid var(--wx-edge);
+  border-radius: 18px;
+  background-color: var(--surface);
+  background-image: linear-gradient(
+    115deg,
+    var(--surface) 38%,
+    color-mix(in srgb, var(--wx-wash) 70%, var(--surface)) 100%
+  );
+  box-shadow: 0 2px 10px rgba(23, 23, 23, 0.05);
 }
 
-.readyNow {
+/* Thunderstorms, rain and drizzle. */
+.weatherBox.isBlue {
+  --wx-wash: var(--wx-blue-edge);
+  --wx-ink: var(--wx-blue-ink);
+}
+
+/* Snow, freezing rain and cold. */
+.weatherBox.isIce {
+  --wx-wash: var(--wx-ice-edge);
+  --wx-ink: var(--wx-ice-ink);
+}
+
+/* Heat. */
+.weatherBox.isHeat {
+  --wx-wash: var(--wx-heat-edge);
+  --wx-ink: var(--wx-heat-ink);
+}
+
+/* Wind, fog and cloud. */
+.weatherBox.isGray {
+  --wx-wash: var(--wx-gray-edge);
+  --wx-ink: var(--wx-gray-ink);
+}
+
+.weatherBoxLabel {
+  font: var(--type-stage-label);
+  margin: 0;
+  letter-spacing: var(--stage-tracking);
+  text-transform: uppercase;
+  color: var(--wx-ink);
+}
+
+/* The summary's symbol, the temperature now with a word or two on what it's
+   like, and the summary. */
+.weatherBoxNow {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.readyBox {
-  --icon-fill: var(--box-gray);
-  box-sizing: border-box;
-  border: 1px solid var(--outline);
-  border-radius: 15px;
-  background-color: var(--box-gray);
-}
-
-.readyTemp {
-  display: flex;
+  grid-template-columns: 44px auto 1fr;
+  column-gap: 12px;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  margin-top: 10px;
 }
 
-.readyTempIcon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  color: var(--unfold-orange);
+.weatherBoxIcon {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.6;
+  color: var(--wx-ink);
 }
 
-.readyTempValue {
+.weatherBoxTemp {
+  min-width: 0;
+  max-width: 6.5em;
+}
+
+.weatherBoxDegrees {
   font: var(--type-statistic);
   margin: 0;
-  color: var(--night);
-}
-
-.readyTempWords {
-  margin: 1px 0 0;
-  font-size: 13px;
-  line-height: 1.25;
-  color: var(--ink-muted);
-}
-
-/* Sunrise and sunset, side by side, with a line between. */
-.readySun {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 7px 4px;
-}
-
-.readySunItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  text-align: center;
-}
-
-.readySunItem + .readySunItem {
-  border-left: 1px solid var(--outline);
-}
-
-.readySunIcon {
-  width: 26px;
-  height: 26px;
-  color: var(--unfold-orange);
-}
-
-.readySunLabel {
-  font-size: 12px;
-  line-height: 1.2;
-  color: var(--ink-muted);
-}
-
-.readySunTime {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
   white-space: nowrap;
   color: var(--night);
 }
 
-/* The next 24 hours: five at a time, swiped along, each snapping into
-   place, with no scroll bar. */
-.readyHours {
-  --icon-fill: var(--box-gray);
+.weatherBoxWords {
+  margin: 1px 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.weatherBoxTitle {
+  font: var(--type-body-large);
+  margin: 0;
+  font-weight: 600;
+  color: var(--night);
+}
+
+.weatherBoxText {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-body);
+}
+
+/* Sunrise and sunset, side by side, as in the mockup. */
+.weatherBoxSun {
   display: flex;
-  margin: 8px 0 0;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 12px;
+}
+
+.weatherBoxSunItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.weatherBoxSunItem strong {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--night);
+}
+
+.weatherBoxSunIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--unfold-orange);
+}
+
+/* HOURLY WEATHER, under a line, with a chevron that turns up once it's
+   open, and the hours folded away under it until then. */
+.weatherBoxToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  padding: 12px 0;
+  border: none;
+  border-top: 1px solid var(--wx-edge);
+  font: var(--type-body-large);
+  font-weight: 600;
+  text-align: left;
+  color: var(--night);
+  background: none;
+  cursor: pointer;
+}
+
+.weatherBoxChevron {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+.weatherBoxToggle.isOpen .weatherBoxChevron {
+  transform: rotate(-90deg);
+}
+
+/* On the Details tab, HOURLY WEATHER is just a label: the hours are always
+   there under it. */
+.weatherBoxToggle.isStatic {
+  margin-bottom: 0;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weatherBoxChevron {
+    transition: none;
+  }
+}
+
+/* The next 24 hours: five at a time, swiped along, each snapping into
+   place, with no scroll bar, in a white strip at the bottom of the box. */
+.readyHours {
+  --icon-fill: var(--surface);
+  display: flex;
+  margin: 0 0 14px;
   padding: 7px 4px;
   overflow-x: auto;
   list-style: none;
-  border: 1px solid var(--outline);
+  border: 1px solid var(--wx-edge, var(--outline));
   border-radius: 15px;
-  background-color: var(--box-gray);
+  background-color: var(--surface);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -3134,12 +3231,8 @@ button.detailBar:active {
   color: var(--ink-faint);
 }
 
-/* The summary of the weather while the journey takes (forecastSummary in
-   weather.js, WeatherReport.jsx): its icon on the left, after the mockup,
-   then what it is and a line saying more, on a pale wash. Its colours are
-   set by the kind of weather (the tones below), and the cloud in an icon is
-   filled with the wash, so it sits in front of the sun or moon. Also, in
-   gray with an i, when the weather couldn't be had. */
+/* When the weather couldn't be had: an i on the left, then what happened
+   and a line saying more, on light gray, with TRY AGAIN under them. */
 .readyNotice {
   --notice-bg: var(--box-gray);
   --notice-edge: var(--outline);
@@ -3175,40 +3268,6 @@ button.detailBar:active {
   font-size: 14px;
   line-height: 1.4;
   color: var(--ink-body);
-}
-
-/* Thunderstorms, rain and drizzle. */
-.readyNotice.isBlue {
-  --notice-bg: var(--wx-blue-bg);
-  --notice-edge: var(--wx-blue-edge);
-  --notice-ink: var(--wx-blue-ink);
-}
-
-/* Snow, freezing rain and cold. */
-.readyNotice.isIce {
-  --notice-bg: var(--wx-ice-bg);
-  --notice-edge: var(--wx-ice-edge);
-  --notice-ink: var(--wx-ice-ink);
-}
-
-/* Heat. */
-.readyNotice.isHeat {
-  --notice-bg: var(--wx-heat-bg);
-  --notice-edge: var(--wx-heat-edge);
-  --notice-ink: var(--wx-heat-ink);
-}
-
-/* Wind, fog and cloud. */
-.readyNotice.isGray {
-  --notice-bg: var(--wx-gray-bg);
-  --notice-edge: var(--wx-gray-edge);
-  --notice-ink: var(--wx-gray-ink);
-}
-
-/* A clear or partly cloudy sky: the app's usual orange weather icons, on
-   the light gray of the boxes above. */
-.readyNotice.isFair {
-  --notice-ink: var(--unfold-orange);
 }
 
 /* TRY AGAIN, when the weather couldn't be had: across both of the box's
@@ -3253,12 +3312,12 @@ button.detailBar:active {
   color: var(--ink-muted);
 }
 
-/* How long, and how hard: side by side, with a line between, and lines
-   above and below. */
+/* How long, and how hard, under the title: side by side, with a line
+   between, and lines above and below. */
 .readyWalk {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-top: 20px;
+  margin-top: 16px;
   padding: 14px 0;
   border-top: 1px solid var(--outline);
   border-bottom: 1px solid var(--outline);
@@ -3301,9 +3360,291 @@ button.detailBar:active {
   color: var(--ink-muted);
 }
 
+/* Hours & closures and Transportation & parking: a plain line each, with
+   its orange symbol and a chevron that turns up once it's open, and a line
+   under it, as in the mockup. The points inside are Before You Go's. */
+.readyFolds {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readyFold {
+  border-bottom: 1px solid var(--outline);
+}
+
+.readyFoldHeading {
+  margin: 0;
+}
+
+.readyFoldToggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 4px;
+  border: none;
+  font: var(--type-body-large);
+  font-weight: 600;
+  text-align: left;
+  color: var(--night);
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.readyFoldToggle:active {
+  background-color: var(--pressed);
+}
+
+.readyFoldIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--unfold-orange);
+}
+
+.readyFoldTitle {
+  flex: 1;
+}
+
+.readyFoldChevron {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+.readyFold.isOpen .readyFoldChevron {
+  transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readyFoldChevron {
+    transition: none;
+  }
+}
+
+/* The points lined up under the title, past the symbol. */
+.readyFoldBody {
+  padding: 0 4px 14px 40px;
+}
+
+.readyFoldBody .beforeGoPoints {
+  padding: 0;
+}
+
+/* Today's hours (TodaysHours.jsx): which day it is there, then each place
+   on a row of its own, with its name, today's hours and when it opens next
+   on the left, and how it stands now on the right, as a coloured label. */
+.hoursDay {
+  margin: 0 0 4px;
+  font: var(--type-stage-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hoursList {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.hoursRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.hoursRow:last-child {
+  border-bottom: none;
+}
+
+.hoursName {
+  margin: 0;
+  font: var(--type-body);
+  font-weight: 600;
+  color: var(--night);
+}
+
+.hoursToday {
+  margin: 2px 0 0;
+  font: var(--type-body);
+  color: var(--night);
+}
+
+.hoursNext {
+  margin: 2px 0 0;
+  font: var(--type-body-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.hoursStatus {
+  --dot: var(--hours-unknown-dot);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  font: var(--type-stage-label);
+  white-space: nowrap;
+  color: var(--hours-unknown-ink);
+  background: var(--hours-unknown-bg);
+}
+
+.hoursStatus::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.hoursStatus.isOpen {
+  --dot: var(--hours-open-dot);
+  color: var(--hours-open-ink);
+  background: var(--hours-open-bg);
+}
+
+.hoursStatus.isSoon {
+  --dot: var(--hours-soon-dot);
+  color: var(--hours-soon-ink);
+  background: var(--hours-soon-bg);
+}
+
+.hoursStatus.isVerySoon {
+  --dot: var(--hours-very-soon-dot);
+  color: var(--hours-very-soon-ink);
+  background: var(--hours-very-soon-bg);
+}
+
+.hoursStatus.isClosed {
+  --dot: var(--hours-closed-dot);
+  color: var(--hours-closed-ink);
+  background: var(--hours-closed-bg);
+}
+
+/* PREVIEW ROUTE and EDIT JOURNEY, side by side (or one across, on its own):
+   white, outlined in a soft orange, with their symbols in orange. */
+.readyActions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.readyAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 1.5px solid color-mix(in srgb, var(--unfold-orange) 30%, var(--outline));
+  border-radius: 14px;
+  font: var(--type-button);
+  letter-spacing: 0;
+  color: var(--night);
+  background-color: var(--surface);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.readyAction:active {
+  background-color: var(--pressed);
+  transform: scale(0.98);
+}
+
+.readyActionIcon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--unfold-orange);
+}
+
 /* BEGIN JOURNEY, at the end of Get Ready. */
 .readyStart {
-  margin-top: 26px;
+  margin-top: 16px;
+}
+
+/* PREVIEW ROUTE's map, over the whole phone (RouteMapScreen.jsx): ROUTE
+   PREVIEW and the journey's name at the top, the map filling the rest, its
+   key under it, and DONE at the bottom. */
+.mapScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  animation: fadeIn 0.2s ease both;
+}
+
+.mapScreenTop {
+  padding: calc(var(--frame-top) + 16px) 18px 12px;
+}
+
+.mapScreenLabel {
+  font: var(--type-stage-label);
+  margin: 0;
+  letter-spacing: var(--stage-tracking);
+  text-transform: uppercase;
+  color: var(--stage-ink);
+}
+
+.mapScreenTitle {
+  font: var(--type-section-heading);
+  margin: 2px 0 0;
+  color: var(--text-h);
+}
+
+.routeMap.isFull {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.routeMap.isFull .routeMapCanvas {
+  flex: 1;
+  height: auto;
+  border-right: none;
+  border-left: none;
+  border-radius: 0;
+}
+
+.routeMap.isFull .routeMapKey {
+  margin: 10px 18px 0;
+}
+
+.routeMapFailed {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 24px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.mapScreenBar {
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
 }
 
 /* I'M HERE – BEGIN JOURNEY in "Are you at the starting point?", kept on one
@@ -4270,48 +4611,65 @@ button.detailBar:active {
   text-align: left;
 }
 
-.stopWeather .readyNow {
-  gap: 8px;
+.stopWeather .weatherBox {
   margin-top: 0;
+  padding: 12px 13px 0;
+  border-radius: 15px;
 }
 
-.stopWeather .readyTemp {
-  gap: 8px;
-  padding: 6px 10px;
+.stopWeather .weatherBoxNow {
+  grid-template-columns: 34px auto 1fr;
+  column-gap: 10px;
+  margin-top: 8px;
 }
 
-.stopWeather .readyTempIcon {
-  width: 32px;
-  height: 32px;
+.stopWeather .weatherBoxIcon {
+  width: 34px;
+  height: 34px;
 }
 
-.stopWeather .readyTempValue {
-  font-size: 22px;
+.stopWeather .weatherBoxDegrees {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
 }
 
-.stopWeather .readyTempWords {
-  font-size: 12px;
-}
-
-.stopWeather .readySun {
-  padding: 5px 2px;
-}
-
-.stopWeather .readySunIcon {
-  width: 21px;
-  height: 21px;
-}
-
-.stopWeather .readySunLabel {
+.stopWeather .weatherBoxWords {
   font-size: 11px;
 }
 
-.stopWeather .readySunTime {
-  font-size: 13.5px;
+.stopWeather .weatherBoxTitle {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+.stopWeather .weatherBoxText {
+  font-size: 13px;
+}
+
+.stopWeather .weatherBoxSun {
+  gap: 4px 18px;
+  margin-top: 10px;
+}
+
+.stopWeather .weatherBoxSunItem {
+  font-size: 13px;
+}
+
+.stopWeather .weatherBoxSunIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.stopWeather .weatherBoxToggle {
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 0;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
 }
 
 .stopWeather .readyHours {
-  margin-top: 6px;
+  margin-bottom: 12px;
   padding: 6px 2px;
 }
 
