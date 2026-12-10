@@ -2980,6 +2980,22 @@ button.detailBar:active {
    BEGIN JOURNEY. A cloud in front of the sun is filled with what's behind it
    (--icon-fill). */
 
+/* The journey's photo at the top of Get Ready, with the same rounded corners
+   as the weather box below it. */
+.readyHero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 8px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: var(--outline);
+}
+
+.getReadyPage .readyHero + .stepTitle {
+  margin-top: 18px;
+}
+
 .getReadyPage .stepTitle {
   margin-top: 22px;
 }
@@ -3532,6 +3548,35 @@ button.detailBar:active {
   --dot: var(--hours-closed-dot);
   color: var(--hours-closed-ink);
   background: var(--hours-closed-bg);
+}
+
+/* Transportation & parking, short (GettingThere.jsx): the ways to get there,
+   then the best parking and the public transit, in rows like today's hours,
+   with what each costs on the right. */
+.gettingGroup + .gettingGroup {
+  margin-top: 10px;
+}
+
+.gettingHeading {
+  margin: 12px 0 0;
+  font: var(--type-body);
+  font-weight: 700;
+  color: var(--night);
+}
+
+.gettingDetail {
+  margin: 2px 0 0;
+  font: var(--type-body-small);
+  color: var(--ink-muted);
+}
+
+.gettingPrice {
+  max-width: 9.5em;
+  margin: 0;
+  font: var(--type-body);
+  font-weight: 700;
+  text-align: right;
+  color: var(--night);
 }
 
 /* PREVIEW ROUTE and EDIT JOURNEY, side by side (or one across, on its own):

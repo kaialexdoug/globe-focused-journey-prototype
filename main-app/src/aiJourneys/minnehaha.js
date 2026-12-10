@@ -248,6 +248,26 @@ export default {
     'Minnehaha Glen': '06:00-22:00; Dec-Mar off',
     'Sea Salt Eatery': 'Dec-Mar off; Apr-Nov unknown',
   },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Light rail'],
+    parking: [
+      {
+        name: 'Park pay lots',
+        detail: 'By the falls, and on Minnehaha Parkway and Avenue. Paid every day, holidays too.',
+        price: 'Rates posted',
+      },
+      { name: 'Free lot', detail: 'In the park, but the first to fill on warm weekends.', price: 'Free' },
+    ],
+    transit: [
+      {
+        name: 'Light rail',
+        detail: 'Blue Line to 50th Street/Minnehaha Park Station, at the edge of the park.',
+        price: '$2 a ride',
+      },
+    ],
+  },
   experiences: ['Nature', 'Scenic', 'Historical'],
   departure: park,
   discovery: depot,

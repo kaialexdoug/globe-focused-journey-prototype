@@ -14,6 +14,7 @@ import {
 } from './Icons.jsx'
 import PromptBox from './PromptBox.jsx'
 import RouteMapScreen from './RouteMapScreen.jsx'
+import GettingThere from './GettingThere.jsx'
 import TodaysHours from './TodaysHours.jsx'
 import WeatherReport from './WeatherReport.jsx'
 import { sectionsOf } from './beforeYouGoSections.js'
@@ -26,6 +27,8 @@ import { useUnits } from './units.js'
 
 // Get Ready, from GET READY FOR YOUR JOURNEY on the journey's page, before
 // the journey begins, laid out after the developer's mockup (10 Dec 2026):
+// - the journey's own photo, in a box with rounded corners, above the title
+//   (the developer's request, 10 Dec 2026);
 // - how long the journey takes, how far it is on foot, and how hard;
 // - the weather where it starts (weather.js), in a box of its own
 //   (WeatherReport.jsx): a summary from now until the journey would end,
@@ -125,6 +128,14 @@ function GetReadyPage({ journey, onBack, onBegin }) {
           Back
         </button>
       </div>
+
+      {/* The journey's own photo, the first on its Home card. */}
+      <img
+        className="readyHero"
+        src={journey.photo}
+        alt={journey.photoAlt ?? ''}
+        style={{ objectPosition: journey.photoPosition }}
+      />
 
       <h1 className="stepTitle">Get Ready for Your Journey</h1>
 
@@ -274,6 +285,8 @@ function ReadyFolds({ journey }) {
                 <div className="readyFoldBody">
                   {key === 'restrictions' && journey.openingHours ? (
                     <TodaysHours journey={journey} />
+                  ) : key === 'getting' && journey.transport ? (
+                    <GettingThere journey={journey} />
                   ) : (
                     <BeforeGoPoints points={beforeYouGo[key]} />
                   )}
