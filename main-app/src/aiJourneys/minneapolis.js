@@ -252,6 +252,26 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // One of the four journeys being readied for changing its steps (see
+  // storyThread.js): Get Ready shows EDIT JOURNEY, which for now says it's
+  // coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // Seen from outside.
+    'U.S. Bank Stadium': '24/7',
+    'Gold Medal Park': '06:00-22:00',
+    'Mill City Museum': 'Th,Fr 10:00-16:00; Sa,Su 10:00-17:00',
+    // Can change around shows and private events.
+    'The Guthrie’s Endless Bridge': 'Tu-Fr 13:00-20:00; Sa,Su 10:00-20:00',
+    'Mill Ruins Park': '06:00-24:00',
+    'Stone Arch Bridge': '06:00-22:00',
+    'St. Anthony Main': '24/7',
+    'Pillsbury A-Mill': '24/7',
+    'Nicollet Island': '06:00-24:00',
+  },
   experiences: ['Historical', 'Cultural', 'Scenic'],
   departure: stadium,
   discovery: goldMedalPark,
@@ -271,7 +291,7 @@ export default {
   // Society's Mill City Museum pages, Metro Transit's fares and MnDOT's
   // Stone Arch Bridge news.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, and a warm layer: it’s windy by the river, and bitterly cold in winter.',
       'A light rail ticket from the machine at the station, or the Transit app, for getting there.',
@@ -283,9 +303,12 @@ export default {
       'Gold Medal Park, the Guthrie’s Endless Bridge, Mill Ruins Park, the Stone Arch Bridge and St. Anthony Main are free.',
     ],
     getting: [
-      'Start at U.S. Bank Stadium Station, on the Green and Blue light rail lines.',
-      'The walk ends at St. Anthony Main, about 1 km from the start across the river.',
-      'If you drive, use a downtown parking ramp. On Vikings game days, parking near the stadium is expensive and the streets are packed.',
+      { lead: 'Best place to park', text: 'The Mill Quarter Ramp (711 South 2nd Street), across the street from Mill City Museum, in the middle of the walk. It’s automated, takes cash and cards, and usually costs $3–8 for the day. There are disability parking spaces too. The museum can’t validate parking.' },
+      { lead: 'Getting back to your car', text: 'From the ramp, it’s about 10 minutes’ walk to the start at the stadium. From the end at St. Anthony Main, it’s about 15 minutes back across the Stone Arch Bridge.' },
+      { lead: 'Other ramps', text: 'The Riverfront Municipal Ramp (212 9th Avenue South) is a block from the museum, across 2nd Street from the Guthrie. Across the river, the St. Anthony Main Ramp (201 SE 2nd Avenue) is handy if you’d rather finish by your car.' },
+      { lead: 'Street meters', text: 'There are meters on South 2nd Street, right outside the museum, but their 4-hour limit is strictly enforced, and the whole walk with the museum can take longer. Pay at the pay station or with the MPLS Parking app. City meters are free on city holidays.' },
+      { lead: 'Event days', text: 'On Vikings game days and other big stadium events, ramp prices go up sharply and the streets fill up. Guthrie show nights push prices up too. Check the stadium’s calendar before you go.' },
+      { lead: 'By light rail', text: 'Start at U.S. Bank Stadium Station, on the Blue and Green Lines. The walk ends at St. Anthony Main, about 1 km from the start across the river.' },
     ],
     access: [
       'Flat and paved most of the way, and the Stone Arch Bridge is wide and level.',
@@ -293,8 +316,14 @@ export default {
       'Mill City Museum has elevators.',
     ],
     restrictions: [
-      { lead: 'Mill City Museum', text: 'Thursday and Friday 10 AM–4 PM, Saturday and Sunday 10 AM–5 PM. Closed Monday to Wednesday.' },
-      { lead: 'Guthrie’s Endless Bridge', text: 'Free to walk out on whenever the theater building is open.' },
+      { lead: 'U.S. Bank Stadium', text: 'You see it from the outside, so any time works. The building itself only opens for events and tours.' },
+      { lead: 'Gold Medal Park', text: 'Open every day, 6 AM–10 PM.' },
+      { lead: 'Mill City Museum', text: 'Thursday and Friday 10 AM–4 PM, Saturday and Sunday 10 AM–5 PM. Closed Monday to Wednesday. Holiday hours can differ, so check before you go.' },
+      { lead: 'Guthrie’s Endless Bridge', text: 'Open whenever the theater building is: Tuesday to Friday 1–8 PM, Saturday and Sunday 10 AM–8 PM. Closed on Mondays. Hours can change around shows, and parts of the building sometimes close for private events.' },
+      { lead: 'Mill Ruins Park and Nicollet Island', text: 'Open every day, 6 AM to midnight, like most Minneapolis parks.' },
+      { lead: 'Stone Arch Bridge', text: 'Open every day, 6 AM–10 PM. It was closed for repairs from 2024 to August 2025, and it can still close for events or work, so look out for notices.' },
+      { lead: 'St. Anthony Main', text: 'The street is open any time. Its restaurants and shops keep their own hours.' },
+      { lead: 'Pillsbury A-Mill', text: 'Now artists’ apartments, so you see it from the outside, any time.' },
     ],
     tips: [
       'At Mill City Museum, don’t miss the Flour Tower ride and the observation deck, looking down on St. Anthony Falls.',

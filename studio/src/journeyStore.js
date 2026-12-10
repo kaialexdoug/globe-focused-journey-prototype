@@ -262,14 +262,15 @@ export const TIMES_OF_DAY = [
   'During daylight hours',
 ]
 
-// Before You Go's six lists, the same as the app's (BeforeYouGo.jsx), in the
+// Before You Go's six lists, the same as the app's (beforeYouGoSections.js), in the
 // same order. Each can have up to MAX_POINTS points.
 export const BEFORE_YOU_GO = [
   { key: 'bring', title: 'What to bring' },
-  { key: 'costs', title: 'Tickets and costs' },
-  { key: 'getting', title: 'Parking and transportation' },
+  { key: 'costs', title: 'Tickets & costs' },
+  { key: 'getting', title: 'Transportation & parking' },
   { key: 'tips', title: 'Local insider tips' },
-  { key: 'restrictions', title: 'Important restrictions' },
+  { key: 'restrictions', title: 'Hours & closures' },
+  { key: 'rules', title: 'Important restrictions' },
   { key: 'access', title: 'Accessibility' },
 ]
 

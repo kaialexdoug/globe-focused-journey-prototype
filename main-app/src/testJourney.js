@@ -303,6 +303,30 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // One of the four journeys being readied for changing its steps (see
+  // storyThread.js): Get Ready shows EDIT JOURNEY, which for now says it's
+  // coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Kansen-en Garden': '07:00-19:00; Nov-Feb 07:00-17:00',
+    'Mizu Inari Shrine': 'unknown',
+    'Anahachiman Shrine': 'unknown',
+    // Also closes on some other days, and at short notice in bad weather.
+    'Haruki Murakami Library': '10:00-17:00; We off',
+    'Natsume Sōseki’s birthplace': '24/7',
+    // Seen from outside. The campus is closed to visitors on entrance-exam days.
+    'Okuma Auditorium': '24/7',
+    // Only on days the university has classes, and not in bad weather.
+    'Okuma Garden': 'Mo-Sa 09:00-16:30; Apr-Sep Mo-Sa 09:00-17:00',
+    'Higo Hosokawa Garden': { hours: '09:00-17:00; Nov-Jan 09:00-16:30; Dec 28-Jan 04 off', lastEntry: 30 },
+    // Also closed between exhibitions and over New Year.
+    'Eisei Bunko Museum': { hours: 'Tu-Su 10:00-16:30', lastEntry: 30 },
+    'Sekiguchi Bashō-an': 'We-Su 10:00-12:00,13:00-16:00',
+    'Toden streetcar': '05:00-23:00',
+  },
   experiences: ['Hidden Gems', 'Cultural', 'Historical', 'Interactive'],
   departure: takadanobaba,
   discovery: kansenen,
@@ -324,7 +348,7 @@ export default {
   // Higo Hosokawa Garden, Bashō-an and the Eisei Bunko Museum, Waseda's for
   // the Murakami Library and Okuma Garden, and Toei's for the streetcar fare.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes. It’s mostly pavement, but there are stone steps up to Anahachiman, and uneven paths in the gardens.',
       'A Suica or PASMO card (or one on your phone) for the train back, and some cash.',
@@ -354,11 +378,20 @@ export default {
     ],
     restrictions: [
       { lead: 'Kansen-en', text: '7 AM–7 PM, or to 5 PM from November to February.' },
-      { lead: 'Haruki Murakami Library', text: '10 AM–5 PM. Closed on Wednesdays and some other days, and it can close at short notice in bad weather, so check its calendar. Photos are fine, but not videos or close-ups of the books.' },
+      { lead: 'Mizu Inari Shrine', text: 'No set hours are published. Go in daylight, while Kansen-en next door is open.' },
+      { lead: 'Anahachiman Shrine', text: 'Open every day. Go during the day, when the shrine office is open for charms and seals.' },
+      { lead: 'Haruki Murakami Library', text: '10 AM–5 PM. Closed on Wednesdays and some other days, and it can close at short notice in bad weather, so check its calendar.' },
+      { lead: 'Natsume Sōseki’s birthplace', text: 'A stone marker by the street, so any time works.' },
+      { lead: 'Okuma Auditorium', text: 'You see it from the outside, any day the campus is open. Inside only opens for events and booked campus tours. The campus is closed to visitors on entrance-exam days in February.' },
       { lead: 'Okuma Garden', text: 'Only open on days the university has classes, and not in bad weather: 9 AM–4:30 PM, or to 5 PM from April to September.' },
-      { lead: 'Higo Hosokawa Garden', text: '9 AM–5 PM, or to 4:30 PM from November to January, with last entry 30 minutes before closing. Closed December 28–January 4. No pets.' },
+      { lead: 'Higo Hosokawa Garden', text: '9 AM–5 PM, or to 4:30 PM from November to January, with last entry 30 minutes before closing. Closed December 28–January 4.' },
       { lead: 'Eisei Bunko Museum', text: '10 AM–4:30 PM, last entry 4 PM. Closed on Mondays (or the next weekday, after a holiday Monday), between exhibitions and over New Year.' },
       { lead: 'Sekiguchi Bashō-an', text: '10 AM–4 PM, closed noon–1 PM. Closed on Mondays and Tuesdays.' },
+      { lead: 'Toden streetcar', text: 'Runs from about 5 AM to 11 PM.' },
+    ],
+    rules: [
+      { lead: 'Haruki Murakami Library', text: 'Photos are fine, but not videos or close-ups of the books.' },
+      { lead: 'Higo Hosokawa Garden', text: 'No pets.' },
     ],
     tips: [
       'For the best chance of finding everything open, go on a Thursday, Friday or Saturday while the university has classes, and set off by late morning, to reach the Higo Hosokawa Garden well before it closes.',

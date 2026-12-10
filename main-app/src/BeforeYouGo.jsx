@@ -1,20 +1,13 @@
 import { useState } from 'react'
 
 import BoldText from './BoldText.jsx'
-import {
-  AccessibilityIcon,
-  BackpackIcon,
-  ChevronRightIcon,
-  ClockIcon,
-  InfoIcon,
-  LightbulbIcon,
-  TicketIcon,
-  TrainIcon,
-} from './Icons.jsx'
+import { ChevronRightIcon, InfoIcon } from './Icons.jsx'
+import { sectionsOf } from './beforeYouGoSections.js'
 
 // Before You Go, in the Details tab on a journey's page (JourneyPage.jsx),
-// under the weather: what's worth knowing before you set off, in up to six
-// cards (the six in Dad's handoff, in the order below). A journey only shows
+// under the weather: what's worth knowing before you set off, in up to seven
+// cards (the six in Dad's handoff, and Important restrictions, in the order
+// below). A journey only shows
 // the cards it has something for. Each card starts closed, with just its
 // title, and opens on its own when tapped.
 //
@@ -24,10 +17,11 @@ import {
 //   beforeYouGo: {
 //     checked: 'November 2026',  // when it was last checked, for the note at the end
 //     bring: [],         // What to bring: shoes, water, sunscreen, a jacket, anything special
-//     costs: [],         // Tickets and costs: admission, reservations, parking fees, cash
-//     getting: [],       // Parking and transportation: where to park, and getting back
+//     costs: [],         // Tickets & costs: admission, reservations, parking fees, cash
+//     getting: [],       // Transportation & parking: trains and buses there and back, and where to park
 //     tips: [],          // Local insider tips: shade, crowds, the best photo
-//     restrictions: [],  // Important restrictions: hours, closures, ages, pets
+//     restrictions: [],  // Hours & closures: each place's hours, and the days it's closed
+//     rules: [],         // Important restrictions: no photos, no pets, stay on the paths
 //     access: [],        // Accessibility: strollers, wheelchairs, stairs, restrooms
 //   }
 //
@@ -35,20 +29,40 @@ import {
 // bold ("Higo Hosokawa Garden: 9 AM–5 PM…"). In a sentence, words with
 // **stars** round them show in bold (BoldText.jsx), as Unfold Studio's B
 // button marks them. Hours and prices change, so the
-// card always ends with a note to check them, and when that was last done.
+// cards always end with a note to check them, and when that was last done.
+// The lists and their titles are in beforeYouGoSections.js; Get Ready shows
+// two of them again, with the points and the note from here.
 
-const SECTIONS = [
-  { key: 'bring', title: 'What to bring', Icon: BackpackIcon },
-  { key: 'costs', title: 'Tickets and costs', Icon: TicketIcon },
-  { key: 'getting', title: 'Parking and transportation', Icon: TrainIcon },
-  { key: 'tips', title: 'Local insider tips', Icon: LightbulbIcon },
-  { key: 'restrictions', title: 'Important restrictions', Icon: ClockIcon },
-  { key: 'access', title: 'Accessibility', Icon: AccessibilityIcon },
-]
+// A list's points, each with a little dot before it.
+export function BeforeGoPoints({ points }) {
+  return (
+    <ul className="beforeGoPoints">
+      {points.map((point, index) => (
+        <li key={index}>
+          {typeof point === 'string' ? (
+            <BoldText text={point} />
+          ) : (
+            <>
+              <strong>{point.lead}:</strong> {point.text}
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-// The cards a journey has something for.
-function sectionsOf(beforeYouGo) {
-  return SECTIONS.filter((section) => beforeYouGo[section.key]?.length > 0)
+// The note to check with each place, and when it was last checked.
+export function BeforeGoCheck({ checked }) {
+  return (
+    <p className="beforeGoCheck">
+      <InfoIcon className="beforeGoCheckIcon" />
+      <span>
+        Hours, prices and rules can change, so check with each place before you go.
+        {checked && ` Last checked ${checked}.`}
+      </span>
+    </p>
+  )
 }
 
 function BeforeYouGo({ journey }) {
@@ -84,32 +98,14 @@ function BeforeYouGo({ journey }) {
               {/* Opens out smoothly (the routeFold classes in App.css). */}
               <div className={cardOpen ? 'routeFold isOpen' : 'routeFold'} id={`beforeGo-${key}`} inert={!cardOpen}>
                 <div className="routeFoldInner">
-                  <ul className="beforeGoPoints">
-                    {beforeYouGo[key].map((point, index) => (
-                      <li key={index}>
-                        {typeof point === 'string' ? (
-                          <BoldText text={point} />
-                        ) : (
-                          <>
-                            <strong>{point.lead}:</strong> {point.text}
-                          </>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+                  <BeforeGoPoints points={beforeYouGo[key]} />
                 </div>
               </div>
             </li>
           )
         })}
       </ul>
-      <p className="beforeGoCheck">
-        <InfoIcon className="beforeGoCheckIcon" />
-        <span>
-          Hours, prices and rules can change, so check with each place before you go.
-          {beforeYouGo.checked && ` Last checked ${beforeYouGo.checked}.`}
-        </span>
-      </p>
+      <BeforeGoCheck checked={beforeYouGo.checked} />
     </>
   )
 }

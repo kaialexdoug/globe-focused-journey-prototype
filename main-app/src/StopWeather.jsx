@@ -9,9 +9,10 @@ import { forecastSummary, lookUpConditions, savedConditions } from './weather.js
 
 // The weather where a stop is, on its directions screen (DirectionsPage in
 // StopPages.jsx): SEE CURRENT WEATHER FORECAST, a small button above the map,
-// unfolds a smaller Get Ready (WeatherReport.jsx). The temperature now,
-// sunrise and sunset, the next 24 hours, and a summary of the weather for
-// the rest of the journey, from this stop on. It's for the stop's own spot
+// unfolds a smaller version of Get Ready's weather box (WeatherReport.jsx):
+// CURRENT CONDITIONS AT the stop, a summary of the weather for the rest of
+// the journey, from this stop on, with the temperature now, sunrise and
+// sunset, and the next 24 hours under HOURLY WEATHER. It's for the stop's own spot
 // (`mapPoint`), and only looked up once it's opened (weather.js keeps it for
 // a few minutes, so opening it again doesn't look it up again).
 //
@@ -54,6 +55,8 @@ function StopWeather({ journey, stop, whole = false }) {
 
   const foldId = whole ? `journeyWeather-${journey.id}` : `stopWeather-${stop.id}`
   const summary = conditions ? forecastSummary(conditions, hoursFrom(journey, stop), units, { rest: !whole }) : null
+  const place = journeyPlaceName(journey)
+  const heading = whole ? `Current conditions for ${place}` : `Current conditions at ${stop.name}`
 
   return (
     <div className="stopWeather">
@@ -73,7 +76,14 @@ function StopWeather({ journey, stop, whole = false }) {
         <div className="routeFoldInner">
           <div className="stopWeatherBody">
             {conditions ? (
-              <WeatherReport conditions={conditions} summary={summary} place={journeyPlaceName(journey)} units={units} />
+              <WeatherReport
+                conditions={conditions}
+                summary={summary}
+                heading={heading}
+                place={place}
+                units={units}
+                hoursShown={whole}
+              />
             ) : failed ? (
               // With TRY AGAIN in the middle, under the words.
               <div className="readyNotice isUnknown" role="status">

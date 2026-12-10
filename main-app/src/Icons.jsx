@@ -27,6 +27,16 @@ export function ClockIcon({ className }) {
   )
 }
 
+// A circle with a line through it, for Important restrictions.
+export function RestrictedIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M5.6 5.6l12.8 12.8" />
+    </Icon>
+  )
+}
+
 export function WalkIcon({ className }) {
   return (
     <Icon className={className}>
