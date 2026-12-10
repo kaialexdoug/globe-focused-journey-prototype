@@ -272,6 +272,30 @@ export default {
     'Pillsbury A-Mill': '24/7',
     'Nicollet Island': '06:00-24:00',
   },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Light rail'],
+    parking: [
+      {
+        name: 'Mill Quarter Ramp',
+        detail: '711 South 2nd Street, mid-walk, by Mill City Museum. Prices jump on Vikings game days.',
+        price: '$3–8 a day',
+      },
+      {
+        name: 'Riverfront Municipal Ramp',
+        detail: '212 9th Avenue South, a block from the museum.',
+        price: '$7 for 2–12 hours',
+      },
+    ],
+    transit: [
+      {
+        name: 'Light rail',
+        detail: 'Blue or Green Line to U.S. Bank Stadium Station, where the walk starts.',
+        price: '$2 a ride',
+      },
+    ],
+  },
   experiences: ['Historical', 'Cultural', 'Scenic'],
   departure: stadium,
   discovery: goldMedalPark,

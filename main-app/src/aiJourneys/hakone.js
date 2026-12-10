@@ -279,6 +279,30 @@ export default {
     'Hakone Shrine': '24/7',
     'Old Tokaido Cedar Avenue': '24/7',
   },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Cable car', 'Ropeway', 'Boat', 'Bus'],
+    transit: [
+      {
+        name: 'Hakone Freepass',
+        detail: 'Two days of trains from Shinjuku, the cable car, ropeway, lake boats and the bus back.',
+        price: '¥7,100',
+      },
+      {
+        name: 'Romancecar',
+        detail: 'Reserved seats, Shinjuku to Hakone-Yumoto in about 90 minutes, on top of the pass.',
+        price: '+¥1,200',
+      },
+    ],
+    parking: [
+      {
+        name: 'Lots by Hakone-Yumoto Station',
+        detail: 'Park at the start, and take the bus back down at the end.',
+        price: '¥900–1,800 a day',
+      },
+    ],
+  },
   experiences: ['Scenic', 'Nature', 'Historical', 'Cultural', 'Adventure'],
   departure: yumoto,
   discovery: openAirMuseum,

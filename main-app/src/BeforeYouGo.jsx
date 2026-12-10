@@ -3,6 +3,8 @@ import { useState } from 'react'
 import BoldText from './BoldText.jsx'
 import { ChevronRightIcon, InfoIcon } from './Icons.jsx'
 import { sectionsOf } from './beforeYouGoSections.js'
+import { inUnits } from './measureText.js'
+import { useUnits } from './units.js'
 
 // Before You Go, in the Details tab on a journey's page (JourneyPage.jsx),
 // under the weather: what's worth knowing before you set off, in up to seven
@@ -33,17 +35,19 @@ import { sectionsOf } from './beforeYouGoSections.js'
 // The lists and their titles are in beforeYouGoSections.js; Get Ready shows
 // two of them again, with the points and the note from here.
 
-// A list's points, each with a little dot before it.
+// A list's points, each with a little dot before it, with any distances in
+// them in the units picked in Settings (measureText.js).
 export function BeforeGoPoints({ points }) {
+  const units = useUnits()
   return (
     <ul className="beforeGoPoints">
       {points.map((point, index) => (
         <li key={index}>
           {typeof point === 'string' ? (
-            <BoldText text={point} />
+            <BoldText text={inUnits(point, units)} />
           ) : (
             <>
-              <strong>{point.lead}:</strong> {point.text}
+              <strong>{point.lead}:</strong> {inUnits(point.text, units)}
             </>
           )}
         </li>

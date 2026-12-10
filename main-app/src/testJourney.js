@@ -327,6 +327,31 @@ export default {
     'Sekiguchi Bashō-an': 'We-Su 10:00-12:00,13:00-16:00',
     'Toden streetcar': '05:00-23:00',
   },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Subway', 'Streetcar', 'Car'],
+    transit: [
+      {
+        name: 'JR Yamanote Line',
+        detail: 'To Takadanobaba, where the walk starts. The Tozai and Seibu Shinjuku Lines stop there too.',
+        price: 'From ¥160',
+      },
+      {
+        name: 'Tozai Line back',
+        detail: 'From Waseda Station, 15 minutes from the end, one stop to Takadanobaba.',
+        price: '¥180',
+      },
+      { name: 'Toden streetcar', detail: 'Waseda stop, 7 minutes from the end.', price: '¥170' },
+    ],
+    parking: [
+      {
+        name: 'Coin parking near Waseda',
+        detail: 'By the university, mid-walk. The gardens and the library have none.',
+        price: '¥400–600 an hour',
+      },
+    ],
+  },
   experiences: ['Hidden Gems', 'Cultural', 'Historical', 'Interactive'],
   departure: takadanobaba,
   discovery: kansenen,
