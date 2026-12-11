@@ -590,8 +590,16 @@ button:focus-visible {
 }
 
 /* A little shade at the top, behind the logo and search, and at the bottom
-   the fade into the page, solid by the photo's bottom edge. */
+   the fade into the page, solid by the photo's bottom edge. The fade starts
+   40% of the way up from the photo's bottom edge (the developer's call, 11
+   Dec 2026), or lower on a short phone, but always at least 170px up. It
+   builds up slowly along an eased curve, barely there at first, so there's
+   no edge where it begins, and is only nearly solid (92%) 50px up, so more
+   of the photo shows behind the words. (A glow behind the words was tried
+   and taken off the same day.) */
 .feedPhoto::after {
+  --fade-from: min(60%, calc(100% - 170px));
+  --fade-to: calc(100% - 50px);
   content: '';
   position: absolute;
   inset: 0;
@@ -599,10 +607,15 @@ button:focus-visible {
     var(--feed-fade),
     linear-gradient(
       to bottom,
-      transparent calc(100% - 205px),
-      color-mix(in srgb, var(--bg) 55%, transparent) calc(100% - 155px),
-      color-mix(in srgb, var(--bg) 88%, transparent) calc(100% - 105px),
-      color-mix(in srgb, var(--bg) 97%, transparent) calc(100% - 45px),
+      transparent var(--fade-from),
+      color-mix(in srgb, var(--bg) 4%, transparent) calc(var(--fade-from) + (var(--fade-to) - var(--fade-from)) * 0.15),
+      color-mix(in srgb, var(--bg) 13%, transparent) calc(var(--fade-from) + (var(--fade-to) - var(--fade-from)) * 0.3),
+      color-mix(in srgb, var(--bg) 28%, transparent) calc(var(--fade-from) + (var(--fade-to) - var(--fade-from)) * 0.45),
+      color-mix(in srgb, var(--bg) 47%, transparent) calc(var(--fade-from) + (var(--fade-to) - var(--fade-from)) * 0.6),
+      color-mix(in srgb, var(--bg) 67%, transparent) calc(var(--fade-from) + (var(--fade-to) - var(--fade-from)) * 0.75),
+      color-mix(in srgb, var(--bg) 84%, transparent) calc(var(--fade-from) + (var(--fade-to) - var(--fade-from)) * 0.9),
+      color-mix(in srgb, var(--bg) 92%, transparent) var(--fade-to),
+      color-mix(in srgb, var(--bg) 97%, transparent) calc(100% - 20px),
       var(--bg) 100%
     );
   pointer-events: none;
@@ -2521,7 +2534,8 @@ button.detailBar:active {
 }
 
 /* Each tab's symbol, then its name, in the navbar's navy; the one you're on
-   in white, on the blue pill (.journeyTabPill), as in the mockup. */
+   darker and bolder, with an orange line under it (.journeyTabLine; it was a
+   blue pill until 11 Dec 2026). */
 .journeyTab {
   position: relative;
   z-index: 1;
@@ -2548,34 +2562,34 @@ button.detailBar:active {
 
 .journeyTab.isCurrent {
   font-weight: 600;
-  color: white;
+  color: var(--night);
 }
 
-/* The blue pill behind the tab you're on: a third as wide as the tabs, less
-   a little either side, moved along to the one you're on. */
-.journeyTabPill {
+/* The orange line under the tab you're on, over the line under the tabs: a
+   third as wide as the tabs, less a little either side, sliding along to the
+   one you're on. */
+.journeyTabLine {
   position: absolute;
-  top: 9px;
-  bottom: 9px;
+  bottom: -1px;
   left: 0;
   width: calc(100% / 3);
+  height: 3px;
   transform: translateX(calc(var(--tab) * 100%));
   transition: transform 0.3s ease;
   pointer-events: none;
 }
 
-.journeyTabPill::before {
+.journeyTabLine::before {
   content: '';
   display: block;
   height: 100%;
-  margin: 0 3px;
-  border-radius: 999px;
-  background-color: var(--tab-pill);
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--tab-pill) 30%, transparent);
+  margin: 0 12px;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--unfold-orange);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .journeyTabPill,
+  .journeyTabLine,
   .journeyTab {
     transition: none;
   }
@@ -3536,12 +3550,6 @@ button.detailBar:active {
   --dot: var(--hours-soon-dot);
   color: var(--hours-soon-ink);
   background: var(--hours-soon-bg);
-}
-
-.hoursStatus.isVerySoon {
-  --dot: var(--hours-very-soon-dot);
-  color: var(--hours-very-soon-ink);
-  background: var(--hours-very-soon-bg);
 }
 
 .hoursStatus.isClosed {
@@ -5267,6 +5275,140 @@ button.detailBar:active {
   font-size: 14px;
   line-height: 1.5;
   color: var(--ink-body);
+}
+
+/* "Next stop: Okuma Auditorium" under a stop's CONTINUE, then CHOOSE NEXT
+   STOP and END JOURNEY side by side, like Get Ready's PREVIEW ROUTE and EDIT
+   JOURNEY (StopPages.jsx). */
+.nextStopLine {
+  margin: 12px 0 0;
+  font: var(--type-body);
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.nextStopLine strong {
+  font-weight: 600;
+  color: var(--night);
+}
+
+.nextStopActions {
+  margin-top: 12px;
+}
+
+/* Smaller than Get Ready's (the developer's call, 11 Dec 2026), so CONTINUE
+   stays the main thing on the screen. */
+.nextStopActions .readyAction {
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font: var(--type-body);
+  font-weight: 600;
+}
+
+.nextStopActions .readyActionIcon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Choose Next Stop (ChooseStopPage in StopPages.jsx): each stop on a row,
+   its photo, its name and its labels. The one tapped is outlined and tinted
+   in orange; the one you're at and the ones you've been to are greyed out.
+   RECOMMENDED is in orange, with a star. */
+.chooseStopList {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chooseStop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid var(--outline);
+  border-radius: 14px;
+  font: inherit;
+  text-align: left;
+  color: var(--night);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.chooseStop.isChosen {
+  border-color: var(--unfold-orange);
+  background: color-mix(in srgb, var(--unfold-orange) 10%, var(--surface));
+}
+
+.chooseStop:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.chooseStopPhoto {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.chooseStopText {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.chooseStopName {
+  font: var(--type-body);
+  font-weight: 600;
+}
+
+.chooseStopTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chooseStopTags:empty {
+  display: none;
+}
+
+.chooseStopTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: var(--type-stage-label);
+  color: var(--ink-muted);
+  background: var(--disabled-bg);
+}
+
+.chooseStopTag.isRecommended {
+  color: var(--orange-mark);
+  background: color-mix(in srgb, var(--unfold-orange) 14%, var(--surface));
+}
+
+.chooseStopTagIcon {
+  width: 12px;
+  height: 12px;
+}
+
+.chooseStopTag.isRecommended .chooseStopTagIcon {
+  fill: currentColor;
+}
+
+.chooseStopDone {
+  margin-top: 20px;
 }
 
 .detourOption {

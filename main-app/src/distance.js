@@ -62,7 +62,7 @@ export function useHere() {
 const EARTH_RADIUS_METERS = 6371000
 
 // The distance between two spots, in meters, over the earth's surface.
-function metersBetween(a, b) {
+export function metersBetween(a, b) {
   const radians = (degrees) => (degrees * Math.PI) / 180
   const dLat = radians(b.lat - a.lat)
   const dLng = radians(b.lng - a.lng)

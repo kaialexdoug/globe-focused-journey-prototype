@@ -128,8 +128,8 @@ function JourneyPage({ journey, saved, onToggleSaved, onClose, ...buttons }) {
           lifted over the photo's bottom edge, as in the mockup. */}
       <div className="journeySheet">
         <div className="journeyTabs" role="tablist" aria-label="About this journey">
-          {/* The blue pill behind the tab you're on, sliding along to the next. */}
-          <span className="journeyTabPill" style={{ '--tab': current }} aria-hidden="true" />
+          {/* The orange line under the tab you're on, sliding along to the next. */}
+          <span className="journeyTabLine" style={{ '--tab': current }} aria-hidden="true" />
           {TABS.map(({ key, name, Icon }) => (
             <button
               key={key}

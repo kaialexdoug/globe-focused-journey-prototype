@@ -5,18 +5,23 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CameraIcon,
+  CheckIcon,
   ChevronRightIcon,
   ClockIcon,
+  CloseIcon,
   CulinaryIcon,
   NavigateIcon,
   ParthenonIcon,
   PinIcon,
+  RouteIcon,
+  StarIcon,
 } from './Icons.jsx'
 import LiveMap from './LiveMap.jsx'
 import Narration from './Narration.jsx'
 import PhotoScreen from './PhotoScreen.jsx'
 import StopWeather from './StopWeather.jsx'
 import { MAPS_API_KEY } from './config.js'
+import { PARTS } from './journeyOrder.js'
 import { detourAddsText, stayText } from './journeyTimes.js'
 import { locationAllowed } from './locationAccess.js'
 import { narrationFor } from './storyThread.js'
@@ -36,11 +41,27 @@ function numberWord(count) {
 // SKIP → (past the rest of this step) in its top corners, then its heading
 // and which step of the journey it is ("Discovery · Step 2 of 5"), its label
 // and its name. What to do there (`children`) is under that, and scrolls,
-// with a small END JOURNEY under its main button. A detour isn't one of the
-// journey's steps, so it just says Detour.
-function StopScreen({ className, journey, stop, heading, label, onBack, onSkip, onStopJourney, children }) {
-  const step = journey.route.indexOf(stop)
-  const kicker = step === -1 ? heading : `${heading} · Step ${step + 1} of ${journey.route.length}`
+// with a small END JOURNEY under its main button (unless the screen has an
+// END JOURNEY button of its own: `endLink`). A detour isn't one of the
+// journey's steps, so it just says Detour. Off the journey's order, the step
+// is which stop of the walk it is (`step`, journeyOrder.js), not of the
+// journey.
+function StopScreen({
+  className,
+  journey,
+  stop,
+  heading,
+  label,
+  step: walkStep,
+  endLink = true,
+  onBack,
+  onSkip,
+  onStopJourney,
+  children,
+}) {
+  const index = journey.route.indexOf(stop)
+  const step = walkStep ?? index + 1
+  const kicker = index === -1 ? heading : `${heading} · Step ${step} of ${journey.route.length}`
 
   return (
     <PhotoScreen
@@ -53,10 +74,10 @@ function StopScreen({ className, journey, stop, heading, label, onBack, onSkip, 
       title={stop.name}
       onBack={onBack}
       onSkip={onSkip}
-      skipLabel={step === -1 ? 'Skip this detour' : 'Skip this step'}
+      skipLabel={index === -1 ? 'Skip this detour' : 'Skip this step'}
     >
       {children}
-      <EndJourney onStopJourney={onStopJourney} />
+      {endLink && <EndJourney onStopJourney={onStopJourney} />}
     </PhotoScreen>
   )
 }
@@ -97,11 +118,11 @@ function EmbedMap({ stop, children }) {
       (position) => {
         setOrigin({
           lat: position.coords.latitude,
-          lng: position.coords.longitude
+          lng: position.coords.longitude,
         })
       },
       () => setLocationFailed(true),
-      { timeout: 10000 }
+      { timeout: 10000 },
     )
   }, [])
 
@@ -125,18 +146,14 @@ function EmbedMap({ stop, children }) {
 
   return (
     <>
-      {locationFailed && (
-        <p className="mapNote">
-          We couldn't find your location — here's {stop.name}.
-        </p>
-      )}
+      {locationFailed && <p className="mapNote">We couldn't find your location — here's {stop.name}.</p>}
       <div className="mapContainer">
         <iframe
           title={`Map to ${stop.name}`}
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          src={mapSrc}>
-        </iframe>
+          src={mapSrc}
+        ></iframe>
         {children}
       </div>
     </>
@@ -149,8 +166,10 @@ function EmbedMap({ stop, children }) {
 // stop's card has its exact spot (and it loads). Above the map, the weather
 // there (StopWeather.jsx), for a stop with its exact spot. The photo is
 // shorter here than on other stop screens, and the map takes whatever room is
-// left, so it all fits on the screen without scrolling (see App.css).
-export function DirectionsPage({ journey, stop, onImHere, onBack, onSkip, onStopJourney }) {
+// left, so it all fits on the screen without scrolling (see App.css). Off the
+// journey's order, its label ("Your next stop" or "Your last stop") and step
+// come from the walk (journeyOrder.js) instead of the stop's card.
+export function DirectionsPage({ journey, stop, label, step, onImHere, onBack, onSkip, onStopJourney }) {
   const [liveFailed, setLiveFailed] = useState(false)
   const live = Boolean(stop.mapPoint) && !liveFailed
   const weather = Boolean(stop.mapPoint)
@@ -168,7 +187,8 @@ export function DirectionsPage({ journey, stop, onImHere, onBack, onSkip, onStop
       journey={journey}
       stop={stop}
       heading={stop.directionsHeading}
-      label={stop.directionsLabel}
+      label={label ?? stop.directionsLabel}
+      step={step}
       onBack={onBack}
       onSkip={onSkip}
       onStopJourney={onStopJourney}
@@ -353,7 +373,11 @@ function NearbyCard({ spot, open, onToggle }) {
       </div>
       <p className="nearbyCardNote">{spot.note}</p>
       <div className="nearbyCardActions">
-        <button className={open ? 'nearbyDirections isOpen' : 'nearbyDirections'} onClick={onToggle} aria-expanded={open}>
+        <button
+          className={open ? 'nearbyDirections isOpen' : 'nearbyDirections'}
+          onClick={onToggle}
+          aria-expanded={open}
+        >
           {open ? 'Hide Directions' : 'See Directions'}
           <ChevronRightIcon />
         </button>
@@ -395,6 +419,10 @@ export function ArrivedPage({
   onSeeDetours,
   continueLabel = 'Continue',
   onContinue,
+  nextStop,
+  onChooseStop,
+  standardOrder = true,
+  step,
   onBack,
   onSkip,
   onStopJourney,
@@ -408,11 +436,14 @@ export function ArrivedPage({
       stop={stop}
       heading={stop.arrivedHeading}
       label={stop.arrivedLabel}
+      step={step}
+      endLink={!onChooseStop}
       onBack={onBack}
       onSkip={onSkip}
       onStopJourney={onStopJourney}
     >
-      <Narration paragraphs={narrationFor(stop)} />
+      {/* Without the Thread once you've gone off the journey's order. */}
+      <Narration paragraphs={narrationFor(stop, { standardOrder })} />
 
       {stop.stayMinutes && <StayCard stop={stop} />}
 
@@ -437,7 +468,109 @@ export function ArrivedPage({
         {continueLabel}
         <ArrowRightIcon />
       </button>
+
+      {/* Where CONTINUE goes, then, on the journeys made for it, CHOOSE NEXT
+          STOP and END JOURNEY side by side (11 Dec 2026). */}
+      {nextStop && (
+        <p className="nextStopLine">
+          Next stop: <strong>{nextStop.name}</strong>
+        </p>
+      )}
+      {onChooseStop && (
+        <div className="readyActions nextStopActions">
+          <button className="readyAction" onClick={onChooseStop}>
+            <RouteIcon className="readyActionIcon" />
+            Choose Next Stop
+          </button>
+          <button className="readyAction" onClick={onStopJourney}>
+            <CloseIcon className="readyActionIcon" />
+            End Journey
+          </button>
+        </div>
+      )}
     </StopScreen>
+  )
+}
+
+// CHOOSE NEXT STOP, from a stop's arrived screen: every stop of the journey,
+// in its order. The recommended one (where CONTINUE goes) has a star and
+// RECOMMENDED; the one you're at says YOU'RE HERE, and ones you've been to
+// VISITED, both greyed out; ones skipped can still be chosen. Tapping a stop
+// marks it in orange, and DONE (grey until then) goes to its directions.
+// Choosing any but the recommended one leaves the Thread out for the rest of
+// the run (App.jsx). ← goes back to the arrived screen, with nothing changed.
+// Detours aren't listed: they're still offered at their own stop.
+export function ChooseStopPage({ journey, here, walk, recommended, onDone, onBack }) {
+  const [chosen, setChosen] = useState(null)
+
+  return (
+    <div className="detoursPage chooseStopPage">
+      {/* No logo, as it's during a journey. */}
+      <div className="stepBar noLogo">
+        <button className="stepBack hasLabel" onClick={onBack}>
+          <ArrowLeftIcon />
+          Back
+        </button>
+      </div>
+      <div className="pageBody">
+        <SectionHeader text="Choose Next Stop" />
+        <p className="detoursIntro">Where to next? The recommended stop is the one the journey would take you to.</p>
+
+        <ul className="chooseStopList">
+          {PARTS.map((part) => {
+            const stop = journey[part]
+            const isHere = part === here
+            const visited = !isHere && walk.visited.includes(part)
+            const skipped = !isHere && !visited && walk.skipped.includes(part)
+            const isChosen = chosen === part
+            let className = 'chooseStop'
+            if (isHere || visited) className += ' isDone'
+            if (isChosen) className += ' isChosen'
+            return (
+              <li key={part}>
+                <button
+                  className={className}
+                  disabled={isHere || visited}
+                  aria-pressed={isChosen}
+                  onClick={() => setChosen(part)}
+                >
+                  <img
+                    className="chooseStopPhoto"
+                    src={stop.photo}
+                    alt=""
+                    style={{ objectPosition: stop.photoPosition }}
+                  />
+                  <span className="chooseStopText">
+                    <span className="chooseStopName">{stop.name}</span>
+                    <span className="chooseStopTags">
+                      {part === recommended && (
+                        <span className="chooseStopTag isRecommended">
+                          <StarIcon className="chooseStopTagIcon" />
+                          Recommended
+                        </span>
+                      )}
+                      {isHere && <span className="chooseStopTag">You’re here</span>}
+                      {visited && (
+                        <span className="chooseStopTag">
+                          <CheckIcon className="chooseStopTagIcon" />
+                          Visited
+                        </span>
+                      )}
+                      {skipped && <span className="chooseStopTag">Skipped</span>}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+
+        <button className="introBtn chooseStopDone" disabled={!chosen} onClick={() => onDone(chosen)}>
+          Done
+          <ArrowRightIcon />
+        </button>
+      </div>
+    </div>
   )
 }
 
@@ -502,9 +635,7 @@ export function DetoursPage({ from, done, onTakeDetour, onContinue, onBack, onSk
           )
         })}
 
-        <p className="detourSkip">
-          {anyTaken ? 'Or head back to the route.' : 'Or skip the detours and keep going.'}
-        </p>
+        <p className="detourSkip">{anyTaken ? 'Or head back to the route.' : 'Or skip the detours and keep going.'}</p>
         <button className="introBtn isGhost" onClick={onContinue}>
           Continue
           <ArrowRightIcon />

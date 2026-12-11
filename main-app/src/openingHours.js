@@ -58,9 +58,10 @@ const MONTH_NAMES = [
 // closing, to the next summer).
 const LOOK_AHEAD_DAYS = 370
 
-// How close to closing (or last entry) counts as closing soon, and very soon.
+// How close to closing (or last entry) counts as closing soon. Just the one
+// warning: "Closing very soon", under 30 minutes, was taken off on 11 Dec 2026
+// (the developer's call).
 const SOON_MINUTES = 120
-const VERY_SOON_MINUTES = 30
 
 // --- Reading a line ---
 
@@ -260,8 +261,7 @@ function nextOpening(rules, now) {
 
 // A place's hours today, and how it stands now (`now` from placeNow):
 // { status, today, lastEntry, next }, where status is 'open', 'soon'
-// (closing in 2 hours or less), 'verySoon' (under 30 minutes), 'closed' or
-// 'unknown'. With a last entry, the countdown is to that, and once it's
+// (closing in 2 hours or less), 'closed' or 'unknown'. With a last entry, the countdown is to that, and once it's
 // passed the place counts as closed.
 export function hoursToday(place, now) {
   const { hours: line, lastEntry = 0 } = typeof place === 'string' ? { hours: place } : place
@@ -289,6 +289,6 @@ export function hoursToday(place, now) {
     return { status: 'closed', today, lastEntry: lastEntryText, next: nextOpening(rules, now) }
   }
   const left = span[1] - lastEntry - now.minutes
-  const status = left < VERY_SOON_MINUTES ? 'verySoon' : left <= SOON_MINUTES ? 'soon' : 'open'
+  const status = left <= SOON_MINUTES ? 'soon' : 'open'
   return { status, today, lastEntry: lastEntryText, next: null }
 }
