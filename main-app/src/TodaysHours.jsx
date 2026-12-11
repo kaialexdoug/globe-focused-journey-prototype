@@ -7,8 +7,7 @@ import { hoursToday, placeNow, weekdayName } from './openingHours.js'
 // of their places' hours (`openingHours`, openingHours.js): each place with
 // just today's hours where the journey is, and a label saying how it stands
 // now, in its colour: OPEN (green), CLOSING SOON (yellow, 2 hours or less to
-// closing, or to last entry), CLOSING VERY SOON (orange, under 30 minutes),
-// CLOSED (red, with when it opens next), or CHECK HOURS (gray, when they
+// closing, or to last entry), CLOSED (red, with when it opens next), or CHECK HOURS (gray, when they
 // aren't known). Just the hours, to be quick to skim: no notes. It looks
 // again every half a minute while it's showing.
 // The Details tab keeps the full write-up, with the seasons and closures.
@@ -16,7 +15,6 @@ import { hoursToday, placeNow, weekdayName } from './openingHours.js'
 const STATUS = {
   open: { label: 'Open', className: 'isOpen' },
   soon: { label: 'Closing soon', className: 'isSoon' },
-  verySoon: { label: 'Closing very soon', className: 'isVerySoon' },
   closed: { label: 'Closed', className: 'isClosed' },
   unknown: { label: 'Check hours', className: 'isUnknown' },
 }

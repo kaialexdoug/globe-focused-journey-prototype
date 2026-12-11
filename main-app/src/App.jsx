@@ -7,7 +7,7 @@ import Header from './Header.jsx'
 import PhotoSlider from './PhotoSlider.jsx'
 import StopConfirmation from './StopConfirmation.jsx'
 import SkipDetourPrompt from './SkipDetourPrompt.jsx'
-import { DirectionsPage, ArrivedPage, DetoursPage } from './StopPages.jsx'
+import { ArrivedPage, ChooseStopPage, DetoursPage, DirectionsPage } from './StopPages.jsx'
 import { CompanionPage, DetailsPage, MatchesPage, MoodPage, PreferencesPage } from './FindMyJourney.jsx'
 import MemoryPage from './MemoryPage.jsx'
 import SurveyPage from './SurveyPage.jsx'
@@ -49,6 +49,7 @@ import {
   withJourneyStarted,
   withJourneyCompleted,
 } from './profileStore'
+import { NEW_WALK, PARTS, nextPart, stepOf, stopsLeft, withVisited } from './journeyOrder.js'
 import { UnitsContext } from './units.js'
 import { showTheme } from './theme.js'
 import { preloadImages } from './preloadImages.js'
@@ -78,7 +79,9 @@ preloadImages([findPicture])
 // On the journey's screens, ← (top left) goes back to the screen before, the
 // way you came, and SKIP (top right) past the rest of the part of the journey
 // you're on: from the build stop's directions or its narration alike, to the
-// directions to the peak.
+// directions to the recommended next stop (the peak, in the journey's order).
+// On the journeys made for it, CHOOSE NEXT STOP on a stop's arrived screen can
+// go to any stop instead (journeyOrder.js); the order is only for that run.
 
 // The pages of the journey itself, and which part of the journey each one is
 // about (a detour's pages are about whichever detour you're on). Used to
@@ -99,16 +102,6 @@ const JOURNEY_PAGES = {
   peakInfo: 'peak',
   afterglow: 'afterglow',
   afterglowInfo: 'afterglow',
-}
-
-// Where SKIP goes from each part of the journey: the directions to the next
-// part, or after the last one, the end of the journey (null).
-const NEXT_PART = {
-  departure: 'discovery',
-  discovery: 'build',
-  build: 'peak',
-  peak: 'afterglow',
-  afterglow: null,
 }
 
 // Where ← goes when there's no record of the way you came (a journey left
@@ -189,6 +182,15 @@ function keptProgress() {
   return { ...kept, page: 'departure', trail: [{ page: 'getReady', detourId: null }] }
 }
 
+// How far a journey left partway before 11 Dec 2026 had got, as it was kept
+// without its walk (journeyOrder.js): the stops before the one it's on, in the
+// journey's order, and on a detour or the Detours page, the build stop too.
+function walkBefore(progress) {
+  const part = JOURNEY_PAGES[progress.page] ?? 'build'
+  const pastBuild = progress.page === 'detours' || !JOURNEY_PAGES[progress.page]
+  return { ...NEW_WALK, visited: PARTS.slice(0, PARTS.indexOf(part) + (pastBuild ? 1 : 0)) }
+}
+
 function whereLeftOff(progress) {
   const journey = journeyWithId(progress.journeyId)
   const part = JOURNEY_PAGES[progress.page]
@@ -196,12 +198,12 @@ function whereLeftOff(progress) {
   const detour = ALL_DETOURS.find((each) => each.id === progress.detourId)
   const stop = partStop ?? detour ?? journey.build
   const arrived = progress.page.endsWith('Info') || progress.page === 'detours'
-  const along = journey.route.indexOf(partStop ?? journey.build)
+  const { visited } = progress.walk ?? walkBefore(progress)
   return {
     text: `${arrived ? 'You’re at' : 'Heading to'} ${stop.name}`,
-    // A stop you've arrived at counts as done. On a detour, that's the build
-    // stop it branches off from.
-    stopsDone: along + (arrived || !partStop ? 1 : 0),
+    // The stops you've been to count as done, and the one you're at. On a
+    // detour, that's the build stop it branches off from.
+    stopsDone: visited.length + (arrived && part && !visited.includes(part) ? 1 : 0),
     stopCount: journey.route.length,
   }
 }
@@ -260,6 +262,14 @@ function App() {
   // kept with where you are, so it still works after picking the journey up
   // again.
   const [trail, setTrail] = useState(() => progress?.trail ?? [])
+
+  // Which stops you've been to and skipped on this run, and whether you've
+  // gone off the journey's order (journeyOrder.js). Kept with where you are,
+  // and cleared when the journey's finished or ended.
+  const [walk, setWalk] = useState(() => (progress ? (progress.walk ?? walkBefore(progress)) : NEW_WALK))
+  // Choose Next Stop, while it's open over a stop's arrived screen: that
+  // screen's page.
+  const [choosingOn, setChoosingOn] = useState(null)
 
   // The page a journey will start on, while "Make a profile?" asks first.
   const [pendingStart, setPendingStart] = useState(null)
@@ -346,9 +356,9 @@ function App() {
   const onJourney = page in JOURNEY_PAGES
   useEffect(() => {
     if (onJourney) {
-      storeProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail })
+      storeProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail, walk })
     }
-  }, [onJourney, page, detour, detoursTaken, trail, journey.id])
+  }, [onJourney, page, detour, detoursTaken, trail, walk, journey.id])
 
   function createProfile(name) {
     setProfile(newProfile(name, units))
@@ -371,10 +381,14 @@ function App() {
   const stopJourney = () => setShowStopConfirmation(true)
 
   // On to another of the journey's screens (and on a detour, which one),
-  // with this one remembered for ←.
-  function goOn(next, nextDetour = detour) {
+  // with this one remembered for ←. Leaving a stop's arrived screen, you've
+  // been there. `nextWalk` is the walk with any other change made.
+  function goOn(next, nextDetour = detour, nextWalk = walk) {
+    const leaving = page.endsWith('Info') ? JOURNEY_PAGES[page] : null
+    setWalk(leaving ? withVisited(nextWalk, leaving) : nextWalk)
     setTrail([...trail, { page, detourId: detour?.id ?? null }])
     setDetour(nextDetour)
+    setChoosingOn(null)
     setPage(next)
   }
 
@@ -385,7 +399,7 @@ function App() {
     const last = trail.at(-1)
     const before = last?.page ?? SCREEN_BEFORE[page]
     if (!(before in JOURNEY_PAGES)) {
-      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail })
+      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail, walk })
       setPage(before)
     } else if (last) {
       setTrail(trail.slice(0, -1))
@@ -397,17 +411,24 @@ function App() {
   }
 
   // SKIP on the journey's screens: past the rest of this part of the journey,
-  // whichever of its screens you're on, to the directions to the next part.
-  // From the last part, that's the end of the journey. On a detour, "Skip
-  // this detour?" asks first, as it can go to another detour instead.
+  // whichever of its screens you're on, to the directions to the recommended
+  // next stop. With none left, that's the end of the journey. A stop skipped
+  // on the way to it can still be chosen later. On a detour, "Skip this
+  // detour?" asks first, as it can go to another detour instead.
   function skipPart() {
     if (page === 'detour' || page === 'detourInfo') {
       setShowSkipDetour(true)
       return
     }
-    const next = NEXT_PART[JOURNEY_PAGES[page]]
+    const part = JOURNEY_PAGES[page]
+    const onTheWay = page === part && !walk.visited.includes(part)
+    let nextWalk = withVisited(walk, part)
+    if (onTheWay) {
+      nextWalk = walk.skipped.includes(part) ? walk : { ...walk, skipped: [...walk.skipped, part] }
+    }
+    const next = nextPart(journey, part, nextWalk)
     if (next) {
-      goOn(next)
+      goOn(next, detour, nextWalk)
     } else {
       finishJourney()
     }
@@ -434,7 +455,7 @@ function App() {
 
   function leaveForTab(tab) {
     if (onJourney) {
-      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail })
+      setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail, walk })
     }
     setPage(tab)
   }
@@ -480,6 +501,8 @@ function App() {
   function startJourney(firstPage, saveTo) {
     setDetour(null)
     setDetoursTaken([])
+    setWalk(NEW_WALK)
+    setChoosingOn(null)
     setTrail([{ page: 'getReady', detourId: null }])
     setRevisitingMemory(false)
     setProgress(null)
@@ -494,12 +517,15 @@ function App() {
     setDetour(ALL_DETOURS.find((each) => each.id === progress.detourId) ?? null)
     setDetoursTaken(progress.detoursTaken)
     setTrail(progress.trail ?? [])
+    setWalk(progress.walk ?? walkBefore(progress))
+    setChoosingOn(null)
     setRevisitingMemory(false)
     setPage(progress.page)
   }
 
   // The end of a journey: it's no longer the one you're on, and with a
-  // profile, it's recorded there as finished.
+  // profile, it's recorded there as finished. Any order chosen along the way
+  // goes, so the next run is in the journey's own order.
   function finishJourney() {
     if (profile) {
       const stopCount = journey.route.length + detoursTaken.length
@@ -508,18 +534,22 @@ function App() {
     storeProgress(null)
     setProgress(null)
     setTrail([])
+    setWalk(NEW_WALK)
+    setChoosingOn(null)
     setRevisitingMemory(false)
     setPage('memory')
   }
 
   // Ending a journey partway, from END JOURNEY: where you were is cleared,
-  // and it's back to Home.
+  // any order chosen along the way too, and it's back to Home.
   function endJourney() {
     storeProgress(null)
     setProgress(null)
     setDetour(null)
     setDetoursTaken([])
     setTrail([])
+    setWalk(NEW_WALK)
+    setChoosingOn(null)
     setPage('home')
   }
 
@@ -548,9 +578,56 @@ function App() {
   const detoursLeft = (journey.build.detours ?? []).filter((each) => !detoursTaken.includes(each.id))
   const otherDetoursLeft = detoursLeft.filter((each) => each !== detour)
 
+  // On the journey: the stop whose screens you're on (on a detour, the build
+  // stop it branches off from), and the recommended next stop after it.
+  const here = onJourney ? (JOURNEY_PAGES[page] ?? 'build') : null
+  const nextUp = here ? nextPart(journey, here, walk) : null
+
+  // The bottom of a stop's arrived screen: CONTINUE to the recommended next
+  // stop (FINISH JOURNEY from the last one left), "Next stop: …", and on the
+  // journeys made for it (`editable`), CHOOSE NEXT STOP, while there's a stop
+  // you haven't been to. Off the journey's order, the Thread's left out.
+  const canChoose = journey.editable && PARTS.some((part) => part !== here && !walk.visited.includes(part))
+  const arrivedControls = {
+    continueLabel: nextUp ? 'Continue' : 'Finish Journey',
+    onContinue: nextUp ? () => goOn(nextUp) : finishJourney,
+    nextStop: nextUp ? journey[nextUp] : null,
+    onChooseStop: canChoose ? () => setChoosingOn(page) : null,
+    standardOrder: !walk.offOrder,
+  }
+
+  // Off the journey's order, a stop's directions say "Your next stop", or
+  // "Your last stop" for the last one left, and its step is which stop of the
+  // walk it is. In the order, they're as on the stop's card.
+  const directionsLabel = (part) =>
+    walk.offOrder ? (stopsLeft(walk, part).length === 0 ? 'Your last stop' : 'Your next stop') : undefined
+  const walkStep = (part) => (walk.offOrder ? stepOf(walk, part) : undefined)
+
+  // DONE on Choose Next Stop: on to the stop chosen. Any but the recommended
+  // one takes the walk off the journey's order, so the Thread's left out
+  // from then on. A stop skipped earlier and chosen now isn't skipped any more.
+  function chooseStop(part) {
+    goOn(part, detour, {
+      ...walk,
+      skipped: walk.skipped.filter((each) => each !== part),
+      offOrder: walk.offOrder || part !== nextUp,
+    })
+  }
+
   let content
 
-  if (page === 'profile') {
+  if (choosingOn === page && here) {
+    content = (
+      <ChooseStopPage
+        journey={journey}
+        here={page.endsWith('Info') ? JOURNEY_PAGES[page] : null}
+        walk={walk}
+        recommended={nextUp}
+        onDone={chooseStop}
+        onBack={() => setChoosingOn(null)}
+      />
+    )
+  } else if (page === 'profile') {
     content = (
       <ProfilePage
         profile={profile}
@@ -685,33 +762,6 @@ function App() {
         onDone={() => setPage(revisitingMemory ? 'myJourneys' : 'home')}
       />
     )
-  } else if (page === 'afterglowInfo') {
-    content = (
-      <ArrivedPage
-        journey={journey}
-        stop={journey.afterglow}
-        continueLabel="Finish Journey"
-        onContinue={finishJourney}
-        {...journeyControls}
-      />
-    )
-  } else if (page === 'afterglow') {
-    content = (
-      <DirectionsPage
-        journey={journey}
-        stop={journey.afterglow}
-        onImHere={() => goOn('afterglowInfo')}
-        {...journeyControls}
-      />
-    )
-  } else if (page === 'peakInfo') {
-    content = (
-      <ArrivedPage journey={journey} stop={journey.peak} onContinue={() => goOn('afterglow')} {...journeyControls} />
-    )
-  } else if (page === 'peak') {
-    content = (
-      <DirectionsPage journey={journey} stop={journey.peak} onImHere={() => goOn('peakInfo')} {...journeyControls} />
-    )
   } else if (page === 'detourInfo') {
     content = (
       <ArrivedPage
@@ -720,7 +770,7 @@ function App() {
         detoursLeft={detoursLeft}
         detoursFrom={journey.build}
         onSeeDetours={() => goOn('detours')}
-        onContinue={() => goOn('peak')}
+        {...arrivedControls}
         {...journeyControls}
       />
     )
@@ -745,54 +795,34 @@ function App() {
         from={journey.build}
         done={detoursTaken}
         onTakeDetour={(chosen) => goOn('detour', chosen)}
-        onContinue={() => goOn('peak')}
+        onContinue={() => (nextUp ? goOn(nextUp) : finishJourney())}
         {...journeyControls}
       />
     )
-  } else if (page === 'buildInfo') {
-    content = (
-      <ArrivedPage
-        journey={journey}
-        stop={journey.build}
-        detoursLeft={detoursLeft}
-        onSeeDetours={() => goOn('detours')}
-        // Skipping the detours.
-        onContinue={() => goOn('peak')}
-        {...journeyControls}
-      />
-    )
-  } else if (page === 'build') {
-    content = (
-      <DirectionsPage journey={journey} stop={journey.build} onImHere={() => goOn('buildInfo')} {...journeyControls} />
-    )
-  } else if (page === 'discoveryInfo') {
-    content = (
-      <ArrivedPage journey={journey} stop={journey.discovery} onContinue={() => goOn('build')} {...journeyControls} />
-    )
-  } else if (page === 'discovery') {
+  } else if (PARTS.includes(page)) {
+    // A stop's directions, then I'M HERE.
     content = (
       <DirectionsPage
         journey={journey}
-        stop={journey.discovery}
-        onImHere={() => goOn('discoveryInfo')}
+        stop={journey[page]}
+        label={directionsLabel(page)}
+        step={walkStep(page)}
+        onImHere={() => goOn(`${page}Info`)}
         {...journeyControls}
       />
     )
-  } else if (page === 'departureInfo') {
+  } else if (page.endsWith('Info') && PARTS.includes(JOURNEY_PAGES[page])) {
+    // A stop's arrived screen. The build stop's also offers its detours
+    // (CONTINUE skips them).
+    const part = JOURNEY_PAGES[page]
     content = (
       <ArrivedPage
         journey={journey}
-        stop={journey.departure}
-        onContinue={() => goOn('discovery')}
-        {...journeyControls}
-      />
-    )
-  } else if (page === 'departure') {
-    content = (
-      <DirectionsPage
-        journey={journey}
-        stop={journey.departure}
-        onImHere={() => goOn('departureInfo')}
+        stop={journey[part]}
+        step={walkStep(part)}
+        detoursLeft={part === 'build' ? detoursLeft : undefined}
+        onSeeDetours={part === 'build' ? () => goOn('detours') : undefined}
+        {...arrivedControls}
         {...journeyControls}
       />
     )
@@ -948,7 +978,7 @@ function App() {
         {/* Keyed by page so each screen starts scrolled to the top. Inert while
             a box is up over it, so nothing behind can be tapped or tabbed to,
             and the same goes for the navbar. */}
-        <div className="screen" key={page} inert={boxOpen}>
+        <div className="screen" key={choosingOn === page ? `${page}:choose` : page} inert={boxOpen}>
           {content}
         </div>
 
@@ -983,7 +1013,11 @@ function App() {
             }}
             onContinueJourney={() => {
               setShowSkipDetour(false)
-              goOn('peak')
+              if (nextUp) {
+                goOn(nextUp)
+              } else {
+                finishJourney()
+              }
             }}
             onStay={() => setShowSkipDetour(false)}
           />

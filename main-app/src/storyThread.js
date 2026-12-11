@@ -10,11 +10,11 @@
 // this way: The Edge of Old Edo, Where the City Began, Up the Mountain, Down
 // to the Lake, and The Falls in the City.
 //
-// Journeys can't be changed yet, so every one is walked in its standard
-// order and the Thread is always there. Once they can, a stop in a changed
-// journey leaves it out (`standardOrder: false`), and will need a plain
-// line pointing on to its actual next stop instead of the closing
-// directions. The narration that comes back is the stop's own array when
+// On those four, CHOOSE NEXT STOP (on a stop's arrived screen, 11 Dec 2026)
+// can go to a stop other than the recommended one. From then on, for the
+// rest of that run, every stop leaves the Thread out (`standardOrder:
+// false`, journeyOrder.js), and the plain "Next stop: …" line under CONTINUE
+// points on instead of the closing directions. The narration that comes back is the stop's own array when
 // nothing's left out, so it only changes when the stop does.
 
 export function narrationFor(stop, { standardOrder = true } = {}) {
