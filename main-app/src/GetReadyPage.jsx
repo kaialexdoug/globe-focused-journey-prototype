@@ -29,6 +29,8 @@ import { useUnits } from './units.js'
 // the journey begins, laid out after the developer's mockup (10 Dec 2026):
 // - the journey's own photo, in a box with rounded corners, above the title
 //   (the developer's request, 10 Dec 2026);
+// - the journey's name as the title (it was "Get Ready for Your Journey"
+//   until 11 Dec 2026, the developer's call);
 // - how long the journey takes, how far it is on foot, and how hard;
 // - the weather where it starts (weather.js), in a box of its own
 //   (WeatherReport.jsx): a summary from now until the journey would end,
@@ -44,18 +46,18 @@ import { useUnits } from './units.js'
 // - and BEGIN JOURNEY.
 //
 // Just looking at it starts nothing: the journey only begins with BEGIN
-// JOURNEY. Within a kilometer of the first stop, that goes straight to it,
-// arrived, and further away, to the way there. Only if where you are isn't
-// known does "Are you at the starting point?" ask (StartPointPrompt, below).
-// `onBegin` gets the screen to begin on: the first stop, arrived
-// ('departureInfo'), or the way there ('departure').
+// JOURNEY, which goes to the way to the first stop, with I'M HERE there for
+// when you're already at it. (From 9 to 11 Dec 2026, within a kilometer of
+// the first stop it went straight to the stop, arrived, but where you are is
+// only roughly known: in the Twin Cities that can put you downtown, by the
+// Minneapolis journey's first stop, so it skipped the way there for the
+// developer's dad.) Only if where you are isn't known does "Are you at the
+// starting point?" ask (StartPointPrompt, below). `onBegin` gets the screen
+// to begin on: the way to the first stop ('departure'), or from that box,
+// the first stop, arrived ('departureInfo').
 
 // How hard the journey is, as bars on its effort icon.
 const EFFORT_LEVELS = { Easy: 1, Moderate: 2, Active: 3 }
-
-// How close to the first stop counts as being there already. Where you are
-// is only roughly known (distance.js), so it's generous.
-const NEAR_START_METERS = 1000
 
 function GetReadyPage({ journey, onBack, onBegin }) {
   const units = useUnits()
@@ -96,7 +98,7 @@ function GetReadyPage({ journey, onBack, onBegin }) {
     if (metersToStart === null) {
       setAskingWhere(true)
     } else {
-      onBegin(metersToStart <= NEAR_START_METERS ? 'departureInfo' : 'departure')
+      onBegin('departure')
     }
   }
 
@@ -137,7 +139,7 @@ function GetReadyPage({ journey, onBack, onBegin }) {
         style={{ objectPosition: journey.photoPosition }}
       />
 
-      <h1 className="stepTitle">Get Ready for Your Journey</h1>
+      <h1 className="stepTitle">{journey.name}</h1>
 
       {/* How long it takes, and how hard it is. */}
       <div className="readyWalk">
