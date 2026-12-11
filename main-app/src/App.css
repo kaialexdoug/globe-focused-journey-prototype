@@ -452,9 +452,12 @@ button:focus-visible {
 /* A journey: its photo at the top (.feedPhoto), taking whatever room the
    words leave, and the words at the bottom (.feedInfo), on the page's own
    colour: white, or the dark in dark mode. The words start a little way up
-   into the photo, where it's fading into the page, so the photo ends (fully
-   faded) behind the journey's name. */
+   into the photo, where it's nearly faded into the page, so they're all on
+   the white (or the dark), and the photo ends, fully faded, behind the
+   place. */
 .feedCard {
+  /* How far the words reach up into the photo (.feedPhoto). */
+  --feed-overlap: 40px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -468,10 +471,11 @@ button:focus-visible {
   scroll-snap-stop: always;
 }
 
-/* How far the words reach up into the photo: the place, and about the first
-   line of the name. */
+/* How far the words reach up into the photo: just the place, over where the
+   fade's nearly solid (since 11 Dec 2026, the developer's call, so all the
+   words are on the white and easy to read; it was 110px, about the first
+   line of the name too). */
 .feedPhoto {
-  --feed-overlap: 110px;
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
@@ -594,12 +598,12 @@ button:focus-visible {
    40% of the way up from the photo's bottom edge (the developer's call, 11
    Dec 2026), or lower on a short phone, but always at least 170px up. It
    builds up slowly along an eased curve, barely there at first, so there's
-   no edge where it begins, and is only nearly solid (92%) 50px up, so more
-   of the photo shows behind the words. (A glow behind the words was tried
-   and taken off the same day.) */
+   no edge where it begins, and is nearly solid (92%) where the words start
+   (--feed-overlap up), so they're all on the white. (A glow behind the
+   words was tried and taken off the same day.) */
 .feedPhoto::after {
   --fade-from: min(60%, calc(100% - 170px));
-  --fade-to: calc(100% - 50px);
+  --fade-to: calc(100% - var(--feed-overlap));
   content: '';
   position: absolute;
   inset: 0;
@@ -625,7 +629,11 @@ button:focus-visible {
    page. */
 .feedInfo {
   position: relative;
-  padding: 0 16px 16px;
+  padding: 0 16px 10px;
+  /* The page's colour from just above the photo's bottom edge, where the
+     fade's already all but solid: the edge can fall between two pixels on
+     the screen, and that row of the photo showed through as a faint line. */
+  background: linear-gradient(to bottom, transparent calc(var(--feed-overlap) - 3px), var(--bg) 0);
 }
 
 /* Where it is, then, after a dot, how far away it is (DistanceAway.jsx):
@@ -645,8 +653,8 @@ button:focus-visible {
 .feedPlace {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.2;
@@ -656,8 +664,8 @@ button:focus-visible {
 
 .feedPlace svg {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   color: var(--unfold-orange);
 }
 
@@ -738,13 +746,17 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 /* The journey's name in the hero type style (Libre Baskerville), as at the
    top of a journey's page (.journeyName). */
 .feedTitle {
   font: var(--type-hero);
+  /* A little smaller than the hero size on Home (the developer's call, 11
+     Dec 2026: 26px, was 30px), so the words sit lower, on the white. */
+  font-size: 1.625rem;
+  line-height: 2rem;
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -785,8 +797,8 @@ button:focus-visible {
 }
 
 .feedTeaser {
-  margin-top: 12px;
-  font-size: 15px;
+  margin-top: 10px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--ink-body);
 }
@@ -832,8 +844,42 @@ button:focus-visible {
    file), right across. */
 .feedDiscover {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 14px;
   white-space: nowrap;
+}
+
+/* On Home, the facts and UNFOLD THIS JOURNEY are smaller, with a little
+   less room around them (the developer's call, 11 Dec 2026), so the words
+   sit lower, more of them on the white; a journey's page keeps the size
+   above. */
+.feedInfo .feedFacts {
+  margin-top: 12px;
+}
+
+.feedInfo .feedDiscover {
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 16px;
+  font-size: 0.9375rem;
+}
+
+.feedInfo .feedDiscover svg {
+  width: 18px;
+  height: 18px;
+}
+
+.feedInfo .feedFact {
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.feedInfo .feedFactIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.feedInfo .feedFactValue {
+  font-size: 12.5px;
 }
 
 /* A little smaller on a narrower phone. */
@@ -845,7 +891,7 @@ button:focus-visible {
 
 @media (max-width: 350px) {
   .feedTeaser {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 }
 
