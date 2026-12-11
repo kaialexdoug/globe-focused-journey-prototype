@@ -17,6 +17,13 @@
 // (November 2026). Checked in November 2026 against Wikipedia (the tea
 // house), Banff Lake Louise Tourism, Travel Alberta and hiking guides (the
 // trail, the season, parking). See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/banff/hero.jpg'
 import lakeLouisePhoto from '../assets/journey/banff/lake-louise.jpg'
@@ -25,7 +32,7 @@ import teaHousePhoto from '../assets/journey/banff/tea-house.jpg'
 import beehivePhoto from '../assets/journey/banff/beehive.jpg'
 import backPhoto from '../assets/journey/banff/back.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const lakeLouise = {
   id: 'lakeLouise',
@@ -46,8 +53,10 @@ const lakeLouise = {
     { text: 'The glaciers above grind the rock into a fine powder, called rock flour, and meltwater carries it into the lake. The tiny particles hang in the water and scatter the light, turning it this milky turquoise.' },
     { kind: 'heading', text: 'A princess’s lake' },
     { text: 'The lake is named for Princess Louise, a daughter of Queen Victoria; the province of Alberta takes its name from another of her names.' },
-    { kind: 'find', text: 'Find the glacier at the far end of the lake, then pick out the rounded rock on the mountainside to your right: that’s the Big Beehive, where you’re going.' },
-    { className: 'narrationClose', text: 'Take the Lake Agnes trail up through the forest, about 3 km and an hour of steady climbing. Tap “I’m Here” at Mirror Lake.' },
+    { kind: 'find', text: 'Find the glacier at the far end of the lake, then pick out the rounded rock on the mountainside to your right: the Big Beehive.' },
+    { kind: 'heading', text: 'Up there', thread: true },
+    { text: 'That rock is where you’re going: up through the forest, past two lakes, to look straight down on this one.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Take the Lake Agnes trail up through the forest, about 3 km and an hour of steady climbing. Tap “I’m Here” at Mirror Lake.' },
   ],
 }
 
@@ -68,9 +77,11 @@ const mirrorLake = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Halfway up' },
-    { text: 'Mirror Lake is a small, still pool right below the Big Beehive, so called because on a calm day the rock is reflected perfectly in it. You’ve already climbed well above Lake Louise.' },
+    { text: 'Mirror Lake is a small, still pool right below the Big Beehive, so called because on a calm day the rock is reflected perfectly in it.' },
     { kind: 'find', text: 'Wait for the water to go still, and find the Beehive upside down in it.' },
-    { className: 'narrationClose', text: 'Now up the last steep stretch and a flight of steps beside a waterfall to Lake Agnes, about 15 minutes. Tap “I’m Here” at the tea house.' },
+    { kind: 'heading', text: 'Halfway', thread: true },
+    { text: 'You’ve already climbed well above Lake Louise. Tea is waiting further up.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now up the last steep stretch and a flight of steps beside a waterfall to Lake Agnes, about 15 minutes. Tap “I’m Here” at the tea house.' },
   ],
 }
 
@@ -94,8 +105,10 @@ const lakeAgnes = {
     { text: 'The tea house was built in 1901 as a refuge for hikers, and you still can only get here on foot or on horseback. Supplies come up the trail, and the tea is brewed in the little log house by the lake.' },
     { kind: 'heading', text: 'Lake Agnes' },
     { text: 'The lake is named for Agnes Macdonald, the wife of Canada’s first prime minister, who came up here in the 1880s and was taken with it.' },
-    { kind: 'find', text: 'Order a pot of tea and sit outside. Find the waterfall you climbed beside, spilling out of the lake.' },
-    { className: 'narrationClose', text: 'Now round the lake and up the switchbacks to the top of the Big Beehive, about 40 minutes. Tap “I’m Here” at the lookout.' },
+    { kind: 'find', text: 'Order a pot of tea and sit outside. Find the waterfall spilling out of the lake, beside the steps.' },
+    { kind: 'heading', text: 'The last climb', thread: true },
+    { text: 'From the tea house, the top of the Beehive is the last climb, and the view you came for.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now round the lake and up the switchbacks to the top of the Big Beehive, about 40 minutes. Tap “I’m Here” at the lookout.' },
   ],
 }
 
@@ -115,10 +128,11 @@ const bigBeehive = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Straight down' },
-    { text: 'From the top of the Beehive, Lake Louise lies almost straight below you, a turquoise slab between the mountains, with the big hotel at its far end looking like a toy. Everything you walked this morning is laid out beneath you.' },
-    { kind: 'find', text: 'Find the spot on the shore where you started, then trace the trail you climbed.' },
+    { text: 'From the top of the Beehive, Lake Louise lies almost straight below you, a turquoise slab between the mountains, with the big hotel at its far end looking like a toy.' },
+    { kind: 'find', text: 'Find the hotel at the far end of the lake, and the glacier beyond it.' },
+    { kind: 'heading', text: 'Straight down at it', thread: true },
+    { text: 'You made it. This is what the day was building toward: the lake you started at, straight below you, with everything you walked this morning laid out beneath you. Find the spot on the shore where you started, and trace the trail you climbed. One stop is left, back down at the lake.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -139,10 +153,12 @@ const backToLouise = {
   stayMinutes: [20, 30],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'The same lake, a different view' },
-    { text: 'Back on the shore, the lake looks different now that you’ve seen it from above. The Beehive is just a small round rock on the mountainside again, and you’ve stood on top of it.' },
+    { kind: 'heading', text: 'The same lake' },
+    { text: 'From the shore, the Big Beehive is just a small round rock on the mountainside, high above the turquoise water.' },
     { kind: 'find', text: 'Find the Big Beehive from the shore, and point it out to each other.' },
-    { className: 'narrationClose', text: 'That’s the climb done. You’ve earned a rest.' },
+    { kind: 'heading', text: 'A different view', thread: true },
+    { text: 'The lake looks different now that you’ve seen it from above, and you’ve stood on top of that rock.', thread: true },
+    { className: 'narrationClose', text: 'That’s the climb done. You’ve earned a rest.', thread: true },
   ],
 }
 
@@ -159,6 +175,30 @@ export default {
   stops: '~5 stops',
   difficulty: 'Active',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Edmonton',
+  openingHours: {
+    'Lake Louise': '24/7',
+    // Open in summer, roughly June to early October: we couldn't confirm the hours.
+    'Lake Agnes Tea House': 'off; Jun-Oct unknown',
+    'The Big Beehive': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Shuttle', 'Car'],
+    transit: [
+      { name: 'Parks Canada shuttle', detail: 'From the Lake Louise Park and Ride, 15 May to 12 October, with free parking there. Book ahead: reservations open in April.', price: 'Fare posted' },
+    ],
+    parking: [
+      { name: 'Lake Louise Lakeshore', detail: 'Paid from 15 May to 12 October, 3 AM to 7 PM.', price: '$42 a day' },
+    ],
+  },
   experiences: ['Adventure', 'Nature', 'Scenic', 'Historical'],
   departure: lakeLouise,
   discovery: mirrorLake,
@@ -172,8 +212,9 @@ export default {
     timeOfDay: 'Early morning',
     timeNote: 'Parking at Lake Louise fills up early, and the trail and tea house get busy by late morning.',
   },
+  // Parking and shuttles checked again in December 2026 (Parks Canada and news reports of the 2026 fee).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Hiking boots, layers and a rain jacket: mountain weather changes fast.',
       'Water and snacks, and money for the tea house.',
@@ -192,8 +233,11 @@ export default {
       'About 10 km of mountain trail with roughly 500 m of climbing, steep in places, with steps near the tea house. Not suitable for strollers or wheelchairs.',
     ],
     restrictions: [
+      { lead: 'Lake Louise and the trail', text: 'Open any time, but check Parks Canada’s trail reports for closures and warnings.' },
+      { lead: 'Lake Agnes Tea House', text: 'Open in summer, roughly June to early October: check before you go.' },
+    ],
+    rules: [
       { lead: 'Wildlife', text: 'This is bear country: hike in a group, make noise, and keep food packed away.' },
-      'Check Parks Canada’s trail reports before you go, for closures and warnings.',
     ],
     tips: [
       'Go early: the tea house can have a queue by late morning.',

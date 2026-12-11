@@ -20,6 +20,13 @@
 // (fees, hours, the caves, the Lucayan remains, the remipedes, Gold Rock
 // Creek and Beach, and the park's history). Photos are from 2012 and 2013,
 // before Hurricane Dorian (2019). See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/grand-bahama/hero.jpg'
 import pineyardsPhoto from '../assets/journey/grand-bahama/pineyards.jpg'
@@ -28,7 +35,7 @@ import burialMoundPhoto from '../assets/journey/grand-bahama/burial-mound.jpg'
 import goldRockBeachPhoto from '../assets/journey/grand-bahama/gold-rock-beach.jpg'
 import boardwalkPhoto from '../assets/journey/grand-bahama/boardwalk.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const entrance = {
   id: 'lucayanEntrance',
@@ -49,8 +56,10 @@ const entrance = {
     { text: 'In 1981 a commercial diving company wanted to lease the land around the caves here for its own exclusive use. The Bahamas National Trust argued that the caves belonged to the whole country’s natural and historic heritage, and in 1982 it took a 99-year lease to protect them instead. The park was even closed for two years to let it recover, and reopened in 1985.' },
     { kind: 'heading', text: 'Every kind of Bahamian land' },
     { text: 'In one small park there’s pine forest, dense coppice, mangrove creek and beach: every one of the Bahamas’ land habitats. And under all of it is limestone, full of holes.' },
-    { kind: 'find', text: 'Look at the ground under the pines: rock and needles, and no streams anywhere. So where does the rain go? Keep that question for the next stop.' },
-    { className: 'narrationClose', text: 'Follow the path to Ben’s Cave, about 5 minutes. Tap “I’m Here” at the top of its stairs.' },
+    { kind: 'find', text: 'Look at the ground under the pines: rock and needles, and no streams anywhere. So where does the rain go?' },
+    { kind: 'heading', text: 'Follow the water', thread: true },
+    { text: 'Keep that question in mind. The answer is at the next stop, and from there the water leads the whole way to the sea.', thread: true },
+    { className: 'narrationClose', text: 'Follow the path to Ben’s Cave, about 5 minutes. Tap “I’m Here” at the top of its stairs.', thread: true },
   ],
 }
 
@@ -71,11 +80,13 @@ const bensCave = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Where the rain goes' },
-    { text: 'Here’s the answer. The rain soaks down through the limestone and collects underground. Ben’s Cave holds about 60 feet of water: the top 30 feet are fresh, floating on 30 feet of salt water from the sea, with a mixing zone in between. It’s the entrance to one of the longest underwater cave systems in the world, with more than six miles of tunnels charted.' },
+    { text: 'The rain soaks down through the limestone and collects underground. Ben’s Cave holds about 60 feet of water: the top 30 feet are fresh, floating on 30 feet of salt water from the sea, with a mixing zone in between. It’s the entrance to one of the longest underwater cave systems in the world, with more than six miles of tunnels charted.' },
     { kind: 'heading', text: 'Fish that changed their minds' },
     { text: 'Grey snappers, which are saltwater fish, swim up in the fresh layer, and they travel back and forth between this cave and a creek near the sea through tunnels under your feet. In the late 1970s a biologist diving here caught a tiny, blind, centipede-like animal that turned out to be not just a new species but a whole new class of crustacean, the remipedes.' },
-    { kind: 'find', text: 'From the platform, look for grey snappers in the water: sea fish living in fresh water. You’ll meet their creek later.' },
-    { className: 'narrationClose', text: 'Next door is a second cave, where people were laid to rest here long before Columbus came. Tap “I’m Here” at Burial Mound Cave.' },
+    { kind: 'find', text: 'From the platform, look for grey snappers in the water: sea fish living in fresh water.' },
+    { kind: 'heading', text: 'Their creek', thread: true },
+    { text: 'You’ll meet the snappers’ creek later, down by the sea.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Next door is a second cave, where people were laid to rest here long before Columbus came. Tap “I’m Here” at Burial Mound Cave.' },
   ],
 }
 
@@ -100,7 +111,9 @@ const burialMound = {
     { kind: 'heading', text: 'Their water, and their resting place' },
     { text: 'The Lucayans came to these caves for fresh water, and used them as places of ceremony and burial. The water down there is so low in oxygen that what they left has been preserved. The fresh water in the island’s caves and blue holes still matters to the people who live here today.' },
     { kind: 'find', text: 'Stand quietly at the rail for a moment. This was their water, and their resting place.' },
-    { className: 'narrationClose', text: 'Now back to the road. Cross the Grand Bahama Highway carefully, and take the boardwalk through the mangroves to the sea, about 15 minutes. Tap “I’m Here” on the sand at Gold Rock Beach.' },
+    { kind: 'heading', text: 'On to the sea', thread: true },
+    { text: 'From the Lucayans’ water, the day follows it on, under the road and out to the sea.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now back to the road. Cross the Grand Bahama Highway carefully, and take the boardwalk through the mangroves to the sea, about 15 minutes. Tap “I’m Here” on the sand at Gold Rock Beach.' },
   ],
 }
 
@@ -120,12 +133,13 @@ const goldRockBeach = {
   stayMinutes: [60, 120],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The Welcome Mat' },
     { text: 'Gold Rock Beach is known as the Welcome Mat of Grand Bahama, and in 2018 USA Today’s readers voted it the best beach in the Caribbean. There’s a healthy reef offshore, because this coast is undeveloped, and because the mangrove creek behind you raises parrotfish that graze the algae off the coral.' },
     { kind: 'heading', text: 'Coral in a nursery' },
     { text: 'Out to the south-east, the Trust and its partners run a coral nursery that can grow 250 elkhorn and staghorn corals at a time, to plant back on the reef.' },
     { kind: 'find', text: 'Find Gold Rock itself, the little rocky islet offshore that the beach is named for.' },
+    { kind: 'heading', text: 'Where the water ends up', thread: true },
+    { text: 'You made it. This is what the day was building toward: the reef that the rain, the caves and the creek all feed. One stop is left, in the mangroves behind you.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -148,10 +162,12 @@ const goldRockCreek = {
   narration: [
     { kind: 'heading', text: 'The nursery' },
     { text: 'Gold Rock Creek winds through the mangroves and out to the ocean about two miles east. It’s the last intact mangrove tidal creek on Grand Bahama’s southern shore, a nursery for young fish, with wading birds hunting among the stilt-like roots.' },
-    { kind: 'heading', text: 'The water’s whole journey' },
-    { text: 'And it’s connected to where you started. The grey snappers you looked for in Ben’s Cave swim between the cave and this creek through tunnels in the rock. Rain to cave, cave to creek, creek to reef: you’ve followed the water all the way.' },
+    { kind: 'heading', text: 'Connected' },
+    { text: 'Grey snappers swim between this creek and Ben’s Cave, inland, through tunnels in the rock.' },
     { kind: 'find', text: 'Stop halfway along the boardwalk and look down among the roots. How many kinds of fish can you count?' },
-    { className: 'narrationClose', text: 'Walk back to the car park, about 7 minutes. The park closes at 4 PM.' },
+    { kind: 'heading', text: 'The water’s whole journey', thread: true },
+    { text: 'And that’s where you started. Rain to cave, cave to creek, creek to reef: you’ve followed the water all the way.', thread: true },
+    { className: 'narrationClose', text: 'Walk back to the car park, about 7 minutes. The park closes at 4 PM.', thread: true },
   ],
 }
 
@@ -169,6 +185,29 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Nassau',
+  openingHours: {
+    // The Trust's park page (November 2026). An older page said every day, 9 AM to 5 PM.
+    // The caves, the boardwalk and the beach are all in the park.
+    'Lucayan National Park': 'Sa,Su 09:00-16:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Taxi'],
+    transit: [
+      { name: 'Taxi from Freeport', detail: 'About 30 minutes east along the Grand Bahama Highway. Agree the fare first, and arrange the ride back.', price: 'Agree the fare' },
+    ],
+    parking: [
+      { name: 'Park entrance', detail: 'By the highway. The caves are on the north side; the boardwalk and the beach on the south.', price: 'With park entry' },
+    ],
+  },
   experiences: ['Nature', 'Hidden Gems', 'Historical', 'Scenic'],
   departure: entrance,
   discovery: bensCave,
@@ -182,8 +221,9 @@ export default {
     timeOfDay: 'From 9 in the morning',
     timeNote: 'The park is open 9 AM–4 PM. Mornings are cooler for the walk.',
   },
+  // Hours checked again in December 2026 (the Bahamas National Trust's park page).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A car: the park is about 35 km east of Freeport, and buses there are few.',
       'Swimsuits, towels, water and sun protection: there’s little shade on the beach.',
@@ -204,8 +244,10 @@ export default {
     ],
     restrictions: [
       { lead: 'Opening hours', text: 'Saturdays and Sundays only, 9 AM–4 PM (the Trust’s own page, November 2026). Check before you go.' },
+    ],
+    rules: [
       { lead: 'The caves', text: 'They’re for looking, not swimming: diving in them needs the Trust’s permission.' },
-      'The park was damaged by Hurricane Dorian in 2019 and has been restored: some paths and boardwalks may look different from the photos here, which are older.',
+      { lead: 'Since Hurricane Dorian', text: 'The park was damaged in 2019 and has been restored: some paths and boardwalks may look different from the photos here, which are older.' },
     ],
     tips: [
       'Many visitors time the beach for low tide, when wide flats of sand open up.',

@@ -18,6 +18,13 @@
 // town's name and Lord Dunmore, the pink foraminifera, the population and
 // the water taxi). Dunmore Town's photo is the town from the harbour, as
 // there's no licensed photo of its lanes.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/harbour-island/hero.jpg'
 import harbourPhoto from '../assets/journey/harbour-island/harbour.jpg'
@@ -26,7 +33,7 @@ import pinkSandsPhoto from '../assets/journey/harbour-island/pink-sands.jpg'
 import sunsetDockPhoto from '../assets/journey/harbour-island/sunset-dock.jpg'
 import bayStreetPhoto from '../assets/journey/harbour-island/bay-street.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const harbourFront = {
   id: 'harbourFront',
@@ -45,10 +52,10 @@ const harbourFront = {
     { className: 'narrationLead', text: 'Welcome to Briland, as the people who live here call Harbour Island.' },
     { kind: 'heading', text: 'An island with two shores' },
     { text: 'Harbour Island is small enough to drive round in twenty minutes in a golf cart, which is how most people get about. This side faces west, across a calm harbour to Eleuthera: it’s where the boats come in and where the only town is. The other side faces the open Atlantic, and its sand is pink.' },
-    { kind: 'heading', text: 'Today' },
-    { text: 'You’re going to cross the island to the pink shore for the afternoon, then come back to this side as the sun goes down over the harbour.' },
     { kind: 'find', text: 'Look along the waterfront and each choose the boat you’d sail away in together.' },
-    { className: 'narrationClose', text: 'Walk up into Dunmore Town to St John’s Anglican Church, about 10 minutes. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'Two shores', thread: true },
+    { text: 'You’re going to cross the island to the pink shore for the afternoon, then come back to this side as the sun goes down over the harbour.', thread: true },
+    { className: 'narrationClose', text: 'Walk up into Dunmore Town to St John’s Anglican Church, about 10 minutes. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -74,7 +81,9 @@ const dunmoreTown = {
     { kind: 'heading', text: 'St John’s' },
     { text: 'The Bahamas’ tourism office calls St John’s Anglican Church the oldest religious foundation in the Bahamas, dating back to 1768. The church you see has been rebuilt since, but there’s been a church of St John here for more than 250 years.' },
     { kind: 'find', text: 'Wander the lanes behind Bay Street and choose the cottage you’d live in together.' },
-    { className: 'narrationClose', text: 'Now cross the island to the Atlantic side, about 10 minutes. Tap “I’m Here” on the pink sand.' },
+    { kind: 'heading', text: 'The other shore', thread: true },
+    { text: 'From the harbour side’s little town, across to the ocean side and its pink sand.', thread: true },
+    { className: 'narrationClose', text: 'Now cross the island to the Atlantic side, about 10 minutes. Tap “I’m Here” on the pink sand.', thread: true },
   ],
 }
 
@@ -97,9 +106,11 @@ const pinkSands = {
     { kind: 'heading', text: 'Three miles of pink' },
     { text: 'Pink Sands Beach runs for more than three miles down the island’s Atlantic side, 50 to 100 feet wide. It isn’t a trick of the light. The colour comes from foraminifera, tiny sea creatures with reddish-pink shells that live on the reef. The waves break their shells into fragments and mix them into the white sand.' },
     { kind: 'heading', text: 'The afternoon' },
-    { text: 'There’s nothing to do here but walk, swim and lie in the sun. Take your time: the sunset is on the other side of the island, so you’ve got all afternoon.' },
+    { text: 'There’s nothing to do here but walk, swim and lie in the sun.' },
     { kind: 'find', text: 'At the water’s edge, scoop up a handful of wet sand and look closely for the tiny pink pieces.' },
-    { className: 'narrationClose', text: 'In the late afternoon, walk back across the island and south along the harbour, about 15 minutes. Tap “I’m Here” at the dock.' },
+    { kind: 'heading', text: 'All afternoon', thread: true },
+    { text: 'Take your time: the sunset is on the other side of the island, so you’ve got all afternoon.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'In the late afternoon, walk back across the island and south along the harbour, about 15 minutes. Tap “I’m Here” at the dock.' },
   ],
 }
 
@@ -119,10 +130,11 @@ const sunsetDock = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The quiet side' },
-    { text: 'You spent the afternoon facing the ocean. Now you’re back on the harbour side, facing west, and the sun goes down across the water toward Eleuthera. This is the side the island saves for the evening.' },
+    { text: 'On the harbour side, facing west, the sun goes down across the water toward Eleuthera. This is the side the island saves for the evening.' },
     { kind: 'find', text: 'Put your phones away and watch for the moment the sun touches the water. Don’t look away until it’s gone.' },
+    { kind: 'heading', text: 'Back on the sunset side', thread: true },
+    { text: 'You made it. This is what the day was building toward: after an afternoon facing the ocean, the sun going down on the quiet side. One stop is left, along Bay Street.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -144,11 +156,11 @@ const bayStreet = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Back along the water' },
-    { text: 'Bay Street runs along the harbour, past the dock where you began. In the evening the golf carts slow down, the water goes dark, and the lights come on along the front.' },
-    { kind: 'heading', text: 'Two shores in a day' },
-    { text: 'You crossed the island and crossed back: the quiet harbour, the town, the pink shore, and the sunset side. Now there’s just dinner, and the walk home.' },
+    { text: 'Bay Street runs along the harbour, past the docks. In the evening the golf carts slow down, the water goes dark, and the lights come on along the front.' },
     { kind: 'find', text: 'Find a table where you can see the harbour.' },
-    DINNER,
+    { kind: 'heading', text: 'Two shores in a day', thread: true },
+    { text: 'You crossed the island and crossed back: the quiet harbour, the town, the pink shore, and the sunset side. Now there’s just dinner, and the walk home.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -166,6 +178,27 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Nassau',
+  openingHours: {
+    // St John's Anglican Church: we couldn't confirm when it's open outside services.
+    'Dunmore Town': 'unknown',
+    'Pink Sands Beach': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Plane', 'Water taxi', 'Golf cart'],
+    transit: [
+      { name: 'Water taxi', detail: 'From the North Eleuthera dock (a $5–10 taxi from the airport) to the Government Dock on Bay Street, about 10 minutes.', price: 'About $5 each way' },
+      { name: 'Golf cart', detail: 'How most people get about the island. Rent one by the day.', price: 'About $50–70 a day' },
+    ],
+  },
   experiences: ['Scenic', 'Nature', 'Historical', 'Hidden Gems'],
   departure: harbourFront,
   discovery: dunmoreTown,
@@ -179,8 +212,9 @@ export default {
     timeOfDay: 'From early afternoon until after sunset',
     timeNote: 'The afternoon on the pink sand, and the harbour side for sunset.',
   },
+  // Transport checked again in December 2026 (Frommer's and travel guides: no official fares).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Swimsuits, towels and plenty of sun protection.',
       'Sandals or bare feet: it’s sand and quiet lanes all the way.',
@@ -200,7 +234,11 @@ export default {
       'Flat all the way, on lanes, a little road and soft sand.',
     ],
     restrictions: [
-      'People live in Dunmore Town’s cottages: enjoy them from the lane.',
+      { lead: 'Dunmore Town and the beaches', text: 'Open any time. Shops and restaurants keep their own hours.' },
+      { lead: 'St John’s Anglican Church', text: 'Open for services: check before you go inside.' },
+    ],
+    rules: [
+      { lead: 'Dunmore Town', text: 'People live in its cottages: enjoy them from the lane.' },
     ],
     tips: [
       'The pink shows best at the water’s edge, where the sand is wet, and in soft light.',

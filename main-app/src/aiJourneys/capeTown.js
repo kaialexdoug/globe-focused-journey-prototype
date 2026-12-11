@@ -17,6 +17,13 @@
 // API (November 2026). Checked in November 2026 against the City of Cape
 // Town (the Company's Garden and its hours, Bo-Kaap), Iziko Museums (the
 // Slave Lodge's hours) and South African History Online (the Auwal Masjid).
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/cape-town/hero.jpg'
 import gardenPhoto from '../assets/journey/cape-town/garden.jpg'
@@ -25,7 +32,7 @@ import waleStreetPhoto from '../assets/journey/cape-town/wale-street.jpg'
 import dorpStreetPhoto from '../assets/journey/cape-town/dorp-street.jpg'
 import signalHillPhoto from '../assets/journey/cape-town/signal-hill.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const garden = {
   id: 'companysGarden',
@@ -45,9 +52,11 @@ const garden = {
     { kind: 'heading', text: 'Food for the ships' },
     { text: 'In 1652 the Dutch East India Company set up a station at the Cape to supply its ships sailing between Europe and Asia, and started this garden to grow fresh food for their crews. The city grew up around it. Today it’s a shady public park.' },
     { kind: 'heading', text: 'Who did the work?' },
-    { text: 'The Company brought enslaved people to the Cape from places like Indonesia, India, Madagascar and East Africa to do much of the labour. Their story is the next stop.' },
+    { text: 'The Company brought enslaved people to the Cape from places like Indonesia, India, Madagascar and East Africa to do much of the labour.' },
     { kind: 'find', text: 'Find the oldest-looking tree you can in the garden, and guess how long it’s been here.' },
-    { className: 'narrationClose', text: 'Walk to the bottom of the garden and across to the Slave Lodge, about 6 minutes. Tap “I’m Here” at its entrance.' },
+    { kind: 'heading', text: 'Their story', thread: true },
+    { text: 'Their story is the next stop, and from there the day follows what they made for themselves, up to the hill above the city.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Walk to the bottom of the garden and across to the Slave Lodge, about 6 minutes. Tap “I’m Here” at its entrance.' },
   ],
 }
 
@@ -70,7 +79,9 @@ const slaveLodge = {
     { kind: 'heading', text: 'A building with a hard past' },
     { text: 'From 1679 until 1811, this building held hundreds of people enslaved by the Company, men, women and children, who worked in the garden, the harbour and the town. Today it’s a museum that tells their story.' },
     { kind: 'find', text: 'Inside, look for the names of enslaved people and where they came from. Pick one name to remember.' },
-    { className: 'narrationClose', text: 'Now walk up Wale Street toward the slopes of Signal Hill, into Bo-Kaap, about 12 minutes. Tap “I’m Here” at the Bo-Kaap Museum.' },
+    { kind: 'heading', text: 'After slavery', thread: true },
+    { text: 'Up the hill is the neighbourhood freed people made their own.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now walk up Wale Street toward the slopes of Signal Hill, into Bo-Kaap, about 12 minutes. Tap “I’m Here” at the Bo-Kaap Museum.' },
   ],
 }
 
@@ -95,7 +106,9 @@ const waleStreet = {
     { kind: 'heading', text: 'Every colour' },
     { text: 'The houses are painted in bright pinks, greens, yellows and blues. People say the colours celebrate freedom, or festivals like Eid; families repaint them with pride.' },
     { kind: 'find', text: 'Each of you pick a favourite house colour, then find a house painted that colour.' },
-    { className: 'narrationClose', text: 'Walk round the corner to Dorp Street, a few minutes. Tap “I’m Here” at the Auwal Masjid.' },
+    { kind: 'heading', text: 'Round the corner', thread: true },
+    { text: 'Round the corner is one of the first things they built: a place to pray.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Walk round the corner to Dorp Street, a few minutes. Tap “I’m Here” at the Auwal Masjid.' },
   ],
 }
 
@@ -116,12 +129,11 @@ const dorpStreet = {
   stayMinutes: [15, 25],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The first mosque' },
     { text: 'The Auwal Masjid, completed in 1794, is South Africa’s first mosque. Its land came from a freed slave, Coridon of Ceylon, and its first imam was Tuan Guru, a scholar exiled to the Cape who is said to have written out the whole Quran from memory while he was imprisoned.' },
-    { kind: 'heading', text: 'Built by those who were held' },
-    { text: 'You started where the Company’s ships took on food, saw where the people who worked for it were held, and now you’re standing at a place of worship they built for themselves, in a neighbourhood they made their own.' },
-    { kind: 'find', text: 'Look up the street to Signal Hill above the houses. That’s where you’ll watch the sun go down.' },
+    { kind: 'find', text: 'Look up the street to Signal Hill above the houses.' },
+    { kind: 'heading', text: 'Built by those who were held', thread: true },
+    { text: 'You made it. This is what the day was building toward. You started where the Company’s ships took on food, saw where the people who worked for it were held, and now you’re standing at a place of worship they built for themselves, in a neighbourhood they made their own. One stop is left: Signal Hill, for sunset.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -145,7 +157,9 @@ const signalHill = {
     { kind: 'heading', text: 'The view of it all' },
     { text: 'From Signal Hill you can see the city bowl below: the garden, the old centre, the painted roofs of Bo-Kaap, the harbour the ships came into, and Table Mountain behind. Out to sea, the sun goes down over the Atlantic.' },
     { kind: 'find', text: 'Find Bo-Kaap’s colours on the slope below you, and Table Mountain’s flat top behind the city.' },
-    { className: 'narrationClose', text: 'That’s Cape Town’s story, from the garden to the hill. Head down before it gets fully dark.' },
+    { kind: 'heading', text: 'From the garden to the hill', thread: true },
+    { text: 'Everything you walked today is down there: the garden, the lodge, and the painted roofs of Bo-Kaap.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'That’s Cape Town’s story, from the garden to the hill. Head down before it gets fully dark.' },
   ],
 }
 
@@ -162,6 +176,30 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Africa/Johannesburg',
+  openingHours: {
+    'The Company’s Garden': '07:00-19:00; Apr-Aug 07:00-18:00',
+    'The Slave Lodge': 'Mo-Sa 09:00-17:00',
+    // The Bo-Kaap Museum: listings say Monday to Saturday, from about 9 AM to 4 or 4:30 PM.
+    'Wale Street, Bo-Kaap': 'unknown',
+    'Dorp Street and the Auwal Masjid': 'unknown',
+    // One listing says it's always open; an older report says the road closes to cars at night.
+    'Signal Hill': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Walk', 'Taxi'],
+    transit: [
+      { name: 'Taxi or ride-hail to Signal Hill', detail: 'From Bo-Kaap, a short drive up to the viewpoint, and back down after sunset. Ride-hail apps show the price first.', price: 'Agree the fare' },
+    ],
+  },
   experiences: ['Historical', 'Cultural', 'Scenic'],
   departure: garden,
   discovery: slaveLodge,
@@ -175,8 +213,9 @@ export default {
     timeOfDay: 'From early afternoon until sunset',
     timeNote: 'The Slave Lodge closes at 5 PM, and Signal Hill is best at sunset.',
   },
+  // Hours checked again in December 2026 (Iziko and listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Sun protection and a windproof layer: the Cape wind can be strong.',
       'Modest clothing if you’d like to look into the mosque.',
@@ -195,7 +234,11 @@ export default {
     restrictions: [
       { lead: 'Company’s Garden', text: 'Open daily, 7 AM–7 PM from September to March, and 7 AM–6 PM from April to August.' },
       { lead: 'Iziko Slave Lodge', text: 'Monday to Saturday, 9 AM–5 PM; closed on Sundays.' },
-      'Bo-Kaap is a living neighbourhood: be respectful when taking photos of people’s homes, and dress modestly near the mosques.',
+      { lead: 'Bo-Kaap Museum', text: 'Monday to Saturday, from about 9 AM to 4 or 4:30 PM by listings. Closed on Sundays and public holidays.' },
+      { lead: 'Signal Hill', text: 'Head down before it gets fully dark.' },
+    ],
+    rules: [
+      { lead: 'Bo-Kaap', text: 'A living neighbourhood: be respectful when taking photos of people’s homes, and dress modestly near the mosques.' },
     ],
     tips: [
       'Try Cape Malay food in Bo-Kaap, like a samoosa or a koesister.',

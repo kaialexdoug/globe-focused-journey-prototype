@@ -14,6 +14,13 @@
 // checked against published sources (Wikipedia, in English and Japanese) in
 // November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -31,7 +38,7 @@ import momijidaiPhoto from '../assets/journey/takao/momijidai.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
@@ -64,7 +71,9 @@ const station = {
     { kind: 'heading', text: 'A holy mountain' },
     { text: 'People have been coming up this mountain for nearly 1,300 years, some for the view and some to pray. Its temple was founded in 744, and for centuries, mountain ascetics trained here, among the spirits called tengu.' },
     { kind: 'find', text: 'Find the red torii by the road near the station, at the start of the way up.' },
-    { className: 'narrationClose', text: 'Follow the road up from the station. The first stop is only a few minutes away, at the bottom of the cable car.' },
+    { kind: 'heading', text: 'Up the holy mountain', thread: true },
+    { text: 'The day climbs the way the pilgrims did, past the temple and its tengu, all the way to the top.', thread: true },
+    { className: 'narrationClose', text: 'Follow the road up from the station. The first stop is only a few minutes away, at the bottom of the cable car.', thread: true },
   ],
 }
 
@@ -89,9 +98,11 @@ const cableCar = {
     { kind: 'heading', text: 'The steepest in Japan' },
     { text: 'This is the bottom of the cable car, the steepest railway line in Japan: at its steepest, the track climbs at 31 degrees. It’s a kilometer to the top. Grab a window, and watch the forest tilt past.' },
     { kind: 'heading', text: 'Or on foot' },
-    { text: 'If you’d rather walk, Trail 1 starts right beside the station, and it’s paved most of the way. Either way, you’ll meet the route again at the top.' },
+    { text: 'If you’d rather walk, Trail 1 starts right beside the station, and it’s paved most of the way. Either way, it brings you out at the top station.' },
     { kind: 'find', text: 'At the top, on the path to the temple, find the octopus cedar, an old tree whose roots spread out like an octopus’s legs.' },
-    { className: 'narrationClose', text: 'From the top station, follow the path on up the mountain to the temple.' },
+    { kind: 'heading', text: 'To the pilgrims’ temple', thread: true },
+    { text: 'The cable car does the hard part. The temple the pilgrims came for is a walk on from the top.', thread: true },
+    { className: 'narrationClose', text: 'From the top station, follow the path on up the mountain to the temple.', thread: true },
   ],
 }
 
@@ -114,10 +125,12 @@ const monkeyPark = {
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The troop' },
-    { text: 'You’ve found the monkeys. A troop of Japanese macaques lives here, and they’re as curious about you as you are about them. Beside them is a garden of the mountain’s wild plants.' },
+    { text: 'A troop of Japanese macaques lives here, and they’re as curious about you as you are about them. Beside them is a garden of the mountain’s wild plants.' },
     { kind: 'heading', text: 'Watch for a while' },
     { text: 'Take your time: the grooming, the squabbles, the little ones chasing each other. Keep your snacks out of sight.' },
     { kind: 'find', text: 'Find the youngest monkey in the troop, and watch who keeps an eye on it.' },
+    { kind: 'heading', text: 'On the pilgrims’ path', thread: true },
+    { text: 'These monkeys live just off the path the pilgrims have taken up the mountain for 1,300 years.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -146,7 +159,9 @@ const yakuoin = {
     { kind: 'heading', text: 'The tengu' },
     { text: 'In the 1370s, a monk from Kyoto brought the worship of a mountain god, Izuna Gongen, and Takao became a training ground for ascetics. Look out for the tengu, the long-nosed mountain spirits said to guard it. People still pray to them for good fortune.' },
     { kind: 'find', text: 'Find the statues of the two tengu: one with a long nose, and one with a beak like a crow’s.' },
-    { className: 'narrationClose', text: 'Back down the path, near the cable car, there’s a monkey park, if you’d like a detour. Otherwise, the summit isn’t far now.' },
+    { kind: 'heading', text: 'The last climb', thread: true },
+    { text: 'From the tengu’s temple, the summit isn’t far, and on a clear day, Fuji is waiting.', thread: true },
+    { className: 'narrationClose', text: 'Back down the path, near the cable car, there’s a monkey park, if you’d like a detour. Otherwise, the summit isn’t far now.', thread: true },
   ],
 }
 
@@ -178,12 +193,13 @@ const summit = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: '599 meters up' },
     { text: 'This is the top of Mount Takao. Walk to the viewpoint, and the mountains roll away in layers to the west. On a clear day, Fuji stands out among them. If it’s hiding in the cloud, the view is worth the climb anyway.' },
     { kind: 'heading', text: 'The start of a long walk' },
     { text: 'The summit is also where the Tōkai Nature Trail begins. From here, it runs for 1,697 kilometers, over mountains and through villages, all the way to Osaka.' },
     { kind: 'find', text: 'Find Fuji among the mountains to the west, if the clouds will let you.' },
+    { kind: 'heading', text: 'The top of the holy mountain', thread: true },
+    { text: 'You made it. This is what the day was building toward: the top of the mountain the pilgrims climbed, with the view on every side. One stop is left, back down at the bottom.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -208,11 +224,13 @@ const gokurakuyu = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Back down' },
-    { text: 'That’s the last stop. Head back down the mountain, on foot all the way or by cable car for part of it, and you’ll find this hot spring right beside the station where you started. It opened in 2015.' },
+    { text: 'This hot spring is right beside Takaosanguchi Station, at the foot of the mountain. It opened in 2015.' },
     { kind: 'heading', text: 'A long soak' },
     { text: 'There’s no better end to a day on a mountain than a long soak. Let your legs remember the climb, and let the rest of you forget it.' },
-    { kind: 'find', text: 'Find the outdoor bath, and look up for the mountain you just climbed.' },
-    DINNER,
+    { kind: 'find', text: 'Find the outdoor bath, and look up for the mountain.' },
+    { kind: 'heading', text: 'Back at the bottom', thread: true },
+    { text: 'That’s the last stop, right beside the station where you started: from the trains, up the holy mountain to the view, and back down for a long soak. Head down on foot all the way, or by cable car for part of it.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -229,6 +247,34 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'TAKAO 599 Museum': { hours: '08:00-17:00; Dec-Mar 08:00-16:00', lastEntry: 30 },
+    // The last car down is 5:15 to 6:30 PM, depending on the month and the day.
+    'Takao Cable Car': '08:00-17:15',
+    Yakuoin: 'unknown',
+    // Closed in bad weather.
+    'Monkey Park': '09:30-16:30; Dec-Feb 09:30-16:00; Mar-Apr 10:00-16:30',
+    'Mount Takao Summit': '24/7',
+    // Teahouses, each with its own hours.
+    Momijidai: 'unknown',
+    Gokurakuyu: { hours: '08:00-22:30', lastEntry: 45 },
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Cable car', 'Walk'],
+    transit: [
+      { name: 'Keio Line', detail: 'From Shinjuku to Takaosanguchi, about an hour. Pay with an IC card.', price: 'Fare posted' },
+      { name: 'Takao cable car', detail: 'Up the steepest line in Japan. The chairlift beside it costs the same.', price: '¥490 one way' },
+    ],
+  },
   experiences: ['Nature', 'Adventure', 'Scenic', 'Cultural'],
   departure: station,
   discovery: cableCar,
@@ -246,8 +292,9 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Takao cable car's and
   // Gokurakuyu's own sites, and the TAKAO 599 Museum's listing.
+  // Hours checked again in December 2026 (Walkerplus and the parks' own listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Shoes with a good grip: the path is paved, but steep in places, with stone steps.',
       'Water, and a warm layer: it’s cooler and windier at the top than in the town.',
@@ -271,10 +318,16 @@ export default {
       'The cable car fare is half price for disabled visitors (not on the chairlift).',
     ],
     restrictions: [
+      { lead: 'TAKAO 599 Museum', text: '8 AM–5 PM (to 4 PM, December to March), last entry 30 minutes before closing.' },
       { lead: 'Cable car', text: 'From 8 AM. The last car down is between 5:15 and 6:30 PM, depending on the month and the day: in November, 5:45 PM on weekdays and 6 PM at weekends.' },
       { lead: 'Chairlift', text: '9 AM–4:30 PM from May to November, and to 4 PM from December to April.' },
-      { lead: 'Gokurakuyu', text: '8 AM–10:30 PM, last entry 9:45 PM. No one with tattoos (even sticker ones) is allowed in.' },
-      { lead: 'TAKAO 599 Museum', text: '8 AM–5 PM (to 4 PM, December to March), last entry 30 minutes before closing.' },
+      { lead: 'Yakuoin', text: 'We couldn’t confirm the temple’s hours: visit by day.' },
+      { lead: 'Monkey Park', text: '9:30 AM–4:30 PM from May to November, 10 AM–4:30 PM in March and April, and 9:30 AM–4 PM from December to February. Closed in bad weather. ¥500 for adults, ¥250 for children.' },
+      { lead: 'Gokurakuyu', text: '8 AM–10:30 PM, last entry 9:45 PM.' },
+    ],
+    rules: [
+      { lead: 'Gokurakuyu', text: 'No one with tattoos (even sticker ones) is allowed in.' },
+      { lead: 'Monkey Park', text: 'Keep your snacks out of sight.' },
     ],
     tips: [
       'In November, the autumn leaves draw huge crowds at weekends, with long queues for the cable car: go early on a weekday.',

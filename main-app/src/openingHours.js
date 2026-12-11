@@ -2,9 +2,10 @@
 // journey can have a hidden chart of when its places are open
 // (`openingHours`), and Get Ready (TodaysHours.jsx) checks it against the
 // time where the journey is (`timeZone`), to show each place's hours for
-// today, and whether it's open, closing soon (2 hours or less), closing very
-// soon (under 30 minutes) or closed. The Details tab keeps the full write-up
-// in words (`beforeYouGo.restrictions`), for planning.
+// today, and whether it's open, closing soon (2 hours or less) or closed
+// (see "Closing very soon", below). The Details tab keeps the full write-up
+// in words (`beforeYouGo.restrictions`), for planning. Every journey but the
+// four experimental Cumberland walks has a chart (all done by 12 Dec 2026).
 //
 // The chart has one short line per place, in the order Get Ready lists them,
 // in the style OpenStreetMap uses for opening hours (a small part of it):

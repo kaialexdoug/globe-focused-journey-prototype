@@ -15,6 +15,13 @@
 // below it. The history was checked against published sources (Wikipedia,
 // in English and Japanese) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -31,7 +38,7 @@ import ropewayPhoto from '../assets/journey/fujiyoshida/panoramic-ropeway.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
@@ -53,7 +60,9 @@ const station = {
     { kind: 'heading', text: 'A mountain of pilgrims' },
     { text: 'For centuries, people came to Fujiyoshida to climb Fuji as pilgrims, setting out from the shrine at the foot of its trail. In 2013, the mountain was made a World Heritage Site, as a place of worship and a source of art.' },
     { kind: 'find', text: 'Look up from the station for Fuji. If it’s out, you won’t be able to miss it.' },
-    { className: 'narrationClose', text: 'Head out from the station toward the old main street. The first stop is a short walk away.' },
+    { kind: 'heading', text: 'Fuji all the way', thread: true },
+    { text: 'The day keeps Fuji in view all the way: down the old main street, up to the pagoda for the view the world knows, and on to the lake below.', thread: true },
+    { className: 'narrationClose', text: 'Head out from the station toward the old main street. The first stop is a short walk away.', thread: true },
   ],
 }
 
@@ -79,7 +88,9 @@ const honchoDori = {
     { kind: 'heading', text: 'A real street' },
     { text: 'It’s a real street, with real traffic and a town going about its day, so take your photo from the pavement.' },
     { kind: 'find', text: 'Find the spot where Fuji sits right in the middle of the road, between the shops on either side.' },
-    { className: 'narrationClose', text: 'When you’re ready, head for the shrine at the foot of the hill.' },
+    { kind: 'heading', text: 'To the hill', thread: true },
+    { text: 'At the foot of the hill above town is a shrine, and the long climb to the best-known view of Fuji there is.', thread: true },
+    { className: 'narrationClose', text: 'When you’re ready, head for the shrine at the foot of the hill.', thread: true },
   ],
 }
 
@@ -107,6 +118,8 @@ const kitaguchiHongu = {
     { kind: 'heading', text: 'The fire festival' },
     { text: 'The shrine stands in a forest of giant cedars, and its great wooden torii is one of the biggest you’ll see. Every year on the 26th and 27th of August, the town lights huge torches along its streets for the Yoshida Fire Festival.' },
     { kind: 'find', text: 'Walk the avenue of cedars up to the halls, and imagine setting off from here for the summit.' },
+    { kind: 'heading', text: 'The pilgrims’ mountain', thread: true },
+    { text: 'The pilgrims set out from here for the top of the mountain you’ve had in view all day.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -135,7 +148,9 @@ const arakuraShrine = {
     { kind: 'heading', text: 'Before the climb' },
     { text: 'Stop at the shrine before you go up. It’s quieter down here, and the climb ahead is a good one.' },
     { kind: 'find', text: 'Find the red torii at the top of the first stone steps, with its stone lanterns.' },
-    { className: 'narrationClose', text: 'Across town, there’s an older shrine where pilgrims once set out for Fuji, if you’d like a detour. Otherwise, start climbing.' },
+    { kind: 'heading', text: 'Up the steps', thread: true },
+    { text: 'The pagoda at the top of these steps has the view of Fuji the whole world knows.', thread: true },
+    { className: 'narrationClose', text: 'Across town, there’s an older shrine where pilgrims once set out for Fuji, if you’d like a detour. Otherwise, start climbing.', thread: true },
   ],
 }
 
@@ -155,12 +170,13 @@ const chureito = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The view the world knows' },
     { text: 'You might recognise this one. Climb past the pagoda to the viewing deck above it, and there it is: the red pagoda, the town below, and Fuji rising behind them all. The view has been on magazine covers and in schoolbooks around the world.' },
     { kind: 'heading', text: 'A memorial' },
     { text: 'It looks like a temple pagoda, but it’s a memorial to the people of the town who died in war, among some 650 cherry trees. If the mountain is hiding in cloud, wait a while. It has a way of coming out when you least expect it.' },
     { kind: 'find', text: 'From the deck, find the pagoda, the town and Fuji all in one view, and take the photo.' },
+    { kind: 'heading', text: 'The view the world knows', thread: true },
+    { text: 'You made it. This is what the day was building toward: Fuji with the town at its feet, and the old main street you walked down somewhere below. One stop is left, at the lake below the mountain.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -198,11 +214,13 @@ const lakeKawaguchi = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The lake below the mountain' },
-    { text: 'That’s the last stop. Lake Kawaguchi is the second largest of the five lakes around the foot of Fuji, the lowest of them, and the one with the longest shore.' },
+    { text: 'Lake Kawaguchi is the second largest of the five lakes around the foot of Fuji, the lowest of them, and the one with the longest shore.' },
     { kind: 'heading', text: 'Fuji in the water' },
-    { text: 'Find a spot by the water and look across for the mountain you’ve had in view all day. On a still evening, Fuji is reflected right there in the lake.' },
+    { text: 'Find a spot by the water and look across for the mountain. On a still evening, Fuji is reflected right there in the lake.' },
     { kind: 'find', text: 'Find Fuji across the water, and look for its reflection if the lake is still.' },
-    DINNER,
+    { kind: 'heading', text: 'In view all day', thread: true },
+    { text: 'That’s the last stop. You’ve had the mountain in view all day, at the end of the old main street and behind the pagoda, and here it is in the water.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -220,6 +238,31 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Honcho-dori': '24/7',
+    'Arakura Fuji Sengen Shrine': '24/7',
+    'Kitaguchi Hongu Fuji Sengen Shrine': 'unknown',
+    // Arakurayama Sengen Park, with crowd control in the cherry blossom season.
+    'Chureito Pagoda': '24/7',
+    'Lake Kawaguchi': '24/7',
+    // Later in summer, and it stops in strong wind.
+    'Mt. Fuji Panoramic Ropeway': '08:30-17:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'Fujikyu Railway', detail: 'To Shimoyoshida, from the JR Chuo Line at Otsuki. Then on to Kawaguchiko at the end.', price: 'Fare posted' },
+    ],
+  },
   experiences: ['Scenic', 'Cultural', 'Historical'],
   departure: station,
   discovery: honchoDori,
@@ -238,8 +281,10 @@ export default {
   // the shape). Checked in November 2026 against Yamanashi's and
   // Fujiyoshida's tourist information and the Mt. Fuji Panoramic Ropeway's
   // published fares.
+  // Hours checked again in December 2026 (Japan Travel, japan-guide and the
+  // ropeway's own listing).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, for almost 400 steps up to the Chureito Pagoda.',
       'Warm layers: Fujiyoshida is about 800 metres up, and much colder than Tokyo, especially in the morning.',
@@ -261,9 +306,13 @@ export default {
       'Kitaguchi Hongu Fuji Sengen Shrine is a bus or taxi ride across town, with gravel paths under the cedars.',
     ],
     restrictions: [
-      { lead: 'Honcho-dori', text: 'A working street with traffic. Take your photos from the sidewalk, not the road.' },
+      { lead: 'Honcho-dori, the Chureito Pagoda and Lake Kawaguchi', text: 'Open any time. In the busiest seasons, the town sometimes adds one-way routes and parking controls.' },
+      { lead: 'Arakura Fuji Sengen Shrine and Kitaguchi Hongu', text: 'Shrines, open by day: we couldn’t confirm their exact hours.' },
       { lead: 'Mt. Fuji Panoramic Ropeway', text: 'Usually 8:30 AM–5 PM (later in summer). It stops in strong wind.' },
-      'In the cherry blossom season, photography on the pagoda’s viewing deck may be restricted to keep the crowds moving.',
+    ],
+    rules: [
+      { lead: 'Honcho-dori', text: 'A working street with traffic. Take your photos from the sidewalk, not the road.' },
+      { lead: 'The viewing deck', text: 'In the cherry blossom season, photography on the pagoda’s viewing deck may be restricted to keep the crowds moving.' },
     ],
     tips: [
       'Mount Fuji is clearest early in the morning and in winter. By midday it’s often behind cloud.',

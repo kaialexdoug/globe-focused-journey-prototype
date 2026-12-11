@@ -11,6 +11,13 @@
 // bridge over to Wisconsin. The history was checked against published
 // sources (Wikipedia) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -28,7 +35,7 @@ import nelsonsPhoto from '../assets/journey/stillwater/nelsons-ice-cream.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const lowellPark = {
@@ -49,8 +56,10 @@ const lowellPark = {
     { text: 'In 1843, John McKusick built the first sawmill here and suggested the name Stillwater. The town was founded that October, and it grew on lumber: logs cut in the forests to the north came floating down the St. Croix to its mills.' },
     { kind: 'heading', text: 'The log boom' },
     { text: 'Upriver, from 1856 to 1914, the St. Croix Boom caught the logs on their way down, sorted them by their owners’ marks, and sent them on to the right mills.' },
-    { kind: 'find', text: 'Find the Lift Bridge downriver, with its two tall towers. You’ll be walking across it later.' },
-    { className: 'narrationClose', text: 'Main Street is right behind you.' },
+    { kind: 'find', text: 'Find the Lift Bridge downriver, with its two tall towers.' },
+    { kind: 'heading', text: 'Built on logs', thread: true },
+    { text: 'Keep those logs in mind as you go: much of what you’ll pass today was built on what they earned. And that bridge downriver is yours to walk across later.', thread: true },
+    { className: 'narrationClose', text: 'Main Street is right behind you.', thread: true },
   ],
 }
 
@@ -86,7 +95,9 @@ const mainStreet = {
     { kind: 'heading', text: 'Built on lumber' },
     { text: 'The brick buildings along Main Street went up on lumber money. Today they’re full of antique shops, bookshops and places to eat.' },
     { kind: 'find', text: 'At the north end of Main Street, find the old Staples sawmill, its tall stone smokestack still standing after more than 170 years.' },
-    { className: 'narrationClose', text: 'When you’re ready, head up the hill. There’s a view waiting.' },
+    { kind: 'heading', text: 'Up the hill', thread: true },
+    { text: 'The lumber money that built Main Street built a courthouse up the hill too, when the county was booming.', thread: true },
+    { className: 'narrationClose', text: 'When you’re ready, head up the hill. There’s a view waiting.', thread: true },
   ],
 }
 
@@ -115,6 +126,8 @@ const wardensHouse = {
     { kind: 'heading', text: 'The Younger brothers' },
     { text: 'Its most famous prisoners were Cole, Bob and Jim Younger, who rode with Jesse James. The prison closed in 1914, and most of it was torn down in 1936. This house is the only building left from Minnesota’s territory days.' },
     { kind: 'find', text: 'Look down into the ravine to the north, where the prison walls once stood.' },
+    { kind: 'heading', text: 'Older than the courthouse', thread: true },
+    { text: 'This house went up in 1853, five years after the convention on Main Street, while Minnesota was still a territory, and seventeen years before the courthouse on the hill.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -153,7 +166,9 @@ const courthouse = {
     { kind: 'heading', text: 'Limestone, brick and a dome' },
     { text: 'It stands on a limestone foundation, with brick walls and a dome and cupola on top. Since the county moved out, it’s been restored and used for community events.' },
     { kind: 'find', text: 'Find the cupola on top of the dome, then turn around and look down over the town and the river. You’ve climbed higher than you think.' },
-    { className: 'narrationClose', text: 'At the north end of town is the old prison warden’s house, if you’d like a detour. Otherwise, head back down to the river for the bridge.' },
+    { kind: 'heading', text: 'Down to the bridge', thread: true },
+    { text: 'From up here you can see where the rest of the day goes: back down to the river, and across it on the old Lift Bridge.', thread: true },
+    { className: 'narrationClose', text: 'At the north end of town is the old prison warden’s house, if you’d like a detour. Otherwise, head back down to the river for the bridge.', thread: true },
   ],
 }
 
@@ -174,12 +189,13 @@ const liftBridge = {
   stayMinutes: [20, 30],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The last of its kind' },
     { text: 'The bridge was built in 1931 to replace a swing bridge, and it was the last of its kind built in these parts. Its middle span, 140 feet long, lifts straight up between the towers to let boats through.' },
     { kind: 'heading', text: 'For walkers now' },
     { text: 'In 2017 a new highway bridge opened downriver, and this one was kept for people on foot and on bikes. The river below is the state line: Minnesota behind you, Wisconsin ahead.' },
     { kind: 'find', text: 'Stop where you think the middle of the river is. That’s where Minnesota ends and Wisconsin begins.' },
+    { kind: 'heading', text: 'Across the log river', thread: true },
+    { text: 'You made it. This is what the day was building toward: the bridge you spotted from the park at the start, over the river that carried Stillwater’s logs. One stop is left, back on the riverfront.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -201,12 +217,14 @@ const riverfront = {
   stayMinutes: [30, 60],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'Full circle' },
-    { text: 'You’re back by the water where the day began, and where the town did too: the logs floated in here, the mills cut them, and much of what you walked past today was built on what they earned.' },
+    { kind: 'heading', text: 'Where the town began' },
+    { text: 'This is where Stillwater began: the logs floated in here, the mills cut them, and much of the town was built on what they earned.' },
     { kind: 'heading', text: 'Lights on the river' },
-    { text: 'Find a bench and wait for dusk. When the lights come on, the bridge you walked across glows over the river, and the whole town seems to slow down.' },
+    { text: 'Find a bench and wait for dusk. When the lights come on, the Lift Bridge glows over the river, and the whole town seems to slow down.' },
     { kind: 'find', text: 'Once the bridge lights up, find its reflection stretched out across the water.' },
-    DINNER,
+    { kind: 'heading', text: 'Full circle', thread: true },
+    { text: 'You’re back by the water where the day began. Main Street, the courthouse dome, the bridge glowing over the river: you walked past the whole lumber boom today.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -223,6 +241,37 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // A city park by the river, with no hours posted online.
+    'Lowell Park': 'unknown',
+    'Main Street': '24/7',
+    // Shops now, each with its own hours.
+    'Isaac Staples’ Sawmill': 'unknown',
+    // The county's hours; some listings add weekend hours too.
+    'Historic Courthouse': 'Mo-Fr 09:00-16:30; Sa,Su unknown',
+    // April to October; listings don't agree on the hours.
+    'Nelson’s Ice Cream': 'Apr-Oct unknown; Nov-Mar off',
+    // Guided tours on the hour, the last at 4 PM.
+    'Warden’s House Museum': { hours: 'May-Oct Th-Su 13:00-17:00', lastEntry: 60 },
+    // For walking and cycling now. In season it lifts for boats, 8 AM to midnight.
+    'Stillwater Lift Bridge': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Free lots', detail: 'Along Second and Third Streets, a block up from Main Street. 4 hours at most.', price: 'Free' },
+      { name: '2nd Street ramp', detail: 'A block from Main Street, a short walk to Lowell Park. Pay with the Passport app or at a kiosk.', price: 'Rates posted' },
+    ],
+  },
   experiences: ['Historical', 'Scenic', 'Hidden Gems'],
   departure: lowellPark,
   discovery: mainStreet,
@@ -240,8 +289,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Washington County
   // Historical Society's page for the Warden's House Museum.
+  // Hours and parking checked again in December 2026 (Washington County, the
+  // Washington County Historical Society, the City of Stillwater and MnDOT).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, for the climb up to the courthouse and back down.',
       'A light jacket for the evening by the river, and a warm one in winter.',
@@ -253,9 +304,11 @@ export default {
       'Budget for an ice cream at Nelson’s, and a meal on Main Street.',
     ],
     getting: [
-      'You’ll want a car: Stillwater is about 40 minutes east of the Twin Cities.',
-      'The walk starts and ends in Lowell Park, by the river. Downtown lots fill up on summer weekends, so come early.',
-      'The old Lift Bridge is for walking and cycling now: cars use the new St. Croix Crossing, south of town.',
+      'You’ll want a car: Stillwater is about 40 minutes east of the Twin Cities, with no regular bus out.',
+      { lead: 'Free parking', text: 'About 60% of downtown parking is free: on the streets west of Main Street, and in the lots along Second and Third Streets, a block up the hill, which have a 4-hour limit. On Main Street itself, between Mulberry and Nelson Streets, it’s free for just half an hour.' },
+      { lead: 'Paid parking', text: 'The 2nd Street ramp and the lots marked for pay downtown, near Lowell Park, are paid with the Passport app or at a kiosk. Rates are posted, and some lots have been free in winter, from November to April. Tickets are handed out for unpaid parking.' },
+      { lead: 'Summer weekends', text: 'Downtown fills up on summer weekends and in October, when the leaves turn. Come early.' },
+      'The walk starts and ends in Lowell Park, by the river. The old Lift Bridge is for walking and cycling now: cars use the new St. Croix Crossing, south of town.',
     ],
     access: [
       'Flat along the river and Main Street.',
@@ -263,9 +316,15 @@ export default {
       'The Lift Bridge has a wide, flat path across.',
     ],
     restrictions: [
-      { lead: 'Warden’s House Museum', text: 'Open May to October, Thursday to Sunday, with guided tours at 1, 2, 3 and 4 PM.' },
-      'If you want to see inside the Historic Courthouse, check its hours before you go.',
-      'The Lift Bridge still rises for boats in summer, so you may have to wait.',
+      { lead: 'Lowell Park, Main Street and the Lift Bridge', text: 'A riverside park, a street and a bridge for walkers and cyclists, so you can walk them any time. We couldn’t find posted hours for the park. The shops along Main Street keep their own hours.' },
+      { lead: 'Stillwater Lift Bridge', text: 'In the boating season, from about May to late October, it’s staffed 8 AM to midnight and lifts for boats on a schedule, so you may have to wait a few minutes. In 2026 the lifts stopped on Oct. 20 for repairs, to start again in spring 2027.' },
+      { lead: 'Historic Courthouse', text: 'Open year-round, Monday to Friday, 9 AM–4:30 PM, with the lobby, exhibits and the old jail open to visitors. Some listings add weekend hours and a free guided tour on Saturdays, so check before you go.' },
+      { lead: 'Warden’s House Museum', text: 'Open May to October, Thursday to Sunday, with guided tours on the hour from 1 to 4 PM. Closed November to April, except by appointment.' },
+      { lead: 'Nelson’s Ice Cream', text: 'Open from April to October. Listings don’t agree on the hours, but it’s usually open from late morning or mid-afternoon into the evening. Closed in winter.' },
+      { lead: 'Isaac Staples’ Sawmill', text: 'Shops now, each with its own hours.' },
+    ],
+    rules: [
+      { lead: 'Nelson’s Ice Cream', text: 'Reported to take cash only, so bring some.' },
     ],
     tips: [
       'Nelson’s portions are famously huge: the smallest size is plenty for most people.',

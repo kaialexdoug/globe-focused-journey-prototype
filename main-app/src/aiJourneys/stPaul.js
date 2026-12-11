@@ -11,6 +11,13 @@
 // that carries the chapel's name. The history was checked against published
 // sources (Wikipedia) in November 2026. Stories that are only legends say so.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -28,7 +35,7 @@ import mickeysDinerPhoto from '../assets/journey/st-paul/mickeys-diner.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const grandAvenue = {
@@ -48,9 +55,11 @@ const grandAvenue = {
     { kind: 'heading', text: 'Pig’s Eye' },
     { text: 'In the early 1840s, the little settlement down on the river went by the name of Pig’s Eye, after the tavern of Pierre “Pig’s Eye” Parrant, a fur trader turned bootlegger.' },
     { kind: 'heading', text: 'A chapel’s name' },
-    { text: 'Then, in 1841, a Catholic missionary, Father Lucien Galtier, built a small log chapel nearby and named it for St. Paul. The name caught on, first for the chapel and then for the whole town. At the end of this walk, you’ll meet that little chapel’s grandest successor.' },
+    { text: 'Then, in 1841, a Catholic missionary, Father Lucien Galtier, built a small log chapel nearby and named it for St. Paul. The name caught on, first for the chapel and then for the whole town.' },
     { kind: 'find', text: 'Grand Avenue is mostly shops in old houses. Find one with a front porch that’s now somewhere to sit with a coffee.' },
-    { className: 'narrationClose', text: 'Get that coffee, then head one block north to Summit Avenue. The first stop is a row house near the corner of Dale Street, about fifteen minutes on foot.' },
+    { kind: 'heading', text: 'The chapel’s successor', thread: true },
+    { text: 'At the end of this walk, you’ll meet that little chapel’s grandest successor, up on its hill. First, the street where the city’s richest built their houses.', thread: true },
+    { className: 'narrationClose', text: 'Get that coffee, then head one block north to Summit Avenue. The first stop is a row house near the corner of Dale Street, about fifteen minutes on foot.', thread: true },
   ],
 }
 
@@ -74,9 +83,11 @@ const summitAvenue = {
     { kind: 'heading', text: 'The young novelist' },
     { text: 'F. Scott Fitzgerald was born in St. Paul in 1896. His parents moved into this row house, 599 Summit Avenue, in 1918, and in July and August 1919 he rewrote the manuscript that became his first novel here: This Side of Paradise. Its success made his name, and won him Zelda.' },
     { kind: 'heading', text: 'The grandest street' },
-    { text: 'Summit Avenue is where St. Paul’s richest families built their houses, along the top of the bluff. Walk east, and keep an eye on them: the biggest of all is waiting at the end.' },
+    { text: 'Summit Avenue is where St. Paul’s richest families built their houses, along the top of the bluff, and it’s lined with them for miles.' },
     { kind: 'find', text: 'Count the front doors: this is a whole row of houses joined together, and 599 is just one of them.' },
-    { className: 'narrationClose', text: 'Walk east along Summit, about twenty minutes, toward the dome in the distance.' },
+    { kind: 'heading', text: 'The biggest of all', thread: true },
+    { text: 'Keep an eye on the houses as you walk east: the biggest of them all is waiting at the end of the avenue, right beside the dome.', thread: true },
+    { className: 'narrationClose', text: 'Walk east along Summit, about twenty minutes, toward the dome in the distance.', thread: true },
   ],
 }
 
@@ -105,6 +116,8 @@ const capitol = {
     { kind: 'heading', text: 'Progress of the State' },
     { text: 'The golden horses over the entrance pull a chariot called Progress of the State. Gilbert had seen one like it at the 1893 World’s Fair in Chicago, by the sculptors Daniel Chester French and Edward Clark Potter, and had them make one for Minnesota.' },
     { kind: 'find', text: 'Climb the steps and turn around. The view runs straight back toward downtown and the cathedral on its hill.' },
+    { kind: 'heading', text: 'Two domes', thread: true },
+    { text: 'St. Paul’s two great domes went up within ten years of each other: this one, finished in 1905, and the cathedral’s, which opened in 1915. From the top of these steps, they face each other.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -133,7 +146,9 @@ const hillHouse = {
     { kind: 'heading', text: 'A house to match' },
     { text: 'The house was finished in 1891, with 36,000 square feet of living space and rooms for the Hills’ five daughters. It even has a pipe organ, put in after someone pointed out to Hill that other rich men had them in their homes.' },
     { kind: 'find', text: 'Walk around to the back, where the land drops away, and look out over the river valley his railroads ran through.' },
-    { className: 'narrationClose', text: 'The State Capitol is a walk away, if you’d like a detour. Otherwise, the cathedral is right next door.' },
+    { kind: 'heading', text: 'The end of the avenue', thread: true },
+    { text: 'From Fitzgerald’s row house to Hill’s mansion, you’ve walked the grand end of Summit Avenue. Right next door is the dome you’ve been walking toward.', thread: true },
+    { className: 'narrationClose', text: 'The State Capitol is a walk away, if you’d like a detour. Otherwise, the cathedral is right next door.', thread: true },
   ],
 }
 
@@ -154,12 +169,13 @@ const cathedral = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The chapel, grown up' },
-    { text: 'This is the fourth cathedral to carry the name of Father Galtier’s little log chapel. It opened in 1915, with its first Mass on Palm Sunday, and it’s the third-largest Catholic cathedral in the United States.' },
+    { text: 'This is the fourth cathedral to carry the name of the little log chapel Father Lucien Galtier built in 1841, which gave St. Paul its name. It opened in 1915, with its first Mass on Palm Sunday, and it’s the third-largest Catholic cathedral in the United States.' },
     { kind: 'heading', text: 'A World’s Fair architect' },
-    { text: 'Archbishop John Ireland chose Emmanuel Masqueray, a French architect who had been chief architect of the 1904 World’s Fair in St. Louis. You’ve been walking toward his copper dome since Summit Avenue.' },
+    { text: 'Archbishop John Ireland chose Emmanuel Masqueray, a French architect who had been chief architect of the 1904 World’s Fair in St. Louis. The copper dome is his.' },
     { kind: 'find', text: 'Step inside, if the doors are open, stand under the dome and look straight up. It’s much bigger in here than it looks from the street.' },
+    { kind: 'heading', text: 'From Pig’s Eye to the dome', thread: true },
+    { text: 'You made it. This is what the day was building toward: the little chapel that saved the town from being called Pig’s Eye, grown into the dome you’ve been walking toward since Summit Avenue. One stop is left, down the hill in downtown.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -205,7 +221,9 @@ const ricePark = {
     { kind: 'heading', text: 'Gangsters on trial' },
     { text: 'The Landmark Center, with the turrets and clock tower, was once the federal courthouse. Members of the Barker-Karpis gang were tried there, and so was John Dillinger’s girlfriend, Evelyn Frechette. In the 1970s, local people saved it from being torn down.' },
     { kind: 'find', text: 'Find Snoopy and Charlie Brown among the Peanuts statues in the park. Their creator, Charles Schulz, grew up in St. Paul.' },
-    DINNER,
+    { kind: 'heading', text: 'Down from the hill', thread: true },
+    { text: 'From a bootlegger’s landing to a capital, with mansions on the bluff and a cathedral on the hill: the town that was nearly called Pig’s Eye turned out all right.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -222,6 +240,41 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    'Grand Avenue': '24/7',
+    'Summit Avenue': '24/7',
+    // Tours every half hour, the last at 3:30. From late November to early
+    // January, the Holidays on the Hill tours instead, at their own times.
+    'James J. Hill House': { hours: 'Jan-Nov Th-Su 10:00-17:00; Nov 28-Jan 03 unknown', lastEntry: 90 },
+    'Minnesota State Capitol': 'Mo-Fr 08:00-16:30; Sa 10:00-15:00',
+    // Listings don't agree, and services and weddings change it.
+    'Cathedral of Saint Paul': 'unknown',
+    // Like all the city's parks, from sunrise to 11 PM.
+    'Rice Park': '06:00-23:00',
+    'Landmark Center': 'Mo-Fr 08:00-17:00; Sa 10:00-17:00; Su 12:00-17:00',
+    // 6 AM to 7 PM every day in late 2024, after it reopened; not confirmed since.
+    'Mickey’s Diner': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Bus', 'Light rail'],
+    parking: [
+      { name: 'Grand Avenue', detail: 'Street parking on Grand and the side streets. Check each block’s time limit.', price: 'Free' },
+      { name: 'Downtown ramps', detail: 'Park near Rice Park, where the walk ends, and take bus 63 to the start.', price: 'Rates posted' },
+    ],
+    transit: [
+      { name: 'Bus 63', detail: 'Along Grand Avenue to Victoria Street, from downtown.', price: '$2 a ride' },
+      { name: 'Light rail', detail: 'Green Line from Central Station, by Rice Park, at the end.', price: '$2 a ride' },
+    ],
+  },
   experiences: ['Historical', 'Cultural'],
   departure: grandAvenue,
   discovery: summitAvenue,
@@ -238,9 +291,11 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Minnesota Historical
   // Society's pages for the James J. Hill House and the State Capitol, and
-  // Metro Transit's fares.
+  // Metro Transit's fares; hours, parking and transit again in December 2026
+  // (the MNHS, the State of Minnesota, the Landmark Center, the City of Saint
+  // Paul and Metro Transit).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes: Summit Avenue is long, and there’s a hill down into downtown.',
       'A warm layer, or a proper coat in winter.',
@@ -252,17 +307,28 @@ export default {
       'Summit Avenue, the Cathedral and Rice Park are free.',
     ],
     getting: [
-      'Start on Grand Avenue at Victoria Street. There’s street parking around Grand Avenue, or take the bus.',
-      'The walk ends at Rice Park, downtown, about 3 km from the start. Central Station, on the Green Line light rail, is a few minutes away ($2 a ride).',
+      { lead: 'Parking at the start', text: 'Grand Avenue has free street parking, on Grand itself and the side streets around Victoria Street, with a time limit posted on each block. The walk takes a few hours and ends downtown, about 3 km away, so check the limit before you leave the car.' },
+      { lead: 'Parking at the end', text: 'Or park in one of the downtown ramps near Rice Park, where the walk ends, and take bus 63 out to the start. Rates are posted at each ramp.' },
+      { lead: 'By bus', text: 'Bus 63 runs along Grand Avenue between downtown and Victoria Street, about every 20 minutes ($2 a ride).' },
+      { lead: 'Back from Rice Park', text: 'Central Station, on the Green Line light rail, is a few minutes’ walk away ($2 a ride), and bus 63 back to Grand Avenue leaves from downtown.' },
     ],
     access: [
       'Flat along Grand and Summit Avenues, then downhill off Cathedral Hill into downtown.',
       'The Hill House is a mansion on four floors, and some of its spaces aren’t wheelchair accessible.',
     ],
     restrictions: [
-      { lead: 'James J. Hill House', text: 'Guided tours Thursday to Sunday (Wednesday to Sunday in summer), every half hour from 10 AM to 4 PM. Regular tours end in mid-November, when the Christmas tours take over.' },
-      { lead: 'State Capitol tours', text: 'On the hour: Monday to Friday 9 AM–4 PM, Saturday 10 AM–2 PM. Closed Sunday.' },
-      { lead: 'Cathedral of Saint Paul', text: 'A working church: visitors are welcome, but keep quiet during Mass.' },
+      { lead: 'Grand Avenue and Summit Avenue', text: 'Streets, so you can walk them any time. The shops and cafés on Grand keep their own hours.' },
+      { lead: 'James J. Hill House', text: 'Guided tours Thursday to Sunday, January to November, every half hour from 10 AM to 3:30 PM. From late November to early January (Nov 28, 2026 to Jan 3, 2027), the Holidays on the Hill tours take over, at their own times. Some dates have no guided tours, so check before you go. You can see the outside any time.' },
+      { lead: 'Minnesota State Capitol', text: 'Open Monday to Friday, 8 AM–4:30 PM, and Saturday, 10 AM–3 PM. Closed Sunday. Free 45-minute guided tours leave on the hour. Ceremonies and events can change the hours, so check before you go.' },
+      { lead: 'Cathedral of Saint Paul', text: 'Usually open every day from early in the morning, but listings don’t agree on the hours, and Masses, weddings and funerals change them, so check before you go. Free. Guided tours are by reservation.' },
+      { lead: 'Rice Park', text: 'Open from sunrise to 11 PM, like all the city’s parks.' },
+      { lead: 'Landmark Center', text: 'Open Monday to Friday, 8 AM–5 PM, Saturday, 10 AM–5 PM, and Sunday, noon–5 PM.' },
+      { lead: 'Mickey’s Diner', text: 'Reopened in October 2024 after four years closed, with shorter hours than its old round-the-clock ones: in late 2024, 6 AM to 7 PM every day. Check before you go.' },
+    ],
+    rules: [
+      { lead: 'Cathedral of Saint Paul', text: 'A working church: visitors are welcome, but keep quiet during Mass. Outside guides can’t lead groups inside.' },
+      { lead: 'State Capitol', text: 'Expect security screening at the entrance while the Legislature is in session.' },
+      { lead: 'Rice Park', text: 'No alcohol, except at approved events.' },
     ],
     tips: [
       'Summit Avenue is lined with grand Victorian houses for miles. Look for 599, where F. Scott Fitzgerald finished his first novel.',

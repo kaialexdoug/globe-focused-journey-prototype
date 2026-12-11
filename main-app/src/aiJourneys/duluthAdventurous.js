@@ -21,6 +21,13 @@
 // and the geology), MPR News and the Star Tribune on the bridge's floods
 // and rebuilding, the Superior Hiking Trail Association's directions, and
 // Minnesota's state park permit fees.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/duluth-adventurous/hero.jpg'
 import trailheadPhoto from '../assets/journey/duluth-adventurous/trailhead.jpg'
@@ -29,7 +36,7 @@ import summitPhoto from '../assets/journey/duluth-adventurous/summit.jpg'
 import bridgePhoto from '../assets/journey/duluth-adventurous/swinging-bridge.jpg'
 import oldenburgPhoto from '../assets/journey/duluth-adventurous/oldenburg-point.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const trailhead = {
   id: 'elysPeakTrailhead',
@@ -48,10 +55,10 @@ const trailhead = {
   narration: [
     { kind: 'heading', text: 'A missionary’s hill' },
     { text: 'The rocky knob above you is named for Edmund Ely, a missionary who came to teach at Fond du Lac, just up the river, in 1834, and who helped found Oneota, the settlement that became West Duluth. Its top is 1,133 feet above sea level, and climbers know its cliffs for their eighteen routes.' },
-    { kind: 'heading', text: 'Hard country' },
-    { text: 'Everything today is about getting through this country the hard way: a railway that went straight through the mountain instead of around it, and a river that canoes couldn’t run. You’ll go through one and over the other.' },
     { kind: 'find', text: 'Find the Superior Hiking Trail’s sign at the trailhead, and check you’ve both got a light for the tunnel.' },
-    { className: 'narrationClose', text: 'Follow the trail to the old railway tunnel under the peak, a short walk from the lot. Tap “I’m Here” at its mouth.' },
+    { kind: 'heading', text: 'Hard country', thread: true },
+    { text: 'Everything today is about getting through this country the hard way: a railway that went straight through the mountain instead of around it, and a river that canoes couldn’t run. You’ll go through one and over the other.', thread: true },
+    { className: 'narrationClose', text: 'Follow the trail to the old railway tunnel under the peak, a short walk from the lot. Tap “I’m Here” at its mouth.', thread: true },
   ],
 }
 
@@ -77,7 +84,9 @@ const tunnel = {
     { kind: 'heading', text: 'In the dark' },
     { text: 'Inside, the light from the far end is all there is. It’s cool even in summer, it can drip, and in winter there can be ice. Go slowly, and listen to how your voices carry.' },
     { kind: 'find', text: 'Halfway through, switch off your lights for a moment and find the far end’s glow. Then say something, and listen for the echo.' },
-    { className: 'narrationClose', text: 'Back out, take the Superior Hiking Trail’s short spur up to the top of the peak. It’s steep and rocky, but only about 300 feet. Tap “I’m Here” at the top.' },
+    { kind: 'heading', text: 'Through, then up', thread: true },
+    { text: 'That was the “through”. Next, up on top of the rock you just walked under, for a look at the river you’ll cross.', thread: true },
+    { className: 'narrationClose', text: 'Back out, take the Superior Hiking Trail’s short spur up to the top of the peak. It’s steep and rocky, but only about 300 feet. Tap “I’m Here” at the top.', thread: true },
   ],
 }
 
@@ -98,11 +107,13 @@ const summit = {
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The whole valley' },
-    { text: 'From the top, the view goes all the way round: the St. Louis River winding out to the harbour, West Duluth below you, and the hills going on into Wisconsin. Down there, the river is calm and wide. Upstream, where you’re going next, it’s anything but.' },
+    { text: 'From the top, the view goes all the way round: the St. Louis River winding out to the harbour, West Duluth below you, and the hills going on into Wisconsin. Down there, the river is calm and wide. Upstream, it’s anything but.' },
     { kind: 'heading', text: 'The river’s gorge' },
     { text: 'Upriver, the St. Louis cuts a rocky gorge 13 miles long. For Native Americans travelling by canoe, and for the Europeans who came after them, it was a wall: canoes couldn’t run it, so everything had to be carried around on a long, hard trail called the Grand Portage of the St. Louis.' },
     { kind: 'find', text: 'Find the river, and follow it upstream with your eyes, to the south-west, toward the gorge.' },
-    { className: 'narrationClose', text: 'Back down to the car, then drive about 20 minutes to Jay Cooke State Park, and park by the River Inn, the stone visitor centre. Tap “I’m Here” at the swinging bridge.' },
+    { kind: 'heading', text: 'Then over', thread: true },
+    { text: 'You’ve been through the mountain. The “over” is up that gorge: a bridge across the rapids the canoes couldn’t run.', thread: true },
+    { className: 'narrationClose', text: 'Back down to the car, then drive about 20 minutes to Jay Cooke State Park, and park by the River Inn, the stone visitor centre. Tap “I’m Here” at the swinging bridge.', thread: true },
   ],
 }
 
@@ -123,12 +134,13 @@ const swingingBridge = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The bridge the river keeps taking back' },
     { text: 'There’s been a bridge here since 1924. The Civilian Conservation Corps rebuilt it in the 1930s on stone towers, and floods tore it down in 1950 and again in June 2012, when the river rose to the deck. This one opened in November 2013. It’s 200 feet long, 126 of them over the water, and yes, it moves.' },
     { kind: 'heading', text: 'Rock older than life' },
     { text: 'Look down at the slabs tilted on end in the river. They started as mud on the floor of a deep sea 1.9 billion years ago, before there was any complex life on Earth, and you can still find ripple marks in them. Then they were crushed into slate and turned on their edges, and 1.1 billion years ago molten rock forced its way through the cracks.' },
     { kind: 'find', text: 'Stop together in the middle of the bridge, and find where the river is loudest.' },
+    { kind: 'heading', text: 'Over the river', thread: true },
+    { text: 'You made it. This is what the day was building toward: after the tunnel through the peak, the way over the rapids that turned back every canoe. One stop is left, up the hill in the park.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -151,10 +163,10 @@ const oldenburgPoint = {
   narration: [
     { kind: 'heading', text: 'Built by hand' },
     { text: 'The picnic grounds here were built by the Civilian Conservation Corps in the 1930s, in the same rustic style as the River Inn and the bridge’s towers: dark local stone and heavy timber. The shelter, the water tower and even the drinking fountain are on the National Register of Historic Places.' },
-    { kind: 'heading', text: 'Through and over' },
-    { text: 'You went through a mountain and over a river today, two of the oldest problems in this country, solved the hard way. The river’s still down there, doing what it does.' },
     { kind: 'find', text: 'Find the old stone water tower, and a spot where you can sit and look out over the valley.' },
-    { className: 'narrationClose', text: 'That’s the day. Stay as long as the light lasts.' },
+    { kind: 'heading', text: 'Through and over', thread: true },
+    { text: 'You went through a mountain and over a river today, two of the oldest problems in this country, solved the hard way. The river’s still down there, doing what it does.', thread: true },
+    { className: 'narrationClose', text: 'That’s the day. Stay as long as the light lasts.', thread: true },
   ],
 }
 
@@ -171,6 +183,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // The Superior Hiking Trail, with no hours posted for it in Duluth.
+    'Ely’s Peak Trailhead': 'unknown',
+    'The Railway Tunnel': 'unknown',
+    'Ely’s Peak': 'unknown',
+    // Jay Cooke State Park, like every Minnesota state park: 8 AM to 10 PM, all year.
+    // The bridge closes when the river is high.
+    'The Swinging Bridge': '08:00-22:00',
+    'Oldenburg Point': '08:00-22:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: '123rd Avenue West trailhead', detail: 'The Superior Hiking Trail’s lot, off Becks Road. Park on the public side.', price: 'Free' },
+      { name: 'Jay Cooke State Park', detail: 'By the River Inn, for the swinging bridge. Needs a state park permit.', price: '$7 a day' },
+    ],
+  },
   experiences: ['Adventure', 'Nature', 'Scenic', 'Historical'],
   departure: trailhead,
   discovery: tunnel,
@@ -184,8 +222,9 @@ export default {
     timeOfDay: 'Morning to mid-afternoon',
     timeNote: 'So you’re off the peak and across the bridge with plenty of daylight left.',
   },
+  // Park hours and permits checked again in December 2026 (the Minnesota DNR).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Hiking shoes with grip: the summit spur is steep and rocky.',
       'A headlamp or torch each, for the tunnel.',
@@ -197,9 +236,8 @@ export default {
       'Ely’s Peak and the Superior Hiking Trail are free.',
     ],
     getting: [
-      'The trailhead is the Superior Hiking Trail’s 123rd Avenue West lot: from Grand Avenue, go south on Becks Road for 1.8 miles, then right on 123rd Avenue West to the lot.',
-      'Park on the public side of the lot.',
-      'Jay Cooke State Park is about 20 minutes’ drive south-west, on Highway 210. Park by the River Inn for the bridge.',
+      { lead: 'Parking', text: 'The trailhead is the Superior Hiking Trail’s free 123rd Avenue West lot: from Grand Avenue, go south on Becks Road for 1.8 miles, then right on 123rd Avenue West. Park on the public side of the lot.' },
+      { lead: 'Jay Cooke', text: 'Jay Cooke State Park is about 20 minutes’ drive south-west, on Highway 210. Park by the River Inn for the bridge, with a state park vehicle permit: $7 for a day or $35 for a year, at the park or online.' },
     ],
     access: [
       'The summit spur is short but steep, rocky and uneven; the tunnel is dark, and can be wet or icy.',
@@ -207,9 +245,14 @@ export default {
       'Restrooms are at Jay Cooke State Park, not at the trailhead.',
     ],
     restrictions: [
-      { lead: 'The swinging bridge', text: 'It closes when the river is high, after heavy rain or snowmelt.' },
+      { lead: 'Ely’s Peak and the tunnel', text: 'On the Superior Hiking Trail. We couldn’t find posted hours, so go in daylight.' },
+      { lead: 'Jay Cooke State Park', text: 'Open every day, 8 AM–10 PM, all year, like every Minnesota state park. The River Inn keeps shorter hours.' },
+      { lead: 'The swinging bridge', text: 'It closes when the river is high, after heavy rain or snowmelt. If it’s closed, the view of the rapids from the River Inn side is still worth it.' },
+    ],
+    rules: [
+      { lead: 'The tunnel', text: 'It’s dark, and can be wet or icy: bring a light each.' },
       { lead: 'The river', text: 'Stay off the rocks below the bridge in high water: the current is fast and strong.' },
-      'There’s no camping on the Superior Hiking Trail within Duluth.',
+      { lead: 'Camping', text: 'There’s no camping on the Superior Hiking Trail within Duluth.' },
     ],
     tips: [
       'In the tunnel, switch your lights off for a moment together.',

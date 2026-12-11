@@ -16,6 +16,13 @@
 // 2026). Checked in November 2026 against Grand Central's own site, MTA Away,
 // History.com, Atlas Obscura and Time Out on the terminal's secrets, and
 // well-documented history of the library and the Chrysler Building.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/new-york/hero.jpg'
 import lionsPhoto from '../assets/journey/new-york/lions.jpg'
@@ -24,7 +31,7 @@ import ceilingPhoto from '../assets/journey/new-york/ceiling.jpg'
 import galleryPhoto from '../assets/journey/new-york/whispering-gallery.jpg'
 import chryslerPhoto from '../assets/journey/new-york/chrysler.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const lions = {
   id: 'libraryLions',
@@ -46,7 +53,9 @@ const lions = {
     { kind: 'heading', text: 'A lake under the books' },
     { text: 'The library, opened in 1911, stands where a huge walled reservoir once held the city’s drinking water, brought down from the Croton River. People used to stroll along the top of its walls.' },
     { kind: 'find', text: 'Find out which lion is which: Patience sits on the south side, Fortitude on the north.' },
-    { className: 'narrationClose', text: 'Walk round behind the library into Bryant Park, a couple of minutes. Tap “I’m Here” on the lawn.' },
+    { kind: 'heading', text: '42nd Street', thread: true },
+    { text: 'Today follows 42nd Street east, looking for what everyone rushing past misses.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Walk round behind the library into Bryant Park, a couple of minutes. Tap “I’m Here” on the lawn.' },
   ],
 }
 
@@ -69,7 +78,9 @@ const bryant = {
     { kind: 'heading', text: 'Under your feet' },
     { text: 'The library’s collection doesn’t all fit inside the building. Underneath this lawn are extra stacks of books, shelved out of sight while people picnic on top.' },
     { kind: 'find', text: 'Pick a spot on the lawn and imagine the shelves of books under you. Then find a free green chair: they’re there for anyone to move around.' },
-    { className: 'narrationClose', text: 'Now east along 42nd Street to Grand Central Terminal, about 10 minutes. Tap “I’m Here” in the Main Concourse.' },
+    { kind: 'heading', text: 'Look up', thread: true },
+    { text: 'Under your feet, then over your head: next is a ceiling with a secret.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now east along 42nd Street to Grand Central Terminal, about 10 minutes. Tap “I’m Here” in the Main Concourse.' },
   ],
 }
 
@@ -94,7 +105,9 @@ const concourse = {
     { kind: 'heading', text: 'The dirty patch' },
     { text: 'When the ceiling was cleaned in a restoration completed in 1998, the restorers left one small patch dark on purpose, to show how much grime, much of it from tobacco smoke, had built up over the years.' },
     { kind: 'find', text: 'Find the one dark rectangle on the ceiling, near the corner by the crab of Cancer. Then find the famous opal-faced clock on the information booth below.' },
-    { className: 'narrationClose', text: 'Now down the ramp toward the Oyster Bar, a couple of minutes. Tap “I’m Here” under the tiled arches outside it.' },
+    { kind: 'heading', text: 'Listen', thread: true },
+    { text: 'The next secret isn’t something you see. It’s something you hear.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now down the ramp toward the Oyster Bar, a couple of minutes. Tap “I’m Here” under the tiled arches outside it.' },
   ],
 }
 
@@ -114,10 +127,11 @@ const gallery = {
   stayMinutes: [15, 20],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The arch that carries secrets' },
     { text: 'Outside the Oyster Bar, open since 1913, the ceiling is a low vault of curved tiles. Stand facing into one corner, have a friend stand in the corner diagonally opposite, and whisper. The curve of the arch carries your voice over the heads of everyone walking through, and your friend hears you as if you were next to them.' },
     { kind: 'find', text: 'Split up into opposite corners and whisper a secret into the wall. Did it arrive?' },
+    { kind: 'heading', text: 'A secret, whispered', thread: true },
+    { text: 'You made it. This is what the day was building toward: a secret you can whisper across a crowded station. One stop is left, a block east on 42nd Street.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -138,10 +152,12 @@ const chrysler = {
   stayMinutes: [10, 20],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'One last secret' },
+    { kind: 'heading', text: 'A hidden spire' },
     { text: 'Finished in 1930, the Chrysler Building was briefly the tallest building in the world. Its spire was assembled inside the top of the tower and then raised into place, to beat a rival skyscraper to the record. Within a year, the Empire State Building took the title.' },
     { kind: 'find', text: 'Stand on Lexington and look up at the crown’s steel arches. Find the eagles near the top of the tower.' },
-    { className: 'narrationClose', text: 'That’s 42nd Street’s secrets. Go and find a few more of your own.' },
+    { kind: 'heading', text: 'One last secret', thread: true },
+    { text: 'That’s the last of today’s secrets: a spire hidden inside its own tower, until the day it rose.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'That’s 42nd Street’s secrets. Go and find a few more of your own.' },
   ],
 }
 
@@ -159,6 +175,33 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    // The Schwarzman Building, by the library's own listing.
+    'The Library Lions': 'Mo,Th-Sa 10:00-18:00; Tu,We 10:00-20:00; Su 13:00-17:00',
+    'Bryant Park': 'unknown',
+    // Open from early morning until late at night.
+    'Grand Central’s Ceiling': 'unknown',
+    'The Whispering Gallery': 'unknown',
+    'The Chrysler Building': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Subway', 'Car'],
+    parking: [
+      { name: 'Midtown garages', detail: 'Plenty around 42nd Street, but pricey: the subway is easier.', price: 'Rates posted' },
+    ],
+    transit: [
+      { name: 'Subway', detail: 'To 42 St–Bryant Park or 5 Av for the start, and home from Grand Central–42 St. Tap a card or phone at the gate.', price: 'Fare posted' },
+    ],
+  },
   experiences: ['Hidden Gems', 'Historical', 'Interactive', 'Cultural'],
   departure: lions,
   discovery: bryant,
@@ -172,8 +215,9 @@ export default {
     timeOfDay: 'Mid-morning or mid-afternoon on a weekday',
     timeNote: 'Avoid the rush hours, when Grand Central is packed and the Whispering Gallery is loud.',
   },
+  // Hours checked again in December 2026 (the New York Public Library's pages).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'At least one friend, for the Whispering Gallery.',
     ],
@@ -187,7 +231,12 @@ export default {
       'Flat and step-free throughout, with ramps down to the Oyster Bar level at Grand Central.',
     ],
     restrictions: [
-      'Grand Central is a working station: keep out of the way of commuters, especially at rush hour.',
+      { lead: 'The library', text: '10 AM–6 PM, to 8 PM on Tuesdays and Wednesdays, and 1–5 PM on Sundays. The lions are outside, so you can see them any time.' },
+      { lead: 'Grand Central', text: 'Open from early morning until late at night.' },
+      { lead: 'The Chrysler Building', text: 'You see it from the street, any time.' },
+    ],
+    rules: [
+      { lead: 'Grand Central', text: 'A working station: keep out of the way of commuters, especially at rush hour.' },
     ],
     tips: [
       'The library’s Rose Main Reading Room is worth a look if it’s open when you pass.',

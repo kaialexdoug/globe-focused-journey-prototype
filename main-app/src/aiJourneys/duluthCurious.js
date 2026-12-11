@@ -22,6 +22,13 @@
 // Zenith City on the Depot, the Current, MPR News and the Star Tribune on
 // Bob Dylan Way and Dylan's Duluth, the Duluth Armory's own site on its
 // restoration, and reporting on the 1959 concert.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/duluth-curious/hero.jpg'
 import depotPhoto from '../assets/journey/duluth-curious/depot.jpg'
@@ -30,7 +37,7 @@ import homePhoto from '../assets/journey/duluth-curious/dylan-home.jpg'
 import armoryPhoto from '../assets/journey/duluth-curious/armory.jpg'
 import roseGardenPhoto from '../assets/journey/duluth-curious/rose-garden.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const depot = {
   id: 'duluthDepot',
@@ -49,9 +56,11 @@ const depot = {
     { kind: 'heading', text: 'A station for seven railways' },
     { text: 'The Union Depot opened in 1892, designed by Peabody and Stearns of Boston in a French Norman style that’s rare in America. At its busiest, seven railways ran through it, with some 5,000 passengers a day on fifty trains. Today it’s full of museums, and the old tracks behind it are lined with locomotives.' },
     { kind: 'heading', text: 'Bob Dylan Way' },
-    { text: 'In 2006 the city named a 1.8-mile route through downtown Bob Dylan Way, linking the places that mattered, from here to the old Armory. Robert Zimmerman was born in this city in 1941 and lived here until he was six. You’re going to walk his way, and find out what Duluth gave him.' },
+    { text: 'In 2006 the city named a 1.8-mile route through downtown Bob Dylan Way, linking the places that mattered, from here to the old Armory. Robert Zimmerman was born in this city in 1941 and lived here until he was six.' },
     { kind: 'find', text: 'Find one of Bob Dylan Way’s street signs, and keep an eye out along the route for its manhole covers, designed by local artists from his songs.' },
-    { className: 'narrationClose', text: 'Next, a memorial a few blocks east, to something Duluth spent eighty years not talking about. Tap “I’m Here” at First Street and Second Avenue East.' },
+    { kind: 'heading', text: 'His way', thread: true },
+    { text: 'You’re going to walk his way today, from this station to the hall where a song first got hold of him, and find out what Duluth gave him.', thread: true },
+    { className: 'narrationClose', text: 'Next, a memorial a few blocks east, to something Duluth spent eighty years not talking about. Tap “I’m Here” at First Street and Second Avenue East.', thread: true },
   ],
 }
 
@@ -77,7 +86,9 @@ const memorial = {
     { kind: 'heading', text: 'What came after' },
     { text: 'Another of the workers, Max Mason, was convicted and imprisoned. In 2020, a century on, Minnesota granted him the first posthumous pardon in its history. This memorial went up in 2003. Dylan’s father is said to have been a boy living a couple of blocks away at the time, and the opening of Dylan’s 1965 song “Desolation Row” is widely taken to be about that night, and the postcards of it that were sold afterwards.' },
     { kind: 'find', text: 'Find the three men’s names on the memorial, and read the words alongside them.' },
-    { className: 'narrationClose', text: 'Now up the hill, a steep few blocks, to the house where Dylan spent his first years. Tap “I’m Here” on North Third Avenue East.' },
+    { kind: 'heading', text: 'The city he was born into', thread: true },
+    { text: 'This is the city Dylan was born into, two decades later. It stayed with him, and you can hear it in his songs.', thread: true },
+    { className: 'narrationClose', text: 'Now up the hill, a steep few blocks, to the house where Dylan spent his first years. Tap “I’m Here” on North Third Avenue East.', thread: true },
   ],
 }
 
@@ -103,7 +114,9 @@ const dylanHome = {
     { kind: 'heading', text: 'A view of the lake' },
     { text: 'From up here, the whole of Duluth slopes away to Lake Superior. It’s the first world he knew: a steep railway and shipping town on a cold, enormous lake.' },
     { kind: 'find', text: 'Turn round and find the lake from the house’s doorstep, the view a small boy would have had. (People live here: look from the street.)' },
-    { className: 'narrationClose', text: 'Now east across the hillside to the Armory, about half an hour, mostly level or downhill. Tap “I’m Here” at its front.' },
+    { kind: 'heading', text: 'Back down at seventeen', thread: true },
+    { text: 'The little boy who looked out at this lake grew up in Hibbing, and came back down at seventeen, for a night that changed everything for him.', thread: true },
+    { className: 'narrationClose', text: 'Now east across the hillside to the Armory, about half an hour, mostly level or downhill. Tap “I’m Here” at its front.', thread: true },
   ],
 }
 
@@ -124,12 +137,13 @@ const armory = {
   stayMinutes: [15, 25],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'January 31, 1959' },
     { text: 'The National Guard built this Armory in 1915, and for decades it was Duluth’s big hall. On the last night of January 1959, Buddy Holly played here on his Winter Dance Party tour. Robert Zimmerman, seventeen, came down from Hibbing and got close to the stage. Three days later, Holly was killed in a plane crash in Iowa.' },
     { kind: 'heading', text: 'He looked at me' },
     { text: 'Accepting a Grammy in 1998, Dylan said he’d been just a few feet from Holly that night, and that Holly had looked right at him. When he gave his Nobel Prize lecture in 2017, it was where he began. The Armory is now being restored, to be a music hall again.' },
-    { kind: 'find', text: 'Find the Bob Dylan Way sign by the Armory: the end of the road you started at the Depot.' },
+    { kind: 'find', text: 'Find the Bob Dylan Way sign by the Armory, at the east end of the route.' },
+    { kind: 'heading', text: 'The end of the road', thread: true },
+    { text: 'You made it. This is what the day was building toward: the end of Bob Dylan Way, which you started at the Depot, and the place a song first got hold of him. One stop is left, just across the road.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -152,10 +166,10 @@ const roseGarden = {
   narration: [
     { kind: 'heading', text: 'A garden on a lid' },
     { text: 'Across the road from the Armory, the Rose Garden sits on top of the Interstate 35 tunnel. The first garden here was dug up for the freeway, and this one was rebuilt on the tunnel’s roof, under several feet of soil, in 1994. In summer, thousands of rose bushes bloom above the traffic.' },
-    { kind: 'heading', text: 'The end of the way' },
-    { text: 'You’ve walked from the station his family knew, past a crime his father lived through, up to the house he was born into, to the place a song first got hold of him. Below you is the lake he started out beside.' },
     { kind: 'find', text: 'Find a bench facing the lake, and put on a Dylan song you both like.' },
-    { className: 'narrationClose', text: 'That’s Bob Dylan Way. Take your time here.' },
+    { kind: 'heading', text: 'The end of the way', thread: true },
+    { text: 'You’ve walked from the station his family knew, past a crime his father lived through, up to the house he was born into, to the place a song first got hold of him. Below you is the lake he started out beside.', thread: true },
+    { className: 'narrationClose', text: 'That’s Bob Dylan Way. Take your time here.', thread: true },
   ],
 }
 
@@ -173,6 +187,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // The Lake Superior Railroad Museum, the Depot's biggest museum.
+    'The Depot': '10:00-17:00; Dec 24 10:00-12:00; Dec 31 10:00-12:00; Dec 25 off; Jan 01 off',
+    'Clayton Jackson McGhie Memorial': '24/7',
+    // A private house, seen from the street.
+    'Bob Dylan’s First Home': '24/7',
+    // Closed for restoration until fall 2027: seen from the street.
+    'The Duluth Armory': 'off',
+    // A city park with no hours posted online.
+    'The Rose Garden': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Walk', 'Car'],
+    parking: [
+      { name: 'Around the Depot', detail: 'Street meters and lots near West Michigan Street. Pay with the Park Duluth app.', price: '$2 an hour on the street' },
+    ],
+  },
   experiences: ['Historical', 'Cultural', 'Hidden Gems'],
   departure: depot,
   discovery: memorial,
@@ -186,8 +226,10 @@ export default {
     timeOfDay: 'Late morning or afternoon',
     timeNote: 'With time to look round the Depot’s museums first, if you like.',
   },
+  // Hours checked again in December 2026 (the Lake Superior Railroad Museum,
+  // the Duluth Armory and the City of Duluth).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes: about 4 km, with a steep climb up the hillside.',
       'Headphones, or a speaker for the bench at the end, for a Dylan song.',
@@ -198,7 +240,8 @@ export default {
       { lead: 'The Depot', text: 'Its museums, including the Lake Superior Railroad Museum, charge admission: check its own site for prices and hours.' },
     ],
     getting: [
-      'The Depot is at 506 West Michigan Street, downtown, with parking nearby.',
+      'The Depot is at 506 West Michigan Street, downtown.',
+      { lead: 'Parking', text: 'Duluth’s street meters around the Depot are $2 an hour, paid with the Park Duluth app, and there are lots nearby with their rates posted.' },
       'It’s one-way, ending by the lake on London Road, about 2.5 km east of the Depot: walk back along the Lakewalk, or take a bus or taxi.',
     ],
     access: [
@@ -206,8 +249,15 @@ export default {
       'The Rose Garden’s paths are smooth.',
     ],
     restrictions: [
-      { lead: 'Bob Dylan’s first home', text: 'It’s a private house that people live in: look from the street only. Sources differ on its house number (519 is the most common).' },
-      { lead: 'The Duluth Armory', text: 'Closed for restoration, due to reopen in 2027: see it from the street.' },
+      { lead: 'The Depot', text: 'The Lake Superior Railroad Museum is open every day, 10 AM–5 PM, closing at noon on Christmas Eve and New Year’s Eve, and closed on Christmas Day and New Year’s Day. Its other museums keep their own hours.' },
+      { lead: 'Clayton Jackson McGhie Memorial', text: 'Outdoors, on the street corner, so you can visit any time.' },
+      { lead: 'Bob Dylan’s first home', text: 'A private house: you can see it from the street any time.' },
+      { lead: 'The Duluth Armory', text: 'Closed for restoration, due to reopen in fall 2027: see it from the street.' },
+      { lead: 'The Rose Garden', text: 'A city park. We couldn’t find posted hours, so check the signs. The roses bloom in summer.' },
+    ],
+    rules: [
+      { lead: 'Bob Dylan’s first home', text: 'People live here: look from the street only. Sources differ on its house number (519 is the most common).' },
+      { lead: 'Clayton Jackson McGhie Memorial', text: 'A place to be quiet for a moment.' },
     ],
     tips: [
       'Duluth Dylan Fest is held every year around his birthday, 24 May, with music all over town.',

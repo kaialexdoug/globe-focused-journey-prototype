@@ -23,6 +23,13 @@
 // early-morning entry), Kanazawa's tourism site (Shima's hours) and listings
 // for the Nomura house and Shima's fees. See JOURNEY_ENGINE_LOG.md for
 // what's uncertain.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/kanazawa/hero.jpg'
 import nagamachiPhoto from '../assets/journey/kanazawa/nagamachi.jpg'
@@ -31,7 +38,7 @@ import kenrokuenPhoto from '../assets/journey/kanazawa/kenroku-en.jpg'
 import higashiChayaPhoto from '../assets/journey/kanazawa/higashi-chaya.jpg'
 import kazuemachiPhoto from '../assets/journey/kanazawa/kazuemachi.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const nagamachi = {
   id: 'nagamachi',
@@ -52,7 +59,9 @@ const nagamachi = {
     { kind: 'heading', text: 'Earthen walls' },
     { text: 'Nagamachi is one of the few samurai quarters left: cobbled lanes, canals, and tiled earthen walls. Even samurai of middling rank could build fine houses here. When the domains ended in 1869 they lost their incomes, and most of the houses were sold or abandoned. The Nomura family’s house is open, with a small, much-praised garden.' },
     { kind: 'find', text: 'Stand on a bridge over the canal and look along the earthen walls. Nearly all of Kanazawa once looked like this.' },
-    { className: 'narrationClose', text: 'Next, a shrine to the first Maeda lord and his wife, about 10 minutes east. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'A million koku, spent', thread: true },
+    { text: 'Today follows what the Maedas did with their million koku: a shrine to the first of them, the garden they spent two centuries on, and the gold and teahouses of the city they built.', thread: true },
+    { className: 'narrationClose', text: 'Next, a shrine to the first Maeda lord and his wife, about 10 minutes east. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -77,7 +86,9 @@ const oyamaShrine = {
     { kind: 'heading', text: 'A gate with stained glass' },
     { text: 'Its three-storey gate, finished in 1875, mixes Japanese and Chinese building with Western touches, like stained glass. It was a statement that Kanazawa still mattered, even after the lords were gone.' },
     { kind: 'find', text: 'Look up at the top of the gate and find the stained glass.' },
-    { className: 'narrationClose', text: 'Now through the castle park to Kenroku-en, about 15 minutes, gently uphill. Tap “I’m Here” by the lantern at the big pond.' },
+    { kind: 'heading', text: 'The lords’ garden', thread: true },
+    { text: 'Through the castle park is the garden the Maeda lords spent two hundred years building.', thread: true },
+    { className: 'narrationClose', text: 'Now through the castle park to Kenroku-en, about 15 minutes, gently uphill. Tap “I’m Here” by the lantern at the big pond.', thread: true },
   ],
 }
 
@@ -102,7 +113,9 @@ const kenrokuen = {
     { kind: 'heading', text: 'The marsh of gold' },
     { text: 'Legend has it that long ago a farmer called Imohori Tōgorō, Tōgorō the potato-digger, washed his potatoes in a spring here and found them glittering with gold dust. The place became known as the marsh of gold: Kanazawa. The spring, Kinjō Reitaku, is still there, beside Kanazawa Shrine at the south edge of the garden.' },
     { kind: 'find', text: 'Find the lantern by the pond that stands on two legs of different lengths. It’s the Kotoji lantern, named for the bridge of a koto, the Japanese harp, and it’s become the garden’s symbol.' },
-    { className: 'narrationClose', text: 'Then down the hill and across the Asano River to Higashi Chaya, about 20 minutes. Try to be there by mid-afternoon, to see inside a teahouse before it closes. Tap “I’m Here” on the main street.' },
+    { kind: 'heading', text: 'Gold on beauty', thread: true },
+    { text: 'The Maedas spent their gold on beauty, and the city still does. Across the river is the teahouse quarter where you’ll see it.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Then down the hill and across the Asano River to Higashi Chaya, about 20 minutes. Try to be there by mid-afternoon, to see inside a teahouse before it closes. Tap “I’m Here” on the main street.' },
   ],
 }
 
@@ -122,7 +135,6 @@ const higashiChaya = {
   stayMinutes: [60, 90],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Since 1820' },
     { text: 'Higashi Chaya, the largest of Kanazawa’s three old teahouse districts, was set up in 1820 for geiko, as geisha are called here, to entertain wealthy merchants with music, dance and games. The wooden houses with their fine lattice windows have kept the feel of those two hundred years. Most are now cafés and craft shops, but a few are still working teahouses, open only by introduction.' },
     { kind: 'heading', text: 'Inside Shima' },
@@ -130,6 +142,8 @@ const higashiChaya = {
     { kind: 'heading', text: 'Gold thinner than light' },
     { text: 'More than 99 percent of Japan’s gold leaf is made in Kanazawa, beaten until it’s a ten-thousandth of a millimetre thick. It goes back to the Maedas, who chose to spend their riches on crafts and the arts rather than give the shogun any reason to fear them. All down this street you’ll find shops selling it, and some where you can try laying a sheet of gold yourselves.' },
     { kind: 'find', text: 'As the shops close and the lanterns come on, walk the main street from end to end together, and find a teahouse with its lamp lit.' },
+    { kind: 'heading', text: 'What the gold was for', thread: true },
+    { text: 'You made it. This is what the day was building toward: the city’s gold and its teahouses, the beauty the Maedas chose to spend their riches on. One stop is left, just across the river.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -151,11 +165,13 @@ const kazuemachi = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The quieter quarter' },
-    { text: 'Across the river, Kazuemachi is a smaller teahouse district from the early Meiji era, with wooden houses along the water and cherry trees on the bank. Most of its teahouses still take guests only by introduction.' },
+    { text: 'Across the Asano River from Higashi Chaya, Kazuemachi is a smaller teahouse district from the early Meiji era, with wooden houses along the water and cherry trees on the bank. Most of its teahouses still take guests only by introduction.' },
     { kind: 'heading', text: 'Dusk Hill' },
     { text: 'Behind it, a flight of stone steps called Kuragari-zaka, literally “Dusk Hill”, climbs to a small shrine. Wealthy merchants used it to slip into the teahouses quietly in the evenings, unseen.' },
     { kind: 'find', text: 'Walk up Kuragari-zaka together as the light goes, the way the merchants did.' },
-    DINNER,
+    { kind: 'heading', text: 'The quiet way out', thread: true },
+    { text: 'That’s the last stop: from the samurai lanes, through the lords’ garden, to the teahouses, and up the merchants’ quiet steps as the light goes.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -173,6 +189,31 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    Nagamachi: '24/7',
+    'Nomura Samurai House': { hours: '08:30-17:30; Oct-Mar 08:30-16:30; Dec 26-Dec 27 off; Jan 01-Jan 02 off', lastEntry: 30 },
+    'Oyama Shrine': 'unknown',
+    // Free entry early in the morning, from as early as 4 AM in summer.
+    'Kenroku-en': '07:00-18:00; Oct 16-Dec 31 08:00-17:00; Jan-Feb 08:00-17:00',
+    'Higashi Chaya': '24/7',
+    'Ochaya Shima': '09:30-17:30; Dec-Feb 09:30-17:00',
+    Kazuemachi: '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Bus', 'Walk'],
+    transit: [
+      { name: 'City bus to Kōrinbō', detail: 'From Kanazawa Station, then about 5 minutes’ walk to Nagamachi. Pay with an IC card.', price: 'Fare posted' },
+    ],
+  },
   experiences: ['Cultural', 'Historical', 'Scenic', 'Hidden Gems'],
   departure: nagamachi,
   discovery: oyamaShrine,
@@ -186,8 +227,10 @@ export default {
     timeOfDay: 'From about 1 PM into dusk',
     timeNote: 'So you reach Higashi Chaya in time to see inside Shima, and stay as the lanterns come on.',
   },
+  // Hours checked again in December 2026 (Visit Kanazawa and the gardens'
+  // and houses' own listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes: about 4 km, mostly flat, with stone steps on Kuragari-zaka.',
       'Socks, for taking your shoes off inside Shima.',
@@ -207,9 +250,15 @@ export default {
       'Mostly flat streets. Kenroku-en has gravel paths and gentle slopes, and Kuragari-zaka is stone steps.',
     ],
     restrictions: [
+      { lead: 'Nagamachi, Higashi Chaya and Kazuemachi', text: 'Streets, so you can walk them any time, but most shops and cafés close in the early evening.' },
+      { lead: 'The Nomura house', text: '8:30 AM–5:30 PM (to 4:30 PM, October to March), last entry 30 minutes before closing. Closed December 26–27 and January 1–2.' },
+      { lead: 'Oyama Shrine', text: 'We couldn’t confirm its hours: go by day.' },
       { lead: 'Kenroku-en', text: '7 AM–6 PM; 8 AM–5 PM from 16 October to the end of February.' },
       { lead: 'Ochaya Shima', text: '9:30 AM–5:30 PM (to 5 PM, December to February). Listings differ slightly: check before you go.' },
-      'Some of the houses are private homes and working teahouses: don’t go in uninvited, and ask before photographing anyone.',
+    ],
+    rules: [
+      { lead: 'Private homes and teahouses', text: 'Some of the houses are private homes and working teahouses: don’t go in uninvited, and ask before photographing anyone.' },
+      { lead: 'The Nomura house', text: 'Cash only.' },
     ],
     tips: [
       'Kenroku-en lets people in free early in the morning, from as early as 4 AM in summer (6 AM in winter), if you’d like it almost to yourselves on another day.',

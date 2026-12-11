@@ -12,6 +12,13 @@
 // boss, before you cross the river yourself. The history was checked
 // against published sources (Wikipedia) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -29,7 +36,7 @@ import oldTimersCabinPhoto from '../assets/journey/itasca/old-timers-cabin.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const douglasLodge = {
@@ -62,7 +69,9 @@ const douglasLodge = {
     { kind: 'heading', text: 'The first lodge' },
     { text: 'Douglas Lodge, from 1905, is the oldest building in the park. It’s named for Wallace Douglas, the state’s attorney general, who fought to save the park’s timber in those early years.' },
     { kind: 'find', text: 'Find the peeled logs in the lodge’s walls. Every one of them grew in this forest.' },
-    { className: 'narrationClose', text: 'The first stop is a walk north along the lake, through the pines.' },
+    { kind: 'heading', text: 'Into the pines', thread: true },
+    { text: 'The pines the loggers were after still stand just up the shore, and the river this park was made to protect starts at the north end of the lake.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is a walk north along the lake, through the pines.', thread: true },
   ],
 }
 
@@ -94,11 +103,13 @@ const preachersGrove = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'What Brower saved' },
-    { text: 'These are the trees the fight was about. Red pine is Minnesota’s state tree, and some of the red pines in Itasca are more than 200 years old, older than the state itself.' },
+    { text: 'These are the kind of trees Jacob Brower fought to save, when loggers were cutting through these forests in the 1880s. Red pine is Minnesota’s state tree, and some of the red pines in Itasca are more than 200 years old, older than the state itself.' },
     { kind: 'heading', text: 'The Honeymooner’s Cabin' },
-    { text: 'Back along the trail, you passed the Old Timer’s Cabin, built of enormous logs by the Civilian Conservation Corps in the 1930s. They nicknamed it the Honeymooner’s Cabin, for being so small and so far out of the way.' },
+    { text: 'Along the trail is the Old Timer’s Cabin, built of enormous logs by the Civilian Conservation Corps in the 1930s. They nicknamed it the Honeymooner’s Cabin, for being so small and so far out of the way.' },
     { kind: 'find', text: 'Find the tallest pine you can, stand at its foot, and look straight up.' },
-    { className: 'narrationClose', text: 'Walk back to the lodge, then drive to the north end of the lake. That’s where the river starts.' },
+    { kind: 'heading', text: 'To the river', thread: true },
+    { text: 'From the pines Brower saved, the day heads for what Schoolcraft came looking for: the very start of the river.', thread: true },
+    { className: 'narrationClose', text: 'Walk back to the lodge, then drive to the north end of the lake. That’s where the river starts.', thread: true },
   ],
 }
 
@@ -125,8 +136,10 @@ const fireTower = {
     { kind: 'heading', text: 'Watching for smoke' },
     { text: 'From this tower, lookouts once watched for smoke over the forest. It’s a climb of about 100 feet to the top, and anyone can go up.' },
     { kind: 'heading', text: 'What they fought for' },
-    { text: 'From up there, you can see what Brower and the others were fighting for: the pine forest and its lakes, stretching out in every direction. If heights aren’t for you, the ridge at the bottom is lovely too.' },
+    { text: 'From up there, you can see what Jacob Brower and the park’s other early defenders were fighting for: the pine forest and its lakes, stretching out in every direction. If heights aren’t for you, the ridge at the bottom is lovely too.' },
     { kind: 'find', text: 'From the top, try to find Lake Itasca among the trees.' },
+    { kind: 'heading', text: 'Above the headwaters', thread: true },
+    { text: 'Somewhere among those trees is the end of the lake where you’ll see the river begin.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -157,7 +170,9 @@ const headwatersCenter = {
     { kind: 'heading', text: 'The woman at the dam' },
     { text: 'This center is named for Mary Gibbs. In 1903, at 24, she was put in charge of the park, the first woman park commissioner in the country. When a logging company’s dam threatened the old pines, she went to open it herself. The lumber boss threatened to shoot anyone who touched the levers. She told him he wouldn’t shoot her hand off, and took hold of them anyway.' },
     { kind: 'find', text: 'Find Mary Gibbs’s name on the center, then follow the path toward the shore.' },
-    { className: 'narrationClose', text: 'Out in the forest, there’s an old fire tower you can climb, if you’d like a detour. Otherwise, the river is a few minutes’ walk away.' },
+    { kind: 'heading', text: 'Saved twice', thread: true },
+    { text: 'Brower saved these pines from the loggers’ saws, and Mary Gibbs saved them from the loggers’ water. The river she was guarding starts a few minutes’ walk away.', thread: true },
+    { className: 'narrationClose', text: 'Out in the forest, there’s an old fire tower you can climb, if you’d like a detour. Otherwise, the river is a few minutes’ walk away.', thread: true },
   ],
 }
 
@@ -177,12 +192,13 @@ const headwaters = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The river at its start' },
     { text: 'Here, a small stream slips out of Lake Itasca over a line of rocks. This is the Mississippi, right at its start, 1,475 feet above the sea. From here it runs 2,340 miles to the Gulf of Mexico.' },
     { kind: 'heading', text: 'Which stream counts?' },
     { text: 'People argued about it. In 1888, Jacob Brower spent five months here, checking whether a creek running into the south end of the lake should count as the source instead. He decided it shouldn’t, because it didn’t always flow, so the river officially starts right here.' },
     { kind: 'find', text: 'Cross the river on the stepping stones, or take off your shoes and wade. Then find the wooden marker by the water that tells you how far the river has to go.' },
+    { kind: 'heading', text: 'The start of it all', thread: true },
+    { text: 'You made it. This is what the day was building toward: the river Schoolcraft came looking for, in the park Brower and Mary Gibbs fought to keep. One stop is left, back on the shore by the lodge.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -205,12 +221,14 @@ const lakeItasca = {
   stayMinutes: [30, 60],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'Back on the shore' },
-    { text: 'You’re back below Douglas Lodge, where the day began. Find a spot by the water and watch the evening come in. Itasca has more than 200 kinds of birds, and loons are among them.' },
+    { kind: 'heading', text: 'On the shore' },
+    { text: 'Find a spot by the water below Douglas Lodge, and watch the evening come in. Itasca has more than 200 kinds of birds, and loons are among them.' },
     { kind: 'heading', text: 'Ninety days to the sea' },
-    { text: 'Think about the water you stepped across this afternoon. It takes about 90 days to reach the Gulf of Mexico, past Minneapolis, St. Louis and New Orleans. Tonight, it’s only just set out.' },
+    { text: 'The water that leaves this lake at its north end takes about 90 days to reach the Gulf of Mexico, past Minneapolis, St. Louis and New Orleans.' },
     { kind: 'find', text: 'Find a quiet spot on the shore, and listen for the call of a loon.' },
-    DINNER,
+    { kind: 'heading', text: 'Only just set out', thread: true },
+    { text: 'You’re back below Douglas Lodge, where the day began. Think about the water you stepped across this afternoon: tonight, it’s only just set out.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -228,6 +246,35 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // Mostly a summer lodge, with shorter hours or closed the rest of the year.
+    'Douglas Lodge': 'unknown',
+    'Forest Inn': 'unknown',
+    // The park itself, like every Minnesota state park: 8 AM to 10 PM, all year.
+    'Preacher’s Grove': '08:00-22:00',
+    'Old Timer’s Cabin': '08:00-22:00',
+    // Longer hours in summer; the path to the headwaters keeps the park's.
+    'Mary Gibbs Headwaters Center': 'unknown',
+    // Open to climb in spring, summer and fall.
+    'Aiton Heights Fire Tower': 'unknown',
+    'Mississippi Headwaters': '08:00-22:00',
+    'Lake Itasca': '08:00-22:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Park lots', detail: 'At Douglas Lodge and the Headwaters Center. Needs a state park permit, at the entrance or online.', price: '$7 a day' },
+    ],
+  },
   experiences: ['Nature', 'Adventure', 'Interactive'],
   departure: douglasLodge,
   discovery: preachersGrove,
@@ -245,8 +292,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Minnesota DNR's state
   // park permit page.
+  // Park hours and permits checked again in December 2026 (the Minnesota
+  // DNR); the lodge's and the center's seasonal hours aren't posted online.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Insect repellent, and long sleeves in summer: the mosquitoes and ticks are fierce. Check for ticks afterwards.',
       'Sandals or water shoes, if you want to wade across the Mississippi on the stepping stones.',
@@ -259,7 +308,8 @@ export default {
       'Boat tours on Lake Itasca and bike rentals are paid, and only in summer.',
     ],
     getting: [
-      'You’ll need a car: Itasca is about 3½ hours northwest of the Twin Cities, and about 30 minutes from Park Rapids.',
+      { lead: 'Parking', text: 'You need a state park vehicle permit to drive in: $7 for a day or $35 for a year, at the park entrance or online. There are lots at Douglas Lodge and at the Mary Gibbs Headwaters Center, by the headwaters.' },
+      'You’ll need a car: Itasca is about 3½ hours northwest of the Twin Cities, and about 30 minutes from Park Rapids. There’s no bus.',
       'The walk starts and ends at Douglas Lodge, driving between the stops inside the park.',
     ],
     access: [
@@ -268,9 +318,15 @@ export default {
       'Aiton Heights Fire Tower is about 100 feet of stairs to the top.',
     ],
     restrictions: [
-      'Pets are welcome on a leash (6 feet or shorter), but not inside the park’s buildings.',
-      'Douglas Lodge, the Mary Gibbs Headwaters Center and the boat tours keep shorter hours, or close, outside summer: check before you go.',
-      'Don’t climb the fire tower in high wind or a storm.',
+      { lead: 'Itasca State Park', text: 'Open every day, 8 AM–10 PM, all year, like every Minnesota state park. Preacher’s Grove, the Old Timer’s Cabin, the headwaters and the lake are open whenever the park is.' },
+      { lead: 'Douglas Lodge and the Forest Inn', text: 'Mostly open in summer, with shorter hours or closed the rest of the year: check before you go.' },
+      { lead: 'Mary Gibbs Headwaters Center', text: 'Longer hours in summer, shorter or closed the rest of the year: check before you go. The path to the headwaters is open whenever the park is.' },
+      { lead: 'Aiton Heights Fire Tower', text: 'Open to climb in spring, summer and fall, and likely closed in winter: check before you go.' },
+      { lead: 'Boat tours on Lake Itasca', text: 'Only in summer.' },
+    ],
+    rules: [
+      { lead: 'Pets', text: 'Welcome on a leash (6 feet or shorter), but not inside the park’s buildings.' },
+      { lead: 'Aiton Heights Fire Tower', text: 'Don’t climb it in high wind or a storm, and no more than six people at the top at once.' },
     ],
     tips: [
       'Get to the headwaters early in the morning in summer, before the crowds, for a photo of the stepping stones on their own.',

@@ -12,6 +12,13 @@
 // ever since. The history was checked against published sources (Wikipedia,
 // in English and Japanese) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -29,7 +36,7 @@ import parkPhoto from '../assets/journey/narita/naritasan-park.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './parts.js'
 
 const station = {
@@ -51,7 +58,9 @@ const station = {
     { kind: 'heading', text: 'Ten million a year' },
     { text: 'They still come. More than ten million people visit the temple every year, and in the first days of the New Year, around three million, more than at any other temple in Japan.' },
     { kind: 'find', text: 'On your way down, follow your nose to the first eel restaurant. There are about sixty of them along the way.' },
-    { className: 'narrationClose', text: 'From the station, follow the road downhill. It turns into the old street that leads to the temple.' },
+    { kind: 'heading', text: 'The pilgrims’ way', thread: true },
+    { text: 'Today you’ll walk the pilgrims’ street down to the temple they came for, climb to the top of its grounds, and come back up the street for eel.', thread: true },
+    { className: 'narrationClose', text: 'From the station, follow the road downhill. It turns into the old street that leads to the temple.', thread: true },
   ],
 }
 
@@ -76,9 +85,11 @@ const omotesando = {
     { kind: 'heading', text: 'The pilgrims’ street' },
     { text: 'This is Omotesando, the old street that winds about 800 meters from the station down to the temple. Many of the shops are in wooden buildings that have stood here for generations, since the days when pilgrims walked here from Edo.' },
     { kind: 'heading', text: 'The smell of eel' },
-    { text: 'The street is famous for eel, and about sixty restaurants serve it. You’ll smell it grilling long before you see it. Keep that in mind for later.' },
+    { text: 'The street is famous for eel, and about sixty restaurants serve it. You’ll smell it grilling long before you see it.' },
     { kind: 'find', text: 'Find the little temple hall of Yakushido, right on the street.' },
-    { className: 'narrationClose', text: 'At the bottom of the street, the temple gate is waiting.' },
+    { kind: 'heading', text: 'For later', thread: true },
+    { text: 'Keep the smell of eel in mind: you’ll be back up this street at the end of the day.', thread: true },
+    { className: 'narrationClose', text: 'At the bottom of the street, the temple gate is waiting.', thread: true },
   ],
 }
 
@@ -106,6 +117,8 @@ const calligraphyMuseum = {
     { kind: 'heading', text: 'Made once' },
     { text: 'Even if you can’t read a word, look at the strokes: fast, slow, thick, thin. Each one was made once, and couldn’t be taken back.' },
     { kind: 'find', text: 'Find the boldest single stroke in the room, and guess how fast the brush was moving.' },
+    { kind: 'heading', text: 'Up the hill', thread: true },
+    { text: 'The temple’s park runs on up the hill from here, to the Great Pagoda of Peace at the top.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -146,7 +159,9 @@ const shinshoji = {
     { kind: 'heading', text: 'The fire ritual' },
     { text: 'Climb up through the great gate, and the halls spread out across the hillside above you. If you hear drums from the main hall, the goma fire ritual may be under way, with prayers offered in the flames before Fudō. Step in quietly and watch, if you can.' },
     { kind: 'find', text: 'Find the three-storied pagoda beside the main hall, painted in bright colors under its eaves.' },
-    { className: 'narrationClose', text: 'In the park behind the temple, there’s a calligraphy museum, if you’d like a detour. Otherwise, climb on to the pagoda.' },
+    { kind: 'heading', text: 'To the top', thread: true },
+    { text: 'Kanchō’s statue is the heart of it all. Above the halls, at the very top of the grounds, is the pagoda that looks out over them.', thread: true },
+    { className: 'narrationClose', text: 'In the park behind the temple, there’s a calligraphy museum, if you’d like a detour. Otherwise, climb on to the pagoda.', thread: true },
   ],
 }
 
@@ -178,12 +193,13 @@ const pagoda = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'At the top' },
     { text: 'At the very top of the temple grounds stands the Great Pagoda of Peace, red and white with a golden spire. Climb the steps, then turn and look back over the temple roofs.' },
     { kind: 'heading', text: 'The park below' },
-    { text: 'Behind it, the temple’s park spreads down the hill, with ponds, little waterfalls and, in spring, cherry blossom. Kanchō’s statue came all this way more than a thousand years ago, and the pilgrims have been following it ever since.' },
-    { kind: 'find', text: 'From the top of the steps, find the main hall below you, and the gate you came in by.' },
+    { text: 'Behind it, the temple’s park spreads down the hill, with ponds, little waterfalls and, in spring, cherry blossom.' },
+    { kind: 'find', text: 'From the top of the steps, find the main hall below you, and the great gate.' },
+    { kind: 'heading', text: 'Following the statue', thread: true },
+    { text: 'You made it. This is what the day was building toward: the top of the grounds, looking down over the halls built around Kanchō’s statue. It came all this way more than a thousand years ago, and the pilgrims have been following it ever since. One stop is left, back up the street.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -205,12 +221,14 @@ const kawatoyo = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The old eel house' },
-    { text: 'That’s the last stop. Back up Omotesando, Kawatoyo has been serving eel since 1910, in a tall wooden building that’s now protected as a cultural property. Of all the street’s eel restaurants, it draws the biggest crowds.' },
+    { text: 'On Omotesando, Kawatoyo has been serving eel since 1910, in a tall wooden building that’s now protected as a cultural property. Of all the street’s eel restaurants, it draws the biggest crowds.' },
     { kind: 'heading', text: 'Watch, then eat' },
     { text: 'The eels are prepared right at the front, so you can watch before you eat. Grilled eel over rice is the reason a lot of people come to Narita at all.' },
     { kind: 'find', text: 'Watch the eels being prepared at the front of the shop before you go in.' },
     // Dinner is the stop here, so this replaces the usual DINNER line.
-    { className: 'narrationClose', text: 'There may be a queue. It’s worth the wait, and you’ve earned this one.' },
+    { kind: 'heading', text: 'The smell from this morning', thread: true },
+    { text: 'That’s the last stop, back up the pilgrims’ street you smelled on the way down.', thread: true },
+    { className: 'narrationClose', text: 'There may be a queue. It’s worth the wait, and you’ve earned this one.', thread: true },
   ],
 }
 
@@ -227,6 +245,36 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    // Shops and eel restaurants, each with its own hours.
+    'Narita Omotesando': 'unknown',
+    // The temple's halls and grounds; no hours posted in English or Japanese guides.
+    'Naritasan Shinshoji': 'unknown',
+    'Three-storied pagoda': 'unknown',
+    // Also closed after a holiday Monday, between exhibitions and at the end of the year.
+    'Naritasan Calligraphy Museum': { hours: '09:00-16:00; Mo off', lastEntry: 30 },
+    'Great Pagoda of Peace': 'unknown',
+    'Naritasan Park': 'unknown',
+    Kawatoyo: '10:00-17:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'JR or Keisei to Narita', detail: 'About 10 minutes from Narita Airport, or about an hour from Tokyo. Pay with an IC card.', price: 'Fare posted' },
+    ],
+    parking: [
+      { name: 'Lots along Omotesando', detail: 'Paid, and busy at weekends and New Year.', price: 'Rates posted' },
+    ],
+  },
   experiences: ['Cultural', 'Culinary', 'Historical', 'Hidden Gems'],
   departure: station,
   discovery: omotesando,
@@ -244,8 +292,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Naritasan Calligraphy
   // Museum's published fees and hours, and Kawatoyo's listings.
+  // Hours checked again in December 2026 (Chiba Prefecture's maruchiba and
+  // museum.or.jp).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, for the slope down Omotesando and the steps around the temple.',
       'Cash: Kawatoyo doesn’t take credit cards (it does take PayPay).',
@@ -268,8 +318,14 @@ export default {
       'Omotesando is crowded at weekends, and packed over New Year.',
     ],
     restrictions: [
+      { lead: 'Omotesando', text: 'A street, so you can walk it any time, but most shops and restaurants open from about 9 or 10 AM to the late afternoon.' },
+      { lead: 'Naritasan Shinshoji and the pagodas', text: 'The temple is open every day. We couldn’t confirm the halls’ hours: go by day, and ask at the temple for the times of the goma fire ritual.' },
       { lead: 'Calligraphy Museum', text: '9 AM–4 PM, last entry 3:30 PM. Closed on Mondays (or the next weekday, after a holiday Monday), between exhibitions and at the end of the year.' },
+      { lead: 'Naritasan Park', text: 'We couldn’t find posted hours for the temple’s park: go by day.' },
       { lead: 'Kawatoyo', text: '10 AM–5 PM. It doesn’t take reservations: you queue.' },
+    ],
+    rules: [
+      { lead: 'The fire ritual', text: 'If you sit in on the goma fire ritual, step in and out quietly, and don’t take photos during it.' },
     ],
     tips: [
       'At Kawatoyo, the eels are prepared right at the front of the shop, where you can watch.',

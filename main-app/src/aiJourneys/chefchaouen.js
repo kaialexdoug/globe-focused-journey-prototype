@@ -16,6 +16,13 @@
 // 2026). Checked in November 2026 against published histories of the town
 // (its founding in 1471, the kasbah, the theories about the blue) and guides
 // to the walk to the Spanish Mosque. See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/chefchaouen/hero.jpg'
 import kasbahPhoto from '../assets/journey/chefchaouen/kasbah.jpg'
@@ -24,7 +31,7 @@ import rasElMaaPhoto from '../assets/journey/chefchaouen/ras-el-maa.jpg'
 import mosquePhoto from '../assets/journey/chefchaouen/mosque.jpg'
 import plazaPhoto from '../assets/journey/chefchaouen/plaza.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const kasbah = {
   id: 'kasbah',
@@ -44,7 +51,9 @@ const kasbah = {
     { kind: 'heading', text: 'A fortress first' },
     { text: 'Chefchaouen was founded in 1471 by Moulay Ali ben Rachid, and it began as just this: a small fortress, the kasbah, built to defend against Portuguese and Spanish attacks. The town grew up around it, in the folds of the Rif mountains.' },
     { kind: 'find', text: 'From the square, find the two peaks behind the town. Its name is often said to come from them: “look at the horns”.' },
-    { className: 'narrationClose', text: 'Now wander up into the blue lanes of the medina, about 5 minutes. Tap “I’m Here” when everything around you is blue.' },
+    { kind: 'heading', text: 'Up into the blue', thread: true },
+    { text: 'From the fortress the town began with, today climbs up through its blue lanes to the hill above, for sunset.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now wander up into the blue lanes of the medina, about 5 minutes. Tap “I’m Here” when everything around you is blue.' },
   ],
 }
 
@@ -67,7 +76,9 @@ const blueLanes = {
     { kind: 'heading', text: 'Why blue?' },
     { text: 'Nobody can say for sure. Some say Jewish families who settled here, particularly in the 1930s, brought the custom of painting walls blue; others say the blue is much older, or that it stands for the sky or the sea. What everyone agrees on is that people repaint it, again and again, and every wall is a slightly different shade.' },
     { kind: 'find', text: 'Find the bluest doorway you can, and the palest one. Then decide together which you like better.' },
-    { className: 'narrationClose', text: 'Follow the lanes up to the spring at the top of the town, a few minutes more. Tap “I’m Here” by the water.' },
+    { kind: 'heading', text: 'To the top of the town', thread: true },
+    { text: 'The lanes climb to where the water comes down from the mountain.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Follow the lanes up to the spring at the top of the town, a few minutes more. Tap “I’m Here” by the water.' },
   ],
 }
 
@@ -90,7 +101,9 @@ const rasElMaa = {
     { kind: 'heading', text: 'Head of the water' },
     { text: 'Ras el-Maa means “head of the water”: the spring where the stream comes tumbling out of the mountain at the top of the town. People still come here to wash, to cool their feet and to sit and listen to it.' },
     { kind: 'find', text: 'Dip your fingers in. It comes straight from the mountain, and it’s cold.' },
-    { className: 'narrationClose', text: 'Now cross the stream and take the path up the hill opposite to the Spanish Mosque, about 15 minutes of steady climbing. Tap “I’m Here” at the mosque.' },
+    { kind: 'heading', text: 'Up the hill', thread: true },
+    { text: 'Across the stream, the path climbs to the best view of the town, just in time for sunset.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now cross the stream and take the path up the hill opposite to the Spanish Mosque, about 15 minutes of steady climbing. Tap “I’m Here” at the mosque.' },
   ],
 }
 
@@ -110,12 +123,13 @@ const mosque = {
   stayMinutes: [45, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A mosque without worshippers' },
     { text: 'The Spanish built this white mosque on the hill in the 1920s, during their rule over the region. It never drew the town’s people to pray, and it was left empty. Now it’s where everyone comes for the view.' },
-    { kind: 'heading', text: 'The town turns blue again' },
+    { kind: 'heading', text: 'Blue at dusk' },
     { text: 'From here the whole of Chefchaouen spreads below you, blue and white against the mountains. As the sun goes down, the walls deepen, and the call to prayer rises from the town.' },
-    { kind: 'find', text: 'Find the kasbah where you started, and the square beside it, down in the blue.' },
+    { kind: 'find', text: 'Find the kasbah and the square beside it, down in the blue.' },
+    { kind: 'heading', text: 'Looking down on it all', thread: true },
+    { text: 'You made it. This is what the day was building toward: the whole blue town below you, from the kasbah where you started to the spring at the top. One stop is left, back down in the square.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -138,8 +152,10 @@ const plazaEvening = {
   narration: [
     { kind: 'heading', text: 'Back to the square' },
     { text: 'Down in the square by the kasbah, the cafés fill up in the evening. Order a glass of sweet mint tea and watch the town go by under the lamps.' },
-    { kind: 'find', text: 'Find a table looking up at the kasbah’s tower, where you began.' },
-    DINNER,
+    { kind: 'find', text: 'Find a table looking up at the kasbah’s tower.' },
+    { kind: 'heading', text: 'Where you began', thread: true },
+    { text: 'That’s the kasbah you started from, more than five centuries old, with the whole blue town grown up around it.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -156,6 +172,27 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Africa/Casablanca',
+  openingHours: {
+    // A museum, with a small cash fee: we couldn't confirm its hours.
+    'The Kasbah': 'unknown',
+    'Ras el-Maa': '24/7',
+    'The Spanish Mosque': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Bus', 'Walk'],
+    transit: [
+      { name: 'CTM bus from Tangier', detail: 'About 2.5–3 hours, a few times a day. Timetables and tickets on CTM’s site.', price: 'About 45–80 MAD' },
+    ],
+  },
   experiences: ['Scenic', 'Cultural', 'Historical', 'Hidden Gems'],
   departure: kasbah,
   discovery: blueLanes,
@@ -169,8 +206,9 @@ export default {
     timeOfDay: 'From mid-afternoon until after sunset',
     timeNote: 'So you’re on the hill at the Spanish Mosque as the sun goes down.',
   },
+  // Hours and fares checked again in December 2026 (travel guides and bus listings only).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Shoes with grip for the steps and the dirt path up the hill.',
       'A torch or phone light for the walk back down after sunset.',
@@ -187,8 +225,12 @@ export default {
       'Steep lanes with many steps; the path to the mosque is a dirt track. Not suitable for wheelchairs or strollers.',
     ],
     restrictions: [
-      'People live behind these blue doors: ask before photographing anyone, and keep your voice low in the lanes.',
-      'The Spanish Mosque is no longer used for prayer; it is a viewpoint.',
+      { lead: 'The medina, the spring and the Spanish Mosque', text: 'Open any time.' },
+      { lead: 'The kasbah', text: 'A museum, with a small fee (about 60 MAD for visitors, cash at the gate): we couldn’t confirm its hours.' },
+    ],
+    rules: [
+      { lead: 'In the medina', text: 'People live behind these blue doors: ask before photographing anyone, and keep your voice low in the lanes.' },
+      'The Spanish Mosque is no longer used for prayer: it’s a viewpoint.',
     ],
     tips: [
       'Walk up with plenty of time: guides give 30 to 45 minutes from the medina to the mosque.',

@@ -12,6 +12,13 @@
 // (Wikipedia, the Miami Design Preservation League, the Wolfsonian, the
 // National Trust) in November 2026. Stories that are only legends say so.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates. To take it out, remove it from
@@ -31,7 +38,7 @@ import joesPhoto from './assets/journey/miami-beach/joes-stone-crab.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './aiJourneys/parts.js'
 
 const lincolnRoad = {
@@ -64,7 +71,9 @@ const lincolnRoad = {
     { kind: 'heading', text: 'Cars out, people in' },
     { text: 'By the 1950s the shoppers were drifting away, so in 1960 the architect Morris Lapidus did something bold: he banned the cars. He filled the road with gardens, fountains and odd, swooping shelters, and made it one of America’s first pedestrian malls.' },
     { kind: 'find', text: 'Find one of Lapidus’s white shade structures, curving overhead like a 1960s idea of the future.' },
-    { className: 'narrationClose', text: 'Fisher’s boom was about to hit a storm. To see what came next, head a few blocks south to a little Spanish village, about seven minutes away.' },
+    { kind: 'heading', text: 'From mangroves to neon', thread: true },
+    { text: 'Today follows Fisher’s swamp all the way to the neon of Ocean Drive, by way of a hurricane and the people who saved what came after it.', thread: true },
+    { className: 'narrationClose', text: 'Fisher’s boom was about to hit a storm. To see what came next, head a few blocks south to a little Spanish village, about seven minutes away.', thread: true },
   ],
 }
 
@@ -86,11 +95,13 @@ const espanolaWay = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A village for artists' },
-    { text: 'Fisher’s island boomed. In 1925, at the height of the Florida land rush, the developer N.B.T. Roney bought this street and set out to make it a Mediterranean village for artists, like the Left Bank in Paris or Greenwich Village in New York: stucco walls, tiled roofs and balconies over the street.' },
+    { text: 'Carl Fisher’s island boomed. In 1925, at the height of the Florida land rush, the developer N.B.T. Roney bought this street and set out to make it a Mediterranean village for artists, like the Left Bank in Paris or Greenwich Village in New York: stucco walls, tiled roofs and balconies over the street.' },
     { kind: 'heading', text: 'The storm, and the stories' },
     { text: 'A year later, the Great Miami Hurricane of 1926 tore through, and the boom was over. The artists never really came, but other characters did. Al Capone’s gang is said to have run gambling here, and in the 1930s, so the story goes, a young Desi Arnaz played rumba on this street, long before I Love Lucy.' },
-    { kind: 'find', text: 'Find three things that say Spain rather than Florida: an arch, a wrought-iron balcony and a tiled roof. Keep them in mind, because the hotels on Ocean Drive will look nothing like this.' },
-    { className: 'narrationClose', text: 'Next, the Art Deco district’s front door, on Ocean Drive, about fifteen minutes away.' },
+    { kind: 'find', text: 'Find three things that say Spain rather than Florida: an arch, a wrought-iron balcony and a tiled roof.' },
+    { kind: 'heading', text: 'After the storm', thread: true },
+    { text: 'Keep those three in mind: the hotels built after the hurricane, on Ocean Drive, look nothing like this.', thread: true },
+    { className: 'narrationClose', text: 'Next, the Art Deco district’s front door, on Ocean Drive, about fifteen minutes away.', thread: true },
   ],
 }
 
@@ -119,6 +130,8 @@ const wolfsonian = {
     { kind: 'heading', text: 'A collector moves in' },
     { text: 'One of those customers was the father of Mitchell Wolfson Jr., who grew up to collect the design of 1885 to 1945, from posters to furniture. In the end his collection filled most of the warehouse, so he bought the building. It’s now a museum of how design shaped the modern world, Art Deco and all.' },
     { kind: 'find', text: 'Find the building’s ornate entrance, the one burst of carved decoration on its plain white walls.' },
+    { kind: 'heading', text: 'The same years', thread: true },
+    { text: 'Its collection covers the years of the boom, the bust and the Art Deco hotels a couple of blocks away.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -163,11 +176,13 @@ const welcomeCenter = {
   detoursNote: ONE_DETOUR_NOTE,
   narration: [
     { kind: 'heading', text: 'Built for the rest of us' },
-    { text: 'After the hurricane came the Depression, and Miami Beach rebuilt small and cheap. Through the 1930s, hundreds of modest hotels went up in the new Art Deco style, with clean lines, rounded corners and a touch of the tropics, for ordinary families rather than millionaires.' },
+    { text: 'After the hurricane of 1926 came the Depression, and Miami Beach rebuilt small and cheap. Through the 1930s, hundreds of modest hotels went up in the new Art Deco style, with clean lines, rounded corners and a touch of the tropics, for ordinary families rather than millionaires.' },
     { kind: 'heading', text: 'The woman who said no' },
     { text: 'By the 1970s those hotels were run-down and marked for demolition. In 1976 Barbara Capitman, a writer who loved design, started the Miami Design Preservation League to save them, and in 1979 this became the first urban 20th-century district on America’s National Register of Historic Places. This building is the League’s home.' },
     { kind: 'find', text: 'Find the historical marker for Barbara Capitman outside the center.' },
-    { className: 'narrationClose', text: 'There’s a design museum two blocks inland, if you’d like a detour. Otherwise, the most famous neon on Ocean Drive is three blocks south.' },
+    { kind: 'heading', text: 'Three blocks south', thread: true },
+    { text: 'The hotels she saved line the street outside. The most famous of them is three blocks south.', thread: true },
+    { className: 'narrationClose', text: 'There’s a design museum two blocks inland, if you’d like a detour. Otherwise, the most famous neon on Ocean Drive is three blocks south.', thread: true },
   ],
 }
 
@@ -200,12 +215,13 @@ const colonyHotel = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The sign everyone knows' },
     { text: 'The Colony was designed by Henry Hohauser in 1935, and it’s said to be the first streamlined building on Ocean Drive. Hohauser drew around 300 buildings in Miami Beach, but this is the one on the postcards, with its tall neon sign standing straight up from the front.' },
     { kind: 'heading', text: 'Pastels and Miami Vice' },
-    { text: 'Capitman’s partner in the League, the designer Leonard Horowitz, is credited with painting the saved hotels in soft pastels. Then, in 1984, Miami Vice filmed against them, and the whole world saw a pink-and-turquoise Miami Beach. The swamp Fisher drained had become one of the most recognisable streets on earth.' },
+    { text: 'Barbara Capitman’s partner in the Miami Design Preservation League, the designer Leonard Horowitz, is credited with painting the saved hotels in soft pastels. Then, in 1984, Miami Vice filmed against them, and the whole world saw a pink-and-turquoise Miami Beach.' },
     { kind: 'find', text: 'Find the “eyebrows”: thin concrete ledges over the windows that shade them from the sun. Almost every hotel along here has them. How many can you count on one building?' },
+    { kind: 'heading', text: 'The swamp Fisher drained', thread: true },
+    { text: 'You made it. This is what the day was building toward: the swamp Fisher drained, turned into one of the most recognisable streets on earth. One stop is left, at the island’s southern tip.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -239,10 +255,10 @@ const southPointe = {
   narration: [
     { kind: 'heading', text: 'Where the island ends' },
     { text: 'This is the southern tip. Between 1905 and 1911, a shipping channel called Government Cut was dug right here, slicing off the end of the beach so ships could reach Miami’s port. The land on the far side became Fisher Island, and Carl Fisher, it’s said, later traded part of it to William Vanderbilt for a yacht.' },
-    { kind: 'heading', text: 'The whole story' },
-    { text: 'From a swamp nobody wanted to the Art Deco capital of the world, by way of a farmer’s bridge, a hurricane, and a woman who wouldn’t let it all be knocked down. The ships still slip out through the cut, past the beach, the way they have for over a century.' },
     { kind: 'find', text: 'On the beach beside the park, find a lifeguard tower. After Hurricane Andrew wrecked the old ones in 1992, the architect William Lane designed new ones in bright colours, a little bit of Art Deco for the beach.' },
-    { className: 'narrationClose', text: 'That’s the walk. Stay for the sunset, and look out for the neon on your way back.' },
+    { kind: 'heading', text: 'The whole story', thread: true },
+    { text: 'From a swamp nobody wanted to the Art Deco capital of the world, by way of a farmer’s bridge, a hurricane, and a woman who wouldn’t let it all be knocked down. The ships still slip out through the cut, past the beach, the way they have for over a century.', thread: true },
+    { className: 'narrationClose', text: 'That’s the walk. Stay for the sunset, and look out for the neon on your way back.', thread: true },
   ],
 }
 
@@ -262,6 +278,30 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    'Art Deco Welcome Center': '09:00-17:00',
+    'The Wolfsonian–FIU': 'We-Su 10:00-18:00; Fr 10:00-21:00',
+    'The Colony Hotel': '24/7',
+    'South Pointe Park': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Trolley'],
+    parking: [
+      { name: 'City garages', detail: 'The 7th Street and 12th Street garages are near Ocean Drive. Meters and garages charge by the hour, and it adds up.', price: 'Rates posted' },
+    ],
+    transit: [
+      { name: 'Miami Beach Trolley', detail: 'Free loops around South Beach. Ride it back from South Pointe Park, about 3 km from the start.', price: 'Free' },
+    ],
+  },
   experiences: ['Historical', 'Cultural', 'Scenic', 'Culinary'],
   departure: lincolnRoad,
   discovery: espanolaWay,
@@ -279,8 +319,9 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Wolfsonian–FIU's own
   // visitor pages.
+  // Hours checked again in December 2026 (the Miami Design Preservation League and Miami & the Beaches).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Sunscreen, a hat, sunglasses and plenty of water: it’s hot and bright most of the year.',
       'Comfortable shoes: it’s flat, but you’re on your feet for a couple of hours.',
@@ -303,9 +344,13 @@ export default {
       'South Pointe Park has paved paths and restrooms.',
     ],
     restrictions: [
+      { lead: 'Lincoln Road and Española Way', text: 'Open any time; shops and restaurants keep their own hours.' },
+      { lead: 'Art Deco Welcome Center', text: '9 AM–5 PM, every day.' },
       { lead: 'The Wolfsonian–FIU', text: 'Wednesday to Sunday, 10 AM–6 PM (to 9 PM on Fridays). Closed Monday and Tuesday.' },
-      'On the beach, swim only near a lifeguard stand, and check the flags: red means stay out of the water.',
-      'June to November is hurricane season: check the forecast before you go.',
+    ],
+    rules: [
+      { lead: 'The beach', text: 'Swim only near a lifeguard stand, and check the flags: red means stay out of the water.' },
+      { lead: 'Hurricane season', text: 'June to November: check the forecast before you go.' },
     ],
     tips: [
       'The neon on Ocean Drive comes on after dark: walk back up it in the evening to see it lit.',

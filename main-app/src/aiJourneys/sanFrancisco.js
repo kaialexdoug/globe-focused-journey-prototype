@@ -15,6 +15,13 @@
 // API (November 2026). Checked in November 2026 against SFMTA (cable car
 // fares) and visitor listings for the Musée Mécanique, with well-documented
 // history of the cable cars, Lombard Street and the Pier 39 sea lions.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/san-francisco/hero.jpg'
 import powellPhoto from '../assets/journey/san-francisco/powell.jpg'
@@ -23,7 +30,7 @@ import alcatrazPhoto from '../assets/journey/san-francisco/alcatraz.jpg'
 import museePhoto from '../assets/journey/san-francisco/musee.jpg'
 import seaLionsPhoto from '../assets/journey/san-francisco/sea-lions.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const powell = {
   id: 'powellMarket',
@@ -45,7 +52,9 @@ const powell = {
     { kind: 'heading', text: 'The turntable' },
     { text: 'The cars can only go one way, so at the end of the line the crew pushes them round on this turntable, by hand.' },
     { kind: 'find', text: 'Watch a cable car being turned round. How many people does it take to push it?' },
-    { className: 'narrationClose', text: 'Get on a Powell-Hyde car (it says Hyde on the front) and ride it up and over the hills to Lombard Street, about 25 minutes. Hold on tight! Tap “I’m Here” when you get off at Hyde and Lombard.' },
+    { kind: 'heading', text: 'Your playground', thread: true },
+    { text: 'Today the city’s your playground: a famous ride, a crooked street, a room full of old machines and a dock full of sea lions.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Get on a Powell-Hyde car (it says Hyde on the front) and ride it up and over the hills to Lombard Street, about 25 minutes. Hold on tight! Tap “I’m Here” when you get off at Hyde and Lombard.' },
   ],
 }
 
@@ -68,7 +77,9 @@ const lombard = {
     { kind: 'heading', text: 'Too steep to go straight' },
     { text: 'This block of Lombard Street was too steep for cars to drive straight down, so in 1922 it was rebuilt with eight tight hairpin bends, lined with flowers. Now cars zigzag down slowly, and people come from all over the world to watch.' },
     { kind: 'find', text: 'Walk down the steps beside the bends and count them. Are there really eight?' },
-    { className: 'narrationClose', text: 'Back up to Hyde Street and walk on down toward the bay, or hop back on the cable car to the end of the line, about 10 minutes. Tap “I’m Here” where you can see Alcatraz.' },
+    { kind: 'heading', text: 'Down to the bay', thread: true },
+    { text: 'From the crooked street, Hyde Street drops on down to the bay.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Back up to Hyde Street and walk on down toward the bay, or hop back on the cable car to the end of the line, about 10 minutes. Tap “I’m Here” where you can see Alcatraz.' },
   ],
 }
 
@@ -91,7 +102,9 @@ const hyde = {
     { kind: 'heading', text: 'The steepest view' },
     { text: 'Hyde Street drops toward the bay so steeply that the cable cars look as if they’re about to dive into it. Out in the water is Alcatraz, the island that was once the most famous prison in America.' },
     { kind: 'find', text: 'Find Alcatraz in the bay, and the Golden Gate Bridge off to the left.' },
-    { className: 'narrationClose', text: 'Now along the waterfront to Pier 45 and the Musée Mécanique, about 10 minutes. Bring your quarters. Tap “I’m Here” at the door.' },
+    { kind: 'heading', text: 'Touch everything', thread: true },
+    { text: 'Down on the waterfront is a museum where you’re allowed to touch everything.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now along the waterfront to Pier 45 and the Musée Mécanique, about 10 minutes. Bring your quarters. Tap “I’m Here” at the door.' },
   ],
 }
 
@@ -111,10 +124,11 @@ const musee = {
   stayMinutes: [45, 90],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A museum where you touch everything' },
     { text: 'The Musée Mécanique is one of the biggest collections of antique coin-operated machines anywhere: more than 300 of them, from mechanical fortune tellers and moving dioramas to old arcade games. It’s free to walk in, and most machines take a quarter or two to play. They all still work.' },
     { kind: 'find', text: 'Each choose one machine to try: the spookiest, the silliest and the oldest. Then swap.' },
+    { kind: 'heading', text: 'Play time', thread: true },
+    { text: 'You made it. This is what the day was building toward: a whole room of old machines to play. One stop is left, along the waterfront at Pier 39.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -138,7 +152,9 @@ const seaLions = {
     { kind: 'heading', text: 'They just moved in' },
     { text: 'After the Loma Prieta earthquake in 1989, California sea lions started hauling themselves out onto the boat docks here, and they never left. The marina gave the docks to them, and now hundreds may be here, barking, snoozing and shoving each other into the water.' },
     { kind: 'find', text: 'Pick one sea lion and follow it. How long until it gets pushed off?' },
-    { className: 'narrationClose', text: 'That’s a city at play. Well done for holding on tight.' },
+    { kind: 'heading', text: 'At play', thread: true },
+    { text: 'The sea lions moved in and made the docks their playground too.', thread: true },
+    { className: 'narrationClose', text: 'That’s a city at play. Well done for holding on tight.', thread: true },
   ],
 }
 
@@ -155,6 +171,31 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Los_Angeles',
+  openingHours: {
+    'Lombard Street': '24/7',
+    'Hyde Street and Alcatraz': '24/7',
+    // A listing, not the museum's own site.
+    'Musée Mécanique': '10:00-20:00',
+    'The Sea Lions of Pier 39': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Cable car', 'Car'],
+    parking: [
+      { name: 'Pier 39 garage', detail: 'By the end, at Fisherman’s Wharf: park there and take the cable car back up to the start. No overnight parking.', price: 'Rates posted' },
+    ],
+    transit: [
+      { name: 'Powell-Hyde cable car', detail: 'Part of the journey. Buy your ticket at the turntable booth or from the conductor.', price: '$9 a ride' },
+    ],
+  },
   experiences: ['Interactive', 'Historical', 'Scenic', 'Hidden Gems'],
   departure: powell,
   discovery: lombard,
@@ -168,8 +209,9 @@ export default {
     timeOfDay: 'Morning',
     timeNote: 'The cable car line at Powell and Market is shortest early, and the Musée opens at 10.',
   },
+  // Hours and fares checked again in December 2026 (SFMTA's fares page and listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Quarters and dollar coins for the Musée Mécanique.',
       'A warm layer, even in summer: the bay is often cool and windy.',
@@ -187,8 +229,11 @@ export default {
       'The cable cars aren’t wheelchair accessible. Lombard Street has steps beside the bends; the waterfront is flat.',
     ],
     restrictions: [
-      { lead: 'Musée Mécanique', text: 'Listings give 10 AM–8 PM most days: check its site.' },
-      'On the cable car, keep children seated inside or held firmly, and stay inside the yellow line.',
+      { lead: 'Musée Mécanique', text: 'Listings give 10 AM–8 PM every day: check its site.' },
+      { lead: 'Lombard Street, Hyde Street and Pier 39', text: 'Open any time.' },
+    ],
+    rules: [
+      { lead: 'On the cable car', text: 'Keep children seated inside or held firmly, and stay inside the yellow line.' },
     ],
     tips: [
       'Board at the Powell and Market turntable for the best chance of a seat, or ride standing on the running board, holding on tight.',

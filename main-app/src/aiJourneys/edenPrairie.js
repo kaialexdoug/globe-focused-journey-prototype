@@ -24,6 +24,13 @@
 // John R. Cummins Farmhouse), the City of Eden Prairie (Flying Cloud
 // Airport's history), Wings of the North's own page (hours, prices, the
 // gate), and Three Rivers Park District (Bryant Lake).
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/eden-prairie/hero.jpg'
 import purgatoryPhoto from '../assets/journey/eden-prairie/purgatory-creek.jpg'
@@ -32,7 +39,7 @@ import farmPhoto from '../assets/journey/eden-prairie/cummins-farm.jpg'
 import museumPhoto from '../assets/journey/eden-prairie/wings-of-the-north.jpg'
 import bryantPhoto from '../assets/journey/eden-prairie/bryant-lake.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const purgatoryCreek = {
   id: 'purgatoryCreek',
@@ -53,7 +60,9 @@ const purgatoryCreek = {
     { kind: 'heading', text: 'A paradise for birds' },
     { text: 'What settlers hated, wildlife loves. This marsh is full of birds, from waterbirds on the open water to tiny marsh wrens hiding in the reeds.' },
     { kind: 'find', text: 'Who can spot the most different birds? Count them as you walk to the bridge.' },
-    { className: 'narrationClose', text: 'Follow the path into the park to the bridge across the marsh, and tap “I’m Here” on it.' },
+    { kind: 'heading', text: 'From the marsh to the clouds', thread: true },
+    { text: 'Today goes from this marsh all the way up into the clouds, and it starts with a bridge right across it.', thread: true },
+    { className: 'narrationClose', text: 'Follow the path into the park to the bridge across the marsh, and tap “I’m Here” on it.', thread: true },
   ],
 }
 
@@ -79,7 +88,9 @@ const jeanHarrisBridge = {
     { kind: 'heading', text: 'A prairie called Eden' },
     { text: 'In 1853, a writer called Elizabeth Ellet admired this land of rolling grass and lakes so much that she called it Eden. The settlers kept the name. So you’re standing in Purgatory, in Eden, at the same time.' },
     { kind: 'find', text: 'Find the big circle on the bridge’s deck, and everyone stand in the middle of it together.' },
-    { className: 'narrationClose', text: 'Next, an old farm, about five minutes’ drive south on Pioneer Trail, where the story of the airport begins. Tap “I’m Here” at the red-brick farmhouse.' },
+    { kind: 'heading', text: 'Where the clouds come in', thread: true },
+    { text: 'From a marsh the settlers hated to a farm they made work: the next stop is where the story of the clouds begins.', thread: true },
+    { className: 'narrationClose', text: 'Next, an old farm, about five minutes’ drive south on Pioneer Trail, where the story of the airport begins. Tap “I’m Here” at the red-brick farmhouse.', thread: true },
   ],
 }
 
@@ -104,7 +115,9 @@ const cumminsFarm = {
     { kind: 'heading', text: 'Pappy’s runway' },
     { text: 'Their daughter Mildred married Martin Grill, who everyone called “Pappy”. In 1937, Pappy built a landing strip right here on the farm. In 1941, during the war, the Navy sent student pilots to practise on it, and after the war he sold it. Today it’s Flying Cloud Airport, just over there.' },
     { kind: 'find', text: 'Find the old peony bed (in June it’s covered in flowers). Then look and listen for a plane taking off from what was once Pappy’s field.' },
-    { className: 'narrationClose', text: 'Now to the planes themselves. Drive to Gate H, on the airport’s north-west side, a few minutes away, and tap “I’m Here” at the gate.' },
+    { kind: 'heading', text: 'Pappy’s field, grown up', thread: true },
+    { text: 'Pappy’s runway grew into a whole airport, and its old planes are kept in a hangar on the far side of it.', thread: true },
+    { className: 'narrationClose', text: 'Now to the planes themselves. Drive to Gate H, on the airport’s north-west side, a few minutes away, and tap “I’m Here” at the gate.', thread: true },
   ],
 }
 
@@ -124,12 +137,13 @@ const wingsOfTheNorth = {
   stayMinutes: [45, 75],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'An airport named for a cloud' },
-    { text: 'When Pappy’s strip became a public airport, it was going to be called Southwest Minneapolis Airport. The man running it, John Stuber, suggested Flying Cloud instead, and that’s the name that stuck.' },
+    { text: 'When Martin “Pappy” Grill’s farm landing strip became a public airport, it was going to be called Southwest Minneapolis Airport. The man running it, John Stuber, suggested Flying Cloud instead, and that’s the name that stuck.' },
     { kind: 'heading', text: 'The Spirit of St. Louis' },
     { text: 'In this hangar, volunteers look after old aircraft, and there’s a full-size copy of the Spirit of St. Louis, made for a film. The real one was flown by Charles Lindbergh, who grew up in Little Falls, Minnesota: in 1927 he flew it alone, without stopping, from New York to Paris.' },
     { kind: 'find', text: 'Find the Spirit of St. Louis. Lindbergh had no windscreen at the front, so how do you think he saw where he was going?' },
+    { kind: 'heading', text: 'Up into the clouds', thread: true },
+    { text: 'You made it. This is what the day was building toward: the airport Pappy’s farm strip became, and the planes. One stop is left, a lake to run around at.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -152,10 +166,10 @@ const bryantLake = {
   narration: [
     { kind: 'heading', text: 'Sand, swings and paddleboats' },
     { text: 'Bryant Lake Regional Park has a sandy beach, a big playground, a fishing pier, and in summer, paddleboats, kayaks and paddleboards to rent. It’s the place to run off whatever energy is left.' },
-    { kind: 'heading', text: 'From Purgatory to the clouds' },
-    { text: 'Today you went from a marsh called Purgatory, over a mayor’s bridge, to a farm where a man built his own runway, and into a hangar of planes at the airport it became. That’s a lot of stories for one day. Which was your favourite?' },
     { kind: 'find', text: 'Find the playground, or the water. You choose.' },
-    { className: 'narrationClose', text: 'That’s the day. Stay until somebody gets hungry.' },
+    { kind: 'heading', text: 'From Purgatory to the clouds', thread: true },
+    { text: 'Today you went from a marsh called Purgatory, over a mayor’s bridge, to a farm where a man built his own runway, and into a hangar of planes at the airport it became. That’s a lot of stories for one day. Which was your favourite?', thread: true },
+    { className: 'narrationClose', text: 'That’s the day. Stay until somebody gets hungry.', thread: true },
   ],
 }
 
@@ -172,6 +186,33 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // From a listing: the city doesn't post its parks' hours online.
+    'Purgatory Creek': '06:00-22:00',
+    'The Gathering Bridge': '06:00-22:00',
+    // The house opens for the historical society's events and tours; the
+    // grounds are part of Silverness Park.
+    'The Cummins Farm': 'unknown',
+    'Wings of the North': 'Sa,Su 11:00-15:00',
+    // Its swimming beach is open 9 AM to 8 PM, Memorial Day to Labor Day.
+    'Bryant Lake': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Purgatory Creek Park', detail: 'The lot on Technology Drive, by the start.', price: 'Free' },
+      { name: 'Wings of the North', detail: 'Through Gate H at Flying Cloud Airport: buzz the museum at the keypad.', price: 'Free' },
+    ],
+  },
   experiences: ['Interactive', 'Historical', 'Nature', 'Hidden Gems'],
   departure: purgatoryCreek,
   discovery: jeanHarrisBridge,
@@ -185,8 +226,10 @@ export default {
     timeOfDay: 'From about 9:30 in the morning',
     timeNote: 'So you reach the museum, open 11 AM–3 PM, before lunch, and the beach in the afternoon.',
   },
+  // Hours checked again in December 2026 (Wings of the North and Three Rivers
+  // Park District).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A car: the stops are up to 12 km apart.',
       'Swimsuits and towels for Bryant Lake, and sunscreen.',
@@ -199,7 +242,7 @@ export default {
       { lead: 'Bryant Lake', text: 'The beach is free. Paddleboats were $18 an hour in 2025 (11 AM–7 PM, late May to early September), and kayaks, canoes and paddleboards can be rented too. Sources disagree on whether a park pass is needed: check Three Rivers Park District’s page.' },
     ],
     getting: [
-      'Start at Purgatory Creek Park’s parking lot on Technology Drive.',
+      { lead: 'Parking', text: 'Start at Purgatory Creek Park’s free lot on Technology Drive. There’s parking at each stop, and Bryant Lake’s general parking is free.' },
       'The Cummins farm is in Silverness Park, at 13600 Pioneer Trail.',
       { lead: 'The air museum', text: 'Go to Gate H on the north-west side of Flying Cloud Airport. At the keypad, tap it to wake it, press “Visitor”, then “WOTN Museum”, and tell the volunteer who answers that you’re visiting the museum. Then drive through to the museum’s parking.' },
       'Bryant Lake Regional Park is at 6800 Rowland Road, in the north of the city.',
@@ -209,10 +252,14 @@ export default {
       'The fishing pier at Bryant Lake is wheelchair accessible.',
     ],
     restrictions: [
-      { lead: 'Wings of the North', text: 'Open Saturdays and Sundays, 11 AM–3 PM. Not every plane is there every day: call ahead if there’s one you want to see.' },
+      { lead: 'Purgatory Creek Park', text: 'Usually listed as open 6 AM–10 PM. We couldn’t find the city’s own hours, so check the signs.' },
       { lead: 'The Cummins-Phipps-Grill House', text: 'Run by the Eden Prairie Historical Society, and open inside for its events and tours. The grounds are part of the park.' },
-      { lead: 'Bryant Lake’s beach', text: 'Open in summer, and unguarded: keep a close eye on children in the water.' },
-      'Fishing from the pier needs a Minnesota fishing licence, for anyone old enough to need one.',
+      { lead: 'Wings of the North', text: 'Open Saturdays and Sundays, 11 AM–3 PM. Not every plane is there every day: call ahead if there’s one you want to see.' },
+      { lead: 'Bryant Lake', text: 'Its swimming beach is open 9 AM–8 PM, from Memorial Day weekend to Labor Day. We couldn’t find posted hours for the rest of the park.' },
+    ],
+    rules: [
+      { lead: 'Bryant Lake’s beach', text: 'Unguarded: keep a close eye on children in the water.' },
+      { lead: 'Fishing', text: 'Fishing from the pier needs a Minnesota fishing licence, for anyone old enough to need one.' },
     ],
     tips: [
       'Come in early June to see Harriet Phipps’s peony bed in flower.',

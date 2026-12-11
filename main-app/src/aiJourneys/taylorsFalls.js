@@ -12,6 +12,13 @@
 // floods, ending with art made this year in a meadow nearby. The history was
 // checked against published sources (Wikipedia) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -29,7 +36,7 @@ import libraryPhoto from '../assets/journey/taylors-falls/library.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const angelHill = {
@@ -63,7 +70,9 @@ const angelHill = {
     { kind: 'heading', text: 'The lumberman’s house' },
     { text: 'Just along the street is the house of W. H. C. Folsom, who came here in 1850, made his money in lumber and served six terms as a state senator. It’s still furnished with the family’s own things, down to the grand piano.' },
     { kind: 'find', text: 'Find the white church with the square bell tower. Then find the Folsom House, with its dark green shutters.' },
-    { className: 'narrationClose', text: 'Have a slow look around, then head down the hill to the main street.' },
+    { kind: 'heading', text: 'Down from the hill', thread: true },
+    { text: 'Up here is the village the settlers built to look like home. Down the hill is what made them their living: the river, the logs, and the rock the river cut.', thread: true },
+    { className: 'narrationClose', text: 'Have a slow look around, then head down the hill to the main street.', thread: true },
   ],
 }
 
@@ -99,7 +108,9 @@ const benchStreet = {
     { kind: 'heading', text: 'The tailor’s library' },
     { text: 'The little library here was built in 1854 as a tailor’s shop. The tailor, John Jacob Spengler, worked in the front room, lived in the back with his family, and sewed uniforms for Union soldiers in the Civil War. It’s been the town library since 1887.' },
     { kind: 'find', text: 'Find the little yellow library, with its carved trim over the door. Then pick up something to eat for later.' },
-    { className: 'narrationClose', text: 'At the bottom of the street is the river, and the park that makes this place famous.' },
+    { kind: 'heading', text: 'Down to the river', thread: true },
+    { text: 'The river men worked the water. At the bottom of their street is the rock it carved, at the end of the last ice age.', thread: true },
+    { className: 'narrationClose', text: 'At the bottom of the street is the river, and the park that makes this place famous.', thread: true },
   ],
 }
 
@@ -127,6 +138,8 @@ const riverboat = {
     { kind: 'heading', text: 'Logs, wall to wall' },
     { text: 'In 1886, this stretch of river saw what’s believed to be the worst log jam in history: at least 150 million board feet of logs, backed up for three miles. People came from all over just to look at it.' },
     { kind: 'find', text: 'Look up at the cliffs as you go by, and see if you can spot any climbers on the rock.' },
+    { kind: 'heading', text: 'The lumbermen’s river', thread: true },
+    { text: 'This is the river the lumbermen of Bench Street worked, and the logs that jammed it in 1886 were on their way to mills like the ones that made W. H. C. Folsom his fortune.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -155,7 +168,9 @@ const potholes = {
     { kind: 'heading', text: 'The deepest in the world' },
     { text: 'There are more than 80 of them here, more than anywhere else in the world. One, the Bottomless Pit, has been dug out to 60 feet deep, the deepest pothole anyone has explored.' },
     { kind: 'find', text: 'Find the biggest pothole you can, and peer down inside. Some are big enough to stand in.' },
-    { className: 'narrationClose', text: 'There’s a boat ride on the river, if you’d like a detour. Otherwise, the cliffs are just along the trail.' },
+    { kind: 'heading', text: 'The same flood', thread: true },
+    { text: 'The floods that drilled these holes also cut the gorge you’re heading to next, right through a billion years of rock.', thread: true },
+    { className: 'narrationClose', text: 'There’s a boat ride on the river, if you’d like a detour. Otherwise, the cliffs are just along the trail.', thread: true },
   ],
 }
 
@@ -177,12 +192,13 @@ const dalles = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A billion years of rock' },
     { text: 'These cliffs are basalt, from lava that poured out about 1.1 billion years ago, when the middle of the continent was tearing apart. At least ten separate lava flows are stacked up in the rock here, and the ice-age floods that drilled the potholes cut this gorge right through them.' },
     { kind: 'heading', text: 'One park, two states' },
     { text: 'In 1895, Minnesota and Wisconsin each set aside their side of the Dalles, and together they made the first interstate park in the country. That’s why the parks on both banks have the same name.' },
     { kind: 'find', text: 'Look across to the Wisconsin cliffs, and see if you can find the Old Man of the Dalles, a rock that looks like a human face.' },
+    { kind: 'heading', text: 'A billion years down', thread: true },
+    { text: 'You made it. This is what the day was building toward: the gorge the same floods carved as the potholes, through rock a billion years old, with two states’ parks facing each other across it. One stop is left, a short drive away.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -207,9 +223,11 @@ const franconia = {
     { kind: 'heading', text: 'Art in a meadow' },
     { text: 'A short drive from the river, Franconia Sculpture Park is 50 acres of open meadow with more than 100 sculptures, some huge, some strange, some funny. A small group of artists started it in 1996, and it’s free to wander.' },
     { kind: 'heading', text: 'Made this year' },
-    { text: 'The Dalles took a billion years and an ice-age flood to make. These are much newer: every year, more than 40 artists come here to build new work, so the meadow is always changing.' },
+    { text: 'Every year, more than 40 artists come here to build new work, so the meadow is always changing.' },
     { kind: 'find', text: 'Find the sculpture that surprises you most, and walk all the way around it as the light gets low.' },
-    DINNER,
+    { kind: 'heading', text: 'From a billion years to this one', thread: true },
+    { text: 'The Dalles took a billion years and an ice-age flood to make. These sculptures are much newer: some of them went up this year.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -226,6 +244,36 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    'Angel Hill': '24/7',
+    // Weekend afternoons, late May to mid-October (these are 2025's dates).
+    'Folsom House': 'May 24-Oct 19 Sa,Su 13:00-17:00',
+    'Bench Street': '24/7',
+    'Taylors Falls Public Library': 'unknown',
+    // Interstate State Park, like every Minnesota state park: 8 AM to 10 PM, all year.
+    'Glacial Potholes': '08:00-22:00',
+    // In the warmer months, weather permitting.
+    'Taylors Falls Scenic Boat Tours': 'May-Oct unknown; Nov-Apr off',
+    'The Dalles of the St. Croix': '08:00-22:00',
+    // The grounds; the visitor building keeps shorter hours.
+    'Franconia Sculpture Park': '08:00-20:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Interstate State Park', detail: 'By the Glacial Potholes, a short walk from Angel Hill. Needs a state park permit.', price: '$7 a day' },
+      { name: 'Franconia Sculpture Park', detail: 'Its own lot, at the end of the walk, a short drive from town.', price: 'Free' },
+    ],
+  },
   experiences: ['Adventure', 'Nature', 'Scenic', 'Hidden Gems'],
   departure: angelHill,
   discovery: benchStreet,
@@ -243,8 +291,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Minnesota DNR's state
   // park permit page and the Minnesota Historical Society's Folsom House page.
+  // Hours and parking checked again in December 2026 (the Minnesota DNR, the
+  // Minnesota Historical Society and Franconia Sculpture Park).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Shoes with a good grip, for the bare rock and stairs around the Glacial Potholes.',
       'Water, a hat and sunscreen: the rocks above the river get hot in summer.',
@@ -257,8 +307,9 @@ export default {
       'The boat trips on the St. Croix are paid, and only run in the warmer months.',
     ],
     getting: [
-      'You’ll need a car: Taylors Falls is about an hour northeast of the Twin Cities.',
-      'The walk ends at Franconia Sculpture Park, about 5 km from where it starts, a short drive out of town.',
+      'You’ll need a car: Taylors Falls is about an hour northeast of the Twin Cities, with no bus out.',
+      { lead: 'Parking', text: 'Park in Interstate State Park’s lot, by the Glacial Potholes on Highway 8, with a state park vehicle permit: $7 for a day or $35 for a year, at the park or online. Angel Hill and Bench Street are a short walk up from there. There’s also street parking in town.' },
+      { lead: 'Franconia', text: 'The walk ends at Franconia Sculpture Park, about 5 km from where it starts, a short drive out of town, with its own free parking.' },
     ],
     access: [
       'Bench Street is a steep street down into town.',
@@ -266,8 +317,16 @@ export default {
       'Franconia Sculpture Park is open fields with mown paths.',
     ],
     restrictions: [
+      { lead: 'Angel Hill and Bench Street', text: 'Streets, so you can walk them any time. The shops on Bench Street keep their own hours.' },
+      { lead: 'Folsom House', text: 'Open on weekends only, 1–5 PM, from late May to mid-October (May 24 to Oct 19 in 2025). Closed the rest of the year, except for special events.' },
+      { lead: 'Taylors Falls Public Library', text: 'A small working library with short opening hours: check before you go if you’d like to see inside. You can see the outside any time.' },
+      { lead: 'Interstate State Park', text: 'The Glacial Potholes and the Dalles are in the park, open every day, 8 AM–10 PM, all year. The visitor center keeps shorter hours, which change with the season.' },
+      { lead: 'Taylors Falls Scenic Boat Tours', text: 'Only in the warmer months, roughly May to October, and weather permitting. Check the times and book on its website.' },
+      { lead: 'Franconia Sculpture Park', text: 'The grounds are open every day, 8 AM–8 PM, all year. Its visitor building, with the restrooms, keeps shorter hours.' },
+    ],
+    rules: [
       { lead: 'The Dalles', text: 'There are steep drops along the gorge, without railings in places. Keep children and dogs close.' },
-      { lead: 'Folsom House', text: 'Only open in the warmer months: check before you go.' },
+      { lead: 'Interstate State Park', text: 'Cars parked in the park need a state park vehicle permit.' },
     ],
     tips: [
       'Look down into the potholes: some are deeper than a person is tall, drilled by stones swirling in the meltwater.',

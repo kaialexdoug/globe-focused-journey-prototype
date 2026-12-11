@@ -12,6 +12,13 @@
 // the cliff the day ends on. The history was checked against published
 // sources (Wikipedia) in November 2026. Stories that are only legends say so.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -31,7 +38,7 @@ import tettegouchePhoto from '../assets/journey/north-shore/tettegouche.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const lighthouse = {
@@ -65,7 +72,9 @@ const lighthouse = {
     { kind: 'heading', text: 'A town built on iron' },
     { text: 'Two Harbors began as a camp for the men building a railroad in 1883, to bring iron ore down from the mines inland. The first load reached the docks in July 1884. Almost everything on this shore, it turns out, comes back to what’s in the rock.' },
     { kind: 'find', text: 'Find the breakwater light: a second little lighthouse at the end of the long breakwater, guarding the mouth of the harbor.' },
-    { className: 'narrationClose', text: 'The first stop is just down the hill, by the ore docks.' },
+    { kind: 'heading', text: 'Down to the docks', thread: true },
+    { text: 'The ore came down to the docks just below here, and the boats that carried it are the reason this shore needed its lights.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is just down the hill, by the ore docks.', thread: true },
   ],
 }
 
@@ -111,7 +120,9 @@ const ednaG = {
     { kind: 'heading', text: 'Digging for the wrong thing' },
     { text: 'Just up the street, in 1902, five businessmen started a mining company, sure the North Shore was full of corundum, a hard mineral for grinding. The rock turned out to be anorthosite, worth nothing. So they turned to making sandpaper instead, and the Minnesota Mining and Manufacturing Company became 3M.' },
     { kind: 'find', text: 'Find the ore docks behind the Edna G. If a freighter’s in, you can watch it being loaded with iron, as boats have been here since 1884.' },
-    { className: 'narrationClose', text: 'Back in the car now. Next, a river that falls all the way to the lake.' },
+    { kind: 'heading', text: 'What’s in the rock', thread: true },
+    { text: 'Iron ore worth a fortune, and corundum that was never there: on this shore, it keeps coming back to the rock. Next, a river that cut its way down through it.', thread: true },
+    { className: 'narrationClose', text: 'Back in the car now. Next, a river that falls all the way to the lake.', thread: true },
   ],
 }
 
@@ -133,10 +144,12 @@ const ionasBeach = {
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A beach of pink stone' },
-    { text: 'Instead of sand, Iona’s Beach is made of flat pink stones, rhyolite, the same old lava as the cliff where the day ends, broken off by the waves and rounded smooth.' },
+    { text: 'Instead of sand, Iona’s Beach is made of flat pink stones, rhyolite, an old lava, broken off by the waves and rounded smooth.' },
     { kind: 'heading', text: 'The singing beach' },
     { text: 'People say the beach sings. As each wave pulls back, the stones tumble against each other with a sound like wind chimes. It’s a protected natural area, so the stones stay where they are.' },
     { kind: 'find', text: 'Stand near the water, close your eyes, and listen as a wave pulls back over the stones.' },
+    { kind: 'heading', text: 'The same old lava', thread: true },
+    { text: 'These stones broke off the same kind of rock as the cliff where the day ends. There, it’s still standing, 335 feet over the lake.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -164,7 +177,9 @@ const gooseberryFalls = {
     { kind: 'heading', text: 'Built by hand' },
     { text: 'The stone buildings, walls and paths were built by the young men of the Civilian Conservation Corps, between 1934 and 1941, a Depression-era program that put people to work building parks. The park itself opened in 1937.' },
     { kind: 'find', text: 'Down at the river mouth, look for an agate among the pebbles: a stone with fine bands of red and orange, like the rings of a tree.' },
-    { className: 'narrationClose', text: 'Further up the shore there’s a little beach of pink stones, if you’d like a detour. Otherwise, the lighthouse is next.' },
+    { kind: 'heading', text: 'For the ore boats', thread: true },
+    { text: 'Up the shore is the lighthouse built for the ore boats, after the worst storm this lake had seen.', thread: true },
+    { className: 'narrationClose', text: 'Further up the shore there’s a little beach of pink stones, if you’d like a detour. Otherwise, the lighthouse is next.', thread: true },
   ],
 }
 
@@ -188,12 +203,13 @@ const splitRock = {
   stayMinutes: [45, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'After the storm' },
     { text: 'On 27 and 28 November 1905, the Mataafa Storm wrecked or damaged 29 ships on Lake Superior and killed 36 sailors. The Mataafa itself was carrying iron ore out of Duluth, and the barge Madeira sank just up the shore from here. This lighthouse was built because of that storm, and first lit on 31 July 1910.' },
     { kind: 'heading', text: 'A lens floating on mercury' },
     { text: 'The great glass lens at the top was made in Paris. It floats on a bath of liquid mercury, so it turns almost without friction, driven by clockwork: weights that ran down the middle of the tower and had to be cranked back up by hand.' },
     { kind: 'find', text: 'Take the path down to the shore below and look up at the lighthouse on its cliff: that’s how the sailors saw it.' },
+    { kind: 'heading', text: 'The light the iron built', thread: true },
+    { text: 'You made it. This is what the day was building toward: the light the ore boats needed, after the storm of 1905, the same boats that loaded at docks like the ones in Two Harbors. One stop is left, a few minutes up the shore.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -226,11 +242,13 @@ const palisadeHead = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A billion years of lava' },
-    { text: 'Palisade Head is the end of a lava flow some 200 feet thick, from about 1.1 billion years ago. The rock, rhyolite, like the pink stones of Iona’s Beach, is so hard it outlasted everything around it, which is why it stands up over the lake, 335 feet at its highest.' },
+    { text: 'Palisade Head is the end of a lava flow some 200 feet thick, from about 1.1 billion years ago. The rock, rhyolite, is so hard it outlasted everything around it, which is why it stands up over the lake, 335 feet at its highest.' },
     { kind: 'heading', text: 'Mind the edge' },
     { text: 'There are no railings here, just the rock and a sheer drop to the water. Climbers come from all over to scale these cliffs from below, so stay well back from the edge and leave it to them.' },
     { kind: 'find', text: 'Look northeast along the shore to Shovel Point, the next headland, where the cliffs carry on.' },
-    DINNER,
+    { kind: 'heading', text: 'Back to the rock', thread: true },
+    { text: 'You started in a town built on iron, and you’re ending on a billion-year-old lava flow: almost everything on this shore comes back to what’s in the rock. If you stopped at Iona’s Beach, its pink stones are this same rhyolite.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -249,6 +267,40 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    // Run by the Lake County Historical Society, mostly late spring to fall;
+    // the breakwater and the docks are outdoors.
+    'Two Harbors Lighthouse': 'unknown',
+    'Two Harbors Breakwater Light': '24/7',
+    'The Edna G': 'unknown',
+    '3M Birthplace Museum': 'unknown',
+    'Depot Museum': 'unknown',
+    // The park, like every Minnesota state park: 8 AM to 10 PM, all year.
+    // Its visitor center is open 9 AM to 4 PM.
+    'Gooseberry Falls': '08:00-22:00',
+    'Iona’s Beach': 'unknown',
+    // Its winter hours (in 2025); the rest of the year isn't posted yet.
+    'Split Rock Lighthouse': 'unknown; Oct 21-Jan 01 Mo,Th-Su 10:00-16:00',
+    // Part of Tettegouche State Park.
+    'Palisade Head': '08:00-22:00',
+    'Tettegouche State Park': '08:00-22:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Gooseberry Falls visitor center', detail: 'By the falls. No permit needed here, only to drive on to the lakeshore.', price: 'Free' },
+      { name: 'Split Rock Lighthouse', detail: 'Free during its hours. Otherwise you need a state park permit.', price: 'Free, or $7 a day' },
+    ],
+  },
   experiences: ['Scenic', 'Nature', 'Adventure', 'Historical'],
   departure: lighthouse,
   discovery: ednaG,
@@ -267,8 +319,10 @@ export default {
   // the shape). Checked in November 2026 against the Minnesota DNR's state
   // park permit and Gooseberry Falls pages, Minnesota law on Palisade Head,
   // and the Minnesota Historical Society's Split Rock pages.
+  // Hours and fees checked again in December 2026 (the Minnesota Historical
+  // Society and the Minnesota DNR).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Warm layers and a rain jacket: the weather by Lake Superior changes fast, and it’s cool even in summer.',
       'Shoes with a good grip, for wet rocks by the falls and bare rock at Palisade Head.',
@@ -284,6 +338,7 @@ export default {
     getting: [
       'You’ll need a car: the walk drives up Highway 61 along the shore.',
       'It starts at the lighthouse in Two Harbors, about 45 minutes up the shore from Duluth.',
+      { lead: 'Parking', text: 'Parking by the Gooseberry Falls visitor center is free; you only need a state park permit ($7 for a day or $35 for a year) to drive on to the lakeshore and picnic areas. At Split Rock, parking is free during the historic site’s hours, and needs a permit outside them.' },
       'The walk ends at Palisade Head, about 50 km up the shore from where it starts: about 40 minutes’ drive back.',
       'The road up Palisade Head is narrow and steep. A permit isn’t needed there if you stay under an hour.',
     ],
@@ -293,9 +348,15 @@ export default {
       'Palisade Head is bare, uneven rock, with sheer drops: not suitable for a wheelchair or stroller.',
     ],
     restrictions: [
+      { lead: 'Two Harbors Lighthouse, the Edna G and the town’s museums', text: 'Run by the Lake County Historical Society, and mostly open from late spring to fall, with tours. Check before you go. The breakwater and the ore docks are outdoors.' },
+      { lead: 'Gooseberry Falls', text: 'The park is open every day, 8 AM–10 PM, all year, like every Minnesota state park. Its visitor center is open 9 AM–4 PM.' },
+      { lead: 'Iona’s Beach', text: 'A protected natural area by the highway. We couldn’t find posted hours, so go in daylight.' },
+      { lead: 'Split Rock Lighthouse', text: 'Hours and tours change with the season. Last winter (late October to New Year’s Day) its visitor center was open Monday and Thursday to Sunday, 10 AM–4 PM, and the lighthouse itself only on a guided tour. Check before you go.' },
+      { lead: 'Palisade Head and Tettegouche', text: 'Part of Tettegouche State Park: open every day, 8 AM–10 PM, all year.' },
+    ],
+    rules: [
       { lead: 'Palisade Head', text: 'There are no railings at the cliff edges. Keep children and dogs close.' },
-      { lead: 'Split Rock Lighthouse', text: 'Hours and tours change with the season. A state park permit is needed when the historic site is closed.' },
-      'Many of the smaller museums and tours along the shore only open from late spring to fall.',
+      { lead: 'Iona’s Beach', text: 'It’s a protected natural area: leave the stones where they are.' },
     ],
     tips: [
       'Every November 10, Split Rock lights its beacon in memory of the Edmund Fitzgerald, lost with all 29 crew in 1975.',

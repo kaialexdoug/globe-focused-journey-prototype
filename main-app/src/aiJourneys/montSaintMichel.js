@@ -17,6 +17,13 @@
 // 2026 against the Mont-Saint-Michel tourist office and Brittany and
 // Normandy tourism (the guided crossings), World History Encyclopedia (the
 // legend of 708 and the 1979 World Heritage listing, and the tides).
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/mont-saint-michel/hero.jpg'
 import becPhoto from '../assets/journey/mont-saint-michel/bec-dandaine.jpg'
@@ -25,7 +32,7 @@ import tombelainePhoto from '../assets/journey/mont-saint-michel/tombelaine.jpg'
 import grandeRuePhoto from '../assets/journey/mont-saint-michel/grande-rue.jpg'
 import terracePhoto from '../assets/journey/mont-saint-michel/terrace.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const bec = {
   id: 'becDAndaine',
@@ -46,8 +53,10 @@ const bec = {
     { text: 'The tides in this bay are among the most dramatic in Europe: the sea can rise and fall by as much as 15 metres, and at low tide it draws back for miles, leaving a vast plain of sand, mud and channels between you and the Mount. When it comes back, it comes back fast.' },
     { kind: 'heading', text: 'With a guide' },
     { text: 'That’s why you cross only with a guide certified for the bay, who knows the tide tables, the channels and the quicksand. Guided walks leave from here, at Genêts.' },
-    { kind: 'find', text: 'Find the Mount on the horizon, and the smaller island to its left. You’ll pass that one on the way.' },
-    { className: 'narrationClose', text: 'Follow your guide out onto the sand. Tap “I’m Here” when the shore is behind you.' },
+    { kind: 'find', text: 'Find the Mount on the horizon, and the smaller island to its left.' },
+    { kind: 'heading', text: 'Barefoot to the Mount', thread: true },
+    { text: 'You’ll pass that smaller island on the way, then walk on to the Mount, the way pilgrims have for centuries.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Follow your guide out onto the sand. Tap “I’m Here” when the shore is behind you.' },
   ],
 }
 
@@ -70,7 +79,9 @@ const sands = {
     { kind: 'heading', text: 'Quicksand' },
     { text: 'Out here, some of the sand is solid and some, where water is trapped beneath it, turns soft and gives way. Your guide will show you how it feels, and how to get out of it: stay calm and keep moving. It’s one of the reasons nobody crosses alone.' },
     { kind: 'find', text: 'When your guide finds a soft patch, stand on it and feel the sand wobble under your feet like jelly.' },
-    { className: 'narrationClose', text: 'Keep going toward the little island. Tap “I’m Here” when you’re beside it.' },
+    { kind: 'heading', text: 'The little island', thread: true },
+    { text: 'Ahead is the halfway mark, the Mount’s small, wild neighbour.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Keep going toward the little island. Tap “I’m Here” when you’re beside it.' },
   ],
 }
 
@@ -91,9 +102,11 @@ const tombelaine = {
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The other island' },
-    { text: 'Tombelaine is the Mount’s small, wild neighbour, a granite islet in the bay that is now left to the seabirds. Some walks visit it in its own right. For you it’s the halfway mark: from here the Mount grows bigger with every step.' },
+    { text: 'Tombelaine is the Mount’s small, wild neighbour, a granite islet in the bay that is now left to the seabirds. Some walks visit it in its own right. On a crossing from Genêts it’s the halfway mark.' },
     { kind: 'find', text: 'Turn round and look back at Genêts. How far have you come?' },
-    { className: 'narrationClose', text: 'Now the last stretch to the Mount itself. Tap “I’m Here” when you reach its walls.' },
+    { kind: 'heading', text: 'The last stretch', thread: true },
+    { text: 'Halfway. From here the Mount grows bigger with every step.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now the last stretch to the Mount itself. Tap “I’m Here” when you reach its walls.' },
   ],
 }
 
@@ -113,12 +126,13 @@ const arrival = {
   stayMinutes: [45, 75],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The archangel’s rock' },
-    { text: 'The legend says that in 708 the archangel Michael appeared to Aubert, bishop of Avranches, and told him to build a church on this rock. Historians note that the story was written down centuries later, but pilgrims have been crossing these sands to reach it ever since, just as you have.' },
+    { text: 'The legend says that in 708 the archangel Michael appeared to Aubert, bishop of Avranches, and told him to build a church on this rock. Historians note that the story was written down centuries later, but pilgrims have been crossing these sands to reach it ever since.' },
     { kind: 'heading', text: 'A town on a rock' },
     { text: 'Up the Grande Rue, the one narrow main street, houses cling to the granite under the abbey. The Mount and its bay have been a World Heritage Site since 1979.' },
-    { kind: 'find', text: 'Before you put your shoes back on, look at your feet. They crossed the bay.' },
+    { kind: 'find', text: 'Walk up the Grande Rue, and look up at the abbey above the roofs.' },
+    { kind: 'heading', text: 'Like the pilgrims', thread: true },
+    { text: 'You made it. This is what the day was building toward: the Mount, reached on foot across the bay, the way the pilgrims came. Before you put your shoes back on, look at your feet. They crossed the bay. One stop is left, at the top.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -140,9 +154,11 @@ const terrace = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The view back' },
-    { text: 'From the terrace in front of the abbey church, the whole bay lies below you: the sands you walked, Tombelaine, and the far shore where you began. Before long, the tide will cover your footprints.' },
-    { kind: 'find', text: 'Find Tombelaine below, then trace your route back to the shore with your finger.' },
-    { className: 'narrationClose', text: 'That’s the crossing. Your guide will tell you how you’re getting back: on foot with the tide, or by shuttle from the mainland.' },
+    { text: 'From the terrace in front of the abbey church, the whole bay lies below you: the sands, Tombelaine, and the far shore at Genêts.' },
+    { kind: 'find', text: 'Find Tombelaine below, and the far shore beyond it.' },
+    { kind: 'heading', text: 'Your footprints', thread: true },
+    { text: 'Trace your route back across the sand to the shore where you began. Before long, the tide will cover your footprints.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'That’s the crossing. Your guide will tell you how you’re getting back: on foot with the tide, or by shuttle from the mainland.' },
   ],
 }
 
@@ -159,6 +175,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Active',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Europe/Paris',
+  openingHours: {
+    // Crossings go with the tides, with a guide: the times change every day.
+    'Out on the Sands': 'unknown',
+    'Mont-Saint-Michel': '24/7',
+    // The abbey: last entry an hour before closing. Closed on 1 January, 1 May and 25 December.
+    'The Abbey Terrace': { hours: '09:30-18:00; May-Aug 09:00-19:00; Jan 01 off; May 01 off; Dec 25 off', lastEntry: 60 },
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Shuttle'],
+    transit: [
+      { name: 'Le Passeur shuttle', detail: 'Free shuttles between the mainland car park and the Mount, about 12 minutes. Your guide will say how you get back to Genêts.', price: 'Free' },
+    ],
+    parking: [
+      { name: 'Genêts', detail: 'Near the Bec d’Andaine, where the walks leave: your guide will confirm where.', price: 'Ask your guide' },
+      { name: 'Mont-Saint-Michel car park', detail: 'On the mainland, where the shuttles leave.', price: 'About €14 a day' },
+    ],
+  },
   experiences: ['Adventure', 'Historical', 'Scenic', 'Nature'],
   departure: bec,
   discovery: sands,
@@ -172,8 +214,9 @@ export default {
     timeOfDay: 'Whenever your guided crossing leaves',
     timeNote: 'Times are set by the tide table, so book first and plan the day around it.',
   },
+  // Hours checked again in December 2026 (ticket sites quoting the abbey's 2026 hours).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Shorts or trousers you can roll up: you’ll wade through channels.',
       'Bare feet are best (some guides allow flip-flops); bring a towel and shoes for after.',
@@ -193,6 +236,10 @@ export default {
       'The abbey is at the top of many steps.',
     ],
     restrictions: [
+      { lead: 'The crossing', text: 'It goes with the tides: your guide confirms the time, usually the day before.' },
+      { lead: 'The abbey', text: '9:30 AM–6 PM, and 9 AM–7 PM from May to August. Last entry an hour before closing. Closed on 1 January, 1 May and 25 December.' },
+    ],
+    rules: [
       { lead: 'Never cross alone', text: 'The tide comes in very fast and there is quicksand. Only cross with a guide certified for the bay.' },
     ],
     tips: [

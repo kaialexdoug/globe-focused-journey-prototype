@@ -21,6 +21,13 @@
 // and pond), Sanzen-in's own guide (fees and hours), and Kyoto's tourism
 // office and the temples' listings (Hōsen-in's and Jakkō-in's fees and
 // hours, the bus). See JOURNEY_ENGINE_LOG.md for what's uncertain.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/ohara/hero.jpg'
 import approachPhoto from '../assets/journey/ohara/approach.jpg'
@@ -29,7 +36,7 @@ import raigoInPhoto from '../assets/journey/ohara/raigo-in.jpg'
 import hosenInPhoto from '../assets/journey/ohara/hosen-in.jpg'
 import jakkoInPhoto from '../assets/journey/ohara/jakko-in.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const approach = {
   id: 'oharaApproach',
@@ -51,7 +58,9 @@ const approach = {
     { kind: 'heading', text: 'Firewood for the capital' },
     { text: 'For centuries this valley kept Kyoto warm. Its women, the Ōharame, walked into the city with bundles of firewood on their heads, as heavy as 60 kilograms, to trade for things the valley couldn’t grow, like fresh fish. They did it for some five hundred years, until gas came to the city in the Meiji era.' },
     { kind: 'find', text: 'As you walk up, listen. Count how many different sounds of water you can hear before you reach the temple gate.' },
-    { className: 'narrationClose', text: 'Walk up the lane to Sanzen-in, about 10 minutes, gently uphill. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'The valley’s voices', thread: true },
+    { text: 'Today follows the valley’s water and its chant, from garden to garden, up to a waterfall that went quiet, and on to the quietest voice of all.', thread: true },
+    { className: 'narrationClose', text: 'Walk up the lane to Sanzen-in, about 10 minutes, gently uphill. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -74,9 +83,11 @@ const sanzenIn = {
     { kind: 'heading', text: 'A garden for sitting' },
     { text: 'Sanzen-in’s Shuheki-en, “the garden that gathers green”, is made to be seen sitting down, from the tatami at the back of the guest hall, where the old abbots lived. From there the veranda frames it: the pond, the little islands, the stone lanterns, and beyond them, the valley itself. A tea master reshaped it in the 1600s, and you can still sit there with a bowl of green tea.' },
     { kind: 'heading', text: 'A hall shaped like a boat' },
-    { text: 'Out in the moss stands Ōjō-gokuraku-in, a small hall whose roof looks like an upturned boat, shaped to fit the tall Buddha and two attendants inside. It’s believed to have been built in 986 by a monk and his sister in memory of their parents. Its ceiling, darkened by centuries of candle smoke, was painted with bodhisattvas and heavenly maidens, ten of them playing instruments. Even the ceiling here is full of music.' },
+    { text: 'Out in the moss stands Ōjō-gokuraku-in, a small hall whose roof looks like an upturned boat, shaped to fit the tall Buddha and two attendants inside. It’s believed to have been built in 986 by a monk and his sister in memory of their parents. Its ceiling, darkened by centuries of candle smoke, was painted with bodhisattvas and heavenly maidens, ten of them playing instruments.' },
     { kind: 'find', text: 'Sit at the back of the guest hall, on the tatami, and let the veranda frame the garden. Count the stone lanterns you can see from there, then just stay a while.' },
-    { className: 'narrationClose', text: 'Next, on up the valley to Raigō-in, where the chanting began, about 10 minutes. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'Where the chant began', thread: true },
+    { text: 'Even the ceiling here is full of music. Up the valley is the hall where the chant that named this place began.', thread: true },
+    { className: 'narrationClose', text: 'Next, on up the valley to Raigō-in, where the chanting began, about 10 minutes. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -102,7 +113,9 @@ const raigoIn = {
     { kind: 'heading', text: 'The silent waterfall' },
     { text: 'A short walk up the stream beyond the temple is Otonashi Falls. The story goes that when Ennin chanted here, the water drowned him out. He kept chanting, and slowly his voice and the water found a harmony, and the waterfall went quiet. Otonashi means “soundless”.' },
     { kind: 'find', text: 'Walk a few minutes up the path beside the stream to Otonashi Falls. Stand still, close your eyes, and listen. Is it silent for you?' },
-    { className: 'narrationClose', text: 'Then come back down and round to Hōsen-in, about 10 minutes. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'The quietest voice', thread: true },
+    { text: 'The water and the chant found their harmony here. Round the valley is the last, and quietest, of its voices.', thread: true },
+    { className: 'narrationClose', text: 'Then come back down and round to Hōsen-in, about 10 minutes. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -122,14 +135,15 @@ const hosenIn = {
   stayMinutes: [45, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A garden in a frame' },
     { text: 'Hōsen-in began around 1200 as lodgings for the monks of the temple next door. Sit down in its hall and the pillars and beams turn the garden into a painting, with tall bamboo behind and, at the centre, a Japanese white pine believed to be about 700 years old. A bowl of green tea and a sweet come with your ticket. Take your time with it.' },
     { kind: 'heading', text: 'Water music' },
-    { text: 'At the back of the hall, on a bamboo deck, is a suikinkutsu: a pot buried upside down in the ground, with water dripping into it. The drops echo up through bamboo tubes, and the sound has been compared to a koto, the Japanese harp, and to shōmyō itself. It’s the valley’s last voice, and the quietest.' },
+    { text: 'At the back of the hall, on a bamboo deck, is a suikinkutsu: a pot buried upside down in the ground, with water dripping into it. The drops echo up through bamboo tubes, and the sound has been compared to a koto, the Japanese harp, and to shōmyō itself. It may be the quietest voice in the valley.' },
     { kind: 'heading', text: 'Look up' },
     { text: 'The ceiling boards came from Fushimi Castle, where in 1600 a few hundred samurai loyal to Tokugawa Ieyasu held out for two weeks against a huge army, then died rather than surrender. The boards they died on were shared among temples so that prayers could be said for them. Some of the marks are still there.' },
     { kind: 'find', text: 'Find the bamboo tubes at the back of the hall, put your ear to one, and listen for the water music.' },
+    { kind: 'heading', text: 'Water and chant together', thread: true },
+    { text: 'You made it. This is what the day was building toward: the valley’s water and its chant, heard together, in a garden around a 700-year-old pine. One stop is left, at the end of the valley, where Japan’s great war story ends.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -155,7 +169,9 @@ const jakkoIn = {
     { kind: 'heading', text: 'Things that grow back' },
     { text: 'In 2000 a fire destroyed the main hall and the pine by the pond, said to be a thousand years old and mentioned in the Tale itself. The hall was rebuilt five years later. The pine couldn’t be saved, but its stump is still there, wrapped in sacred rope, and about a metre away a young pine is growing, very likely its offspring.' },
     { kind: 'find', text: 'Find the old pine’s stump by the pond, and the young pine beside it.' },
-    { className: 'narrationClose', text: 'In the Tale, a bell here rings as the old emperor who came to visit her takes his leave. Today’s bell, cast in 1752, is rung ten times every day at five o’clock: if you’re still nearby, listen for it. Then walk back to the bus stop, about 15 minutes.' },
+    { kind: 'heading', text: 'Things that carry on', thread: true },
+    { text: 'From a chant that quietened a waterfall to a pine growing back beside its stump: in this valley, old things have a way of carrying on.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'In the Tale, a bell here rings as the old emperor who came to visit her takes his leave. Today’s bell, cast in 1752, is rung ten times every day at five o’clock: if you’re still nearby, listen for it. Then walk back to the bus stop, about 15 minutes.' },
   ],
 }
 
@@ -173,6 +189,28 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'The Ōhara Valley': '24/7',
+    'Sanzen-in': '09:00-16:30; Mar 01-Dec 07 08:30-17:00; Nov 08:45-16:45',
+    'Raigō-in': '09:00-16:00',
+    'Hōsen-in': { hours: '09:00-17:00', lastEntry: 30 },
+    'Jakkō-in': '09:00-17:00; Dec-Feb 09:00-16:30',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Bus', 'Walk'],
+    transit: [
+      { name: 'Kyoto Bus 17', detail: 'From Kyoto Station (stop C3) to Ōhara, about an hour. Buses can be an hour apart, and day passes don’t cover it.', price: 'About ¥630' },
+    ],
+  },
   experiences: ['Cultural', 'Historical', 'Nature', 'Scenic'],
   departure: approach,
   discovery: sanzenIn,
@@ -186,8 +224,9 @@ export default {
     timeOfDay: 'From Sanzen-in’s opening, around 8:30 or 9:00',
     timeNote: 'The mornings are the quietest, and the whole walk takes most of a morning.',
   },
+  // Hours checked again in December 2026 (the Kyoto City Tourism Association and rurubu).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Socks: you’ll take your shoes off in the temple halls.',
       'Comfortable shoes for stone paths and gentle slopes.',
@@ -210,10 +249,13 @@ export default {
       'Not suited to wheelchairs; strollers would be hard work.',
     ],
     restrictions: [
-      { lead: 'Sanzen-in', text: '8:30 AM–5 PM, March to early December; 9 AM–4:30 PM in winter. Some listings give slightly different November hours: check its site.' },
+      { lead: 'Sanzen-in', text: '8:30 AM–5 PM from March to early December (8:45 AM–4:45 PM in November, by the newest listing), and 9 AM–4:30 PM in winter. Check its site.' },
+      { lead: 'Raigō-in', text: '9 AM–4 PM, every day. ¥400, or ¥500 in May and November.' },
       { lead: 'Hōsen-in', text: '9 AM–5 PM, last entry 4:30.' },
       { lead: 'Jakkō-in', text: '9 AM–5 PM (to 4:30, December to February).' },
-      'These are working temples: keep your voice low in the halls.',
+    ],
+    rules: [
+      { lead: 'Working temples', text: 'Keep your voice low in the halls, and take your shoes off where you’re asked to.' },
     ],
     tips: [
       'Go on a weekday. November weekends, at the height of the maples, are very busy.',

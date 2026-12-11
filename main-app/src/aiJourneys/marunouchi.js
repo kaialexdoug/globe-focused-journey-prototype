@@ -26,6 +26,13 @@
 // restoration. What couldn't be confirmed was left out, or is marked as
 // approximate in Before You Go.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons (credited in the README), put
 // through Unfold's base look and the Romantic mood treatment
 // (scripts/process-photos.mjs).
@@ -41,7 +48,7 @@ import intermediathequePhoto from '../assets/journey/marunouchi/intermediatheque
 import stationDomePhoto from '../assets/journey/marunouchi/station-dome.jpg'
 import nakadoriPhoto from '../assets/journey/marunouchi/nakadori.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const hibiyaPark = {
   id: 'hibiyaGinkgo',
@@ -79,10 +86,10 @@ const hibiyaPark = {
   narration: [
     { kind: 'heading', text: 'A promise kept' },
     { text: 'When Hibiya Park opened in 1903, it was Japan’s first Western-style park, laid out by a forestry professor named Honda Seiroku on an old army parade ground. The year before, the great ginkgo in front of you was about to be cut down to widen the road at Hibiya crossing. Honda said he’d stake his own neck on moving it instead. It took 25 days to bring it the 450 metres to here, and it lived. People still call it the Kubikake Ichō: the ginkgo he bet his neck on.' },
-    { kind: 'heading', text: 'Tonight’s road' },
-    { text: 'Every year, about forty new ambassadors arrive in Tokyo, each carrying a letter from their own head of state to the Emperor. Most choose to deliver it the old way, in a horse-drawn carriage, from Tokyo Station down a wide avenue to the palace gate. This walk follows that road the other way, as the evening comes in, and ends where the carriages set off.' },
     { kind: 'find', text: 'Walk all the way round the ginkgo. Its trunk is about seven metres around, and it’s somewhere between 400 and 500 years old.' },
-    { className: 'narrationClose', text: 'The palace gate is about fifteen minutes north. Leave the park toward the moat, and tap “I’m Here” at the bridges in front of the Imperial Palace.' },
+    { kind: 'heading', text: 'Tonight’s road', thread: true },
+    { text: 'Every year, about forty new ambassadors arrive in Tokyo, each carrying a letter from their own head of state to the Emperor. Most choose to deliver it the old way, in a horse-drawn carriage, from Tokyo Station down a wide avenue to the palace gate. This walk follows that road the other way, as the evening comes in, and ends where the carriages set off.', thread: true },
+    { className: 'narrationClose', text: 'The palace gate is about fifteen minutes north. Leave the park toward the moat, and tap “I’m Here” at the bridges in front of the Imperial Palace.', thread: true },
   ],
 }
 
@@ -109,7 +116,9 @@ const nijubashi = {
     { kind: 'heading', text: 'An old shoreline' },
     { text: 'Look back at the plaza behind you. Before Edo Castle was built, all this was an inlet of Tokyo Bay, with pines along its shore. Today about 2,000 black pines stand on the gravel, the first of them planted in 1888.' },
     { kind: 'find', text: 'Find Fushimi-yagura, the white watchtower on the wall above the far bridge, peeking out from the trees.' },
-    { className: 'narrationClose', text: 'Next, fountains built for two royal weddings, about ten minutes along the moat. Tap “I’m Here” at Wadakura Fountain Park.' },
+    { kind: 'heading', text: 'Along the moat', thread: true },
+    { text: 'This is the gate the carriages come to. Along the moat from it, two royal weddings left their mark.', thread: true },
+    { className: 'narrationClose', text: 'Next, fountains built for two royal weddings, about ten minutes along the moat. Tap “I’m Here” at Wadakura Fountain Park.', thread: true },
   ],
 }
 
@@ -135,7 +144,9 @@ const wadakura = {
     { kind: 'heading', text: 'And for another' },
     { text: 'In 1993 their son, now the Emperor, married Owada Masako, and in 1995 the park was renewed for that wedding too. The old design was kept, and a glass bridge and a waterfall fountain were added. The main fountain, three jets together, is shaped like a chrysanthemum and its buds, the flower of the imperial crest, and after sunset it’s lit in champagne gold.' },
     { kind: 'find', text: 'Stand on the glass bridge and look across the moat for Tatsumi-yagura, the old corner watchtower of Edo Castle.' },
-    { className: 'narrationClose', text: 'Now the carriage road itself. Cross at the Wadakuramon crossing and walk Gyōkō-dōri, the wide avenue running straight to the red-brick station. KITTE is the white building to the right of it, at the end. Tap “I’m Here” at its entrance.' },
+    { kind: 'heading', text: 'The carriage road', thread: true },
+    { text: 'Across the road is the avenue the carriages take, running straight from the palace to the station.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now the carriage road itself. Cross at the Wadakuramon crossing and walk Gyōkō-dōri, the wide avenue running straight to the red-brick station. KITTE is the white building to the right of it, at the end. Tap “I’m Here” at its entrance.' },
   ],
 }
 
@@ -167,14 +178,15 @@ const kitte = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The carriage road' },
-    { text: 'The avenue you just walked is Gyōkō-dōri, the “imperial procession road”. Its middle is kept for people on foot, except when the carriages come. Then a red carpet is laid at the station, the station master sees the ambassador off in white, and the carriage, one built in 1913, sets off at a walk with mounted police alongside, straight to the palace gate.' },
+    { text: 'The avenue from the palace to the station is Gyōkō-dōri, the “imperial procession road”. Its middle is kept for people on foot, except when the carriages come. Then a red carpet is laid at the station, the station master sees the ambassador off in white, and the carriage, one built in 1913, sets off at a walk with mounted police alongside, straight to the palace gate.' },
     { kind: 'heading', text: 'A house of letters' },
     { text: 'KITTE is built around the old Tokyo Central Post Office, and its name means “stamp”, and “come here”, at the same time. Up on the fourth floor, the old postmaster’s room has been kept, with its window onto the station, as a quiet place to write to someone you’re thinking of.' },
     { kind: 'heading', text: 'The view' },
     { text: 'From the sixth-floor garden, the whole of Tokyo Station is laid out below you. It opened in 1914, designed by Tatsuno Kingo. In May 1945 an air raid burned out its domes and top floor, and for more than sixty years it stood shortened, under plain angular roofs. In 2012 it was restored to how it first looked, domes and all.' },
     { kind: 'find', text: 'Before you go up, find the old postmaster’s room on the fourth floor, and write each other a few lines there: just something about tonight. Post them on the way out, and let them find you a few days from now.' },
+    { kind: 'heading', text: 'The end of the road', thread: true },
+    { text: 'You made it. This is what the day was building toward: the station the carriages set off from, laid out below you, at the end of the road you walked from the palace gate. One stop is left, inside it.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -210,9 +222,11 @@ const stationDome = {
     { kind: 'heading', text: 'Under the dome' },
     { text: 'Step inside the south entrance and look up. When the station was restored, only one drawing of these domes survived, so their ceilings were rebuilt from old black-and-white photographs: eagles, and animals of the zodiac, each pointing a different way.' },
     { kind: 'heading', text: 'Where the carriages set off' },
-    { text: 'Just along from here is the station’s central entrance, where the carriages leave for the palace. You’ve walked their road backwards tonight, from the gate to the door, with a ginkgo and two weddings along the way.' },
+    { text: 'Just along from here is the station’s central entrance, where the carriages leave for the palace.' },
     { kind: 'find', text: 'Find your zodiac animals in the dome. There are only eight of the twelve up there, so one of you might be out of luck.' },
-    { className: 'narrationClose', text: 'That’s the walk. The trains home leave from right here, so there’s no hurry. Stay as long as you like.' },
+    { kind: 'heading', text: 'From the gate to the door', thread: true },
+    { text: 'You’ve walked their road backwards tonight, from the gate to the door, with a ginkgo and two weddings along the way.', thread: true },
+    { className: 'narrationClose', text: 'That’s the walk. The trains home leave from right here, so there’s no hurry. Stay as long as you like.', thread: true },
   ],
 }
 
@@ -231,6 +245,38 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    // Partly fenced off while it's rebuilt, until about 2033.
+    'Hibiya Park': '24/7',
+    'The Crane Fountain': '24/7',
+    'Hibiya Matsumoto-rō': 'unknown',
+    // Can be closed off for state occasions.
+    'Nijūbashi': '24/7',
+    // The fountains; switched off in rain or strong wind.
+    'Wadakura Fountain Park': '10:00-20:45',
+    // Weekend hours on holidays too; it can close in bad weather.
+    'KITTE Garden': 'Mo-Fr 11:00-23:00; Sa,Su 11:00-22:00',
+    // Also closed after a holiday Monday, and over New Year.
+    Intermediatheque: '11:00-18:00; Fr,Sa 11:00-20:00; Mo off; Dec 29-Jan 03 unknown',
+    // Open from the first train to the last; its exact hours aren't posted.
+    'Tokyo Station': 'unknown',
+    'Naka-dōri': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'Tokyo Metro', detail: 'To Hibiya Station, at the edge of the park, on the Hibiya, Chiyoda and Mita lines. JR Yūrakuchō is a short walk.', price: 'From ¥180' },
+    ],
+  },
   experiences: ['Scenic', 'Historical', 'Cultural', 'Interactive'],
   departure: hibiyaPark,
   discovery: nijubashi,
@@ -244,8 +290,10 @@ export default {
     timeOfDay: 'An hour before sunset',
     timeNote: 'So you reach the fountains as their lights come on, and the station once it’s lit up.',
   },
+  // Opening hours put in a chart in December 2026, from the hours checked in
+  // November.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes. It’s about 2.6 km, all flat, but the palace plaza’s paths are gravel.',
       'A pen, and a postcard or some paper, for the letter at KITTE.',
@@ -269,13 +317,17 @@ export default {
       { lead: 'Restrooms', text: 'Most of the public toilets around the palace plaza are locked at night. Wadakura Fountain Park’s are open 9 AM–4 PM. Use the ones in Hibiya Park, KITTE or the station.' },
     ],
     restrictions: [
+      { lead: 'Hibiya Park', text: 'Open any time, but being rebuilt in stages until about 2033, so some areas are fenced off, including the big fountain by Hibiya Station.' },
+      { lead: 'Imperial Palace plaza', text: 'Open around the clock, but it can be closed off for state occasions.' },
       { lead: 'Wadakura Fountain Park', text: 'The fountains run 10 AM–8:45 PM: twice an hour on weekdays (on the hour and half past), and every 15 minutes at weekends and on holidays. They’re lit from sunset until 8:45 PM, and switched off in rain or strong wind.' },
       { lead: 'KITTE Garden', text: '11 AM–11 PM on weekdays, and 11 AM–10 PM at weekends and on holidays. It can close in bad weather.' },
       { lead: 'The postmaster’s room', text: '11 AM–8 PM, on KITTE’s 4th floor.' },
       { lead: 'Intermediatheque', text: '11 AM–6 PM, or to 8 PM on Fridays and Saturdays. Closed on Mondays (or the Tuesday, after a holiday Monday) and over New Year.' },
-      { lead: 'Imperial Palace plaza', text: 'Open around the clock, but it can be closed off for state occasions. No smoking anywhere, and no drones.' },
-      { lead: 'Hibiya Park', text: 'Being rebuilt in stages until about 2033, so some areas are fenced off, including the big fountain by Hibiya Station.' },
-      'The station is lit up from sunset until about 9 PM, by most accounts. Its official hours couldn’t be confirmed.',
+      { lead: 'Tokyo Station', text: 'Open from the first train to the last. It’s lit up from sunset until about 9 PM, by most accounts: its official hours couldn’t be confirmed.' },
+    ],
+    rules: [
+      { lead: 'Imperial Palace plaza', text: 'No smoking anywhere, and no drones.' },
+      { lead: 'The carriages', text: 'If one passes, no flash photography.' },
     ],
     tips: [
       'Set off about an hour before sunset: the palace in the last of the daylight, the fountains as their lights come on, and the station lit up for the peak.',

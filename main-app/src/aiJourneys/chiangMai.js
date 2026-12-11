@@ -17,6 +17,13 @@
 // isn't fully mapped for walking directions. Checked in November 2026
 // against Time Out, Lonely Planet and hiking guides (Hiking Project) on the
 // trail and the temple. See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/chiang-mai/hero.jpg'
 import trail1Photo from '../assets/journey/chiang-mai/trail-1.jpg'
@@ -25,7 +32,7 @@ import trail2Photo from '../assets/journey/chiang-mai/trail-2.jpg'
 import phaLatPhoto from '../assets/journey/chiang-mai/pha-lat.jpg'
 import terracePhoto from '../assets/journey/chiang-mai/terrace.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const trailhead = {
   id: 'monksTrailhead',
@@ -45,7 +52,9 @@ const trailhead = {
     { kind: 'heading', text: 'The mountain above the city' },
     { text: 'Doi Suthep rises straight up behind Chiang Mai, with one of northern Thailand’s most sacred temples near its top. Before there was a road, people climbed to it on foot, and monks still use this path through the forest.' },
     { kind: 'find', text: 'Before you start, stand still and listen to the forest for a minute.' },
-    { className: 'narrationClose', text: 'Follow the trail up into the trees. Tap “I’m Here” when the city noise has gone.' },
+    { kind: 'heading', text: 'Up the mountain', thread: true },
+    { text: 'Today climbs the old monks’ path through the forest, to a temple almost nobody sees.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Follow the trail up into the trees. Tap “I’m Here” when the city noise has gone.' },
   ],
 }
 
@@ -68,7 +77,9 @@ const forest = {
     { kind: 'heading', text: 'A path of robes' },
     { text: 'For years, strips of saffron monks’ robes were tied around trees along this trail to mark the way and bless the forest. Some visitors say fewer are left now. Look for them as you climb.' },
     { kind: 'find', text: 'Watch the trees for a band of orange cloth tied around a trunk.' },
-    { className: 'narrationClose', text: 'Keep climbing. Tap “I’m Here” when you hear running water.' },
+    { kind: 'heading', text: 'On up', thread: true },
+    { text: 'The robes mark the way on up the mountain.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Keep climbing. Tap “I’m Here” when you hear running water.' },
   ],
 }
 
@@ -91,7 +102,9 @@ const climb = {
     { kind: 'heading', text: 'Walking as practice' },
     { text: 'In Buddhist practice, walking slowly and attentively is a form of meditation in itself. You don’t need to hurry. Match your breath to your steps, and let the climb take as long as it takes.' },
     { kind: 'find', text: 'Walk the next twenty steps slowly, noticing each foot as it touches the ground.' },
-    { className: 'narrationClose', text: 'The temple is just ahead, by the stream. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'Nearly there', thread: true },
+    { text: 'The old resting place on the way up is just ahead, by the stream.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'The temple is just ahead, by the stream. Tap “I’m Here” at its gate.' },
   ],
 }
 
@@ -111,10 +124,11 @@ const phaLat = {
   stayMinutes: [40, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A resting place on the way up' },
     { text: 'Wat Pha Lat, the “sloping rock monastery”, was the main resting place on the old walk up to Doi Suthep. Its buildings stand among the trees on great slabs of rock, with a stream sliding down over them, statues softened by moss, and very few people.' },
     { kind: 'find', text: 'Find a place to sit by the water, where you can hear it running over the rock.' },
+    { kind: 'heading', text: 'The resting place', thread: true },
+    { text: 'You made it. This is what the day was building toward: the old resting place on the way up, quiet in the forest. One stop is left, at the edge of the temple grounds.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -135,10 +149,12 @@ const terrace = {
   stayMinutes: [15, 30],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'Looking back' },
-    { text: 'From the edge of the temple grounds, through the trees, Chiang Mai spreads out across the plain below. From up here it’s silent. You walked up out of all of that.' },
+    { kind: 'heading', text: 'The city below' },
+    { text: 'From the edge of the temple grounds, through the trees, Chiang Mai spreads out across the plain below. From up here it’s silent.' },
     { kind: 'find', text: 'Find a gap in the trees with a view of the city, and stay until you’re ready to go down.' },
-    { className: 'narrationClose', text: 'Go back down the way you came, slowly: the path is easier to slip on going down.' },
+    { kind: 'heading', text: 'Looking back', thread: true },
+    { text: 'You walked up out of all of that.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Go back down the way you came, slowly: the path is easier to slip on going down.' },
   ],
 }
 
@@ -155,6 +171,26 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Bangkok',
+  openingHours: {
+    // Listings say 6 AM to about 5:30 PM: a working monastery, with no official hours.
+    'Wat Pha Lat': '06:00-17:30',
+    'The View Over the City': '06:00-17:30',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Songthaew', 'Taxi', 'Walk'],
+    transit: [
+      { name: 'Red songthaew or taxi', detail: 'To the trailhead at the end of Suthep Road, west of Chiang Mai University. Agree the fare before you set off.', price: 'Agree the fare' },
+    ],
+  },
   experiences: ['Nature', 'Cultural', 'Hidden Gems', 'Adventure'],
   departure: trailhead,
   discovery: forest,
@@ -168,8 +204,9 @@ export default {
     timeOfDay: 'Early morning',
     timeNote: 'Cooler for the climb, and the temple at its quietest.',
   },
+  // Hours checked again in December 2026 (Time Out and other listings: no official hours).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Shoes with good grip: the path is rough and can be muddy.',
       'Water, and insect repellent.',
@@ -186,7 +223,11 @@ export default {
       'A rough, steep forest path with roots and rocks. Not suitable for strollers or wheelchairs.',
     ],
     restrictions: [
-      'Wat Pha Lat is a working temple: take off your shoes where you see others do, speak quietly, and don’t touch the monks.',
+      { lead: 'The trail', text: 'Open any time, but go in daylight.' },
+      { lead: 'Wat Pha Lat', text: 'Free. Listings say 6 AM to about 5:30 PM.' },
+    ],
+    rules: [
+      { lead: 'Wat Pha Lat', text: 'A working temple: take off your shoes where you see others do, speak quietly, and don’t touch the monks.' },
     ],
     tips: [
       'Walk slowly: this is a trail for meditation as much as for exercise.',

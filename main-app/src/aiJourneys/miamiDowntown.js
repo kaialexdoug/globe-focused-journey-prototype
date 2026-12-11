@@ -18,6 +18,13 @@
 // tickets, hours, parking), the Pérez Art Museum (Verde), Wikipedia and the
 // Florida Trail of Indian Heritage (the Miami Circle), and the City of Miami
 // and Miami International Airport (drones). See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/miami-downtown/hero.jpg'
 import miamiCirclePhoto from '../assets/journey/miami-downtown/miami-circle.jpg'
@@ -28,7 +35,7 @@ import baysidePhoto from '../assets/journey/miami-downtown/bayside.jpg'
 import pammTerracePhoto from '../assets/journey/miami-downtown/pamm-terrace.jpg'
 import verdePhoto from '../assets/journey/miami-downtown/verde.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const miamiCircle = {
   id: 'miamiCircle',
@@ -62,7 +69,9 @@ const miamiCircle = {
     { kind: 'heading', text: 'Saved, then buried' },
     { text: 'The state bought the land to save it, and the circle was covered over again with limestone to protect it. You can’t see the holes, but the lawn marks where they are. The Tequesta chose this spot for the same reason you’ll see all day: water, where the river meets the bay.' },
     { kind: 'find', text: 'Find the outline of the circle on the grass, and walk all the way around it together.' },
-    { className: 'narrationClose', text: 'Now walk a few minutes to the Fifth Street Metromover station. Tap “I’m Here” on the platform.' },
+    { kind: 'heading', text: 'Following the water', thread: true },
+    { text: 'From here the day follows the water: over the river on a train with no driver, out to the bay, and under the ocean itself.', thread: true },
+    { className: 'narrationClose', text: 'Now walk a few minutes to the Fifth Street Metromover station. Tap “I’m Here” on the platform.', thread: true },
   ],
 }
 
@@ -86,7 +95,9 @@ const metromover = {
     { text: 'Metromover is a little elevated train that loops around downtown Miami, and it’s completely free. It runs itself, with no driver, so whoever sits at the front gets the driver’s view.' },
     { text: 'Take the Brickell Loop north three stops to Bayfront Park. Just after you leave, the train crosses the Miami River on its own bridge: the same river the Tequesta lived beside.' },
     { kind: 'find', text: 'Grab a seat at the front if you can, and watch for the river sliding by underneath.' },
-    { className: 'narrationClose', text: 'Get off at Bayfront Park Station and walk into the park toward the water. Tap “I’m Here” by the bay.' },
+    { kind: 'heading', text: 'To the bay', thread: true },
+    { text: 'The river runs out into the bay, a few stops on.', thread: true },
+    { className: 'narrationClose', text: 'Get off at Bayfront Park Station and walk into the park toward the water. Tap “I’m Here” by the bay.', thread: true },
   ],
 }
 
@@ -121,9 +132,11 @@ const bayfrontPark = {
     { kind: 'heading', text: 'The bay' },
     { text: 'This is Biscayne Bay, the shallow lagoon between the mainland and the islands. Across the water to the east is PortMiami, where on many days you’ll see giant cruise ships tied up.' },
     { kind: 'heading', text: 'Beyond the islands' },
-    { text: 'Out past the islands runs something even bigger: the Gulf Stream, a warm current flowing north through the ocean just off Miami. You can’t see it from here, but you’re about to stand underneath it.' },
+    { text: 'Out past the islands runs something even bigger: the Gulf Stream, a warm current flowing north through the ocean just off Miami. You can’t see it from here.' },
     { kind: 'find', text: 'Look east across the water and count the cruise ships, if any are in port today.' },
-    { className: 'narrationClose', text: 'Walk north along the bay, past Bayside, to Frost Science, about 25 minutes. Tap “I’m Here” at the entrance.' },
+    { kind: 'heading', text: 'Underneath it', thread: true },
+    { text: 'Next, you’re going to stand underneath the Gulf Stream.', thread: true },
+    { className: 'narrationClose', text: 'Walk north along the bay, past Bayside, to Frost Science, about 25 minutes. Tap “I’m Here” at the entrance.', thread: true },
   ],
 }
 
@@ -143,11 +156,12 @@ const frost = {
   stayMinutes: [120, 180],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The ocean, indoors' },
     { text: 'The Gulf Stream Aquarium is a huge cone-shaped tank holding 500,000 gallons of seawater, filled with fish from the open ocean off Miami. It spans three floors. Down in the Ocean Gallery at the bottom, its floor becomes your ceiling: a great round window, called the oculus, that you look up through from below.' },
     { text: 'Your ticket also covers the museum’s other floors and one show in the planetarium. Shows are limited, so book yours as soon as you arrive.' },
     { kind: 'find', text: 'Look straight up through the oculus, and see who can spot the biggest fish swimming over your heads.' },
+    { kind: 'heading', text: 'Under the ocean', thread: true },
+    { text: 'You made it. This is what the day was building toward: the Gulf Stream, over your heads. One stop is left, next door, facing the bay.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -181,11 +195,11 @@ const pammTerrace = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Gardens in the air' },
-    { text: 'Next door, the Pérez Art Museum’s terrace looks straight out over the bay, with plants hanging down in long green columns from its roof. It’s a calm place to finish after the busy museum.' },
-    { kind: 'heading', text: 'Back to the water' },
-    { text: 'You started where the Tequesta built beside the river, crossed that river on a train with no driver, met the bay, and stood under the Gulf Stream. All of Miami’s story, from the very first circle in the rock, is about water.' },
+    { text: 'The Pérez Art Museum’s terrace looks straight out over the bay, with plants hanging down in long green columns from its roof. It’s a calm place to end a day.' },
     { kind: 'find', text: 'Find a spot facing the bay and watch the light change on the water as the sun goes down behind you.' },
-    DINNER,
+    { kind: 'heading', text: 'Back to the water', thread: true },
+    { text: 'You started where the Tequesta built beside the river, crossed that river on a train with no driver, met the bay, and stood under the Gulf Stream. All of Miami’s story, from the very first circle in the rock, is about water.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -202,6 +216,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    'The Miami Circle': 'unknown',
+    'Bayfront Park': 'unknown',
+    // Open every day of the year, by a ticket site (April 2026).
+    'Frost Science': '10:00-17:00; Fr-Su 10:00-18:00',
+    // The museum's hours, from its site (spring 2025): closed Tuesdays and Wednesdays.
+    'The Hanging Gardens': 'Mo,Fr-Su 11:00-18:00; Th 11:00-21:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Metromover'],
+    parking: [
+      { name: 'Frost Science garage', detail: 'Park once at the end, then ride the free Metromover from Museum Park Station to the start.', price: '$18 flat' },
+    ],
+    transit: [
+      { name: 'Metromover', detail: 'Free, driverless loops around downtown. Fifth Street Station is a few minutes from the Miami Circle.', price: 'Free' },
+    ],
+  },
   experiences: ['Interactive', 'Historical', 'Nature', 'Scenic'],
   departure: miamiCircle,
   discovery: metromover,
@@ -215,8 +255,9 @@ export default {
     timeOfDay: 'From late morning to sunset',
     timeNote: 'Frost Science is open from around 10 AM to 6 PM. Arrive early in the day for the best choice of planetarium shows.',
   },
+  // Hours checked again in December 2026 (ticket sites and the museums' own pages).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, water and sun protection for the walk along the bay.',
       'A light layer: the museum is air-conditioned.',
@@ -233,6 +274,11 @@ export default {
       'Flat, paved paths all the way, and Metromover stations have elevators (Miami-Dade posts which are out of service online). Ask Frost Science about access to its exhibits.',
     ],
     restrictions: [
+      { lead: 'Frost Science', text: '10 AM–5 PM Monday to Thursday, and to 6 PM Friday to Sunday. Open every day of the year.' },
+      { lead: 'Pérez Art Museum', text: '11 AM–6 PM, to 9 PM on Thursdays. Closed Tuesdays and Wednesdays.' },
+      { lead: 'Metromover', text: 'Runs from early morning to late evening. During repair work, free shuttle buses sometimes cover closed sections: check Miami-Dade Transit’s alerts.' },
+    ],
+    rules: [
       { lead: 'Drones', text: 'Not on this route: Miami’s city parks need a special permit for drones, and downtown sits under Miami International Airport’s controlled airspace. Check the FAA’s B4UFLY app before flying anywhere in Miami.' },
     ],
     tips: [

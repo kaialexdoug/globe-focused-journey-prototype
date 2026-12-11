@@ -21,6 +21,13 @@
 // Wikipedia (the 1940 gift and the 1947 causeway) and an FIU geology guide
 // (the fossil reef's age). The nature center has no licensed photo, so its
 // photo is the mangroves at Bear Cut at low tide, where the reef is.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/key-biscayne/hero.jpg'
 import skylinePhoto from '../assets/journey/key-biscayne/skyline.jpg'
@@ -33,7 +40,7 @@ import boatersGrillPhoto from '../assets/journey/key-biscayne/boaters-grill.jpg'
 import lighthousePhoto from '../assets/journey/key-biscayne/lighthouse.jpg'
 import bearCutPhoto from '../assets/journey/key-biscayne/bear-cut.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const hobie = {
   id: 'hobieSkyline',
@@ -65,7 +72,9 @@ const hobie = {
     { kind: 'heading', text: 'A bridge for a park' },
     { text: 'Key Biscayne was once the largest coconut plantation in the United States. In 1940 the family that owned it gave more than 800 acres to the county for a public park. In return, the county promised to build a road across the water. The war held it up, and the causeway you just drove opened in 1947.' },
     { kind: 'find', text: 'Find the bridge you just crossed, and follow it with your eyes back to the towers of the city where it starts.' },
-    { className: 'narrationClose', text: 'Drive on over the next bridge to the north end of Crandon Park. Tap “I’m Here” at the nature center.' },
+    { kind: 'heading', text: 'What they left', thread: true },
+    { text: 'Today follows what the plantation, the zoo and the sea left on this island, from roots turned to stone to peacocks.', thread: true },
+    { className: 'narrationClose', text: 'Drive on over the next bridge to the north end of Crandon Park. Tap “I’m Here” at the nature center.', thread: true },
   ],
 }
 
@@ -89,7 +98,9 @@ const natureCenter = {
     { text: 'Long before the plantation, mangroves grew at this end of the island. When they died, their tangled roots slowly turned to rock. The fossil reef at the end of the trail is made of them, and it’s roughly 1,000 to 2,000 years old.' },
     { text: 'The nature center is named for Marjory Stoneman Douglas, the writer who called the Everglades a “river of grass” and spent her life protecting them.' },
     { kind: 'find', text: 'Follow the trail and boardwalk to the fossil reef overlook, and find the lumpy grey rock at the water’s edge. Those are the old roots. It shows best at low tide.' },
-    { className: 'narrationClose', text: 'Now head to the beach just south of here, a few minutes away. Tap “I’m Here” on the sand.' },
+    { kind: 'heading', text: 'Still moving', thread: true },
+    { text: 'Roots turned to rock are the oldest thing the sea left here. On the beach just south, it’s still at work.', thread: true },
+    { className: 'narrationClose', text: 'Now head to the beach just south of here, a few minutes away. Tap “I’m Here” on the sand.', thread: true },
   ],
 }
 
@@ -124,9 +135,11 @@ const beach = {
     { kind: 'heading', text: 'A wall the sea built' },
     { text: 'Out past the shallows is a long sandbar that breaks the waves before they reach the beach, which is why the water here is so calm. The sea keeps moving it: storms and currents change its shape from season to season. Many people swim or wade out to it and walk along its length.' },
     { kind: 'heading', text: 'Horses the zoo left behind' },
-    { text: 'Near the beach is the park’s family amusement center, with a carousel whose horses were made in 1949. They were locked away for years after the zoo left, until volunteers repainted them and gave them names like Mercy and Pretty Phoebe. Its hours vary, so call ahead if you’d like a ride.' },
+    { text: 'Near the beach is the park’s family amusement center, with a carousel whose horses were made in 1949. They were locked away for years after the old Crandon Park Zoo left, until volunteers repainted them and gave them names like Mercy and Pretty Phoebe. Its hours vary, so call ahead if you’d like a ride.' },
     { kind: 'find', text: 'Find the line where the waves break offshore. That’s the sandbar. Stay near the lifeguard towers if you go out to it.' },
-    { className: 'narrationClose', text: 'When you’ve dried off, drive to the south end of the park, about 5 minutes, to the Gardens at Crandon Park. Tap “I’m Here” at the gardens.' },
+    { kind: 'heading', text: 'Where the zoo was', thread: true },
+    { text: 'The carousel horses outlived the zoo. At the south end of the park is where the zoo itself stood.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'When you’ve dried off, drive to the south end of the park, about 5 minutes, to the Gardens at Crandon Park. Tap “I’m Here” at the gardens.' },
   ],
 }
 
@@ -146,12 +159,13 @@ const gardens = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Miami’s first zoo' },
     { text: 'In 1948 the county bought three monkeys, a goat and two black bears from a small travelling show, for $270, and put them here. That was the start of the Crandon Park Zoo. By 1965 it had more than a thousand animals and was one of the major zoos in the country.' },
     { kind: 'heading', text: 'The ones who stayed' },
     { text: 'Around 1980 the zoo moved south to a new home, which became Zoo Miami. The animals went with it, but the gardens stayed, with traces of the old enclosures, and so did the peacocks. Today they strut along the paths as if they own the place.' },
     { kind: 'find', text: 'Count the peacocks you can see, and listen for their loud, wailing call. Then look for a wall or a pond that might once have been part of the zoo.' },
+    { kind: 'heading', text: 'Left behind', thread: true },
+    { text: 'You made it. This is what the day was building toward: the zoo the island left behind, and the peacocks that never left. One stop is left, at the island’s quiet southern tip.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -197,9 +211,11 @@ const noNameHarbor = {
     { kind: 'heading', text: 'The quiet side' },
     { text: 'No Name Harbor is a little sheltered bay where boats tie up for the night. Facing west across Biscayne Bay, it’s where the island watches the sun go down.' },
     { kind: 'heading', text: 'Still changing' },
-    { text: 'The island hasn’t stopped changing. This autumn, king tides flooded the grounds of the old lighthouse at its tip, and they’re closed while the park works on them. A plantation, a zoo, roots turned to stone, a sandbar that moves with every storm: Key Biscayne keeps what people and the sea leave behind, and keeps reshaping it.' },
+    { text: 'The island hasn’t stopped changing. This autumn, king tides flooded the grounds of the old lighthouse at its tip, and they’re closed while the park works on them.' },
     { kind: 'find', text: 'Find a spot on the seawall and watch the sun sink behind the mainland. See who in your family can spot the first light come on across the water.' },
-    { className: 'narrationClose', text: 'That’s the island. Dinner’s by the water, if you like.' },
+    { kind: 'heading', text: 'What it keeps', thread: true },
+    { text: 'A plantation, a zoo, roots turned to stone, a sandbar that moves with every storm: Key Biscayne keeps what people and the sea leave behind, and keeps reshaping it.', thread: true },
+    { className: 'narrationClose', text: 'That’s the island. Dinner’s by the water, if you like.', thread: true },
   ],
 }
 
@@ -216,6 +232,34 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    'The Causeway View': '24/7',
+    // Hours vary with its programs: call ahead.
+    'The Fossil Reef': 'unknown',
+    // Crandon Park: sunrise to sunset, rounded in, month by month.
+    'Crandon Beach': '07:30-17:30; Feb-Mar 07:30-18:00; Apr-Aug 07:30-19:30; Sep 07:30-19:00; Oct 07:30-18:30',
+    'The Gardens at Crandon Park': 'unknown',
+    // Bill Baggs: 8 AM to sunset, with sunset rounded down, month by month.
+    'No Name Harbor': '08:00-17:30; Feb-Mar 08:00-18:00; Apr-Aug 08:00-19:30; Sep 08:00-19:00; Oct 08:00-18:30',
+    // Its grounds have been closed since 28 Oct 2026, after king-tide flooding.
+    'The Cape Florida Lighthouse': 'off',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Crandon Park', detail: 'Lots by the nature center and the beach: $7 Monday to Thursday, $10 Friday to Sunday. The causeway toll on the way in is $3.25 with SunPass.', price: '$7–10 a car' },
+      { name: 'Bill Baggs Cape Florida State Park', detail: 'Park by No Name Harbor. The gates close for a while when it’s full.', price: '$8 a car' },
+    ],
+  },
   experiences: ['Nature', 'Interactive', 'Hidden Gems', 'Scenic'],
   departure: hobie,
   discovery: natureCenter,
@@ -229,8 +273,9 @@ export default {
     timeOfDay: 'From late morning until sunset',
     timeNote: 'Check the tide before you go: the fossil reef shows best at low tide. Bill Baggs closes at sunset.',
   },
+  // Hours checked again in December 2026 (Florida State Parks, Time Out and Miami & the Beaches).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Swimsuits, towels, water shoes and reef-safe sunscreen.',
       'Water and snacks for the day.',
@@ -249,9 +294,14 @@ export default {
       'The beach and boardwalks are mostly flat. The trail to the fossil reef is about 1.5 km each way. Crandon Park has beach wheelchairs for visitors with limited mobility.',
     ],
     restrictions: [
-      { lead: 'Drones', text: 'Not allowed: Miami-Dade parks ban launching any aircraft without the parks director’s written permission, and Florida state parks ban it outright.' },
+      { lead: 'Biscayne Nature Center', text: 'Hours vary with its programs: call ahead.' },
+      { lead: 'Crandon Park', text: 'Sunrise to sunset, every day.' },
+      { lead: 'Bill Baggs Cape Florida State Park', text: '8 AM to sunset, every day. On busy days it closes once it’s full, for at least two hours.' },
       { lead: 'Lighthouse', text: 'The Cape Florida Lighthouse grounds have been closed since 28 Oct 2026 after king-tide flooding, with tours cancelled. Check Florida State Parks before you go.' },
-      'Crandon Park doesn’t allow pets (except service animals), glass containers or flotation devices on the beach.',
+    ],
+    rules: [
+      { lead: 'Drones', text: 'Not allowed: Miami-Dade parks ban launching any aircraft without the parks director’s written permission, and Florida state parks ban it outright.' },
+      { lead: 'Crandon Park', text: 'No pets (except service animals), glass containers or flotation devices on the beach.' },
     ],
     tips: [
       'Swim only near the lifeguard towers, and keep an eye on the tide if you wade to the sandbar.',
