@@ -13,6 +13,13 @@
 // fell. The history was checked against published sources (Wikipedia) in
 // November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -32,7 +39,7 @@ import hasederaPhoto from '../assets/journey/kamakura/hasedera.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
@@ -61,11 +68,13 @@ const station = {
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The samurai capital' },
-    { text: 'From 1185 to 1333, this small town by the sea was where Japan was really ruled from. Minamoto no Yoritomo set up the first samurai government here, and today follows his town from the shrine he built, to the Buddha cast in its heyday, to the beach where it all ended.' },
+    { text: 'From 1185 to 1333, this small town by the sea was where Japan was really ruled from. Minamoto no Yoritomo set up the first samurai government here, and laid out the town around his shrine.' },
     { kind: 'heading', text: 'Washing money' },
     { text: 'In the hills west of the station is Zeniarai Benten, a shrine in a cave. The story goes that Yoritomo found its spring after a god came to him in a dream, and since 1257, people have washed their coins in it, hoping they’ll multiply.' },
     { kind: 'find', text: 'Find the little clock tower on the front of the station. Then find the gate at the start of Komachi-dori, just to the north.' },
-    { className: 'narrationClose', text: 'The first stop starts right by the station. Follow the map, and tap “I’m Here” when you reach the gate at the start of Komachi-dori.' },
+    { kind: 'heading', text: 'His town, end to end', thread: true },
+    { text: 'Today follows Yoritomo’s town from the shrine he built, to the Buddha cast in its heyday, to the beach where it all ended.', thread: true },
+    { className: 'narrationClose', text: 'The first stop starts right by the station. Follow the map, and tap “I’m Here” when you reach the gate at the start of Komachi-dori.', thread: true },
   ],
 }
 
@@ -88,9 +97,11 @@ const komachiDori = {
     { kind: 'heading', text: 'The back way to the shrine' },
     { text: 'This is Komachi-dori, a narrow street of snack stalls, sweet shops and little stores, running alongside the town’s great avenue up to the shrine. It’s usually busy. Don’t fight the crowd. Drift along with it.' },
     { kind: 'heading', text: 'Snacks as you go' },
-    { text: 'Grab something to eat as you walk: whatever looks good, and smells better. Keep an eye on the side alleys too. Some of the quieter shops are tucked just off the main street.' },
+    { text: 'Grab something to eat from a stall: whatever looks good, and smells better. Kamakura asks people not to eat while walking here, so eat at the shop, or find somewhere to stop. Keep an eye on the side alleys too. Some of the quieter shops are tucked just off the main street.' },
     { kind: 'find', text: 'Find a side alley off the main street, and see what’s tucked away down it.' },
-    { className: 'narrationClose', text: 'At the far end, the street brings you out near the shrine. That’s where we’re going next.' },
+    { kind: 'heading', text: 'Up to the shrine', thread: true },
+    { text: 'At the far end of this street is the shrine Yoritomo laid out his whole town around.', thread: true },
+    { className: 'narrationClose', text: 'At the far end, the street brings you out near the shrine. That’s where we’re going next.', thread: true },
   ],
 }
 
@@ -125,10 +136,12 @@ const hokokuji = {
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The bamboo temple' },
-    { text: 'You’ve found the bamboo. Hokokuji was founded in 1334, the year after the samurai government fell, and most people come for the grove behind it: about two thousand tall moso bamboo.' },
+    { text: 'Hokokuji was founded in 1334, the year after the samurai government fell, and most people come for the grove behind it: about two thousand tall moso bamboo.' },
     { kind: 'heading', text: 'For the fallen' },
     { text: 'Near the bell tower, stone towers stand in memory of the thousands of warriors killed in 1333, in the battle that brought the old government down. Walk the path slowly. Listen for the stalks knocking together when the wind moves through.' },
     { kind: 'find', text: 'Find the little teahouse in the grove, and sit for a bowl of tea among the bamboo.' },
+    { kind: 'heading', text: 'After the fall', thread: true },
+    { text: 'This temple was founded the year after the fall: the end of the government Yoritomo set up at the shrine, nearly 150 years before.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -168,7 +181,9 @@ const hachimangu = {
     { kind: 'heading', text: 'Murder on the steps' },
     { text: 'In 1219, on a snowy evening, Yoritomo’s last son, the shogun Sanetomo, was coming down these steps when his own nephew sprang out and killed him. A great ginkgo beside the steps was said to have hidden the killer, though that part of the story was added centuries later. The old tree came down in a storm in 2010.' },
     { kind: 'find', text: 'Climb the stone steps to the main hall, then turn around and look down the avenue toward the sea. Then find where the old ginkgo stood, beside the steps.' },
-    { className: 'narrationClose', text: 'From here, the day can go two ways. A walk to the east, there’s a quiet bamboo grove, if you’d like a detour. Otherwise, the Great Buddha is waiting.' },
+    { kind: 'heading', text: 'The town at its height', thread: true },
+    { text: 'Sanetomo’s death ended Yoritomo’s line, but his town went on, and grew. Across it is the Buddha cast at its height.', thread: true },
+    { className: 'narrationClose', text: 'From here, the day can go two ways. A walk to the east, there’s a quiet bamboo grove, if you’d like a detour. Otherwise, the Great Buddha is waiting.', thread: true },
   ],
 }
 
@@ -204,12 +219,13 @@ const greatBuddha = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Cast in bronze' },
     { text: 'The Great Buddha was cast around 1252, when Kamakura was at its height, and with its base it stands 13.35 meters tall. A great wooden Buddha stood here before it, finished in 1243 after ten years of work.' },
     { kind: 'heading', text: 'Out in the open' },
     { text: 'There was once a hall around it, too. Storms wrecked it twice, and in 1498 a tsunami washed the last one away. Since then, the Buddha has sat out in the open air, as calm as ever, however many people are standing around it.' },
     { kind: 'find', text: 'Walk up close and look near its ears: there are still traces of the gold it was once covered in. Then step back and take in the whole of it.' },
+    { kind: 'heading', text: 'Cast in its heyday', thread: true },
+    { text: 'You made it. This is what the day was building toward: the Buddha cast when Yoritomo’s town was at its height, still sitting where it was cast. One stop is left, down at the sea that took its hall.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -231,11 +247,13 @@ const yuigahama = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The end of the avenue' },
-    { text: 'That’s the last stop. Yuigahama is the beach the shrine’s great avenue runs down to, a little way along the sand from here, and the sea the tsunami came from that took the Buddha’s hall.' },
+    { text: 'Yuigahama is the beach Tsurugaoka Hachimangu’s great avenue runs down to, a little way along the sand from here.' },
     { kind: 'heading', text: 'Where it ended' },
     { text: 'In 1333, the samurai government’s last defenders fought on this beach against the army of Nitta Yoshisada, and Kamakura fell. Today it’s the kind of place where a day ends on its own.' },
     { kind: 'find', text: 'Find a spot on the sand and watch the light change over the bay. If you’re here near sunset, stay for it.' },
-    DINNER,
+    { kind: 'heading', text: 'From the shrine to the sea', thread: true },
+    { text: 'That’s the last stop: from the shrine Yoritomo built, past the Buddha, to the sea whose tsunami took the Buddha’s hall, and the beach where his government ended.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -252,6 +270,38 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Zeniarai Benten': '08:00-16:30',
+    // Shops and stalls, each with its own hours.
+    'Komachi-dori': 'unknown',
+    // Open through the night at New Year.
+    'Tsurugaoka Hachimangu': '06:00-20:00; Dec 31-Jan 03 unknown',
+    'Kenchoji': '08:30-16:30',
+    // Matcha tickets until 3:30 PM.
+    'Hokokuji': '09:00-16:00',
+    'Jomyoji': 'unknown',
+    // Inside the statue: 8 AM to 4:30 PM.
+    'The Great Buddha': { hours: '08:00-17:00; Apr-Sep 08:00-17:30', lastEntry: 15 },
+    // The gates close at 5 PM.
+    'Hasedera': '08:00-16:30',
+    'Yuigahama Beach': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'JR to Kamakura', detail: 'On the Yokosuka or Shonan-Shinjuku Line, about an hour from Tokyo. Pay with an IC card.', price: 'About ¥950 from Tokyo' },
+      { name: 'Enoden', detail: 'The little train from Kamakura to Hase, for the Great Buddha. Three stops.', price: '¥200' },
+    ],
+  },
   experiences: ['Cultural', 'Historical', 'Nature', 'Scenic', 'Culinary'],
   departure: station,
   discovery: komachiDori,
@@ -269,8 +319,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the temples' published
   // fees and hours, and Kamakura City's beach information.
+  // Hours and fares checked again in December 2026 (the City of Kamakura,
+  // Kanagawa Prefecture, Walkerplus and Mapple).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, for the stone steps at Tsurugaoka Hachimangu and the walk down to the beach.',
       'A Suica or PASMO card (or one on your phone) for the trains, and some cash for temple fees and snacks.',
@@ -286,7 +338,7 @@ export default {
     ],
     getting: [
       'Start at Kamakura Station, on the JR Yokosuka and Shonan-Shinjuku Lines.',
-      'Halfway, take the little Enoden train from Kamakura to Hase for the Great Buddha: a short ride, with an IC card.',
+      { lead: 'Enoden', text: 'Halfway, take the little Enoden train from Kamakura to Hase for the Great Buddha: three stops, about 5 minutes, ¥200 with an IC card.' },
       'The walk ends at Yuigahama Beach, about 1.5 km from Kamakura Station. Walk back, or take the Enoden from Yuigahama Station, close by.',
       'Kamakura’s roads are slow and its parking is scarce, especially at weekends, so come by train if you can.',
     ],
@@ -297,11 +349,19 @@ export default {
       'The beach is sand all the way down to the water.',
     ],
     restrictions: [
+      { lead: 'Zeniarai Benten', text: '8 AM–4:30 PM, every day.' },
+      { lead: 'Komachi-dori', text: 'A street, so you can walk it any time, but most shops and stalls open from about 10 AM to the early evening.' },
+      { lead: 'Tsurugaoka Hachimangu', text: '6 AM–8 PM, and through the night at New Year. Its museum is open 9 AM–4 PM.' },
+      { lead: 'Kenchoji', text: '8:30 AM–4:30 PM.' },
+      { lead: 'Hokokuji', text: '9 AM–4 PM. Matcha tickets are sold until 3:30 PM.' },
+      { lead: 'Jomyoji', text: 'We couldn’t confirm its hours: check before you go.' },
       { lead: 'The Great Buddha', text: '8 AM–5:30 PM from April to September, and to 5 PM from October to March. Last entry 15 minutes before closing. Inside the statue: 8 AM–4:30 PM.' },
       { lead: 'Hasedera', text: '8 AM–4:30 PM (the gates close at 5 PM).' },
-      { lead: 'Hokokuji', text: '9 AM–4 PM. Matcha tickets are sold until 3:30 PM.' },
-      { lead: 'Kenchoji', text: '8:30 AM–4:30 PM.' },
-      { lead: 'Yuigahama Beach', text: 'Swimming is only supervised in July and August, when the beach’s showers and extra restrooms are open. No drinking, barbecues or fireworks on the beach then, and dogs aren’t allowed in the sea.' },
+      { lead: 'Yuigahama Beach', text: 'Open any time. Swimming is only supervised in July and August, when the beach’s showers and extra restrooms are open.' },
+    ],
+    rules: [
+      { lead: 'Eating on the street', text: 'Kamakura asks people not to eat while walking on its crowded streets, like Komachi-dori: eat at the shop, or find somewhere to stop.' },
+      { lead: 'Yuigahama Beach', text: 'In July and August, no drinking, barbecues or fireworks on the beach, and dogs aren’t allowed in the sea.' },
     ],
     tips: [
       'Kamakura asks people not to eat while walking on its crowded streets, like Komachi-dori: eat at the shop, or find somewhere to stop.',

@@ -23,6 +23,13 @@
 // records, the Hawk Ridge Bird Observatory's own pages, and published
 // histories of the Pickwick, and Wikipedia on the Lester River. See
 // JOURNEY_ENGINE_LOG.md for what's uncertain.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/duluth-romantic/hero.jpg'
 import mouthPhoto from '../assets/journey/duluth-romantic/lester-river.jpg'
@@ -31,7 +38,7 @@ import lesterPhoto from '../assets/journey/duluth-romantic/lester-park.jpg'
 import bridgesPhoto from '../assets/journey/duluth-romantic/seven-bridges.jpg'
 import hawkRidgePhoto from '../assets/journey/duluth-romantic/hawk-ridge.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const lesterMouth = {
   id: 'lesterRiverMouth',
@@ -49,10 +56,10 @@ const lesterMouth = {
   narration: [
     { kind: 'heading', text: 'The rocky canyon river' },
     { text: 'In Ojibwe, the Lester River is Basaabikaa-ziibi, the rocky canyon river, and it has earned it: it cuts a canyon through the rock on its way down from Lester Park to here, where it pours into Lake Superior. The low stone building by the shore is an old fish hatchery, built in 1882.' },
-    { kind: 'heading', text: 'The long way home' },
-    { text: 'Today you’ll follow this water up into the hills, the way one man built a road to get home more than a century ago, to a ridge high above the lake. Then back down to the shore as the light goes.' },
     { kind: 'find', text: 'Find the line where the river’s water meets the lake’s. On a calm day you can see the colours change.' },
-    { className: 'narrationClose', text: 'Lester Park is just upriver. Tap “I’m Here” at the park.' },
+    { kind: 'heading', text: 'The long way home', thread: true },
+    { text: 'Today you’ll follow this water up into the hills, the way one man built a road to get home more than a century ago, to a ridge high above the lake. Then back down to the shore as the light goes.', thread: true },
+    { className: 'narrationClose', text: 'Lester Park is just upriver. Tap “I’m Here” at the park.', thread: true },
   ],
 }
 
@@ -75,9 +82,11 @@ const lesterPark = {
     { kind: 'heading', text: 'The river first' },
     { text: 'Long before Duluth had a park system, people came out to the Lester River to fish and picnic. When the land around it was laid out, it took the river’s name. Today more than nine miles of trails wind through the woods between the Lester River and Amity Creek.' },
     { kind: 'heading', text: 'Two waters' },
-    { text: 'Amity Creek comes down from the hills and joins the Lester River here, just before they reach the lake. “Amity” means friendship. Keep it in mind: the road you’ll take next follows that creek all the way up.' },
+    { text: 'Amity Creek comes down from the hills and joins the Lester River here, just before they reach the lake. “Amity” means friendship.' },
     { kind: 'find', text: 'Follow the river up from the road until you hear the falls, and find a rock where the two of you can sit and watch the water.' },
-    { className: 'narrationClose', text: 'Next, the road up Amity Creek. Drive to the Lester-Amity Chalet, at the bottom of Seven Bridges Road, and tap “I’m Here” there.' },
+    { kind: 'heading', text: 'Up the creek', thread: true },
+    { text: 'Keep that creek in mind: the road you’ll take next follows it all the way up into the hills.', thread: true },
+    { className: 'narrationClose', text: 'Next, the road up Amity Creek. Drive to the Lester-Amity Chalet, at the bottom of Seven Bridges Road, and tap “I’m Here” there.', thread: true },
   ],
 }
 
@@ -103,7 +112,9 @@ const sevenBridges = {
     { kind: 'heading', text: 'The stone bridges' },
     { text: 'Around 1912 the road was rebuilt with eight stone-faced arch bridges, designed by Morrell and Nichols of Minneapolis, with heavy stone caps on their railings. Four of the originals are still standing, still carrying the road back and forth across the creek.' },
     { kind: 'find', text: 'Find the nearest of the old bridges and look for the heavy stone caps on its railings. Then count the bridges as you drive up.' },
-    { className: 'narrationClose', text: 'Drive on up Seven Bridges Road to Skyline Parkway, and turn along it to Hawk Ridge. Go slowly: the road is narrow and winding. Tap “I’m Here” at the main overlook.' },
+    { kind: 'heading', text: 'To the top of the road', thread: true },
+    { text: 'The man who built this road for an easier way home had a hand in the ridge at the top of it too.', thread: true },
+    { className: 'narrationClose', text: 'Drive on up Seven Bridges Road to Skyline Parkway, and turn along it to Hawk Ridge. Go slowly: the road is narrow and winding. Tap “I’m Here” at the main overlook.', thread: true },
   ],
 }
 
@@ -123,12 +134,13 @@ const hawkRidge = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'An old shoreline' },
     { text: 'The road along this ridge follows an ancient gravel shoreline: the edge of a glacial lake, an ancestor of Lake Superior, when the water stood far higher than today. The main overlook is a mile from the lake and about 550 feet above it, with the whole North Shore laid out below.' },
     { kind: 'heading', text: 'Snively’s ridge' },
-    { text: 'Hawk Ridge opened in 1939, under Snively’s watchful eye. Every autumn, hawks, eagles and falcons heading south reach Lake Superior and won’t cross it, so they follow the shore, and this ridge is where they pour past. On average, more than 60,000 birds of prey are counted here each fall.' },
+    { text: 'Hawk Ridge opened in 1939, under the watchful eye of Samuel Snively, the mayor who built Seven Bridges Road. Every autumn, hawks, eagles and falcons heading south reach Lake Superior and won’t cross it, so they follow the shore, and this ridge is where they pour past. On average, more than 60,000 birds of prey are counted here each fall.' },
     { kind: 'find', text: 'Find a hawk riding the wind along the ridge (from mid-September to late October, there can be hundreds). Out of season, find the far end of the shore, where the lake meets the sky.' },
+    { kind: 'heading', text: 'The top of the long way', thread: true },
+    { text: 'You made it. This is what the day was building toward: the top of the long way home, where Snively’s road leads, with the whole North Shore below. One stop is left, back down on the shore.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -152,9 +164,11 @@ const brightonBeach = {
     { kind: 'heading', text: 'Where the Lakewalk ends' },
     { text: 'This is Brighton Beach, where Duluth’s Lakewalk runs out and the open lake begins. In 1922 the city opened its first tourist camp here, and a few years later its parks superintendent started calling this whole stretch of shore Kitchi Gammi Park. Nobody wrote down why. Storms have torn at it again and again; it was rebuilt to stand up to them, and reopened in October 2024.' },
     { kind: 'heading', text: 'The lake at dusk' },
-    { text: 'The sun sets behind the hills, not over the water, so the show here is the other way: as the light goes, the lake and the sky over it turn pink and blue. You went up the long way; this is the way home.' },
+    { text: 'The sun sets behind the hills, not over the water, so the show here is the other way: as the light goes, the lake and the sky over it turn pink and blue.' },
     { kind: 'find', text: 'Find two flat stones and skip them together. Then watch the far horizon for a ship’s lights.' },
-    { className: 'narrationClose', text: 'That’s the long way round. Stay until the light’s gone.' },
+    { kind: 'heading', text: 'The way home', thread: true },
+    { text: 'You went up the long way, along the creek and over Snively’s bridges to the ridge. This is the way home.', thread: true },
+    { className: 'narrationClose', text: 'That’s the long way round. Stay until the light’s gone.', thread: true },
   ],
 }
 
@@ -171,6 +185,31 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'simpleEscape',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    'The Lester River': '24/7',
+    // A city park with no hours posted online.
+    'Lester Park': 'unknown',
+    // Closed to cars from Dec. 1 to May 1, and sometimes later after a wet spring.
+    'Seven Bridges Road': '24/7; Dec-Apr off',
+    // The reserve's open all year, but the road to it closes in winter.
+    'Hawk Ridge': '24/7',
+    'Brighton Beach': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Park lots', detail: 'At Brighton Beach and Lester Park, by the Lester-Amity Chalet, and pull-offs at Hawk Ridge.', price: 'Free' },
+    ],
+  },
   experiences: ['Scenic', 'Nature', 'Historical', 'Hidden Gems'],
   departure: lesterMouth,
   discovery: lesterPark,
@@ -184,8 +223,9 @@ export default {
     timeOfDay: 'The last two hours before sunset',
     timeNote: 'So you reach Hawk Ridge at golden hour, and the lake as the light goes.',
   },
+  // Road closures checked again in December 2026 (the City of Duluth).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A car: the drives between the stops add up to about 12 km.',
       'Shoes for rocks and trails: Brighton Beach is all stones, and Lester Park’s trails are uneven.',
@@ -196,9 +236,9 @@ export default {
       'Brighton Beach, Lester Park, Seven Bridges Road and Hawk Ridge’s main overlook are public, with no admission listed.',
     ],
     getting: [
+      { lead: 'Parking', text: 'There’s free parking at Brighton Beach and Lester Park, a small area by the Lester-Amity Chalet, and pull-offs along Skyline Parkway at Hawk Ridge.' },
       'It starts at the Lester River Bridge on London Road (Highway 61), on the north-east edge of Duluth, about 15 minutes’ drive from downtown.',
-      'Seven Bridges Road is narrow and winding, with tight bridges: take it slowly.',
-      'There’s parking at Brighton Beach and Lester Park, a small area by the Lester-Amity Chalet, and pull-offs along Skyline Parkway at Hawk Ridge.',
+      'Seven Bridges Road is narrow and winding, with tight bridges: take it slowly. It’s closed to cars in winter, from December to May.',
       'It ends back at the lake, at Brighton Beach, a couple of minutes from where it started.',
     ],
     access: [
@@ -206,8 +246,14 @@ export default {
       'Hawk Ridge’s main overlook is right by the road.',
     ],
     restrictions: [
-      { lead: 'East Skyline Parkway', text: 'Closed to cars at Hawk Ridge from 1 December to 1 May. The reserve is open all year, but in winter you’d have to walk in.' },
+      { lead: 'The Lester River and Brighton Beach', text: 'Outdoors by the lake, so you can visit any time. We couldn’t find posted hours for Kitchi Gammi Park, so check the signs.' },
+      { lead: 'Lester Park', text: 'A city park with trails. We couldn’t find posted hours, so check the signs.' },
+      { lead: 'Seven Bridges Road', text: 'Closed to cars every winter, from Dec. 1 (or the first Monday after) to May 1, and sometimes later after a wet spring.' },
+      { lead: 'East Skyline Parkway', text: 'Closed to cars at Hawk Ridge over the same months, from December to May. The reserve is open all year, but in winter you’d have to walk in.' },
       { lead: 'Hawk Ridge', text: 'The bird count runs every day from 15 August to 30 November, weather allowing, with staff at the main overlook.' },
+    ],
+    rules: [
+      { lead: 'Seven Bridges Road', text: 'Narrow and winding, with tight bridges: take it slowly.' },
     ],
     tips: [
       'The hawks are best from mid-September to late October, around the middle of the day, on days with a westerly wind. Come then for the birds, or at golden hour for the light.',

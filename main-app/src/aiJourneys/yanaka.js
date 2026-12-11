@@ -13,6 +13,13 @@
 // checked against published sources (Wikipedia, in English and Japanese, and
 // guides to SCAI The Bathhouse) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -32,7 +39,7 @@ import ameyokoPhoto from '../assets/journey/yanaka/ameyoko.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const nippori = {
@@ -51,10 +58,10 @@ const nippori = {
   narration: [
     { kind: 'heading', text: 'The Tokyo that stayed' },
     { text: 'Yanaka is an old temple town. It came through the great earthquake of 1923 and the bombing of the war with little damage, so much of what was lost elsewhere in Tokyo is still here: wooden houses, narrow lanes, and temples on nearly every corner.' },
-    { kind: 'heading', text: 'The shoguns’ town' },
-    { text: 'Today’s walk keeps crossing paths with the Tokugawa shoguns, who ruled Japan from Edo, the old name for Tokyo: the grave of the very last of them, a shrine one of them moved, and a pond their temple built.' },
     { kind: 'find', text: 'On your way up the slope, count the temple gates you pass. They start almost straight away.' },
-    { className: 'narrationClose', text: 'Leave the station by the west exit and head up the slope. The first stop is only a few minutes away.' },
+    { kind: 'heading', text: 'The shoguns’ town', thread: true },
+    { text: 'Today’s walk keeps crossing paths with the Tokugawa shoguns, who ruled Japan from Edo, the old name for Tokyo: the grave of the very last of them, a shrine one of them moved, and a pond their temple built.', thread: true },
+    { className: 'narrationClose', text: 'Leave the station by the west exit and head up the slope. The first stop is only a few minutes away.', thread: true },
   ],
 }
 
@@ -86,11 +93,13 @@ const cemetery = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A temple’s grounds' },
-    { text: 'A cemetery might seem like a strange place to start, but Yanaka’s feels more like a park: wide, quiet paths, old trees, and the odd cat asleep in the sun. It was once part of the grounds of Tennoji, the temple next door, and its main avenue was the way in. In spring, its cherry trees turn it into a tunnel of blossom.' },
+    { text: 'A cemetery might seem like a strange place for a walk, but Yanaka’s feels more like a park: wide, quiet paths, old trees, and the odd cat asleep in the sun. It was once part of the grounds of Tennoji, the temple next door, and its main avenue was the way in. In spring, its cherry trees turn it into a tunnel of blossom.' },
     { kind: 'heading', text: 'The last shogun' },
     { text: 'Tokugawa Yoshinobu, the last shogun, is buried here. Halfway down the avenue are the remains of a five-storied pagoda, which stood here until it burned one summer night in 1957.' },
     { kind: 'find', text: 'Find the stone base where the pagoda stood, about halfway down the main avenue.' },
-    { className: 'narrationClose', text: 'Keep going, and the lanes will lead you down toward the old shopping street.' },
+    { kind: 'heading', text: 'The first of the shoguns', thread: true },
+    { text: 'That’s the first of the shoguns today: the last one to rule. From the quiet here, the lanes lead down to the busiest little street in Yanaka.', thread: true },
+    { className: 'narrationClose', text: 'Keep going, and the lanes will lead you down toward the old shopping street.', thread: true },
   ],
 }
 
@@ -118,6 +127,8 @@ const scai = {
     { kind: 'heading', text: 'What’s on' },
     { text: 'It has shown artists from Anish Kapoor to Louise Bourgeois, and the shows change, so you never quite know what you’ll find inside. That’s half the fun.' },
     { kind: 'find', text: 'Find the old wooden lockers by the entrance, where bathers once left their shoes.' },
+    { kind: 'heading', text: 'From the shoguns’ day', thread: true },
+    { text: 'This bathhouse opened while the shoguns still ruled from Edo, and like the rest of the town that stayed, it came through the earthquake and the war.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -154,9 +165,11 @@ const yanakaGinza = {
     { kind: 'heading', text: 'The sunset steps' },
     { text: 'You come into Yanaka Ginza down Yuyake Dandan, the “sunset steps”: thirty-six gentle stone steps, named in 1990 by a local writer for the view at the end of the day.' },
     { kind: 'heading', text: 'Since the fifties' },
-    { text: 'Below is a shopping street that’s been going since the 1950s, with around sixty family-run shops: croquettes, crackers, sweets and pickles. Pick something up and eat it as you walk.' },
+    { text: 'Below is a shopping street that’s been going since the 1950s, with around sixty family-run shops: croquettes, crackers, sweets and pickles. Pick something up, and eat it by the shop, as the street asks.' },
     { kind: 'find', text: 'Count the sunset steps on your way down. There should be thirty-six.' },
-    { className: 'narrationClose', text: 'There’s an old bathhouse turned art gallery nearby, if you’d like a detour. Otherwise, the shrine is next.' },
+    { kind: 'heading', text: 'To the shrine', thread: true },
+    { text: 'Below the street, at the foot of the hill, is the shrine a shogun moved here for his heir.', thread: true },
+    { className: 'narrationClose', text: 'There’s an old bathhouse turned art gallery nearby, if you’d like a detour. Otherwise, the shrine is next.', thread: true },
   ],
 }
 
@@ -176,12 +189,13 @@ const nezuShrine = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A shogun’s shrine' },
     { text: 'Legend says Nezu Shrine was founded nearly two thousand years ago. In 1705, the shogun Tokugawa Tsunayoshi moved it here when he chose his heir, and the heir made it his own guardian shrine.' },
     { kind: 'heading', text: 'Gates and azaleas' },
     { text: 'Beside the main halls, a path of small red torii gates winds up the slope like a tunnel. Each spring, the hillside beside it bursts into flower for the Azalea Festival, from early April into May.' },
     { kind: 'find', text: 'Walk through the tunnel of red gates slowly, then look back down over the shrine from the top.' },
+    { kind: 'heading', text: 'The shogun’s shrine', thread: true },
+    { text: 'You made it. This is what the day was building toward: the shrine a shogun moved here, in the old town that stayed. One stop is left, at the shoguns’ pond.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -224,11 +238,13 @@ const shinobazu = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The shoguns’ pond' },
-    { text: 'That’s the last stop. Shinobazu Pond sits at the edge of Ueno Park, on land that belonged to Kan’ei-ji, the temple the shoguns built here in 1625 to guard their castle. Its founder had the island in the middle made to look like one on Lake Biwa, near Kyoto, and built a hall to the goddess Benten on it.' },
+    { text: 'Shinobazu Pond sits at the edge of Ueno Park, on land that belonged to Kan’ei-ji, the temple the shoguns built here in 1625 to guard their castle. Its founder had the island in the middle made to look like one on Lake Biwa, near Kyoto, and built a hall to the goddess Benten on it.' },
     { kind: 'heading', text: 'Lotus leaves' },
     { text: 'In summer, the pond is covered in lotus leaves. Walk out along the causeway to the island, or find a bench by the water. The city is right there, but it feels a long way off.' },
     { kind: 'find', text: 'Look up at the hill above the pond for Kiyomizu Kannon-do, and the pine in front of it trained into a circle.' },
-    DINNER,
+    { kind: 'heading', text: 'The shoguns, end to end', thread: true },
+    { text: 'That’s the last stop: from the last shogun’s grave, past the shrine one of them moved, to the pond their temple built.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -245,6 +261,38 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Yanaka Cemetery': '24/7',
+    Tennoji: 'unknown',
+    // Family shops, each with its own hours.
+    'Yanaka Ginza': 'unknown',
+    // Also closed between exhibitions.
+    'Asakura Museum of Sculpture': { hours: '09:30-16:30; Mo,Th off; Dec 29-Jan 03 off', lastEntry: 30 },
+    // Also closed on holidays and between exhibitions.
+    'SCAI The Bathhouse': 'Tu-Sa 12:00-18:00',
+    // Longer in summer (5 AM to 6 PM), and different at New Year.
+    'Nezu Shrine': '06:00-17:00',
+    // In Ueno Park, with no hours posted for it.
+    'Shinobazu Pond': 'unknown',
+    'Kiyomizu Kannon-do': '09:00-17:00',
+    // Market stalls, each with its own hours.
+    Ameyoko: 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'JR Yamanote Line', detail: 'To Nippori, about 10 minutes from central Tokyo. Pay with an IC card. The Skyliner from Narita stops here too.', price: 'About ¥160–200' },
+    ],
+  },
   experiences: ['Hidden Gems', 'Cultural', 'Historical', 'Culinary'],
   departure: nippori,
   discovery: cemetery,
@@ -261,8 +309,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Asakura Museum's and
   // SCAI The Bathhouse's published fees and hours.
+  // Hours checked again in December 2026 (GO TOKYO, Walkerplus and the shops'
+  // own guides).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes that slip off easily, and socks: you take your shoes off in the Asakura Museum, and socks are required.',
       'Cash for Yanaka Ginza’s snacks and little shops.',
@@ -276,7 +326,7 @@ export default {
       { lead: 'Nezu Shrine’s azalea garden', text: 'Usually about ¥500, and only open in April.' },
     ],
     getting: [
-      'Start at Nippori Station, on the JR Yamanote Line and the Keisei Line (the Skyliner from Narita Airport stops here).',
+      'Start at Nippori Station, on the JR Yamanote Line and the Keisei Line (the Skyliner from Narita Airport stops here). From central Tokyo it’s about 10 minutes, and about ¥160–200, with an IC card.',
       'The walk ends at Shinobazu Pond in Ueno Park, about 1.7 km from Nippori. Ueno Station is about 10 minutes away on foot.',
       'The old lanes are narrow and parking is scarce: come by train.',
     ],
@@ -286,9 +336,18 @@ export default {
       'The Asakura Museum is an old house, with stairs between its floors.',
     ],
     restrictions: [
+      { lead: 'Yanaka Cemetery', text: 'Open any time, but it’s a working cemetery: visit in daylight.' },
+      { lead: 'Tennoji', text: 'We couldn’t confirm its hours: you can see the bronze Buddha from its grounds by day.' },
+      { lead: 'Yanaka Ginza', text: 'A street, so you can walk it any time, but most shops open from about 10 AM to the early evening, and some close one day a week.' },
       { lead: 'Asakura Museum', text: '9:30 AM–4:30 PM, last entry 4 PM. Closed on Mondays and Thursdays, December 29–January 3 and between exhibitions.' },
       { lead: 'SCAI The Bathhouse', text: 'Noon–6 PM, Tuesday to Saturday. Closed on Sundays, Mondays and holidays, and between exhibitions.' },
-      { lead: 'Nezu Shrine’s azalea garden', text: 'Only open in the azalea season, in April, from 9:30 AM.' },
+      { lead: 'Nezu Shrine', text: 'The gates are open about 6 AM–5 PM, longer in summer (about 5 AM–6 PM). The azalea garden is only open in April, from 9:30 AM.' },
+      { lead: 'Shinobazu Pond', text: 'In Ueno Park. We couldn’t find posted hours for it, but the path around the pond is open into the evening.' },
+      { lead: 'Kiyomizu Kannon-do', text: '9 AM–5 PM.' },
+    ],
+    rules: [
+      { lead: 'Eating on the street', text: 'In Yanaka Ginza, eat by the shop you bought from, not while walking.' },
+      { lead: 'Yanaka Cemetery', text: 'People come here to visit family graves: keep your voice down, and don’t climb on or touch the graves.' },
     ],
     tips: [
       'Yūyake Dandan means “sunset steps”: stand at the top in the late afternoon for the view down Yanaka Ginza.',

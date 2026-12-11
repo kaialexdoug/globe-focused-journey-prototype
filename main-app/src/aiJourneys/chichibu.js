@@ -14,6 +14,13 @@
 // at Nagatoro. The history was checked against published sources
 // (Wikipedia, in English and Japanese) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -30,7 +37,7 @@ import ropewayPhoto from '../assets/journey/chichibu/hodosan-ropeway.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const station = {
@@ -48,11 +55,11 @@ const station = {
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The valley town' },
-    { text: 'This valley town sits in the mountains of western Saitama, where the suburbs of Tokyo finally give way to hills and rivers. The day starts in town, and ends further down the valley, by the water.' },
-    { kind: 'heading', text: 'Two great shrines' },
-    { text: 'Chichibu is known for its three great shrines, and you’ll visit two of them today: the town’s own, home of a winter festival held for more than 300 years, and one at the foot of a mountain, with a legend about a dog and a fire.' },
-    { kind: 'find', text: 'Look south from the station for the hill above the town. That’s where you’re going first.' },
-    { className: 'narrationClose', text: 'The first stop is up on the hill above the station. Follow the map, and enjoy the climb.' },
+    { text: 'This valley town sits in the mountains of western Saitama, where the suburbs of Tokyo finally give way to hills and rivers.' },
+    { kind: 'find', text: 'Look south from the station for the hill above the town.' },
+    { kind: 'heading', text: 'Two great shrines', thread: true },
+    { text: 'The day starts up on that hill, and ends further down the valley, by the water. Chichibu is known for its three great shrines, and you’ll visit two of them on the way: the town’s own, home of a winter festival held for more than 300 years, and one at the foot of a mountain, with a legend about a dog and a fire.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is up on the hill above the station. Follow the map, and enjoy the climb.', thread: true },
   ],
 }
 
@@ -77,7 +84,9 @@ const hitsujiyama = {
     { kind: 'heading', text: 'The view' },
     { text: 'At other times of year it’s quieter, and the view is just as good: across the whole valley to the mountains on the other side.' },
     { kind: 'find', text: 'Find Mount Buko across the valley, the big mountain with part of its face cut away by quarrying.' },
-    { className: 'narrationClose', text: 'When you’re ready, head back down into town. The shrine is next.' },
+    { kind: 'heading', text: 'The town’s shrine', thread: true },
+    { text: 'Down in the town below is the first of the day’s two shrines: the town’s own.', thread: true },
+    { className: 'narrationClose', text: 'When you’re ready, head back down into town. The shrine is next.', thread: true },
   ],
 }
 
@@ -106,6 +115,8 @@ const festivalHall = {
     { kind: 'heading', text: 'One of the great three' },
     { text: 'It’s counted among Japan’s three great float festivals, along with Kyoto’s Gion Festival and the festivals of Takayama.' },
     { kind: 'find', text: 'Stand by a float and look up at how tall it is. Then imagine hauling it uphill on a winter night.' },
+    { kind: 'heading', text: 'Before the train', thread: true },
+    { text: 'These are the floats that are hauled to the shrine next door every December. From here, the day goes on down the valley by train.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -133,7 +144,9 @@ const chichibuShrine = {
     { kind: 'heading', text: 'The night festival' },
     { text: 'Every year on the 2nd and 3rd of December, the shrine holds the Chichibu Night Festival, when huge wooden floats hung with lanterns are hauled through the streets. It’s been going for more than 300 years, and it’s on UNESCO’s list of the world’s living heritage.' },
     { kind: 'find', text: 'Walk around the main hall and look closely at the carvings. See if you can find the dragon held in chains, and the owl.' },
-    { className: 'narrationClose', text: 'Next door, there’s a museum of the festival, if you’d like a detour. Otherwise, it’s time to take the train down the valley.' },
+    { kind: 'heading', text: 'Down the valley', thread: true },
+    { text: 'From the town’s shrine, the day heads down the valley by train, to the river.', thread: true },
+    { className: 'narrationClose', text: 'Next door, there’s a museum of the festival, if you’d like a detour. Otherwise, it’s time to take the train down the valley.', thread: true },
   ],
 }
 
@@ -157,12 +170,13 @@ const iwadatami = {
   stayMinutes: [45, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Stone tatami' },
-    { text: 'You’ve come down the valley to Nagatoro. Here the Arakawa River runs past wide, flat shelves of rock, layered like stone tatami mats. That’s what Iwadatami means.' },
+    { text: 'This is Nagatoro, down the valley from Chichibu. Here the Arakawa River runs past wide, flat shelves of rock, layered like stone tatami mats. That’s what Iwadatami means.' },
     { kind: 'heading', text: 'A protected valley' },
     { text: 'The Nagatoro gorge has been protected for its beauty, and as a natural monument, since 1924. Walk out across the rocks and find a spot near the water, and let the day slow right down.' },
     { kind: 'find', text: 'Watch for a boat coming down the river, and see it slip through between the rocks.' },
+    { kind: 'heading', text: 'The bottom of the valley', thread: true },
+    { text: 'You made it. This is what the day was building toward: the river at the bottom of the valley, running past its stone tatami. One stop is left, the second of the day’s shrines, a short walk away.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -195,11 +209,13 @@ const hodosan = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The dog and the fire' },
-    { text: 'That’s the last stop. Hodosan Shrine stands at the foot of Mount Hodo. Legend says that Prince Yamato Takeru was climbing the mountain to pray when a giant dog appeared to guide him. A wildfire came at them, and the dog leapt into it and put it out. The mountain was named for the fire that stopped.' },
+    { text: 'Hodosan Shrine stands at the foot of Mount Hodo. Legend says that Prince Yamato Takeru was climbing the mountain to pray when a giant dog appeared to guide him. A wildfire came at them, and the dog leapt into it and put it out. The mountain was named for the fire that stopped.' },
     { kind: 'heading', text: 'Painted carvings' },
     { text: 'Look closely at the main hall. It’s covered in carvings painted in bright colours, and they reward a slow look in the late light.' },
     { kind: 'find', text: 'Find the most colorful carving on the main hall, and see what story it tells.' },
-    DINNER,
+    { kind: 'heading', text: 'The second shrine', thread: true },
+    { text: 'That’s the last stop, and the second of the day’s two great shrines: from the town’s own, up on the hill, down the valley to this one at the foot of the mountain.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -216,6 +232,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'simpleEscape',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    // The moss phlox hill, while it's in bloom; the rest of the park has no hours posted.
+    'Hitsujiyama Park': 'unknown; Apr 15-May 06 08:00-17:00',
+    'Chichibu Shrine': 'unknown',
+    'Chichibu Matsuri Kaikan': { hours: '09:00-17:00; Dec-Mar 10:00-17:00; Mar-Nov Tu[4] off; Mar-Nov Tu[5] off; Dec-Feb Tu off; Dec 29-Jan 01 off', lastEntry: 30 },
+    'Nagatoro Iwadatami': '24/7',
+    'Hodosan Shrine': 'unknown',
+    // Its hours change with the season, and it stops for inspections.
+    'Hodosan Ropeway': '09:40-17:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'Laview express', detail: 'From Ikebukuro to Seibu-Chichibu in about 80 minutes, with a limited express ticket.', price: '¥1,700' },
+      { name: 'Chichibu Railway', detail: 'From Chichibu or Ohanabatake down the valley to Nagatoro. Pay with an IC card.', price: 'Fare posted' },
+    ],
+  },
   experiences: ['Nature', 'Scenic', 'Cultural', 'Hidden Gems'],
   departure: station,
   discovery: hitsujiyama,
@@ -233,8 +275,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against Chichibu's published
   // information for Hitsujiyama Park and the Chichibu Matsuri Kaikan.
+  // Hours and fares checked again in December 2026 (Seibu Railway, Ekitan,
+  // Walkerplus and rurubu).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, for the climb up to Hitsujiyama Park and the uneven rocks at Nagatoro.',
       'A Suica or PASMO card (or one on your phone): it works on the Seibu and Chichibu Railway trains.',
@@ -248,7 +292,7 @@ export default {
       'The Chichibu Railway down the valley to Nagatoro is a short ride, paid by IC card.',
     ],
     getting: [
-      'Start at Seibu-Chichibu Station: the Laview express from Ikebukuro takes about 80 minutes.',
+      { lead: 'By train', text: 'Start at Seibu-Chichibu Station: the Laview express from Ikebukuro takes about 80 minutes, for ¥1,700 (¥800 fare and ¥900 limited express ticket, or ¥200 more if you buy it on board).' },
       'Halfway, take the Chichibu Railway from Chichibu Station (or Ohanabatake, by Seibu-Chichibu) down the valley to Nagatoro.',
       'The walk ends at Hodosan Shrine, about 12 km from where it starts, but only about 15 minutes’ walk from Nagatoro Station. Trains run back up to Chichibu, or on toward Yorii and Kumagaya.',
       'Parking at Hitsujiyama costs ¥700 while the moss phlox is in bloom.',
@@ -259,9 +303,14 @@ export default {
       'The road up to Hodosan Shrine is a gentle climb.',
     ],
     restrictions: [
+      { lead: 'Hitsujiyama Park', text: 'The moss phlox hill is open 8 AM–5 PM while it’s in bloom, from about mid-April to early May. We couldn’t find posted hours for the park the rest of the year: go by day.' },
+      { lead: 'Chichibu Shrine and Hodosan Shrine', text: 'We couldn’t confirm their hours: go by day.' },
       { lead: 'Chichibu Matsuri Kaikan', text: '9 AM–5 PM from April to November, and 10 AM–5 PM from December to March. Last entry 4:30 PM. Closed on the fourth and fifth Tuesdays (March to November), every Tuesday (December to February) and December 29–January 1.' },
-      { lead: 'Moss phlox hill', text: '8 AM–5 PM while it’s in bloom.' },
-      'Stay back from the water’s edge at Nagatoro, especially when the river is high after rain.',
+      { lead: 'Nagatoro Iwadatami', text: 'Open any time, but go by day.' },
+      { lead: 'Hodosan Ropeway', text: 'From about 9:40 AM to 5 PM, changing with the season, and it stops for inspections.' },
+    ],
+    rules: [
+      { lead: 'Nagatoro', text: 'Stay back from the water’s edge, especially when the river is high after rain.' },
     ],
     tips: [
       'On December 2 and 3, the Chichibu Night Festival fills the town with huge floats and fireworks, and with crowds.',

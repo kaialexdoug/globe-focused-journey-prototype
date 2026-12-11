@@ -13,6 +13,13 @@
 // checked against published sources (Wikipedia, in English and Japanese) in
 // November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -30,7 +37,7 @@ import kosenjiPhoto from '../assets/journey/kusatsu/kosenji.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const busTerminal = {
@@ -53,7 +60,9 @@ const busTerminal = {
     { kind: 'heading', text: 'More than anywhere else' },
     { text: 'Hot water bubbles up all over town, more than 32,000 liters a minute, the most of any hot spring in Japan, and the whole place is built around it. Five hundred years ago, it was already counted among Japan’s three great hot springs.' },
     { kind: 'find', text: 'As you walk down into town, look for your first sight of the steam rising from the middle of it.' },
-    { className: 'narrationClose', text: 'Walk down into the town centre. You’ll pass the big steaming pool in the middle. Save it for later: we’re coming back.' },
+    { kind: 'heading', text: 'Saving the best', thread: true },
+    { text: 'The whole town is built around its water, and the day follows it: out to where it comes up from the ground, and back to the great pool in the middle.', thread: true },
+    { className: 'narrationClose', text: 'Walk down into the town centre. You’ll pass the big steaming pool in the middle. Save it for later: we’re coming back.', thread: true },
   ],
 }
 
@@ -78,7 +87,9 @@ const sainokawaraDori = {
     { kind: 'heading', text: 'Onsen manju' },
     { text: 'Try an onsen manju, a soft steamed bun filled with sweet bean paste, warm from the steamer. It’s the snack of hot-spring towns all over Japan.' },
     { kind: 'find', text: 'Find a shop steaming its manju out front, and buy one while it’s still warm.' },
-    { className: 'narrationClose', text: 'Follow the street to the end, and you’ll come out at the park.' },
+    { kind: 'heading', text: 'To the springs', thread: true },
+    { text: 'This street runs out to where the water comes up from the ground.', thread: true },
+    { className: 'narrationClose', text: 'Follow the street to the end, and you’ll come out at the park.', thread: true },
   ],
 }
 
@@ -106,6 +117,8 @@ const netsunoyu = {
     { kind: 'heading', text: 'The show' },
     { text: 'If there’s a show on, go in and watch. It’s louder and more fun than you’d expect.' },
     { kind: 'find', text: 'Find the long wooden boards, and count how many people stir the water at once.' },
+    { kind: 'heading', text: 'Too hot to start with', thread: true },
+    { text: 'It’s the same water that pours through the Yubatake, next door: far too hot, until it’s cooled.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -144,7 +157,9 @@ const sainokawaraPark = {
     { kind: 'heading', text: 'The colours of the water' },
     { text: 'Follow the path up the valley and watch the colours in the water and on the stones. The water here is strongly acidic, so look, but don’t touch: some of it is very hot.' },
     { kind: 'find', text: 'Find a spot where the water comes up out of the ground, bubbling among the rocks.' },
-    { className: 'narrationClose', text: 'Back in town, you can watch the hot water being stirred by hand, if you’d like a detour. Otherwise, it’s time for the big pool.' },
+    { kind: 'heading', text: 'Back to the middle', thread: true },
+    { text: 'From the springs out here, the water leads back to the middle of town, to the great pool you passed on the way.', thread: true },
+    { className: 'narrationClose', text: 'Back in town, you can watch the hot water being stirred by hand, if you’d like a detour. Otherwise, it’s time for the big pool.', thread: true },
   ],
 }
 
@@ -175,12 +190,13 @@ const yubatake = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The hot water field' },
     { text: 'This is the Yubatake, the “hot water field,” right in the heart of town. The spring water pours down long wooden channels to cool, steaming all the way, into a milky blue-green pool.' },
     { kind: 'heading', text: 'Water for a shogun' },
     { text: 'Its water has been famous for centuries. The eighth shogun, Tokugawa Yoshimune, had water from here carried all the way to his castle in Edo to bathe in. And from 1876, a German doctor, Erwin Bälz, physician to the Emperor, told the world about it.' },
     { kind: 'find', text: 'Walk all the way around the Yubatake. If you can, stay until dusk, when the lights come on and the steam glows.' },
+    { kind: 'heading', text: 'The heart of it', thread: true },
+    { text: 'You made it. This is what the day was building toward: the great steaming pool you passed at the start, the hot water field the whole town is built around. One stop is left: getting in.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -201,12 +217,12 @@ const otakinoyu = {
   stayMinutes: [60, 90],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'Time to get in' },
-    { text: 'That’s the last stop. You’ve spent the whole day looking at Kusatsu’s water. Now it’s time to get in it.' },
     { kind: 'heading', text: 'Hot, hotter, hottest' },
     { text: 'Otakinoyu is a big public bath house, with baths at different temperatures. Start with a cooler one, work your way up, and let the day soak out of you.' },
     { kind: 'find', text: 'Find the coolest bath first, then see how hot you can go.' },
-    DINNER,
+    { kind: 'heading', text: 'Time to get in', thread: true },
+    { text: 'That’s the last stop. You’ve spent the whole day looking at Kusatsu’s water. Now it’s time to get in it.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -223,6 +239,36 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    // Shops, each with its own hours.
+    'Sainokawara-dori': 'unknown',
+    'Sainokawara Park': '24/7',
+    'Sainokawara Rotenburo': { hours: '07:00-20:00; Dec-Mar 09:00-20:00', lastEntry: 30 },
+    // Six yumomi shows a day: 9:30, 10 and 10:30 AM, and 3:30, 4 and 4:30 PM.
+    Netsunoyu: '09:30-11:00,15:30-17:00',
+    // Lit up after dark.
+    Yubatake: '24/7',
+    Kosenji: 'unknown',
+    Otakinoyu: { hours: '09:00-21:00', lastEntry: 60 },
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Bus', 'Walk'],
+    transit: [
+      { name: 'Train and bus', detail: 'The JR Agatsuma Line to Naganohara-Kusatsuguchi, then the bus up to Kusatsu, about 25 minutes. Or a direct highway bus from Tokyo.', price: 'Fares posted' },
+    ],
+    parking: [
+      { name: 'The town’s lots', detail: 'Park in one and walk: the streets around the Yubatake are narrow and busy.', price: 'Rates posted' },
+    ],
+  },
   experiences: ['Interactive', 'Cultural', 'Scenic'],
   departure: busTerminal,
   discovery: sainokawaraDori,
@@ -240,8 +286,9 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against Kusatsu Town's and the
   // Kusatsu Onsen tourism association's published fees and hours.
+  // Hours checked again in December 2026 (Kusatsu's own listings and JR Bus Kanto).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A small towel for the baths, and a change of clothes.',
       'Shoes with a good grip: the town is hilly, and icy in winter.',
@@ -265,10 +312,16 @@ export default {
       'In winter the streets can be snowy and icy: take care, especially with a stroller.',
     ],
     restrictions: [
-      { lead: 'Netsunoyu shows', text: 'Six a day: at 9:30, 10 and 10:30 AM, and 3:30, 4 and 4:30 PM. They can be cancelled at short notice.' },
+      { lead: 'Sainokawara-dori', text: 'A street, so you can walk it any time, but most shops open from about 9 AM to the early evening.' },
+      { lead: 'Sainokawara Park and the Yubatake', text: 'Open any time. The Yubatake is lit up after dark.' },
       { lead: 'Sainokawara Rotenburo', text: '7 AM–8 PM (from 9 AM, December to March), last entry 7:30 PM.' },
+      { lead: 'Netsunoyu shows', text: 'Six a day: at 9:30, 10 and 10:30 AM, and 3:30, 4 and 4:30 PM. They can be cancelled at short notice.' },
+      { lead: 'Kosenji', text: 'We couldn’t confirm its hours, but you can climb its steps for the view by day.' },
       { lead: 'Otakinoyu', text: '9 AM–9 PM, last entry 8 PM.' },
-      'In the baths, wash before you get in, and no swimsuits. Many baths in Japan turn away people with tattoos, so check before you go.',
+    ],
+    rules: [
+      { lead: 'In the baths', text: 'Wash before you get in, and no swimsuits. Many baths in Japan turn away people with tattoos, so check before you go.' },
+      { lead: 'Sainokawara Park', text: 'The water is strongly acidic, and some of it is very hot: look, but don’t touch.' },
     ],
     tips: [
       'Kusatsu’s water is strongly acidic: take off silver jewellery before you bathe, or it’ll tarnish.',

@@ -24,6 +24,13 @@
 // on the Reikadō fire and the ropeway's hours and fares, and reports on the
 // visitor tax and ferry fares. See JOURNEY_ENGINE_LOG.md for what's
 // uncertain.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/miyajima/hero.jpg'
 import shrinePhoto from '../assets/journey/miyajima/shrine.jpg'
@@ -32,7 +39,7 @@ import kuguriIwaPhoto from '../assets/journey/miyajima/kuguri-iwa.jpg'
 import summitPhoto from '../assets/journey/miyajima/summit.jpg'
 import toriiPhoto from '../assets/journey/miyajima/torii.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const shrine = {
   id: 'itsukushimaShrine',
@@ -51,10 +58,10 @@ const shrine = {
     { className: 'narrationLead', text: 'You’re at sea level. By lunchtime you’ll be 535 metres above it, on your own feet.' },
     { kind: 'heading', text: 'An island that is a god' },
     { text: 'Since ancient times, people have worshipped Miyajima itself, the whole island, as goddesses. The shrine is said to have been founded in 593, and it’s built out over the tidal flat on posts, so at high tide it seems to float. Its floorboards have small gaps between them, to let the pressure of the sea through.' },
-    { kind: 'heading', text: 'The mountain behind' },
-    { text: 'Look up behind the shrine: that’s Mount Misen, today’s summit. Its ancient forest is part of the same World Heritage Site as the shrine. You start from zero metres, and the island’s own tourist association warns visitors not to underestimate it.' },
-    { kind: 'find', text: 'Find the great red torii out in the sea, and fix it in your mind. You’ll be looking down on it from the top in a few hours.' },
-    { className: 'narrationClose', text: 'Walk on past the shrine and up the lane to Daishō-in, about 10 minutes. Tap “I’m Here” at its gate.' },
+    { kind: 'find', text: 'Find the great red torii out in the sea, and fix it in your mind.' },
+    { kind: 'heading', text: 'The mountain behind', thread: true },
+    { text: 'Look up behind the shrine: that’s Mount Misen, today’s summit. Its ancient forest is part of the same World Heritage Site as the shrine. You start from zero metres, and the island’s own tourist association warns visitors not to underestimate it. You’ll be looking down on that torii from the top in a few hours.', thread: true },
+    { className: 'narrationClose', text: 'Walk on past the shrine and up the lane to Daishō-in, about 10 minutes. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -79,7 +86,9 @@ const daishoIn = {
     { kind: 'heading', text: 'Five hundred faces' },
     { text: 'Hundreds of small stone figures of the Buddha’s disciples line one of the temple’s stairways, each with a face of its own: some laughing, some lost in thought, some looking as if they’ve just climbed a mountain.' },
     { kind: 'find', text: 'Each of you find the stone disciple that looks most like someone else in your group. Show them.' },
-    { className: 'narrationClose', text: 'The Daishōin trail starts here, on the left just before the bridge in front of the temple’s Niōmon gate. It’s about 2.6 km and 500 m up, mostly stone steps: allow an hour and a half to two hours. Tap “I’m Here” when you reach the temple halls near the top.' },
+    { kind: 'heading', text: 'Up the mountain', thread: true },
+    { text: 'From here, the old trail climbs to the top of the mountain the monk Kūkai opened, more than 1,200 years ago.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'The Daishōin trail starts here, on the left just before the bridge in front of the temple’s Niōmon gate. It’s about 2.6 km and 500 m up, mostly stone steps: allow an hour and a half to two hours. Tap “I’m Here” when you reach the temple halls near the top.' },
   ],
 }
 
@@ -101,13 +110,15 @@ const kuguriIwa = {
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Counting stones' },
-    { text: 'On the way up you passed small guide stones, one every chō, an old measure of 109 metres: 24 of them from the bottom to the top. The path is old, too. Japan’s first prime minister, Itō Hirobumi, was devoted to this mountain and paid for it to be repaired in 1906. His monument stands at the start.' },
+    { text: 'Along the Daishōin trail up from the shrine are small guide stones, one every chō, an old measure of 109 metres: 24 of them from the bottom to the top. The path is old, too. Japan’s first prime minister, Itō Hirobumi, was devoted to this mountain and paid for it to be repaired in 1906. His monument stands at the start.' },
     { kind: 'heading', text: 'Kūkai’s fire' },
     { text: 'The monk Kūkai opened Misen as a place of training in 806, and a fire he’s said to have lit has been kept burning ever since, for more than 1,200 years. In 1964 it was used to light the Flame of Peace in Hiroshima’s Peace Memorial Park. On 20 May 2026 the hall that held it, the Reikadō, burned down. Daishō-in says the flame itself was carried out safely and is still kept alight, and the hall is to be rebuilt by November 2027. Until then you won’t see it: ask at the temple.' },
     { kind: 'heading', text: 'Through the rock' },
     { text: 'The top of Misen is a jumble of enormous granite boulders. Here the path goes straight underneath them, through a natural tunnel called Kuguri-iwa, “the rock you pass through”.' },
     { kind: 'find', text: 'One of Misen’s seven wonders is Kanman-iwa, a rock up here that’s said to ebb and flow with the tide, more than 500 metres above the sea. See if your group can find it.' },
-    { className: 'narrationClose', text: 'Pass through the rock and climb the last few minutes to the summit. Tap “I’m Here” at the observatory.' },
+    { kind: 'heading', text: 'Where the flame went', thread: true },
+    { text: 'Kūkai’s flame went down the mountain to Hiroshima. From the top, a few minutes on, you can see where it went.', thread: true },
+    { className: 'narrationClose', text: 'Pass through the rock and climb the last few minutes to the summit. Tap “I’m Here” at the observatory.', thread: true },
   ],
 }
 
@@ -128,12 +139,13 @@ const summit = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: '535 metres, from zero' },
-    { text: 'This is the highest point on Miyajima, and you walked all of it, from the shrine at the water’s edge. The island is about 9 km long and 4 km wide. It became an island around 6,000 years ago, when the sea rose and cut it off from the mainland.' },
+    { text: 'This is the highest point on Miyajima. The island is about 9 km long and 4 km wide. It became an island around 6,000 years ago, when the sea rose and cut it off from the mainland.' },
     { kind: 'heading', text: 'The whole Inland Sea' },
     { text: 'All around you are the islands of the Seto Inland Sea. Across the water to the north-east is Hiroshima, where the flame from this mountain still burns in the Peace Memorial Park.' },
-    { kind: 'find', text: 'Find the red torii you looked at this morning, far below. Then find Hiroshima.' },
+    { kind: 'find', text: 'Find the red torii far below. Then find Hiroshima.' },
+    { kind: 'heading', text: 'From zero', thread: true },
+    { text: 'You made it. This is what the day was building toward: 535 metres, and you walked all of it, from the shrine at the water’s edge. The torii you fixed in your mind this morning is down there. One stop is left, back at the bottom, right beside it.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -156,10 +168,10 @@ const otorii = {
   narration: [
     { kind: 'heading', text: 'A gate that stands by itself' },
     { text: 'The Great Torii is about 16.8 metres tall, and its two main pillars are about 13 metres tall and nearly 10 metres round. It isn’t buried in the seabed at all: it stands up by its own weight. This one, the ninth, has stood here since 1875.' },
-    { kind: 'heading', text: 'Back where you started' },
-    { text: 'This morning you looked at it from the shrine. At midday it was a red speck from the top of the mountain. Now you’re beside it again, with 535 metres in your legs. If you’re lucky, the sun goes down right behind it.' },
     { kind: 'find', text: 'At low tide you can walk out across the sand to the torii’s feet. If the water’s out, go and put a hand on a pillar that has stood on its own since 1875.' },
-    DINNER,
+    { kind: 'heading', text: 'Back where you started', thread: true },
+    { text: 'This morning you looked at it from the shrine. At midday it was a red speck from the top of the mountain. Now you’re beside it again, with 535 metres in your legs. If you’re lucky, the sun goes down right behind it.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -176,6 +188,29 @@ export default {
   stops: '~5 stops',
   difficulty: 'Active',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Itsukushima Shrine': '06:30-17:30; Mar 01-Oct 14 06:30-18:00; Dec 06:30-17:00; Jan 01 00:00-18:30; Jan 02-Jan 03 06:30-18:30',
+    'Daishō-in': 'unknown',
+    // On the mountain; the ropeway down runs 9:20 AM to 4:30 PM.
+    'The Halls and Kuguri-iwa': 'unknown',
+    'The Summit of Misen': 'unknown',
+    'The Great Torii': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Ferry', 'Walk'],
+    transit: [
+      { name: 'Ferry from Miyajimaguchi', detail: 'About 10 minutes, every 15 minutes. The visitor tax is paid with the fare.', price: 'About ¥200, plus ¥100 tax' },
+    ],
+  },
   experiences: ['Adventure', 'Nature', 'Scenic', 'Cultural'],
   departure: shrine,
   discovery: daishoIn,
@@ -189,8 +224,10 @@ export default {
     timeOfDay: 'Start by about 9:30 in the morning',
     timeNote: 'To be on top by lunchtime, and down before the ropeway’s last car at 4:30 PM.',
   },
+  // Hours checked again in December 2026 (Mapple, the Miyajima Tourist
+  // Association and the shrine's listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Hiking shoes with grip: most of the climb is stone steps.',
       'At least a litre of water each, and snacks: there are no toilets along the trails, and water can’t be counted on at the top.',
@@ -204,7 +241,7 @@ export default {
       { lead: 'Ropeway down', text: '¥1,100 one way for adults.' },
     ],
     getting: [
-      'Take the ferry from Miyajimaguchi, about 10 minutes, then walk along the shore to the shrine, about 15 minutes.',
+      'Take the ferry from Miyajimaguchi, about 10 minutes, then walk along the shore to the shrine, about 15 minutes. Two ferry companies each run about every 15 minutes.',
       'It ends at the shore by the shrine, about 15 minutes’ walk back to the ferry pier.',
     ],
     access: [
@@ -212,9 +249,14 @@ export default {
       'The island’s tourist association warns of hornets and vipers on the mountain: stay on the path.',
     ],
     restrictions: [
+      { lead: 'Itsukushima Shrine', text: 'From 6:30 AM. It closes at 6 PM from March to mid-October, 5:30 PM from mid-October to November and in January and February, and 5 PM in December. Open all night on New Year’s Eve.' },
+      { lead: 'Daishō-in', text: 'We couldn’t confirm its hours: go by day.' },
+      { lead: 'Mount Misen', text: 'The trails are open by day. The Reikadō, the hall of the eternal flame, burned down on 20 May 2026 and is being rebuilt; the rest of the mountain reopened the next day.' },
       { lead: 'The ropeway', text: 'Up 9 AM–4 PM, down 9:20 AM–4:30 PM. On some busy days it needs booking online: check its website. If you miss the last car, it’s another 1 to 1½ hours down on foot.' },
-      { lead: 'The Reikadō', text: 'The hall of the eternal flame burned down on 20 May 2026 and is being rebuilt. The rest of the mountain reopened the next day.' },
-      { lead: 'Itsukushima Shrine', text: 'From 6:30 AM; it closes between 5 and 6:30 PM, depending on the time of year.' },
+      { lead: 'The Great Torii', text: 'Open any time. You can walk out to it at low tide.' },
+    ],
+    rules: [
+      { lead: 'Mount Misen', text: 'The island’s tourist association warns of hornets and vipers on the mountain: stay on the path.' },
     ],
     tips: [
       'Of the three trails up, the Daishōin route is the one the island’s tourist association describes as having very good views on the way.',

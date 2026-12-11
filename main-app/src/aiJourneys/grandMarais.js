@@ -14,6 +14,13 @@
 // was checked against published sources (Wikipedia and North House Folk
 // School) in November 2026.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -32,7 +39,7 @@ import fishhousePhoto from '../assets/journey/grand-marais/jim-scott-fishhouse.j
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const harbor = {
@@ -64,8 +71,10 @@ const harbor = {
     { text: 'The Ojibwe name for this place is Gichi-biitoobiig, the great double water, for the two bays side by side. In the 1700s it was a busy fur-trading station, and the French Canadian voyageurs called it Grand Marais, the great marsh, after a little marsh at the head of the bay.' },
     { kind: 'heading', text: 'A town of makers' },
     { text: 'Ever since, Grand Marais has lived by what people make and catch here. Just up the street, the Bally family were blacksmiths for nearly a century, from 1911, mending everything from lumber-camp gear to fishing rigs, cars and snowmobiles.' },
-    { kind: 'find', text: 'Find the rocky point across the harbor. That’s Artist’s Point, and you’ll be out on it later.' },
-    { className: 'narrationClose', text: 'Walk along the waterfront. The first stop is a little red building you’ll probably smell before you see.' },
+    { kind: 'find', text: 'Find the rocky point across the harbor. That’s Artist’s Point.' },
+    { kind: 'heading', text: 'Around the harbor', thread: true },
+    { text: 'The day goes all the way around this harbor: out to that rocky point, and back to the little lighthouse at the end of the breakwall.', thread: true },
+    { className: 'narrationClose', text: 'Walk along the waterfront. The first stop is a little red building you’ll probably smell before you see.', thread: true },
   ],
 }
 
@@ -99,9 +108,11 @@ const donuts = {
     { kind: 'heading', text: 'A bold name' },
     { text: 'Merieta Altrichter started making donuts by hand here in 1969, to add to the money from her day job. In 1978 the little shop took its bold new name, and her family has run it ever since. Decide for yourself.' },
     { kind: 'heading', text: 'The keeper’s house' },
-    { text: 'Right next door is the Lightkeeper’s House, built in 1896 for the family who kept the harbor light. It’s the county’s history museum now. You’ll see the light itself at the end of the day.' },
+    { text: 'Right next door is the Lightkeeper’s House, built in 1896 for the family who kept the harbor light. It’s the county’s history museum now.' },
     { kind: 'find', text: 'Take your donut down to the water, and find the little white lighthouse at the end of the breakwall.' },
-    { className: 'narrationClose', text: 'Next, a school on the harbor where people come to learn the old ways of making things.' },
+    { kind: 'heading', text: 'Makers, still', thread: true },
+    { text: 'The town still lives by what people make. You’ll see the keeper’s light itself at the end of the day, but first, around the harbor, a school for the old crafts.', thread: true },
+    { className: 'narrationClose', text: 'Next, a school on the harbor where people come to learn the old ways of making things.', thread: true },
   ],
 }
 
@@ -129,6 +140,8 @@ const cascadeRiver = {
     { kind: 'heading', text: 'Built to be seen' },
     { text: 'In 1934, the Civilian Conservation Corps started building a wayside here, with a stone overlook wall 535 feet long, made of rock quarried nearby. It was held up as a model of how a roadside park should be done.' },
     { kind: 'find', text: 'Follow the trail up beside the river, and count the falls as you climb.' },
+    { kind: 'heading', text: 'Made by hand', thread: true },
+    { text: 'Like the old crafts at the folk school, this wall was made by hand, from rock quarried nearby.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -168,7 +181,9 @@ const northHouse = {
     { kind: 'heading', text: 'The fishermen’s harbor' },
     { text: 'Next door is the Jim Scott Fishhouse, built in 1907 by a family of fishermen. In the season they cleaned and packed lake trout and whitefish in it, and over the winter they stored and mended their gear.' },
     { kind: 'find', text: 'Wander the campus and find something half-made: a boat, a bowl or a basket, taking shape in one of the workshops.' },
-    { className: 'narrationClose', text: 'A short drive down the shore, there’s a river in a gorge, if you’d like a detour. Otherwise, walk around the harbor to the point.' },
+    { kind: 'heading', text: 'Out to the point', thread: true },
+    { text: 'From here the harbor curves around to the point that shelters it, the reason the voyageurs and the fishermen landed here at all.', thread: true },
+    { className: 'narrationClose', text: 'A short drive down the shore, there’s a river in a gorge, if you’d like a detour. Otherwise, walk around the harbor to the point.', thread: true },
   ],
 }
 
@@ -188,12 +203,13 @@ const artistsPoint = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The island that made a harbor' },
     { text: 'Artist’s Point was once an island of old lava. Over time, the lake’s currents piled up gravel between it and the shore, until it was joined to the land. It’s what shelters the harbor, and why the voyageurs and the fishermen found a safe place to land here.' },
     { kind: 'heading', text: 'Two kinds of water' },
     { text: 'On one side of you, the harbor is calm. On the other is Lake Superior, the biggest freshwater lake in the world by area, going on as far as you can see.' },
-    { kind: 'find', text: 'Find a flat ledge facing the open lake, and sit for a while. Then turn around and find the harbor you walked around.' },
+    { kind: 'find', text: 'Find a flat ledge facing the open lake, and sit for a while. Then turn around and find the harbor.' },
+    { kind: 'heading', text: 'The point across the harbor', thread: true },
+    { text: 'You made it. This is what the day was building toward: the point you saw from across the harbor at the start, the old island that made this a place to land. One stop is left, at the end of the breakwall.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -220,9 +236,11 @@ const lighthouse = {
     { kind: 'heading', text: 'The light at the end' },
     { text: 'This little light was first lit in 1922, and it still guides boats into the harbor. Take care out here if the waves are up: the wall gets wet and slippery.' },
     { kind: 'heading', text: 'One harbor' },
-    { text: 'Look back at the town from here: the keeper’s house where you had your donut, the fishhouse and the folk school, all around one harbor. It’s the same water the voyageurs came into, back in the 1700s.' },
+    { text: 'Look back at the town from here: the keeper’s house, the fishhouse and the folk school, all around one harbor. It’s the same water the voyageurs came into, back in the 1700s.' },
     { kind: 'find', text: 'As it gets dark, watch for the light to come on at the top of the tower.' },
-    DINNER,
+    { kind: 'heading', text: 'All the way around', thread: true },
+    { text: 'You’ve been all the way around the harbor today, from the donut shop to the point and out to this light, the one the keeper’s house was built for.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -239,6 +257,36 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'simpleEscape',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    'Grand Marais Harbor': '24/7',
+    // Staffed on summer weekends.
+    'Bally Blacksmith Shop': 'unknown',
+    // Mid-May to mid-October; listings don't agree on the days and times.
+    'World’s Best Donuts': 'May-Oct unknown; Nov-Apr off',
+    // Summer hours late May to mid-October; listings don't agree on the rest of the year.
+    'Lightkeeper’s House': 'unknown',
+    'North House Folk School': 'unknown',
+    'Jim Scott Fishhouse': 'unknown',
+    // Like every Minnesota state park: 8 AM to 10 PM, all year.
+    'Cascade River State Park': '08:00-22:00',
+    'Artist’s Point': '24/7',
+    'Grand Marais Lighthouse': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Around the harbor', detail: 'Street parking and small lots downtown. They fill on summer weekends, so come early.', price: 'Check the signs' },
+    ],
+  },
   experiences: ['Scenic', 'Hidden Gems', 'Interactive', 'Culinary', 'Nature'],
   departure: harbor,
   discovery: donuts,
@@ -256,8 +304,10 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against the Minnesota DNR's state
   // park permit page.
+  // Hours and parking checked again in December 2026 (the Cook County
+  // Historical Society and the Minnesota DNR); the shops' hours aren't posted.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Warm layers and a windproof jacket: Lake Superior keeps Grand Marais cool, even in summer.',
       'Shoes with a good grip, for the bare rock at Artist’s Point and the breakwall.',
@@ -271,16 +321,24 @@ export default {
     ],
     getting: [
       'You’ll need a car: Grand Marais is about 2½ hours up the shore from Duluth on Highway 61.',
+      { lead: 'Parking', text: 'There’s street parking and small public lots downtown, around the harbor, but they fill on summer weekends, so come early. Check the signs: some spots may be paid in summer.' },
+      { lead: 'Cascade River', text: 'The detour is a short drive down the shore, and needs a state park vehicle permit: $7 for a day or $35 for a year.' },
       'The walk starts at the harbor and ends at the lighthouse, about 500 metres away.',
-      'There’s parking around the harbor, but it fills on summer weekends.',
     ],
     access: [
       'Flat along the harbor, with a little rise up to North House.',
       'Artist’s Point is bare, uneven rock, and the breakwall to the lighthouse has no railings: neither suits a wheelchair or stroller.',
     ],
     restrictions: [
+      { lead: 'The harbor, Artist’s Point and the lighthouse', text: 'Outdoors, so you can visit them any time.' },
+      { lead: 'Bally Blacksmith Shop', text: 'Open on summer weekends, staffed by the Cook County Historical Society: check its hours before you go.' },
+      { lead: 'World’s Best Donuts', text: 'Only open in the warmer months, roughly mid-May to mid-October, from 7 AM. Listings don’t agree on the days and closing times, and it sells out, so go early.' },
+      { lead: 'Lightkeeper’s House', text: 'The Cook County History Museum’s summer hours run from late May to mid-October (May 23 to Oct 19). Outside that, check before you go.' },
+      { lead: 'North House Folk School and the Jim Scott Fishhouse', text: 'The campus is on the harbor, with classes going on in its workshops, and its store keeps its own hours. Check before you go if you’d like to see inside.' },
+      { lead: 'Cascade River State Park', text: 'Open every day, 8 AM–10 PM, all year, like every Minnesota state park.' },
+    ],
+    rules: [
       { lead: 'The breakwall', text: 'Don’t go out on it when waves are breaking over it: it gets wet and very slippery.' },
-      'Many shops, World’s Best Donuts included, only open in the warmer months, from spring to fall.',
     ],
     tips: [
       'World’s Best Donuts sells out: go early in the morning.',

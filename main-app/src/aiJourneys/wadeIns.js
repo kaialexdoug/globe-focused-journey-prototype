@@ -17,6 +17,13 @@
 // Florida State Parks' own pages for the park (its history, the new names,
 // hours, fees and current closures). The boat ramp has no licensed photo
 // of its own, so its photo is boats on the park's lagoon, beside it.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/wade-ins/hero.jpg'
 import lasOlasBeachPhoto from '../assets/journey/wade-ins/las-olas-beach.jpg'
@@ -25,7 +32,7 @@ import parkBeachPhoto from '../assets/journey/wade-ins/park-beach.jpg'
 import beachSouthPhoto from '../assets/journey/wade-ins/beach-south.jpg'
 import lagoonPhoto from '../assets/journey/wade-ins/lagoon.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const lasOlasBeach = {
   id: 'lasOlasBeach',
@@ -47,7 +54,9 @@ const lasOlasBeach = {
     { kind: 'heading', text: 'The wade-in' },
     { text: 'So on 4 July 1961, Dr. Mizell, NAACP chapter president Eula Johnson and a small group came here, to the whites-only beach near Las Olas Boulevard, and walked into the sea. It was the first of a series of wade-ins that made national news.' },
     { kind: 'find', text: 'Walk down to the water’s edge and stand where they stood.' },
-    { className: 'narrationClose', text: 'Now drive south to the beach they were promised, about 20 minutes. Tap “I’m Here” at the park entrance.' },
+    { kind: 'heading', text: 'The beach they were promised', thread: true },
+    { text: 'Today follows them from this beach to the one the county set aside, and never built a road to.', thread: true },
+    { className: 'narrationClose', text: 'Now drive south to the beach they were promised, about 20 minutes. Tap “I’m Here” at the park entrance.', thread: true },
   ],
 }
 
@@ -69,11 +78,13 @@ const parkEntrance = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The “colored beach”' },
-    { text: 'This was it. In 1951 the county attorney, John U. Lloyd, found this site for a beach for Black residents, and for decades the park carried his name. But with no road, the only way to reach it was by water.' },
+    { text: 'In 1951 the county attorney, John U. Lloyd, found this site for a beach for Black residents, and for decades the park carried his name. But with no road, the only way to reach it was by water.' },
     { kind: 'heading', text: 'New names' },
     { text: 'In 2016 Florida renamed the park for Dr. Mizell and Eula Johnson, and named its pavilions and boat ramp for others who fought for this coast and this county.' },
     { kind: 'find', text: 'Read the names on the park sign, and keep an eye out for the historical markers inside the park.' },
-    { className: 'narrationClose', text: 'Drive north along the park road to the boat ramp, about 8 minutes. Tap “I’m Here” at the ramp.' },
+    { kind: 'heading', text: 'Only by water', thread: true },
+    { text: 'With no road, people came by boat, and the ramp up the park road is where they landed.', thread: true },
+    { className: 'narrationClose', text: 'Drive north along the park road to the boat ramp, about 8 minutes. Tap “I’m Here” at the ramp.', thread: true },
   ],
 }
 
@@ -99,7 +110,9 @@ const boatRamp = {
     { kind: 'heading', text: 'Into the courts' },
     { text: 'In July 1962 the city of Fort Lauderdale asked a court to stop the wade-ins. The court ruled for the protesters, and their win helped launch a wider movement that soon integrated the county’s schools. Another name in this park, the lawyer W. George Allen, filed those school cases.' },
     { kind: 'find', text: 'Look across the water and imagine arriving here the only way you could: by boat.' },
-    { className: 'narrationClose', text: 'Now back south to the beach, a couple of minutes by car. Use one of the open beach accesses, and tap “I’m Here” on the sand.' },
+    { kind: 'heading', text: 'Back to the sand', thread: true },
+    { text: 'The fight went from the water to the courts, and the beach it won is just south of here.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now back south to the beach, a couple of minutes by car. Use one of the open beach accesses, and tap “I’m Here” on the sand.' },
   ],
 }
 
@@ -119,10 +132,11 @@ const parkBeach = {
   stayMinutes: [45, 90],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The last wild beach in Broward' },
     { text: 'Because it was set aside and then forgotten, this became the last undeveloped stretch of coast in Broward County: dunes, sea oats and hardwood hammock instead of towers. A beach that was once all some people were allowed is now one everybody comes to.' },
     { kind: 'find', text: 'Walk into the water up to your knees, the way Eula Johnson and Dr. Mizell did on Las Olas Beach.' },
+    { kind: 'heading', text: 'The beach they won', thread: true },
+    { text: 'You made it. This is what the day was building toward: the beach Dr. Mizell and Eula Johnson fought for, open to everyone. One stop is left, along the shore.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -144,9 +158,11 @@ const beachSouth = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'An older walk' },
-    { text: 'In the late 1800s, before any road, the mail from Palm Beach to Miami was carried on foot along this coast: 68 miles, barefoot on the hard sand at the water’s edge. This beach was part of the barefoot mailmen’s route. A shore people have always walked, and that everyone can walk now.' },
+    { text: 'In the late 1800s, before any road, the mail from Palm Beach to Miami was carried on foot along this coast: 68 miles, barefoot on the hard sand at the water’s edge. This beach was part of the barefoot mailmen’s route.' },
     { kind: 'find', text: 'Walk south along the water’s edge, barefoot, for as long as you like.' },
-    { className: 'narrationClose', text: 'That’s the end. The park closes at sunset.' },
+    { kind: 'heading', text: 'Everyone’s shore', thread: true },
+    { text: 'A shore people have always walked, and, since Dr. Mizell and Eula Johnson waded in, one everyone can walk.', thread: true },
+    { className: 'narrationClose', text: 'That’s the end. The park closes at sunset.', thread: true },
   ],
 }
 
@@ -164,6 +180,26 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    // 8 AM to sunset, every day: sunset rounded down, month by month.
+    'Dr. Von D. Mizell-Eula Johnson State Park': '08:00-17:30; Feb-Mar 08:00-18:00; Apr-Aug 08:00-19:30; Sep 08:00-19:00; Oct 08:00-18:30',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Las Olas Beach', detail: 'City lots and the Las Olas Garage, by the start.', price: '$4 an hour' },
+      { name: 'Mizell-Johnson State Park', detail: 'The park’s own lots. The fee is your way into the park too.', price: '$6 a car' },
+    ],
+  },
   experiences: ['Historical', 'Cultural', 'Nature', 'Hidden Gems'],
   departure: lasOlasBeach,
   discovery: parkEntrance,
@@ -177,8 +213,9 @@ export default {
     timeOfDay: 'From mid-morning',
     timeNote: 'With time on the park’s beach before it closes at sunset.',
   },
+  // Parking checked again in December 2026 (Fort Lauderdale's parking pages).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A car: the two beaches are about 14 km apart.',
       'Swimsuits, towels, water and sun protection.',
@@ -196,7 +233,10 @@ export default {
       'The beach is reached over the dunes on walkways; the sand is soft.',
     ],
     restrictions: [
-      { lead: 'Hours', text: 'The park is open 8 AM to sunset every day.' },
+      { lead: 'Las Olas Beach', text: 'Open any time.' },
+      { lead: 'Mizell-Johnson State Park', text: 'Open 8 AM to sunset every day.' },
+    ],
+    rules: [
       { lead: 'Closures (October 2026)', text: 'Because of erosion, beach access from Parking Lot 5 and the Jetty parking lot are closed, as are restrooms 3 and 4 and beach access from lot 3. Follow the posted signs and use the accesses that are open.' },
     ],
     tips: [

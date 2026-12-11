@@ -14,6 +14,13 @@
 // published sources (Wikipedia, the Bahamas tourism board, and others) in
 // November 2026. Stories that are only legends say so.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates. To take it out, remove it from
@@ -31,7 +38,7 @@ import graycliffPhoto from './assets/journey/nassau/graycliff.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE,
 } from './aiJourneys/parts.js'
 
 const parliamentSquare = {
@@ -62,9 +69,11 @@ const parliamentSquare = {
     { kind: 'heading', text: 'A republic of pirates' },
     { text: 'Three hundred years ago, Nassau was the pirate capital of the Caribbean. Blackbeard, Calico Jack and Anne Bonny all sailed from the harbour just behind you. Then in 1718 a new governor, Woodes Rogers, arrived, offered the pirates a pardon, and hanged the ones who wouldn’t take it. The colony’s motto became “Expulsis piratis, restituta commercia”: pirates expelled, commerce restored.' },
     { kind: 'heading', text: 'Pink for a parliament' },
-    { text: 'These pink buildings went up in 1815, built by Loyalists who had left the new United States. The Bahamas has been governed from here ever since, and when it became independent in 1973, it left the pirates’ motto behind for a new one. Hold on to that: you’ll hear it at the end.' },
+    { text: 'These pink buildings went up in 1815, built by Loyalists who had left the new United States. The Bahamas has been governed from here ever since, and when it became independent in 1973, it left the pirates’ motto behind for a new one.' },
     { kind: 'find', text: 'Find Queen Victoria, seated on her throne in white stone in the middle of the square. She’s been there since 1905.' },
-    { className: 'narrationClose', text: 'Now for the climb. The Queen’s Staircase is about fifteen minutes away, and at the top of it is a fort.' },
+    { kind: 'heading', text: 'Hold on to that', thread: true },
+    { text: 'Hold on to that new motto: you’ll hear it at the end of the day.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now for the climb. The Queen’s Staircase is about fifteen minutes away, and at the top of it is a fort.' },
   ],
 }
 
@@ -102,9 +111,11 @@ const queensStaircase = {
     { kind: 'heading', text: 'Cut by hand' },
     { text: 'In 1793 and 1794, about 600 enslaved people cut this staircase out of solid limestone, a deep passage climbing about 30 metres, so soldiers could get quickly between the town and the new fort at the top. It was only named for Queen Victoria decades later. Locals still call it the 66 Steps.' },
     { kind: 'heading', text: 'The governor who fled a revolution' },
-    { text: 'The fort at the top, Fort Fincastle, was built by Lord Dunmore, the last royal governor of Virginia, until the American Revolution chased him out. In 1775 he had promised freedom to enslaved people who would fight for the King. Here, he built his forts with enslaved labour. You’ll meet him again at the peak.' },
+    { text: 'The fort at the top, Fort Fincastle, was built by Lord Dunmore, the last royal governor of Virginia, until the American Revolution chased him out. In 1775 he had promised freedom to enslaved people who would fight for the King. Here, he built his forts with enslaved labour.' },
     { kind: 'find', text: 'Count the steps as you climb. There are 65 now: the 66th is said to be buried under the road at the bottom.' },
-    { className: 'narrationClose', text: 'Once you’ve seen the fort, head back down and west across town to Government House, about twenty minutes away.' },
+    { kind: 'heading', text: 'Dunmore again', thread: true },
+    { text: 'You’ll meet Dunmore again at the peak, at his biggest fort.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Once you’ve seen the fort, head back down and west across town to Government House, about twenty minutes away.' },
   ],
 }
 
@@ -129,10 +140,12 @@ const watlingsDistillery = {
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A pirate’s name' },
-    { text: 'Remember the pirates? This distillery is named after one of them, John Watling, a 17th-century buccaneer who, legend says, kept the Sabbath and banned gambling on board. An island was named after him too: Watling’s Island, until 1925, when it was renamed San Salvador, the name Columbus gave to his first landfall in the Americas.' },
+    { text: 'This distillery is named after one of Nassau’s pirates, John Watling, a 17th-century buccaneer who, legend says, kept the Sabbath and banned gambling on board. An island was named after him too: Watling’s Island, until 1925, when it was renamed San Salvador, the name Columbus gave to his first landfall in the Americas.' },
     { kind: 'heading', text: 'A house from Dunmore’s day' },
-    { text: 'The house, the Buena Vista estate, dates back to 1789, the same years Dunmore was building his forts. It opened as a distillery in 2013, and you can wander through and see how the rum is made.' },
+    { text: 'The house, the Buena Vista estate, dates back to 1789, the same years Lord Dunmore was building his forts. It opened as a distillery in 2013, and you can wander through and see how the rum is made.' },
     { kind: 'find', text: 'Find the old well, carved out of the limestone more than 200 years ago.' },
+    { kind: 'heading', text: 'Pirates and forts', thread: true },
+    { text: 'A pirate’s name on a house from Dunmore’s day: two of today’s stories, under one roof.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -171,7 +184,9 @@ const governmentHouse = {
     { kind: 'heading', text: 'A king in exile' },
     { text: 'In 1940, Britain needed somewhere to send Edward, the king who had given up his throne to marry Wallis Simpson. It made him governor of the Bahamas, and for five years the Duke and Duchess of Windsor lived in this house. Wallis had it redecorated, at well over the budget.' },
     { kind: 'find', text: 'Find Columbus on the stairway, and decide for yourself: explorer, or pirate?' },
-    { className: 'narrationClose', text: 'Next, the peak: Fort Charlotte, Dunmore’s biggest fort, about half an hour west. There’s a rum distillery on the way, if you’d like a detour.' },
+    { kind: 'heading', text: 'The fort that cost him', thread: true },
+    { text: 'Next is the fort that’s said to have cost Lord Dunmore his job.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Next, the peak: Fort Charlotte, Dunmore’s biggest fort, about half an hour west. There’s a rum distillery on the way, if you’d like a detour.' },
   ],
 }
 
@@ -191,12 +206,13 @@ const fortCharlotte = {
   stayMinutes: [30, 45],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Dunmore’s biggest fort' },
     { text: 'Fort Charlotte is Lord Dunmore’s grandest work, begun in 1787 and named after Queen Charlotte, the wife of King George III. It has a moat, dungeons, passages cut into the rock and dozens of cannons, and it’s said its cost helped get Dunmore called back to London.' },
     { kind: 'heading', text: 'The forts that never fired' },
     { text: 'For all that, no enemy ever came. Neither this fort nor Fort Fincastle has ever fired a shot in battle. Dunmore spent a fortune guarding Nassau from invasions that never happened, with the labour of people who weren’t free. Up on the walls, it’s worth holding both of those thoughts at once.' },
-    { kind: 'find', text: 'From the walls, look down toward the sea and find the low, colourful buildings by the water. That’s the Fish Fry, and it’s where you’re going next.' },
+    { kind: 'find', text: 'From the walls, look down toward the sea and find the low, colourful buildings by the water. That’s the Fish Fry.' },
+    { kind: 'heading', text: 'Both at once', thread: true },
+    { text: 'You made it. This is what the day was building toward: Dunmore’s grandest fort, and the people who built it. One stop is left: the Fish Fry you can see from the walls.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -222,9 +238,11 @@ const fishFry = {
     { kind: 'heading', text: 'An island made from the harbour' },
     { text: 'Arawak Cay didn’t exist until 1969, when the harbour was dredged and the sand was piled up here to make new land. It’s named for the Arawak, or Lucayan, people Columbus met in 1492: the first Bahamians of all. Today it’s where Nassau comes to eat.' },
     { kind: 'heading', text: 'Forward, upward, onward, together' },
-    { text: 'Remember the motto in Parliament Square? When the Bahamas became independent in 1973, it left “pirates expelled, commerce restored” behind for four words of its own: forward, upward, onward, together. You’ve done the first three today, up the staircase and across the town. Together is this: Bahamians and visitors at the same tables by the sea.' },
+    { text: 'When the Bahamas became independent in 1973, it left its old colonial motto, “pirates expelled, commerce restored,” behind for four words of its own: forward, upward, onward, together.' },
     { kind: 'find', text: 'Find a stall making conch salad to order, and watch it being made: fresh conch, onion, tomato and pepper, chopped in front of you and finished with citrus.' },
-    { className: 'narrationClose', text: 'That’s the walk. Pull up a chair, and stay for the sunset.' },
+    { kind: 'heading', text: 'Together', thread: true },
+    { text: 'That’s the motto you heard about in Parliament Square. You’ve done the first three words today, up the staircase and across the town. Together is this: Bahamians and visitors at the same tables by the sea.', thread: true },
+    { className: 'narrationClose', text: 'That’s the walk. Pull up a chair, and stay for the sunset.', thread: true },
   ],
 }
 
@@ -243,6 +261,33 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Nassau',
+  openingHours: {
+    'Parliament Square': '24/7',
+    'The Queen’s Staircase': '24/7',
+    // Daytime hours that vary: check before you go.
+    'Fort Fincastle': 'unknown',
+    'John Watling’s Distillery': 'unknown',
+    // You see it from the gates.
+    'Government House': '24/7',
+    // Listings say about 8 AM to 3 or 4 PM.
+    'Fort Charlotte': 'unknown',
+    'Arawak Cay Fish Fry': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Walk', 'Taxi'],
+    transit: [
+      { name: 'Taxi back', detail: 'The walk ends about 2 km west of the start. Walk back along West Bay Street, or take a taxi, and agree the fare first.', price: 'Agree the fare' },
+    ],
+  },
   experiences: ['Historical', 'Culinary', 'Cultural'],
   departure: parliamentSquare,
   discovery: queensStaircase,
@@ -260,8 +305,9 @@ export default {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against visitor guides for the
   // Queen's Staircase and Fort Fincastle.
+  // Hours checked again in December 2026 (travel listings only: they differ).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Sunscreen, a hat, sunglasses and lots of water: it’s hot, with little shade on the climbs.',
       'Comfortable shoes, for the Queen’s Staircase and the hills.',
@@ -284,9 +330,13 @@ export default {
       'Sidewalks are narrow or missing in places along the way.',
     ],
     restrictions: [
-      'The forts and the distillery keep daytime hours, which vary: check before you go.',
-      'Government House is the Governor-General’s residence: you can see it from the gates, but not go in.',
-      'June to November is hurricane season: check the forecast before you go.',
+      { lead: 'Parliament Square and the Queen’s Staircase', text: 'Open any time.' },
+      { lead: 'Forts and the distillery', text: 'Daytime hours, which vary: listings give Fort Charlotte about 8 AM–3 or 4 PM. Check before you go.' },
+    ],
+    rules: [
+      { lead: 'Government House', text: 'The Governor-General’s residence: you can see it from the gates, but not go in.' },
+      { lead: 'Hurricane season', text: 'June to November: check the forecast before you go.' },
+      { lead: 'Traffic', text: 'Cars drive on the left in the Bahamas: look right first when you cross.' },
     ],
     tips: [
       'Do the climbs in the morning, before the heat, and save the fish fry for the evening.',

@@ -20,6 +20,13 @@
 // 2023) and the Japan Tourism Agency's multilingual descriptions for Nara
 // Park (the deer and Kasuga Taisha). See JOURNEY_ENGINE_LOG.md for what's
 // uncertain.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/nara/hero.jpg'
 import gyokiPhoto from '../assets/journey/nara/gyoki.jpg'
@@ -28,7 +35,7 @@ import nandaimonPhoto from '../assets/journey/nara/nandaimon.jpg'
 import daibutsuPhoto from '../assets/journey/nara/daibutsu.jpg'
 import nigatsudoPhoto from '../assets/journey/nara/nigatsudo.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const gyoki = {
   id: 'gyokiStatue',
@@ -47,10 +54,10 @@ const gyoki = {
     { className: 'narrationLead', text: 'Welcome to Nara. Thirteen hundred years ago, this was the capital of Japan.' },
     { kind: 'heading', text: 'The monk on the fountain' },
     { text: 'The man in bronze is Gyōki, a monk who lived from 668 to 749. When the emperor decided to build a giant Buddha, it was far too big a job for one person, or even for the court. Gyōki went out and gathered the help, and the gifts, of ordinary people all over the country. Without them, there’d be no Great Buddha.' },
-    { kind: 'heading', text: 'Today’s mission' },
-    { text: 'Up the hill there are deer that bow, two giants guarding a gate, and the Buddha Gyōki helped to build, sitting in a hall so big you’ll hardly believe it’s made of wood. And somewhere behind him is a hole only the cleverest can crawl through.' },
     { kind: 'find', text: 'Start counting deer. Who’ll see the first one?' },
-    { className: 'narrationClose', text: 'Walk east up Noboriōji, the wide road up the hill, into Nara Park, about 15 minutes. Tap “I’m Here” where the path to Tōdai-ji turns off to the left.' },
+    { kind: 'heading', text: 'Today’s mission', thread: true },
+    { text: 'Up the hill there are deer that bow, two giants guarding a gate, and the Buddha Gyōki helped to build, sitting in a hall so big you’ll hardly believe it’s made of wood. And somewhere behind him is a hole only the cleverest can crawl through.', thread: true },
+    { className: 'narrationClose', text: 'Walk east up Noboriōji, the wide road up the hill, into Nara Park, about 15 minutes. Tap “I’m Here” where the path to Tōdai-ji turns off to the left.', thread: true },
   ],
 }
 
@@ -76,7 +83,9 @@ const deer = {
     { kind: 'heading', text: 'Deer that bow' },
     { text: 'Many of them have learned a trick: they bow, hoping for one of the special crackers sold in the park. In June and July there are spotted fawns, too, following their mothers around.' },
     { kind: 'find', text: 'Buy a pack of deer crackers at a stall. Bow to a deer, and see if it bows back before you give it one. When they’re all gone, show the deer your empty hands.' },
-    { className: 'narrationClose', text: 'Now turn up the path toward Tōdai-ji. The giants are waiting in the gate ahead. Tap “I’m Here” at the Great South Gate.' },
+    { kind: 'heading', text: 'Up to the giants', thread: true },
+    { text: 'The thunder god’s deer have the run of the park. Up the path, two giants have guarded Tōdai-ji’s gate for 800 years.', thread: true },
+    { className: 'narrationClose', text: 'Now turn up the path toward Tōdai-ji. The giants are waiting in the gate ahead. Tap “I’m Here” at the Great South Gate.', thread: true },
   ],
 }
 
@@ -101,7 +110,9 @@ const nandaimon = {
     { kind: 'heading', text: 'Two giants in 69 days' },
     { text: 'On each side stands a wooden guardian more than 8.4 metres tall, about as high as three floors of a house. They’re said to have been carved in just 69 days by a team led by the sculptors Unkei and Kaikei. When they were repaired in the 1990s, papers were found hidden inside them, with the names of the people who made them.' },
     { kind: 'find', text: 'One guardian has his mouth open, and the other has it shut tight. Find which is which, then pull both faces yourselves.' },
-    { className: 'narrationClose', text: 'Walk on to the Great Buddha Hall. Tickets are at the entrance to the cloister. Tap “I’m Here” in front of the hall.' },
+    { kind: 'heading', text: 'What they guard', thread: true },
+    { text: 'These giants guard the way to the Buddha Gyōki helped to build.', thread: true },
+    { className: 'narrationClose', text: 'Walk on to the Great Buddha Hall. Tickets are at the entrance to the cloister. Tap “I’m Here” in front of the hall.', thread: true },
   ],
 }
 
@@ -121,14 +132,15 @@ const daibutsuden = {
   stayMinutes: [40, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A Buddha for everyone' },
-    { text: 'In the 740s Japan was having a terrible time, with smallpox, rebellions and quarrels at court. Emperor Shōmu decided to build a giant Buddha, wishing peace for everyone, “even animals and plants”. The bronze was cast in eight stages over three years, and the Buddha was finished in 749. Gyōki, the monk from the fountain, died that same year.' },
+    { text: 'In the 740s Japan was having a terrible time, with smallpox, rebellions and quarrels at court. Emperor Shōmu decided to build a giant Buddha, wishing peace for everyone, “even animals and plants”. The bronze was cast in eight stages over three years, and the Buddha was finished in 749. Gyōki, the monk who gathered the people’s help to build it, died that same year.' },
     { kind: 'heading', text: 'The Buddha who lost his head' },
     { text: 'In 855 an earthquake knocked his head off, and it was put back. In 1180 the hall burned in a war and was rebuilt. In 1567 it burned again, and the Buddha sat out in the rain for almost a hundred years, until a monk called Kōkei went round the whole country collecting money, just as Gyōki had. The Buddha got a new head and was blessed again in 1692, and this hall was finished in 1709. It’s smaller than the first, but it’s still the biggest wooden building in the world.' },
     { kind: 'heading', text: 'Through the nostril' },
     { text: 'Behind the Buddha stands a wooden pillar with a hole at the bottom, said to be the same size as one of his nostrils. People say that if you can crawl through it, you’re clever.' },
     { kind: 'find', text: 'Find the pillar with the hole, behind the Buddha. Who in your family can squeeze through? (Grown-ups: it’s a tight fit.)' },
+    { kind: 'heading', text: 'Gyōki’s Buddha', thread: true },
+    { text: 'You made it. This is what the day was building toward: the Buddha Gyōki, the monk on the fountain, helped to build, still sitting in the biggest wooden building in the world. One stop is left, up the hill, for a look back over it all.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -151,10 +163,10 @@ const nigatsudo = {
   narration: [
     { kind: 'heading', text: 'The hall of the second month' },
     { text: 'Nigatsu-dō means “second-month hall”, after a ceremony held here every year in the second month of the old calendar. The hall burned in the middle of that ceremony in 1667 and was rebuilt two years later. Its balcony faces west, out over the whole city, and it’s open all the time, for free.' },
-    { kind: 'heading', text: 'Look back' },
-    { text: 'Below you is the great roof you were just under, and beyond it the city that Gyōki and Kōkei asked for help, again and again, to build it and rebuild it. Somewhere down there the deer are still bowing.' },
     { kind: 'find', text: 'Find the Great Buddha Hall’s roof below, and the two golden ornaments at each end of its ridge.' },
-    { className: 'narrationClose', text: 'That’s the end of the mission. Stay for the sunset if you can, then walk back down through the park to Kintetsu Nara Station, about 25 minutes, saying goodbye to the deer.' },
+    { kind: 'heading', text: 'Look back', thread: true },
+    { text: 'Below you is the great roof you were just under, and beyond it the city that Gyōki and Kōkei asked for help, again and again, to build it and rebuild it. Somewhere down there the deer are still bowing.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'That’s the end of the mission. Stay for the sunset if you can, then walk back down through the park to Kintetsu Nara Station, about 25 minutes, saying goodbye to the deer.' },
   ],
 }
 
@@ -171,6 +183,29 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Gyōki’s Statue': '24/7',
+    'The Deer of Nara Park': '24/7',
+    'The Great South Gate': '24/7',
+    'The Great Buddha Hall': '08:00-17:00; Apr-Oct 07:30-17:30',
+    'Nigatsu-dō': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'Kintetsu from Kyoto', detail: 'To Kintetsu-Nara, by the start. A limited express (¥520 more) is quicker.', price: '¥760' },
+      { name: 'Kintetsu from Osaka', detail: 'From Osaka-Namba to Kintetsu-Nara, about 40 minutes.', price: '¥680' },
+    ],
+  },
   experiences: ['Interactive', 'Historical', 'Cultural', 'Nature'],
   departure: gyoki,
   discovery: deer,
@@ -184,8 +219,10 @@ export default {
     timeOfDay: 'Early afternoon',
     timeNote: 'So you’re in the Great Buddha Hall well before it closes, and on Nigatsu-dō’s balcony toward sunset.',
   },
+  // Hours and fares checked again in December 2026 (Kintetsu, Ekitan and
+  // Tōdai-ji's listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Coins for deer crackers.',
       'Comfortable shoes: about 4 km in all, with steps up to Nigatsu-dō.',
@@ -198,6 +235,7 @@ export default {
     ],
     getting: [
       'Start at Gyōki’s statue, on the fountain by Kintetsu Nara Station. From JR Nara Station, it’s about 15 minutes’ walk east.',
+      { lead: 'By train', text: 'Kintetsu trains run to Kintetsu-Nara from Kyoto (¥760, or ¥1,280 by limited express) and from Osaka-Namba (¥680).' },
       'It ends at Nigatsu-dō, on the hill above Tōdai-ji, about 25 minutes’ walk back to Kintetsu Nara Station.',
     ],
     access: [
@@ -205,9 +243,13 @@ export default {
       'The climb to Nigatsu-dō is uphill with stone steps.',
     ],
     restrictions: [
+      { lead: 'Nara Park, the Great South Gate and the deer', text: 'Open any time.' },
       { lead: 'The Great Buddha Hall', text: '7:30 AM–5:30 PM, April to October; 8 AM–5 PM, November to March.' },
+      { lead: 'Nigatsu-dō', text: 'Its balcony is open all the time, for free.' },
+    ],
+    rules: [
       { lead: 'The deer', text: 'They’re wild animals and can butt, nip or kick, especially mothers in early summer and stags in autumn. Don’t tease them, and only feed them the crackers sold in the park.' },
-      'Photos are fine inside the Great Buddha Hall, but not tripods. No photos inside Nigatsu-dō itself.',
+      { lead: 'Photos', text: 'Photos are fine inside the Great Buddha Hall, but not tripods. No photos inside Nigatsu-dō itself.' },
     ],
     tips: [
       'Children always want to crawl through the pillar: there can be a queue, so let them go first and save the rest of the hall for after.',

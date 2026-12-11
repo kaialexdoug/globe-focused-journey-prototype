@@ -16,6 +16,13 @@
 // hours and fees) and Bonnet House's own pages (its history, hours and
 // admission). The beach at the end has no licensed photo of its own, so its
 // photo is the same beach a little to the north, at sunset.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/bonnet-house/hero.jpg'
 import terramarPhoto from '../assets/journey/bonnet-house/terramar.jpg'
@@ -24,7 +31,7 @@ import monkeyPhoto from '../assets/journey/bonnet-house/monkey.jpg'
 import housePhoto from '../assets/journey/bonnet-house/house.jpg'
 import beachSunsetPhoto from '../assets/journey/bonnet-house/beach-sunset.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const birchPark = {
   id: 'birchPark',
@@ -47,7 +54,9 @@ const birchPark = {
     { kind: 'heading', text: 'Terramar' },
     { text: 'At 90, in 1940, he built this Art Deco house and called his estate Terramar, “land to the sea”. Rather than see it built over, he gave it away as a public park; the state took title on the last day of 1941, and Birch died two years later.' },
     { kind: 'find', text: 'Stand still for a minute and listen: traffic on one side, birds on the other.' },
-    { className: 'narrationClose', text: 'Walk north into the park, along the lagoon, about 10 minutes. Tap “I’m Here” where the water opens out.' },
+    { kind: 'heading', text: 'His two gifts', thread: true },
+    { text: 'Today follows Birch’s two gifts: the park he gave to everyone, and the house by the sea he helped build for his daughter.', thread: true },
+    { className: 'narrationClose', text: 'Walk north into the park, along the lagoon, about 10 minutes. Tap “I’m Here” where the water opens out.', thread: true },
   ],
 }
 
@@ -70,7 +79,9 @@ const lagoon = {
     { kind: 'heading', text: 'Between the ocean and the waterway' },
     { text: 'The park is a narrow barrier island of trees between the Atlantic and the Intracoastal Waterway, often compared to Central Park: an island of green in a busy city. In the shallows and the hammock you may see herons and egrets going about their mornings.' },
     { kind: 'find', text: 'Find a bird standing perfectly still in the water, and wait to see who moves first.' },
-    { className: 'narrationClose', text: 'Now back south, across Sunrise Boulevard, to Bonnet House, about 15 minutes. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'Across the road', thread: true },
+    { text: 'This park was one of Birch’s gifts. Across Sunrise Boulevard is the other, the one he made to his daughter.', thread: true },
+    { className: 'narrationClose', text: 'Now back south, across Sunrise Boulevard, to Bonnet House, about 15 minutes. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -91,11 +102,13 @@ const bonnetGardens = {
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A wedding gift' },
-    { text: 'In 1911 Birch bought this land too. In 1919 his daughter Helen married a Chicago artist, Frederic Bartlett, and Frederic designed and began building a house here with his father-in-law’s help. It’s believed Birch wanted the newlyweds to have a winter home on the coast he loved.' },
+    { text: 'In 1911 Hugh Taylor Birch bought this land, just south of his own estate. In 1919 his daughter Helen married a Chicago artist, Frederic Bartlett, and Frederic designed and began building a house here with his father-in-law’s help. It’s believed Birch wanted the newlyweds to have a winter home on the coast he loved.' },
     { kind: 'heading', text: 'Older than it looks' },
     { text: 'People were here long before. A shell mound left by the Tequesta suggests they lived on this ground perhaps as far back as 2,000 BC, living on what the fresh, brackish and salt waters around it gave them. Today, squirrel monkeys live in the trees.' },
     { kind: 'find', text: 'Walk slowly under the trees and look up. See if you can spot a squirrel monkey before it spots you.' },
-    { className: 'narrationClose', text: 'Then on to the house itself. Tap “I’m Here” in its courtyard.' },
+    { kind: 'heading', text: 'The house', thread: true },
+    { text: 'The garden was the wedding gift. The house in the middle of it is where the story turns.', thread: true },
+    { className: 'narrationClose', text: 'Then on to the house itself. Tap “I’m Here” in its courtyard.', thread: true },
   ],
 }
 
@@ -115,12 +128,13 @@ const bonnetHouse = {
   stayMinutes: [60, 90],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Loss, and a second life' },
-    { text: 'Helen died in 1925, and for years Frederic hardly came. Then in 1931 he married Evelyn Fortune Lilly, and the two of them filled the house with the colour and whimsy you see today. Frederic died in 1953; Evelyn kept coming back every winter.' },
+    { text: 'Helen Birch Bartlett died in 1925, and for years her husband, the artist Frederic Bartlett, hardly came. Then in 1931 he married Evelyn Fortune Lilly, and the two of them filled the house with the colour and whimsy you see today. Frederic died in 1953; Evelyn kept coming back every winter.' },
     { kind: 'heading', text: 'A gift to everyone' },
     { text: 'In 1983 Evelyn gave Bonnet House to the Florida Trust for Historic Preservation: at the time, the largest charitable gift in Florida’s history. It’s one of the few complete homes and studios of two American artists you can still visit with their own things inside.' },
-    { kind: 'find', text: 'Find a quiet corner of the courtyard and sit. This is what Birch wanted to keep: the stillness, a few steps from the sea.' },
+    { kind: 'find', text: 'Find a quiet corner of the courtyard and sit, a few steps from the sea.' },
+    { kind: 'heading', text: 'What Birch wanted', thread: true },
+    { text: 'You made it. This is what the day was building toward: the house Birch helped build for his daughter, and the stillness he wanted to keep, a few steps from the sea. One stop is left, on the beach.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -142,9 +156,11 @@ const beach = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The coast he loved' },
-    { text: 'Birch once owned three and a half miles of this shore. He gave some to his daughter and the rest to the public, and both gifts are still here for you: a garden and a park between the towers.' },
+    { text: 'Hugh Taylor Birch once owned three and a half miles of this shore. Part of it is Bonnet House now, and part a state park: a line of green between the towers.' },
     { kind: 'find', text: 'Walk down to the water and look back at the line of green behind the beach. That’s what he saved.' },
-    { className: 'narrationClose', text: 'That’s the end. Take as long as you like by the water.' },
+    { kind: 'heading', text: 'Both gifts', thread: true },
+    { text: 'Both of his gifts are still here: the house for his daughter, and the park for everyone.', thread: true },
+    { className: 'narrationClose', text: 'That’s the end. Take as long as you like by the water.', thread: true },
   ],
 }
 
@@ -161,6 +177,28 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    // 8 AM to sunset, every day: sunset rounded down, month by month.
+    'Hugh Taylor Birch State Park': '08:00-17:30; Feb-Mar 08:00-18:00; Apr-Aug 08:00-19:30; Sep 08:00-19:00; Oct 08:00-18:30',
+    // Last admission 4 PM; the grounds close at 5. Closed on Mondays, Thanksgiving, Christmas and New Year's Day.
+    'Bonnet House Gardens': { hours: 'Tu-Su 11:00-17:00; Nov Th[4] off; Dec 25 off; Jan 01 off', lastEntry: 60 },
+    'Bonnet House': { hours: 'Tu-Su 11:00-17:00; Nov Th[4] off; Dec 25 off; Jan 01 off', lastEntry: 60 },
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Hugh Taylor Birch State Park', detail: 'The park’s own lots, inside the entrance on Sunrise Boulevard. The fee is your way into the park too.', price: '$6 a car' },
+    ],
+  },
   experiences: ['Historical', 'Nature', 'Cultural', 'Hidden Gems'],
   departure: birchPark,
   discovery: lagoon,
@@ -174,8 +212,9 @@ export default {
     timeOfDay: 'From about 9 in the morning',
     timeNote: 'The park in the cool of the morning, and Bonnet House when it opens at 11.',
   },
+  // Hours checked again in December 2026 (Bonnet House's Hours & Admission page).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, water and sun protection.',
       'Insect repellent for the gardens.',
@@ -193,8 +232,10 @@ export default {
     ],
     restrictions: [
       { lead: 'Hugh Taylor Birch State Park', text: 'Open 8 AM to sunset every day.' },
-      { lead: 'Bonnet House', text: 'Tuesday to Sunday, 11 AM–4 PM (last admission 4 PM, grounds close at 5). Closed Mondays, holidays, and for the Fort Lauderdale Air Show.' },
-      'Don’t feed or touch the monkeys.',
+      { lead: 'Bonnet House', text: 'Tuesday to Sunday, 11 AM–4 PM (last admission 4 PM, grounds close at 5). Closed Mondays, Thanksgiving, Christmas and New Year’s Day, and for the Fort Lauderdale Air Show.' },
+    ],
+    rules: [
+      { lead: 'The monkeys', text: 'Don’t feed or touch the squirrel monkeys at Bonnet House.' },
     ],
     tips: [
       'Bonnet House also offers guided tours of the house: check its Visit page.',

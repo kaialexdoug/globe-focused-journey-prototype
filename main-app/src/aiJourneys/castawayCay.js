@@ -23,6 +23,13 @@
 // reports, and are marked so. There's no licensed photo of the tower or the
 // post office, so the tower's is the lagoon from above, and the post
 // office's is the beach beside the pier, from the ship.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/castaway-cay/hero.jpg'
 import pierPhoto from '../assets/journey/castaway-cay/pier.jpg'
@@ -31,7 +38,7 @@ import lagoonPhoto from '../assets/journey/castaway-cay/lagoon.jpg'
 import pelicanPlungePhoto from '../assets/journey/castaway-cay/family-beach.jpg'
 import pierBeachPhoto from '../assets/journey/castaway-cay/pier-beach.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const pier = {
   id: 'castawayPier',
@@ -53,7 +60,9 @@ const pier = {
     { kind: 'heading', text: 'A castaway island' },
     { text: 'In 1997, Disney leased the island from the Bahamas for 99 years and renamed it. It was the first cruise line island where the ships dock right at the island, so nobody needs a little boat to get ashore. Only about 55 of its 1,000 acres are used; the rest is wild.' },
     { kind: 'find', text: 'First, open the Disney Cruise Line Navigator app and find today’s all-aboard time. Set an alarm for an hour before it.' },
-    { className: 'narrationClose', text: 'Now head north up the island to the Observation Tower, about 30 minutes on foot past the old runway, or ride: bikes can be rented. Tap “I’m Here” at the foot of the tower.' },
+    { kind: 'heading', text: 'Castaways', thread: true },
+    { text: 'Today you’re castaways: a lookout first, then the lagoon, and a ship to rescue you at the end.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now head north up the island to the Observation Tower, about 30 minutes on foot past the old runway, or ride: bikes can be rented. Tap “I’m Here” at the foot of the tower.' },
   ],
 }
 
@@ -76,11 +85,13 @@ const tower = {
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The smugglers’ runway' },
-    { text: 'On your way you passed the island’s old airstrip, about 945 metres long. Back in the 1930s, bootleggers smuggling drink used it as a stopover, and later other smugglers did too. These days the only people racing along it are running the Castaway Cay 5K.' },
+    { text: 'The island has an old airstrip, about 945 metres long. Back in the 1930s, bootleggers smuggling drink used it as a stopover, and later other smugglers did too. These days the only people racing along it are running the Castaway Cay 5K.' },
     { kind: 'heading', text: 'Lookout' },
     { text: 'Every castaway needs a lookout. Up the tower, you can see out over the wild part of the island, the trails, and the sea all round.' },
     { kind: 'find', text: 'From the top, find your ship. How small does it look from here?' },
-    { className: 'narrationClose', text: 'Now down to Family Beach, about 20 minutes on foot. Tap “I’m Here” on the sand.' },
+    { kind: 'heading', text: 'Down to the water', thread: true },
+    { text: 'Once you’ve spotted your ship from up here, it’s time for the water.', thread: true },
+    { className: 'narrationClose', text: 'Now down to Family Beach, about 20 minutes on foot. Tap “I’m Here” on the sand.', thread: true },
   ],
 }
 
@@ -106,7 +117,9 @@ const lagoon = {
     { kind: 'heading', text: 'Secrets under the water' },
     { text: 'Hidden in the snorkelling area are two old submarines from a ride that used to run at Walt Disney World, 20,000 Leagues Under the Sea, lying on the lagoon floor like a shipwreck.' },
     { kind: 'find', text: 'If you snorkel, look for the old submarines on the bottom of the lagoon.' },
-    { className: 'narrationClose', text: 'Now along the beach to the platform out in the water. Tap “I’m Here” on the sand opposite Pelican Plunge.' },
+    { kind: 'heading', text: 'The big splash', thread: true },
+    { text: 'Past the submarines, the day’s big splash is waiting out in the lagoon.', thread: true },
+    { className: 'narrationClose', text: 'Now along the beach to the platform out in the water. Tap “I’m Here” on the sand opposite Pelican Plunge.', thread: true },
   ],
 }
 
@@ -126,10 +139,11 @@ const pelicanPlunge = {
   stayMinutes: [45, 90],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Out in the lagoon' },
     { text: 'Pelican Plunge is a water-play platform out in the lagoon, with two waterslides for all ages. Swim or wade out, climb up, and slide back down into the water. It’s included with your cruise, and there are life jackets on the island for children who need them.' },
     { kind: 'find', text: 'Race each other down the two slides. Who’s fastest? Who makes the biggest splash?' },
+    { kind: 'heading', text: 'Your own island', thread: true },
+    { text: 'You made it. This is what the day was building toward: a whole island to play on, and a slide into the sea. One stop is left, back by the ship.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -152,10 +166,10 @@ const postOffice = {
   narration: [
     { kind: 'heading', text: 'Mail from a castaway' },
     { text: 'By the ship there’s a real post office, with Bahamian stamps and a postmark you can’t get anywhere else. Guests say its hours change from day to day, and that it only takes cash.' },
-    { kind: 'heading', text: 'Rescued' },
-    { text: 'Every castaway story ends with a ship coming to take you home. Yours is right there at the pier, and it won’t sail without you, as long as you’re back by all-aboard time.' },
     { kind: 'find', text: 'Write a postcard to yourselves about your castaway day, and post it here. It may take weeks to arrive: a surprise for later.' },
-    { className: 'narrationClose', text: 'Now back aboard, well before the all-aboard time.' },
+    { kind: 'heading', text: 'Rescued', thread: true },
+    { text: 'Every castaway story ends with a ship coming to take you home. Yours is right there at the pier, and it won’t sail without you, as long as you’re back by all-aboard time.', thread: true },
+    { className: 'narrationClose', text: 'Now back aboard, well before the all-aboard time.', thread: true },
   ],
 }
 
@@ -173,6 +187,29 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Nassau',
+  openingHours: {
+    // Open while your ship is in: the times change with each sailing.
+    'The Observation Tower': 'unknown',
+    'Pelican Plunge': 'unknown',
+    // Guests say its hours change from day to day, and that it only takes cash.
+    'The Post Office': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Ship', 'Tram', 'Bike'],
+    transit: [
+      { name: 'Island trams', detail: 'They run often between the ship and the beaches.', price: 'Free' },
+      { name: 'Bike rental', detail: 'For the ride north to the Observation Tower, past the old runway.', price: 'Price posted' },
+    ],
+  },
   experiences: ['Interactive', 'Scenic', 'Nature', 'Hidden Gems'],
   departure: pier,
   discovery: tower,
@@ -186,8 +223,9 @@ export default {
     timeOfDay: 'From when you can go ashore',
     timeNote: 'The tower in the cool of the morning, the lagoon in the heat of the day, and the post office last, near the ship.',
   },
+  // Checked again in December 2026: the island's times change with each sailing.
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'ID for everyone 18 or over: you need it to go ashore and to get back on the ship.',
       'Swimsuits, water shoes, hats and plenty of sunscreen. Towels, chairs and umbrellas are provided.',
@@ -208,6 +246,9 @@ export default {
     ],
     restrictions: [
       { lead: 'All aboard', text: 'Check the time in the Navigator app. Guests usually report a time in mid-afternoon, around 4:30, but it varies by sailing. Start heading back half an hour before.' },
+      { lead: 'On the island', text: 'Everything’s open while your ship is in: the Navigator app has the day’s times.' },
+    ],
+    rules: [
       { lead: 'Don’t bring', text: 'Drones, your own wagons, your own floats, or fishing gear.' },
       'Serenity Bay is for adults only.',
     ],

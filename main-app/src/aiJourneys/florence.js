@@ -17,6 +17,13 @@
 // Monte (free entry, the monks, the chant's varying times) and well-
 // documented history of the cathedral, the Ponte Vecchio and the Piazzale.
 // See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/florence/hero.jpg'
 import duomoPhoto from '../assets/journey/florence/duomo.jpg'
@@ -25,7 +32,7 @@ import rosesPhoto from '../assets/journey/florence/roses.jpg'
 import sanMiniatoPhoto from '../assets/journey/florence/san-miniato.jpg'
 import piazzalePhoto from '../assets/journey/florence/piazzale.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const duomo = {
   id: 'duomo',
@@ -45,7 +52,9 @@ const duomo = {
     { kind: 'heading', text: 'A dome nobody knew how to build' },
     { text: 'For decades the cathedral stood with a hole where its dome should be, because no one knew how to span it. Filippo Brunelleschi found a way, building it without the usual wooden scaffolding, and it was finished in the 1430s. It became a symbol of the Renaissance itself.' },
     { kind: 'find', text: 'Walk round to see the dome from a few sides, and find the small lantern at its very top.' },
-    { className: 'narrationClose', text: 'Now south through the old centre, past Piazza della Signoria, to the river, about 10 minutes. Tap “I’m Here” on the Ponte Vecchio.' },
+    { kind: 'heading', text: 'Up the hill', thread: true },
+    { text: 'From here the afternoon crosses the river and climbs the hill, until you’re looking down on the dome.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now south through the old centre, past Piazza della Signoria, to the river, about 10 minutes. Tap “I’m Here” on the Ponte Vecchio.' },
   ],
 }
 
@@ -70,7 +79,9 @@ const ponteVecchio = {
     { kind: 'heading', text: 'The one they didn’t blow up' },
     { text: 'In 1944 retreating German forces destroyed Florence’s other bridges over the Arno. The Ponte Vecchio was the one they spared.' },
     { kind: 'find', text: 'Find the gap in the middle of the bridge where the shops open onto the river, and look both ways along the Arno.' },
-    { className: 'narrationClose', text: 'Cross to the Oltrarno and climb to the Rose Garden, about 20 minutes, uphill at the end. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'Across the river', thread: true },
+    { text: 'Across the Arno, the hill starts to climb.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Cross to the Oltrarno and climb to the Rose Garden, about 20 minutes, uphill at the end. Tap “I’m Here” at its gate.' },
   ],
 }
 
@@ -91,9 +102,11 @@ const roses = {
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A quiet garden on the hill' },
-    { text: 'The Rose Garden climbs the slope below Piazzale Michelangelo in terraces, with hundreds of kinds of roses and a view straight across the rooftops to the dome you stood under an hour ago. It’s free, and much quieter than the square above it.' },
+    { text: 'The Rose Garden climbs the slope below Piazzale Michelangelo in terraces, with hundreds of kinds of roses and a view straight across the rooftops to the Duomo’s dome. It’s free, and much quieter than the square above it.' },
     { kind: 'find', text: 'Find a bench that looks straight at the dome, and sit for a while.' },
-    { className: 'narrationClose', text: 'Now the last climb, up the steps past the Piazzale to San Miniato, about 15 minutes. Tap “I’m Here” at the top of the church steps.' },
+    { kind: 'heading', text: 'The last climb', thread: true },
+    { text: 'The dome is below you now. One more climb, to a church that’s older still.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now the last climb, up the steps past the Piazzale to San Miniato, about 15 minutes. Tap “I’m Here” at the top of the church steps.' },
   ],
 }
 
@@ -113,12 +126,13 @@ const sanMiniato = {
   stayMinutes: [45, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A thousand years on the hill' },
-    { text: 'San Miniato al Monte, begun in the early 1000s, is one of the finest Romanesque churches in Italy, its facade striped in green and white marble. It was here long before the dome you started under.' },
+    { text: 'San Miniato al Monte, begun in the early 1000s, is one of the finest Romanesque churches in Italy, its facade striped in green and white marble. It was here four centuries before Brunelleschi’s dome.' },
     { kind: 'heading', text: 'Vespers' },
     { text: 'The monks who live here still sing the evening office of vespers in Gregorian chant, most evenings, around 5:30 or 6 PM. Entry is free. Sit at the back, and let it wash over you.' },
-    { kind: 'find', text: 'Before the chant begins, step outside onto the church steps and find the dome again, far below now.' },
+    { kind: 'find', text: 'Before the chant begins, step outside onto the church steps and find the Duomo’s dome, far below.' },
+    { kind: 'heading', text: 'Looking down on it', thread: true },
+    { text: 'You made it. This is what the day was building toward: vespers on the hill, with the dome you started under far below. One stop is left, just down the steps.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -140,9 +154,11 @@ const piazzale = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The whole city' },
-    { text: 'From the great terrace below San Miniato, all of Florence lies across the river: the dome, the bell towers, and the Ponte Vecchio you crossed this afternoon. As the lights come on, you can trace the whole walk.' },
+    { text: 'From the great terrace below San Miniato, all of Florence lies across the river: the dome, the bell towers, and the Ponte Vecchio.' },
     { kind: 'find', text: 'Find the Ponte Vecchio, then the dome, and trace your way between them.' },
-    DINNER,
+    { kind: 'heading', text: 'The whole walk', thread: true },
+    { text: 'As the lights come on, you can trace the whole walk: from the dome, over the bridge you crossed this afternoon, and up the hill to here.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -159,6 +175,31 @@ export default {
   stops: '~5 stops',
   difficulty: 'Moderate',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Europe/Rome',
+  openingHours: {
+    // The cathedral keeps short hours, and closes to visitors during services.
+    'The Duomo': 'unknown',
+    'Ponte Vecchio': '24/7',
+    // Its hours change with the season, and it closes in the evening.
+    'The Rose Garden': 'unknown',
+    // An April 2026 list (another source says to 7 PM). Sundays differ.
+    'San Miniato al Monte': 'Mo-Sa 09:30-13:00,15:00-18:00; Su unknown',
+    'Piazzale Michelangelo': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Walk', 'Bus'],
+    transit: [
+      { name: 'Bus 12 or 13', detail: 'Back down from Piazzale Michelangelo, if you’d rather not walk the 20 minutes to the river. Buy a ticket before you board.', price: 'Fare posted' },
+    ],
+  },
   experiences: ['Cultural', 'Historical', 'Scenic'],
   departure: duomo,
   discovery: ponteVecchio,
@@ -172,8 +213,9 @@ export default {
     timeOfDay: 'Late afternoon',
     timeNote: 'Time it to reach San Miniato for vespers, then the Piazzale as the lights come on.',
   },
+  // Hours checked again in December 2026 (Feel Florence and guides to San Miniato).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes for the climb.',
       'Shoulders and knees covered for the churches.',
@@ -190,9 +232,13 @@ export default {
       'Flat in the centre, then a steep climb with steps from the river to San Miniato.',
     ],
     restrictions: [
-      { lead: 'Vespers', text: 'The chant’s time varies by season and day (sources give 5:30 to 6:30 PM): check at the church.' },
-      'San Miniato is a working monastery church: keep quiet during services.',
-      'The Rose Garden’s opening hours change with the season, and it closes in the evening: check before you go.',
+      { lead: 'The Duomo', text: 'The cathedral is free, but keeps short hours and closes to visitors during services: check before you go.' },
+      { lead: 'The Rose Garden', text: 'Its hours change with the season, and it closes in the evening: check before you go.' },
+      { lead: 'San Miniato al Monte', text: 'About 9:30 AM–1 PM and 3–6 PM, Monday to Saturday (one source says to 7 PM). Free.' },
+      { lead: 'Vespers', text: 'Most evenings: about 5:30 PM in winter and 6 PM in summer (sources give up to 6:30 PM). Check at the church.' },
+    ],
+    rules: [
+      { lead: 'San Miniato', text: 'A working monastery church: keep quiet during services.' },
     ],
     tips: [
       'If you want to see the dome from inside, book a ticket for the climb well ahead.',

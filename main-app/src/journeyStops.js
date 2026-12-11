@@ -63,6 +63,13 @@ import uiroPhoto from './assets/journey/odawara/uiro.jpg'
 // in clay-walled storehouses, around a shrine older than all of it. The
 // history was checked against published sources (Wikipedia, in English and
 // Japanese) in November 2026.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 export const kawagoeStation = {
   // A short name the app uses to tell the stops apart.
@@ -113,7 +120,9 @@ export const kawagoeStation = {
     { kind: 'heading', text: 'Little Edo' },
     { text: 'Kawagoe was a castle town that lived alongside Edo, the old name for Tokyo. Goods went back and forth between the two by boat, on the Shingashi River, and thanks to all its old buildings, people still call the town Koedo: little Edo.' },
     { kind: 'find', text: 'On your way into town, find the name Koedo on a sign or a shop. Once you start looking, you’ll see it everywhere.' },
-    { className: 'narrationClose', text: "From here, it's a short walk into the old part of town. No need to rush. Just follow the path, and we'll take it from there." },
+    { kind: 'heading', text: 'Into little Edo', thread: true },
+    { text: 'Today walks into the little Edo that grew up beside the capital: its sweet potatoes, its bell, and a shrine older than all of it.', thread: true },
+    { className: 'narrationClose', thread: true, text: "From here, it's a short walk into the old part of town. No need to rush. Just follow the path, and we'll take it from there." },
   ],
 }
 
@@ -147,7 +156,9 @@ export const imofukudo = {
     { kind: 'heading', text: 'Torched in front of you' },
     { text: 'Imofukudo’s one of the places locals actually go for it, not just tourists passing through. Their torched grilled sweet potato is the one to watch for. They heat it right in front of you, so don’t be surprised if you end up just standing there watching before you even taste it. If that’s not your thing, they’ve got plenty of other potato snacks worth a look too.' },
     { kind: 'find', text: 'Watch them torch your sweet potato, and catch the moment the top starts to caramelize.' },
-    { className: 'narrationClose', text: 'No rush. Taste it, look around, then when you’re ready, we’ll keep moving.' },
+    { kind: 'heading', text: 'Toward the bell', thread: true },
+    { text: 'Sweet potatoes made Kawagoe’s name in Edo. A little further down the main street, the town’s bell has rung out the hours for four centuries.', thread: true },
+    { className: 'narrationClose', text: 'No rush. Taste it, look around, then when you’re ready, we’ll keep moving.', thread: true },
   ],
 }
 
@@ -185,10 +196,12 @@ export const kawagoeMuseum = {
 
   narration: [
     { kind: 'heading', text: 'The town’s own story' },
-    { text: 'You’re here. Most people walk right past this one on their way to the famous streets, which is a little unfair to it. Inside, it tells the story of the town you’ve been walking through: who lived here, what they made, and how the old merchant streets came to look the way they do.' },
+    { text: 'Most people walk right past this one on their way to the famous streets, which is a little unfair to it. Inside, it tells the story of the town around it: who lived here, what they made, and how the old merchant streets came to look the way they do.' },
     { kind: 'heading', text: 'How the street was built' },
     { text: 'The museum stands on what was part of Kawagoe Castle. Inside, life-size models show the craftsmen at work on a kura, step by step, the way they rebuilt the town after the fire of 1893. You don’t need to read every label. Wander until something catches you, then stay with that one for a bit.' },
     { kind: 'find', text: 'Find the model of the kura being built, and see how thick its clay walls really are.' },
+    { kind: 'heading', text: 'The street outside', thread: true },
+    { text: 'The kura you’ve just seen being built are the ones lining the old main street.', thread: true },
     { className: 'narrationClose', text: 'Whenever you’re done, we’ll head back to the route.' },
   ],
 }
@@ -234,6 +247,8 @@ export const kawagoeCastle = {
     { kind: 'heading', text: 'Easy going, scary coming back' },
     { text: 'Next door is Miyoshino Shrine. It once stood inside the castle, so ordinary people could only visit at set times, and were searched on the way out in case they were spies. That’s said to be where the old children’s song “Tōryanse” comes from: going in is easy, coming back is scary.' },
     { kind: 'find', text: 'Step inside and look at the rooms. Then find the narrow path to Miyoshino Shrine, the one from the song.' },
+    { kind: 'heading', text: 'The heart of little Edo', thread: true },
+    { text: 'This palace was the heart of the castle town that guarded Edo, the little Edo the merchant streets grew up around.', thread: true },
     { className: 'narrationClose', text: 'Take your time here. When you’re ready, we’ll get back on the route.' },
   ],
 }
@@ -278,11 +293,13 @@ export const tokiNoKane = {
 
   narration: [
     { kind: 'heading', text: 'The bell over the town' },
-    { text: 'Walk a little further down the main street and you’ll see it, a wooden bell tower rising sixteen meters above the rooftops. A bell has rung out the hours over Kawagoe here for about four centuries, and it still rings four times a day: at six in the morning, at noon, and at three and six in the afternoon.' },
+    { text: 'A wooden bell tower rises sixteen meters above the rooftops of the main street. A bell has rung out the hours over Kawagoe here for about four centuries, and it still rings four times a day: at six in the morning, at noon, and at three and six in the afternoon.' },
     { kind: 'heading', text: 'After the great fire' },
     { text: 'In 1893, a fire swept through the town. Kawagoe rebuilt in the kura style, with thick clay walls made to stand up to fire, and that’s the street around you. The tower went back up the next year, paid for by the town’s merchants, with help from as far away as the Emperor. In 1996, its bell was named one of Japan’s hundred best soundscapes.' },
     { kind: 'find', text: 'Walk through the bottom of the tower to the little shrine behind it, said to help with troubles of the eyes.' },
-    { className: 'narrationClose', text: 'From here, the day opens up. If you feel like wandering, the museum and the old castle are close by, and either is worth a detour. If you’d rather keep going, that works too. Either way, the best part of the day is still ahead of you.' },
+    { kind: 'heading', text: 'Older still', thread: true },
+    { text: 'The fire of 1893 made the clay-walled street you’re standing in. The shrine the town grew up around is older than all of it.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'From here, the day opens up. If you feel like wandering, the museum and the old castle are close by, and either is worth a detour. If you’d rather keep going, that works too. Either way, the best part of the day is still ahead of you.' },
   ],
 }
 
@@ -308,13 +325,14 @@ export const hikawaShrine = {
   arrivedLabel: "You’ve arrived",
 
   narration: [
-    { className: 'narrationLead', text: 'You made it. This is what the day was building toward.' },
-    { kind: 'heading', text: 'Older than all of it' },
-    { text: 'Hikawa Shrine is said to have stood here since the year 541, long before the sweet potatoes, the bell, or the merchant streets. Ōta Dōkan, who built Kawagoe Castle, came to pray here in 1457 and left a poem behind.' },
+    { kind: 'heading', text: 'Since 541' },
+    { text: 'Hikawa Shrine is said to have stood here since the year 541, long before most of the old town around it. Ōta Dōkan, who built Kawagoe Castle, came to pray here in 1457 and left a poem behind.' },
     { kind: 'heading', text: 'A shrine for good matches' },
     { text: 'Two married couples of gods are honored here, so for a very long time people have come to ask for love and good matches. Look up at the long tunnel of ema, the wooden wishes hung overhead, each one left by someone who stood where you’re standing.' },
     { kind: 'find', text: 'Walk through the tunnel of ema. Then, just behind the shrine, find the Shingashi River, the old waterway that carried Kawagoe’s goods to Edo.' },
-    { className: 'narrationClose', text: 'The crowds stayed back on the main street. You took the quieter way here.' },
+    { kind: 'heading', text: 'Older than all of it', thread: true },
+    { text: 'You made it. This is what the day was building toward: the shrine little Edo grew up around, older than the sweet potatoes, the bell or the merchant streets. One stop is left, back near the bell tower.', thread: true },
+    { className: 'narrationClose', text: 'The crowds stayed back on the main street. You took the quieter way here.', thread: true },
   ],
 }
 
@@ -341,12 +359,12 @@ export const maruya = {
   arrivedLabel: "You’ve arrived",
 
   narration: [
-    { kind: 'heading', text: 'Let it settle' },
-    { text: 'That’s the last stop. The best part of the day is behind you, and it’s fine to just let it settle. You’re back near the bell tower, where the town’s hours have been rung for four centuries.' },
     { kind: 'heading', text: 'Charcoal and chicken' },
     { text: 'If you’re hungry, MARUYA is worth the walk. It’s a small place known for oyakodon made with charcoal-grilled chicken, which is simple and warm and exactly what the moment calls for. It’s a lunchtime place, so check the hours if the day has run late.' },
     { kind: 'find', text: 'Find the egg yolk sitting on top of your bowl, and break it over the rice.' },
-    { className: 'narrationClose', text: 'Sit down, eat slowly, and take your time. You’ve earned it.' },
+    { kind: 'heading', text: 'Let it settle', thread: true },
+    { text: 'That’s the last stop. The best part of the day is behind you, and it’s fine to just let it settle. You’re back near the bell tower, where the town’s hours have been rung for four centuries.', thread: true },
+    { className: 'narrationClose', text: 'Sit down, eat slowly, and take your time. You’ve earned it.', thread: true },
   ],
 }
 
@@ -376,6 +394,36 @@ export const kawagoeJourney = {
   // it's mostly about: 'Scenic', 'Foodie' or 'Cultural' (each has its own symbol).
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    Imofukudo: 'unknown',
+    // Rings at 6 AM, noon, 3 PM and 6 PM.
+    'Toki no Kane': '24/7',
+    // Sweet shops, each with its own hours.
+    'Kashiya Yokocho': 'unknown',
+    // Also closed after a holiday Monday (and the fourth Friday isn't, if it's a holiday).
+    'Kawagoe City Museum': { hours: '09:00-17:00; Mo off; Fr[4] off; Dec 29-Jan 03 off', lastEntry: 30 },
+    'Kawagoe Castle': { hours: '09:00-17:00; Mo off; Fr[4] off; Dec 29-Jan 03 off', lastEntry: 30 },
+    'Miyoshino Shrine': 'unknown',
+    // The grounds; the shrine office is open 8 AM to 4:30 PM.
+    'Hikawa Shrine': '24/7',
+    // A lunch place: one listing says about 11 AM to 3 PM, closed Sundays and Mondays.
+    MARUYA: 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'Tobu Tojo Line', detail: 'From Ikebukuro to Kawagoe, about 30 minutes. Pay with an IC card. Home from Hon-Kawagoe, on the Seibu Shinjuku Line.', price: 'Fare posted' },
+    ],
+  },
   experiences: ['Historical', 'Cultural', 'Culinary'],
 
   // Its stops, part by part. "Already at the starting point?" skips straight
@@ -404,8 +452,9 @@ export const kawagoeJourney = {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against Kawagoe City's pages for the
   // museum and the castle palace.
+  // Hours checked again in December 2026 (rurubu, Walkerplus and restaurant listings).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes. It’s flat all the way, but you’ll be on your feet for a few hours.',
       'Cash for the snacks and sweet shops along the way: small shops often only take cash.',
@@ -431,8 +480,14 @@ export const kawagoeJourney = {
       'The Honmaru Goten is an old wooden palace: you take your shoes off inside.',
     ],
     restrictions: [
+      { lead: 'Imofukudo and Kashiya Yokocho', text: 'Shops, open by day: we couldn’t confirm their hours.' },
+      { lead: 'Toki no Kane', text: 'On the street, so you can see it any time. It rings at 6 AM, noon, 3 PM and 6 PM.' },
       { lead: 'City Museum and Honmaru Goten', text: '9 AM–5 PM, last entry 4:30 PM. Closed on Mondays (or the next day, after a holiday Monday), on the fourth Friday of the month (unless it’s a holiday) and December 29–January 3.' },
-      { lead: 'MARUYA', text: 'Open at lunchtime. Check its hours before you go, and expect a queue at weekends.' },
+      { lead: 'Hikawa Shrine', text: 'The grounds are open any time. The shrine office is open 8 AM–4:30 PM.' },
+      { lead: 'MARUYA', text: 'Open at lunchtime: one listing says about 11 AM–3 PM, closed on Sundays and Mondays. Check before you go, and expect a queue at weekends.' },
+    ],
+    rules: [
+      { lead: 'Honmaru Goten', text: 'An old wooden palace: you take your shoes off inside.' },
     ],
     tips: [
       'Toki no Kane, the bell tower, rings four times a day: at 6 AM, noon, 3 PM and 6 PM.',
@@ -503,6 +558,13 @@ export const kawagoeJourney = {
 // stopped here to eat and buy medicine, the siege that ended it all, and the
 // sea at the end of the day. The history was checked against published
 // sources (Wikipedia, in English and Japanese) in November 2026.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 export const odawaraStation = {
   id: 'odawaraStation',
@@ -540,7 +602,9 @@ export const odawaraStation = {
     { kind: 'heading', text: 'A castle town on the road' },
     { text: 'Sōun’s family, the Hōjō, ruled from Odawara for nearly a century. Later, it was a stop on the Tokaido, the great road between Edo and Kyoto, and the first castle town travelers came to after leaving Edo.' },
     { kind: 'find', text: 'Find the statue of Hōjō Sōun outside the west exit, and count the oxen charging beside him.' },
-    { className: 'narrationClose', text: 'The first stop is Kamaboko-dori, on the old Tokaido road, about twenty minutes on foot toward the sea.' },
+    { kind: 'heading', text: 'From the road to the sea', thread: true },
+    { text: 'Today follows the Hōjō’s town from the old road where travelers stopped to eat, up to the castle they took with a trick, and down to the sea.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is Kamaboko-dori, on the old Tokaido road, about twenty minutes on foot toward the sea.', thread: true },
   ],
 }
 
@@ -583,11 +647,13 @@ export const kamabokoDori = {
 
   narration: [
     { kind: 'heading', text: 'Food for the road' },
-    { text: 'Travelers on the Tokaido stopped in Odawara to eat, and the shops along this street have been making kamaboko, a fish cake, for generations, first from fish caught in the bay. In 2022, Japan’s Agency for Cultural Affairs named Odawara kamaboko one of its hundred-year foods. Grab something hot and fried to eat as you walk, and stop at whichever shops catch your eye.' },
+    { text: 'Travelers on the Tokaido stopped in Odawara to eat, and the shops along this street have been making kamaboko, a fish cake, for generations, first from fish caught in the bay. In 2022, Japan’s Agency for Cultural Affairs named Odawara kamaboko one of its hundred-year foods. Grab something hot and fried, eat it by the shop, and stop at whichever others catch your eye.' },
     { kind: 'heading', text: 'Lunch with a view' },
     { text: 'If you’d rather sit down, Cafe & Restaurant Yamajo is just behind the street, upstairs in a kamaboko factory with a view over the bay. It’s run by a maker with more than a century of history, and lunch there is built around their kamaboko.' },
     { kind: 'find', text: 'Find the tall wooden street sign for Kamaboko-dori. Then find the hottest, freshest thing you can eat on the spot.' },
-    { className: 'narrationClose', text: 'Either way, there’s no rush. When you’re ready, we’ll turn back toward the castle.' },
+    { kind: 'heading', text: 'Back to the castle', thread: true },
+    { text: 'The travelers ate here on their way past the castle town. Inland, the Hōjō’s castle is waiting.', thread: true },
+    { className: 'narrationClose', text: 'Either way, there’s no rush. When you’re ready, we’ll turn back toward the castle.', thread: true },
   ],
 }
 
@@ -622,6 +688,8 @@ export const ninjaMuseum = {
     { kind: 'heading', text: 'A legend grows' },
     { text: 'The same chronicle says the enemy’s soldiers swore he was over seven feet tall, with fangs. He’s been a favorite of stories ever since. This is a playful corner of the castle grounds, and a few minutes here is plenty.' },
     { kind: 'find', text: 'Find the pond of stepping stones, and imagine crossing it without a sound.' },
+    { kind: 'heading', text: 'The Hōjō’s own', thread: true },
+    { text: 'The Fūma served the family who took this castle with a thousand oxen.', thread: true },
     { className: 'narrationClose', text: 'When you’re ready, we’ll head back to the route.' },
   ],
 }
@@ -664,11 +732,13 @@ export const cultureMuseum = {
 
   narration: [
     { kind: 'heading', text: 'Into the castle grounds' },
-    { text: 'Now you’re back inland, in the grounds around the castle. You’re close, and the best part of the day is still ahead. This little museum holds the town’s history in small pieces, in a wooden building from 1945 that was never meant to be a museum at all.' },
+    { text: 'In the grounds around the castle, this little museum holds the town’s history in small pieces, in a wooden building from 1945 that was never meant to be a museum at all.' },
     { kind: 'heading', text: 'The boy with the firewood' },
     { text: 'Just along the path is a shrine to Ninomiya Sontoku, born near here in 1787 to a poor farming family. He grew up to rebuild about 600 villages, and statues of him as a boy, reading a book as he carries firewood on his back, once stood outside schools all over Japan.' },
     { kind: 'find', text: 'Look at whatever catches your eye in the museum. Then find the shrine’s tall bronze torii, just along the path.' },
-    { className: 'narrationClose', text: 'There’s a ninja museum in the castle grounds, if you’d like a detour. Otherwise, the castle is just up the hill.' },
+    { kind: 'heading', text: 'Up the hill', thread: true },
+    { text: 'You’re close, and the best part of the day is still ahead: the castle the Hōjō took with a trick, and lost in a siege.', thread: true },
+    { className: 'narrationClose', text: 'There’s a ninja museum in the castle grounds, if you’d like a detour. Otherwise, the castle is just up the hill.', thread: true },
   ],
 }
 
@@ -698,12 +768,13 @@ export const odawaraCastle = {
   arrivedLabel: "You’ve arrived",
 
   narration: [
-    { className: 'narrationLead', text: 'You made it. This is what the day was building toward.' },
     { kind: 'heading', text: 'Five generations' },
     { text: 'For five generations, the Hōjō built up this castle as the heart of lands that covered most of the Kantō. Then, in 1590, Toyotomi Hideyoshi, who had just brought the whole country under his rule, surrounded it with a huge army.' },
     { kind: 'heading', text: 'The castle that appeared overnight' },
     { text: 'There was hardly any fighting. After three months, a castle of Hideyoshi’s seemed to appear overnight on a hill nearby, and the Hōjō lost heart and surrendered. The keep you’re standing in was rebuilt in 1960, on the stone base of the old one, which was pulled down in the 1870s.' },
     { kind: 'find', text: 'Climb to the top deck and look out toward the bay. Then look for the hills to the southwest, where Hideyoshi’s overnight castle stood.' },
+    { kind: 'heading', text: 'Taken with a trick', thread: true },
+    { text: 'You made it. This is what the day was building toward: the castle Sōun took with a thousand oxen, and his family lost without a fight. One stop is left, down at the sea.', thread: true },
     { className: 'narrationClose', text: 'Take as long as you like.' },
   ],
 }
@@ -742,11 +813,11 @@ export const miyukinohama = {
 
   narration: [
     { kind: 'heading', text: 'An emperor on the beach' },
-    { text: 'That’s the last stop. The beach takes its name from an imperial visit: the story told here is that in 1873, the Emperor Meiji and the Empress stopped on their way back from Hakone to watch the fishermen haul in their nets.' },
-    { kind: 'heading', text: 'Back to the sea' },
-    { text: 'It’s the bay the old kamaboko makers fished, and the same water you looked out over from the top of the keep. There’s no destination now, only the sound of the waves.' },
+    { text: 'The beach takes its name from an imperial visit: the story told here is that in 1873, the Emperor Meiji and the Empress stopped on their way back from Hakone to watch the fishermen haul in their nets.' },
     { kind: 'find', text: 'Find the sign by the beach that tells the story of its name. Then pick a spot on the pebbles, and listen to the sea.' },
-    { className: 'narrationClose', text: 'If you’re hungry, dinner is up to you. You’ve earned it.' },
+    { kind: 'heading', text: 'Back to the sea', thread: true },
+    { text: 'That’s the last stop. It’s the bay the old kamaboko makers fished, and the same water you looked out over from the top of the keep. There’s no destination now, only the sound of the waves.', thread: true },
+    { className: 'narrationClose', text: 'If you’re hungry, dinner is up to you. You’ve earned it.', thread: true },
   ],
 }
 
@@ -765,6 +836,39 @@ export const odawaraJourney = {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Tokyo',
+  openingHours: {
+    'Hōjō Sōun statue': '24/7',
+    // Shops, each with its own hours.
+    'Kamaboko-dori': 'unknown',
+    'Nariwai Kōryūkan': 'unknown',
+    // Also closed sometimes between exhibitions.
+    'Odawara Local Culture Museum': { hours: '09:00-17:00; Dec 28-Jan 03 off', lastEntry: 30 },
+    // Closes at 5 PM in winter.
+    'Hōtoku Ninomiya Shrine': '06:00-18:00; Nov-Feb 06:00-17:00',
+    'Odawara Castle NINJA Museum': { hours: '09:00-17:00; Dec 31-Jan 01 off', lastEntry: 30 },
+    'Odawara Castle': { hours: '09:00-17:00; Dec We[2] off; Dec 31-Jan 01 off', lastEntry: 30 },
+    'Miyuki-no-Hama': '24/7',
+    // From one listing.
+    'Uirō': '10:00-17:00; We off; Th[3] off',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Train', 'Walk'],
+    transit: [
+      { name: 'Odakyu or JR to Odawara', detail: 'The Odakyu Line from Shinjuku (the Romancecar is quicker, for more), or the JR Tokaido Line and Shinkansen.', price: 'Fare posted' },
+    ],
+    parking: [
+      { name: 'Lots around the station', detail: 'There’s no public parking at the castle park.', price: 'Rates posted' },
+    ],
+  },
   experiences: ['Historical', 'Culinary', 'Cultural', 'Scenic'],
 
   departure: odawaraStation,
@@ -785,8 +889,9 @@ export const odawaraJourney = {
   // For Before You Go on See Your Journey (BeforeYouGo.jsx, which explains
   // the shape). Checked in November 2026 against Odawara Castle's own site
   // and Odawara City's page for the Local Culture Museum.
+  // Hours checked again in December 2026 (Japan Travel, tabiiro and the castle's own pages).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Comfortable shoes, for the walk and the stairs inside the castle keep.',
       'A Suica or PASMO card (or one on your phone) for the train, and some cash for the small shops on Kamaboko-dori.',
@@ -811,9 +916,13 @@ export const odawaraJourney = {
       'Miyuki-no-Hama is a pebbly beach, hard going in a wheelchair or with a stroller.',
     ],
     restrictions: [
-      { lead: 'Castle keep', text: '9 AM–5 PM, last entry 4:30 PM. Closed on the second Wednesday of December, and December 31–January 1.' },
-      { lead: 'NINJA-kan', text: '9 AM–5 PM, last entry 4:30 PM. Closed December 31–January 1.' },
+      { lead: 'Kamaboko-dori', text: 'A street, so you can walk it any time, but most shops open from about 9 or 10 AM to the late afternoon.' },
       { lead: 'Local Culture Museum', text: '9 AM–5 PM, last entry 4:30 PM. Closed December 28–January 3, and sometimes between exhibitions.' },
+      { lead: 'Hōtoku Ninomiya Shrine', text: '6 AM–6 PM (to 5 PM in winter), every day.' },
+      { lead: 'NINJA-kan', text: '9 AM–5 PM, last entry 4:30 PM. Closed December 31–January 1.' },
+      { lead: 'Castle keep', text: '9 AM–5 PM, last entry 4:30 PM. Closed on the second Wednesday of December, and December 31–January 1.' },
+      { lead: 'Miyuki-no-Hama', text: 'Open any time.' },
+      { lead: 'Uirō', text: 'About 10 AM–5 PM, closed on Wednesdays and the third Thursday, by one listing: check before you go.' },
     ],
     tips: [
       'Do the castle before 4:30 PM, then take your time on the way down to the sea for the sunset.',

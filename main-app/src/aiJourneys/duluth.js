@@ -12,6 +12,13 @@
 // history was checked against published sources (Wikipedia) in November
 // 2026. Stories that are only legends say so.
 //
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
+//
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
 // times at each stop are estimates.
@@ -30,7 +37,7 @@ import fitgersPhoto from '../assets/journey/duluth/fitgers.jpg'
 
 import {
   DEPARTURE, DISCOVERY, BUILD, DETOUR, PEAK, AFTERGLOW,
-  ONE_DETOUR_NOTE, PEAK_LEAD, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
+  ONE_DETOUR_NOTE, PEAK_CLOSE, BACK_TO_ROUTE, DINNER,
 } from './parts.js'
 
 const canalPark = {
@@ -52,7 +59,9 @@ const canalPark = {
     { kind: 'heading', text: 'A door dug with shovels' },
     { text: 'The long sandbar in front of you, Minnesota Point, used to stand between the town and the lake, so ships for Duluth had to sail out past its rival, Superior, in Wisconsin. In 1870 Duluth began cutting a canal straight through it. Wisconsin went to court to stop it, but local lore says that on 30 April 1871, residents called out by a brewer named Sidney Luce came with shovels and picks and dug the first channel themselves. The court order came that July, too late.' },
     { kind: 'find', text: 'Find the canal those shovels started: the straight cut out to the lake between two long piers, each with a lighthouse near its end.' },
-    { className: 'narrationClose', text: 'The first stop is the big steel bridge over the canal, just a few minutes away. Tap “I’m Here” when you reach it.' },
+    { kind: 'heading', text: 'Across the cut', thread: true },
+    { text: 'Those shovels made Duluth a harbor town, and it’s been finding ways across its own canal ever since. The way across is the first stop.', thread: true },
+    { className: 'narrationClose', text: 'The first stop is the big steel bridge over the canal, just a few minutes away. Tap “I’m Here” when you reach it.', thread: true },
   ],
 }
 
@@ -101,7 +110,9 @@ const liftBridge = {
     { kind: 'heading', text: 'Saying hello' },
     { text: 'Its middle span rises 135 feet in about a minute, around five thousand times a year. As a ship comes through, it sounds its horn, and the bridge answers back with the same blasts. The most common is the Captain’s Salute: one long, then two short.' },
     { kind: 'find', text: 'Wait for a ship, and listen for the Captain’s Salute, long, short, short, and the bridge copying it back.' },
-    { className: 'narrationClose', text: 'Next, we follow the shore on the Lakewalk, about half an hour on foot.' },
+    { kind: 'heading', text: 'Over it later', thread: true },
+    { text: 'Keep the bridge in mind: at the end of the day, you’ll cross it to the sandbar the canal cut through.', thread: true },
+    { className: 'narrationClose', text: 'Next, we follow the shore on the Lakewalk, about half an hour on foot.', thread: true },
   ],
 }
 
@@ -127,6 +138,8 @@ const glensheen = {
     { kind: 'heading', text: 'Left as it was' },
     { text: 'In 1968 the estate was given to the University of Minnesota Duluth, which runs it as a museum. Chester Congdon’s art collection still hangs where it did when the family lived here.' },
     { kind: 'find', text: 'Find the boathouse, down at the bottom of the gardens on the water’s edge.' },
+    { kind: 'heading', text: 'Iron under the bridge', thread: true },
+    { text: 'Chester Congdon made his fortune in iron ore, the cargo that kept the big ships coming under the Lift Bridge.', thread: true },
     BACK_TO_ROUTE,
   ],
 }
@@ -163,11 +176,13 @@ const lakewalk = {
   detoursNote: ONE_DETOUR_NOTE,
   narration: [
     { kind: 'heading', text: 'A path made from a freeway' },
-    { text: 'When Interstate 35 was pushed through Duluth, the rock blasted out for it was used to build a new beach along the lake, and the Lakewalk was laid on top. Here the road went into tunnels instead, which is why the old Fitger’s brewery, the rose garden and this park are still standing. The brewery that became Fitger’s started out in 1859 on a stream owned by Sidney Luce, the man with the shovels.' },
+    { text: 'When Interstate 35 was pushed through Duluth, the rock blasted out for it was used to build a new beach along the lake, and the Lakewalk was laid on top. Here the road went into tunnels instead, which is why the old Fitger’s brewery, the rose garden and this park are still standing. The brewery that became Fitger’s started out in 1859 on a stream owned by Sidney Luce, the brewer who, local lore says, called out the town to dig the canal in 1871.' },
     { kind: 'heading', text: 'A Viking ship on the lake' },
     { text: 'The park is named for a ship. The Leif Erikson, a Viking ship replica, was built in Norway in 1926, and Captain Gerhard Folgerø sailed it from Bergen by way of Iceland, Greenland and Labrador, then through the Great Lakes, landing in Duluth on 23 June 1927, after 6,700 miles. It stood in this park for decades, and since 2021 it’s been on show up the shore at Knife River.' },
     { kind: 'find', text: 'Find the statue of Leif Erikson himself, still standing in the park that took his ship’s name.' },
-    { className: 'narrationClose', text: 'Up the shore, there’s an old estate that makes a good detour. Otherwise, the best view in Duluth is next, up the hill, and you’ll want the car for it.' },
+    { kind: 'heading', text: 'Up the hill', thread: true },
+    { text: 'Remember the Viking ship: the best view in Duluth is up the hill, from a tower Norway’s crown prince came to open.', thread: true },
+    { className: 'narrationClose', text: 'Up the shore, there’s an old estate that makes a good detour. Otherwise, the best view in Duluth is next, up the hill, and you’ll want the car for it.', thread: true },
   ],
 }
 
@@ -187,12 +202,13 @@ const engerTower = {
   stayMinutes: [20, 30],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A furniture seller’s hill' },
-    { text: 'Bert Enger came to America from Norway like the ship’s crew, failed at his first business, then did well selling furniture in Duluth. When he died in 1931, he left much of what he had to the city, including this hill.' },
+    { text: 'Bert Enger came to America from Norway, failed at his first business, then did well selling furniture in Duluth. When he died in 1931, he left much of what he had to the city, including this hill.' },
     { kind: 'heading', text: 'Norway’s crown prince' },
-    { text: 'The tower was built in his honour: eighty feet of stone, five stories high. It was dedicated on 15 June 1939 by Crown Prince Olav and Crown Princess Märtha of Norway, twelve years after the Viking ship came in below.' },
-    { kind: 'find', text: 'From the top, find the Lift Bridge where you started. Then follow the thin line of Park Point out across the water: that’s where the day ends.' },
+    { text: 'The tower was built in his honour: eighty feet of stone, five stories high. It was dedicated on 15 June 1939 by Crown Prince Olav and Crown Princess Märtha of Norway.' },
+    { kind: 'find', text: 'From the top, find the Lift Bridge. Then follow the thin line of Park Point out across the water.' },
+    { kind: 'heading', text: 'The whole day from the top', thread: true },
+    { text: 'You made it. This is what the day was building toward: the bridge where you started and the sandbar where you’ll finish, all laid out below. Bert Enger came from Norway like the Viking ship’s crew, and twelve years after the ship came in below, Norway’s crown prince opened this tower in his honour.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -214,11 +230,13 @@ const parkPoint = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'An island since 1871' },
-    { text: 'You’re on Minnesota Point, the sandbar the canal cut through. Since those shovels in 1871 it’s been, strictly speaking, an island, and since 1905 the bridge has joined it to the city. Earlier, you watched the bridge. This time, you went over it.' },
+    { text: 'You’re on Minnesota Point, the sandbar the canal cut through. Since the canal was dug in 1871, it’s been, strictly speaking, an island, and since 1905 the bridge has joined it to the city.' },
     { kind: 'heading', text: 'Miles of sand' },
     { text: 'The point runs about seven miles out between the lake and the harbor. With Wisconsin Point reaching out from the other side, that’s about ten miles of sand in all.' },
-    { kind: 'find', text: 'Look back up the shore. On a clear day you can pick out the Lift Bridge, far off where the day began.' },
-    DINNER,
+    { kind: 'find', text: 'Look back up the shore. On a clear day you can pick out the Lift Bridge, far off.' },
+    { kind: 'heading', text: 'Over the bridge this time', thread: true },
+    { text: 'Earlier, you watched the bridge. This time, you went over it, onto the island those shovels made. That bridge far off up the shore is where the day began.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -237,6 +255,36 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'localDiscovery',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/Chicago',
+  openingHours: {
+    'Canal Park': '24/7',
+    'Aerial Lift Bridge': '24/7',
+    // Its hours change with the season: Thursday to Monday in spring and fall.
+    'Lake Superior Maritime Visitor Center': 'unknown',
+    'North Pier Light': '24/7',
+    'The Lakewalk': '24/7',
+    // Shops and restaurants, each with its own hours.
+    'Fitger’s': 'unknown',
+    // Holiday tours keep their own evening hours.
+    'Glensheen': '09:00-17:00',
+    // City parks with no hours posted online.
+    'Enger Tower': 'unknown',
+    'Park Point Beach': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Canal Park lots', detail: 'Paid from mid-May, and some are free in winter. Pay at the kiosk or with the Park Duluth app.', price: 'From about $1 an hour' },
+    ],
+  },
   experiences: ['Scenic', 'Nature', 'Historical'],
   departure: canalPark,
   discovery: liftBridge,
@@ -255,8 +303,10 @@ export default {
   // the shape). Checked in November 2026 against Glensheen's ticketing, the
   // Maritime Visitor Center's listing and the Duluth Fire Department's beach
   // warnings.
+  // Hours and parking checked again in December 2026 (Glensheen, the Lake
+  // Superior Marine Museum Association and the City of Duluth).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'A warm layer, even in summer: it’s often much cooler by the lake than inland.',
       'Comfortable shoes, for the Lakewalk and Enger Tower’s stairs.',
@@ -269,10 +319,10 @@ export default {
       'Parking in Canal Park is mostly paid.',
     ],
     getting: [
+      { lead: 'Parking in Canal Park', text: 'Canal Park’s lots are paid in the busy season (from May 15 in 2026), and some are free over the winter. Rates vary by lot, from about $1 an hour, with a daily maximum at some, and they’re posted at each lot. Pay at the kiosk or with the Park Duluth app. The lots fill on summer weekends, so come early.' },
+      { lead: 'Street parking', text: 'Duluth’s street meters are $2 an hour, paid with the Park Duluth app.' },
       'You’ll want a car: the walk starts in Canal Park, then drives up to Enger Tower and out to Park Point.',
-      'Park in one of Canal Park’s lots to start. They fill up on summer weekends, so come early.',
-      'The walk ends at Park Point Beach, about 6 km from Canal Park, across the Lift Bridge.',
-      'When the Lift Bridge rises for a ship, traffic to and from Park Point waits a few minutes.',
+      'The walk ends at Park Point Beach, about 6 km from Canal Park, across the Lift Bridge. When the bridge rises for a ship, traffic to and from Park Point waits a few minutes.',
     ],
     access: [
       'Canal Park and the Lakewalk are flat and paved.',
@@ -280,8 +330,13 @@ export default {
       'Park Point is a sand beach, hard going with a wheelchair or stroller beyond the paths.',
     ],
     restrictions: [
-      { lead: 'Maritime Visitor Center', text: 'Hours change with the season: check before you go.' },
-      { lead: 'Glensheen', text: 'Hours change with the season. Check in at the Ticket House to start the tour.' },
+      { lead: 'Canal Park, the Lift Bridge, the North Pier Light and the Lakewalk', text: 'Outdoors, so you can walk them any time. The shops and restaurants in Canal Park keep their own hours.' },
+      { lead: 'Lake Superior Maritime Visitor Center', text: 'Its hours change with the season: in spring and fall it’s been open Thursday to Monday, from 10 AM to 4:30 or 5 PM, with longer hours in summer and shorter ones in winter. Check before you go.' },
+      { lead: 'Fitger’s', text: 'Shops and restaurants, each with its own hours.' },
+      { lead: 'Glensheen', text: 'Usually open 9 AM–5 PM, all year. The self-guided Classic Tour starts whenever you check in at the Ticket House. Around the holidays, special tours keep their own evening hours.' },
+      { lead: 'Enger Tower and Park Point Beach', text: 'City parks. We couldn’t find posted hours for them, so check the signs.' },
+    ],
+    rules: [
       { lead: 'Park Point Beach', text: 'There are no lifeguards, and rip currents can be dangerous. When the red flags are up, stay out of the water.' },
     ],
     tips: [

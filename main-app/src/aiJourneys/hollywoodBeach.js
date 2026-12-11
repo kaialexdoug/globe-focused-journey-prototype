@@ -17,6 +17,13 @@
 // against the American Planning Association's "Great Places" page on the
 // Broadwalk, Florida Memory on Hollywood's founding, and the Great Florida
 // Birding Trail and visitor listings for the Anne Kolb Nature Center.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/hollywood-beach/hero.jpg'
 import theatrePhoto from '../assets/journey/hollywood-beach/theatre.jpg'
@@ -25,7 +32,7 @@ import northPhoto from '../assets/journey/hollywood-beach/beach-2.jpg'
 import towerPhoto from '../assets/journey/hollywood-beach/tower-view.jpg'
 import boardwalkPhoto from '../assets/journey/hollywood-beach/boardwalk.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const johnsonStreet = {
   id: 'johnsonStreet',
@@ -47,7 +54,9 @@ const johnsonStreet = {
     { kind: 'heading', text: 'The Broadwalk' },
     { text: 'It’s called the Broadwalk, not the boardwalk, because it’s paved, not planked: about two and a half miles long and 30 feet wide, with the sand on one side and cafés, shops and parks on the other.' },
     { kind: 'find', text: 'Find the open-air stage of the theatre, and take turns doing a bow on it.' },
-    { className: 'narrationClose', text: 'Now head north along the Broadwalk, a couple of minutes. Tap “I’m Here” when you’re out on the promenade by the sand.' },
+    { kind: 'heading', text: 'Two beaches', thread: true },
+    { text: 'The Broadwalk is the beach people built. Across the waterway is the wild one, and that’s where today ends.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now head north along the Broadwalk, a couple of minutes. Tap “I’m Here” when you’re out on the promenade by the sand.' },
   ],
 }
 
@@ -70,7 +79,9 @@ const broadwalk = {
     { kind: 'heading', text: 'Everyone’s promenade' },
     { text: 'The Broadwalk is shared by walkers, joggers, people on bikes and families with strollers, with the beach right alongside. Charnow Park, on the Broadwalk, has shade, picnic spots, playgrounds and a fountain children can play in.' },
     { kind: 'find', text: 'Play spot-it: who can find a dog, a bike, a sandcastle and a pelican first?' },
-    { className: 'narrationClose', text: 'Keep going north, about 10 minutes. Tap “I’m Here” when the buildings thin out.' },
+    { kind: 'heading', text: 'Further north', thread: true },
+    { text: 'The beach gets quieter further north, where the buildings thin out.', thread: true },
+    { className: 'narrationClose', text: 'Keep going north, about 10 minutes. Tap “I’m Here” when the buildings thin out.', thread: true },
   ],
 }
 
@@ -91,9 +102,11 @@ const northBroadwalk = {
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Time for the sea' },
-    { text: 'This is a good stretch for a swim and a picnic. Somewhere just west of here, across the Intracoastal Waterway, is a very different kind of shore: a mangrove forest nobody was allowed to build on. That’s where you’re going next.' },
+    { text: 'This is a good stretch for a swim and a picnic. Somewhere just west of here, across the Intracoastal Waterway, is a very different kind of shore: a mangrove forest nobody was allowed to build on.' },
     { kind: 'find', text: 'Build a sandcastle with a moat, and see how long it lasts against the waves.' },
-    { className: 'narrationClose', text: 'When you’re ready, drive to the Anne Kolb Nature Center on Sheridan Street, about 5 minutes. Tap “I’m Here” at the entrance.' },
+    { kind: 'heading', text: 'The wild one', thread: true },
+    { text: 'That mangrove forest is where you’re going next.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'When you’re ready, drive to the Anne Kolb Nature Center on Sheridan Street, about 5 minutes. Tap “I’m Here” at the entrance.' },
   ],
 }
 
@@ -113,12 +126,13 @@ const kolbTower = {
   stayMinutes: [30, 60],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'Up the tower' },
     { text: 'Climb the five levels of the observation tower, about 68 feet up, and you’re above a whole forest of mangroves, with the ocean on one side and the city on the other. Inside the nature center there’s a 3,500-gallon saltwater aquarium and a short film about the life of this lagoon.' },
     { kind: 'heading', text: 'The shore that was saved' },
-    { text: 'The center is named after Anne Kolb, who worked to save this land from being built on. Broward County bought it in 1990, and the center opened in 1996. Look back east: you can see the beach you came from.' },
+    { text: 'The center is named after Anne Kolb, who worked to save this land from being built on. Broward County bought it in 1990, and the center opened in 1996. Look back east, toward the beach.' },
     { kind: 'find', text: 'From the top, find the ocean, the city, and a boat on the water. Who spots a bird of prey first?' },
+    { kind: 'heading', text: 'The other beach', thread: true },
+    { text: 'You made it. This is what the day was building toward: the wild shore next to the busy one, and from up here you can see the beach you came from. One stop is left, down among the roots.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -140,9 +154,11 @@ const kolbBoardwalk = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A nursery in the roots' },
-    { text: 'Down on the boardwalk, you’re in among the tangled roots you saw from above. Mangroves like these are nurseries for young fish, crabs and birds: a wild shore, right next to the busy one.' },
+    { text: 'Down on the boardwalk, you’re in among the tangled roots of the mangroves. Mangroves like these are nurseries for young fish, crabs and birds: a wild shore, right next to the busy one.' },
     { kind: 'find', text: 'Look down between the roots. Can you spot a crab or a fish?' },
-    { className: 'narrationClose', text: 'That’s two beaches in one day. Well done, explorers.' },
+    { kind: 'heading', text: 'Two beaches', thread: true },
+    { text: 'From the Broadwalk to the roots: the beach people built, and the wild one next door.', thread: true },
+    { className: 'narrationClose', text: 'That’s two beaches in one day. Well done, explorers.', thread: true },
   ],
 }
 
@@ -160,6 +176,26 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'simpleEscape',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    // Listings differ (9 AM to 5 PM, or 8 AM to 7:30 PM), and change with the season.
+    'The Observation Tower': 'unknown',
+    'The Mangrove Boardwalk': 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Johnson Street garage', detail: 'Public garage at 357 Johnson Street, by the start. There’s another on Harrison Street. Then drive on to the nature center.', price: 'Rates posted' },
+    ],
+  },
   experiences: ['Interactive', 'Nature', 'Scenic', 'Historical'],
   departure: johnsonStreet,
   discovery: broadwalk,
@@ -173,8 +209,9 @@ export default {
     timeOfDay: 'From mid-morning',
     timeNote: 'The beach first, then the nature center in the afternoon, before it closes.',
   },
+  // Hours and parking checked again in December 2026 (listings only: they differ).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Swimsuits, towels, sun hats and sunscreen.',
       'A bucket and spade for the sandcastle.',
@@ -192,7 +229,8 @@ export default {
       'The Broadwalk is flat and paved, good for strollers and bikes. The tower has stairs.',
     ],
     restrictions: [
-      { lead: 'Anne Kolb Nature Center', text: 'Listings give 9 AM–5 PM; hours vary with the season, so check before you go.' },
+      { lead: 'The Broadwalk', text: 'Open any time.' },
+      { lead: 'Anne Kolb Nature Center', text: 'Listings differ (9 AM–5 PM, or 8 AM–7:30 PM) and hours change with the season, so check before you go.' },
     ],
     tips: [
       'Charnow Park’s fountain is a good place to cool off between swims.',

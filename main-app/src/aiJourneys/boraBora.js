@@ -16,6 +16,13 @@
 // 2026). Checked in November 2026 against Pacific Wrecks and Wikipedia (the
 // 1943 airfield), Bora Bora's own site (Operation Bobcat) and visitor
 // listings for Matira Beach.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/bora-bora/hero.jpg'
 import vaitapePhoto from '../assets/journey/bora-bora/vaitape.jpg'
@@ -24,7 +31,7 @@ import faanuiPhoto from '../assets/journey/bora-bora/faanui.jpg'
 import matiraPhoto from '../assets/journey/bora-bora/matira.jpg'
 import matiraSunsetPhoto from '../assets/journey/bora-bora/matira-sunset.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE, DINNER } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE, DINNER } from './parts.js'
 
 const vaitape = {
   id: 'vaitape',
@@ -43,10 +50,10 @@ const vaitape = {
     { className: 'narrationLead', text: 'You’ve arrived on Bora Bora. Today is just the two of you and the island.' },
     { kind: 'heading', text: 'The way in' },
     { text: 'Vaitape is the island’s main village, where the boats from the airport come in. That airport, out on a small islet in the lagoon, was built by the US Navy’s Seabees in early 1943. Even getting here, you’ve followed in someone else’s footsteps.' },
-    { kind: 'heading', text: 'Around the island' },
-    { text: 'One road runs round the whole island, between the green mountain and the lagoon. Today you’ll follow it north to an old sacred site and a quiet bay, then all the way round to the southern tip for sunset.' },
-    { kind: 'find', text: 'Look up from the village and find Mount Otemanu, the island’s great dark peak. You’ll see it from every stop today.' },
-    { className: 'narrationClose', text: 'Head north on the round-island road to Marae Fare Opu, about 10 minutes. Tap “I’m Here” at the stones.' },
+    { kind: 'find', text: 'Look up from the village and find Mount Otemanu, the island’s great dark peak.' },
+    { kind: 'heading', text: 'Around the island', thread: true },
+    { text: 'One road runs round the whole island, between the green mountain and the lagoon. Today you’ll follow it north to an old sacred site and a quiet bay, then all the way round to the southern tip for sunset. You’ll see Mount Otemanu from every stop.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Head north on the round-island road to Marae Fare Opu, about 10 minutes. Tap “I’m Here” at the stones.' },
   ],
 }
 
@@ -71,7 +78,9 @@ const marae = {
     { kind: 'heading', text: 'Stones by the water' },
     { text: 'Fare Opu stands right by the lagoon. Some of its stones are said to be carved with turtles, a creature that mattered deeply to the voyagers.' },
     { kind: 'find', text: 'Look closely at the large flat stones and see if you can find a carving.' },
-    { className: 'narrationClose', text: 'Now on round Faanui Bay, a couple of minutes. Tap “I’m Here” by the water.' },
+    { kind: 'heading', text: 'Then the soldiers', thread: true },
+    { text: 'The voyagers came by canoe. Round the bay, the next arrivals came by warship.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now on round Faanui Bay, a couple of minutes. Tap “I’m Here” by the water.' },
   ],
 }
 
@@ -96,7 +105,9 @@ const faanui = {
     { kind: 'heading', text: 'And then they left' },
     { text: 'The base closed after the war, and the island went back to its quiet. What stayed was the runway, and in time the visitors it brought, people coming not to defend the island but simply to see it.' },
     { kind: 'find', text: 'Stand by the bay and look for the reef’s white line of surf out beyond the lagoon. That reef is what makes the lagoon so calm.' },
-    { className: 'narrationClose', text: 'Now all the way round to the southern tip, to Matira Beach, about 20 minutes. Tap “I’m Here” on the sand.' },
+    { kind: 'heading', text: 'To the southern tip', thread: true },
+    { text: 'The runway brought the visitors. At the island’s southern tip is the beach they come for.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now all the way round to the southern tip, to Matira Beach, about 20 minutes. Tap “I’m Here” on the sand.' },
   ],
 }
 
@@ -116,12 +127,13 @@ const matira = {
   stayMinutes: [90, 150],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The beach for everyone' },
     { text: 'Most of Bora Bora’s beaches belong to its resorts. Matira, at the island’s southern tip, is the one that belongs to everyone, with soft white sand and water so clear and shallow you can wade a long way out. At low tide you can walk from the sandbar at Matira Point toward the reef.' },
     { kind: 'heading', text: 'Sundown' },
     { text: 'As evening comes, the sun goes down across the lagoon, and the sky and the water turn the same colours. This is what you came for.' },
     { kind: 'find', text: 'Wade out together until the water is at your knees, turn round, and look back at Mount Otemanu in the last of the light.' },
+    { kind: 'heading', text: 'Sundown', thread: true },
+    { text: 'You made it. This is what the day was building toward: the sun going down across the lagoon, with Mount Otemanu behind you. One stop is left, right here on the beach.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -143,9 +155,11 @@ const evening = {
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'After the sun' },
-    { text: 'There are restaurants and bars along the beach here. Voyagers by canoe, sailors in wartime, and now the two of you: everyone who comes to Bora Bora arrives across the water, and stays for this.' },
+    { text: 'There are restaurants and bars along the beach here, open to the lagoon.' },
     { kind: 'find', text: 'Find a table where you can hear the lagoon.' },
-    DINNER,
+    { kind: 'heading', text: 'Across the water', thread: true },
+    { text: 'Voyagers by canoe, sailors in wartime, and now the two of you: everyone who comes to Bora Bora arrives across the water, and stays for this.', thread: true },
+    { ...DINNER, thread: true },
   ],
 }
 
@@ -162,6 +176,26 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Pacific/Tahiti',
+  openingHours: {
+    'Marae Fare Opu': '24/7',
+    'Matira Beach': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Boat', 'Car', 'Bike', 'Taxi'],
+    transit: [
+      { name: 'Airport boat', detail: 'From the airport islet to Vaitape, about 15 minutes. Included with your Air Tahiti ticket.', price: 'Included' },
+      { name: 'Taxi to Matira', detail: 'From Vaitape. Fares double after 6 PM, so plan the ride back. Or hire a car, scooter or bike in Vaitape for the round-island road.', price: 'About $25' },
+    ],
+  },
   experiences: ['Scenic', 'Historical', 'Cultural', 'Nature'],
   departure: vaitape,
   discovery: marae,
@@ -175,8 +209,9 @@ export default {
     timeOfDay: 'From early afternoon until after sunset',
     timeNote: 'So you reach Matira with time on the sand before the sun goes down.',
   },
+  // Transport checked again in December 2026 (Air Tahiti, Air Moana and travel guides).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Swimsuits, water shoes and reef-safe sunscreen.',
       'Cash and a card: smaller places may not take cards.',
@@ -193,8 +228,11 @@ export default {
       'Mostly flat. The marae and the beach are on sand and uneven stone.',
     ],
     restrictions: [
-      'A marae is a sacred site: don’t climb on the stones.',
-      'At Matira Point, wade only at low tide, and watch the current near the reef.',
+      { lead: 'Marae Fare Opu and Matira Beach', text: 'Open any time.' },
+    ],
+    rules: [
+      { lead: 'Marae Fare Opu', text: 'A marae is a sacred site: don’t climb on the stones.' },
+      { lead: 'Matira Point', text: 'Wade only at low tide, and watch the current near the reef.' },
     ],
     tips: [
       'Some resort beaches look public but aren’t: Matira is the one that is.',

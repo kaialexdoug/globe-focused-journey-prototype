@@ -19,6 +19,13 @@
 // roosters, the Walk of Fame, the Tower Theater, Domino Park, Versailles),
 // Visit Florida, Lonely Planet (Cuban Memorial Boulevard) and Miami
 // International Airport (drones). See JOURNEY_ENGINE_LOG.md.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/little-havana/hero.jpg'
 import memorialPhoto from '../assets/journey/little-havana/memorial.jpg'
@@ -29,7 +36,7 @@ import towerTheaterPhoto from '../assets/journey/little-havana/tower-theater.jpg
 import dominoParkPhoto from '../assets/journey/little-havana/domino-park.jpg'
 import versaillesPhoto from '../assets/journey/little-havana/versailles.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const memorial = {
   id: 'cubanMemorial',
@@ -61,7 +68,9 @@ const memorial = {
     { kind: 'heading', text: 'A boulevard of memories' },
     { text: 'After Cuba’s revolution in 1959, many Cubans left the island, and a great many settled in this neighbourhood. Along this shady boulevard they put up monuments to the home they’d left: a memorial to José Martí, Cuba’s national hero, a stone map of the island, and a flame for the exiles who died in the Bay of Pigs invasion of 1961.' },
     { kind: 'find', text: 'Find the flame, and the map of Cuba. Can you find Havana on it?' },
-    { className: 'narrationClose', text: 'Now walk west along Calle Ocho, Southwest 8th Street, a couple of minutes. Look down at the pavement as you go. Tap “I’m Here” when you find a pink star.' },
+    { kind: 'heading', text: 'West along Calle Ocho', thread: true },
+    { text: 'Today follows Calle Ocho west, from monuments to the home Cubans left, to the home they built here.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now walk west along Calle Ocho, Southwest 8th Street, a couple of minutes. Look down at the pavement as you go. Tap “I’m Here” when you find a pink star.' },
   ],
 }
 
@@ -96,9 +105,11 @@ const walkOfFame = {
     { kind: 'heading', text: 'Stars on Calle Ocho' },
     { text: 'From 12th to 17th Avenue, pink marble stars are set into the pavement for Latin stars who made this street proud, like the singers Celia Cruz and Gloria Estefan.' },
     { kind: 'heading', text: 'The roosters' },
-    { text: 'And the roosters? Big painted rooster statues, about as tall as a grown-up, stand along the street, each dressed differently: as a farmworker, a carpenter, a doctor. In Little Havana they’re a symbol of Cuban pride.' },
-    { kind: 'find', text: 'Find Celia Cruz’s star. She was called the Queen of Salsa. And how many roosters have you counted so far?' },
-    { className: 'narrationClose', text: 'Keep walking west to the old cinema with a tower on top, at 15th Avenue. Tap “I’m Here” under its sign.' },
+    { text: 'Big painted rooster statues, about as tall as a grown-up, stand along the street, each dressed differently: as a farmworker, a carpenter, a doctor. In Little Havana they’re a symbol of Cuban pride.' },
+    { kind: 'find', text: 'Find Celia Cruz’s star. She was called the Queen of Salsa.' },
+    { kind: 'heading', text: 'Rooster count', thread: true },
+    { text: 'How many roosters have you counted so far? The old cinema with a tower on top is just ahead.', thread: true },
+    { className: 'narrationClose', text: 'Keep walking west to the old cinema with a tower on top, at 15th Avenue. Tap “I’m Here” under its sign.', thread: true },
   ],
 }
 
@@ -121,7 +132,9 @@ const towerTheater = {
     { kind: 'heading', text: 'A cinema for newcomers' },
     { text: 'The Tower Theater opened in 1926. When Cuban families arrived in the 1960s, it began showing films with Spanish subtitles, and then films in Spanish, so the newcomers could go to the movies in their own language. It still shows films and stage shows today.' },
     { kind: 'find', text: 'Look up and find the tower that gives the theatre its name.' },
-    { className: 'narrationClose', text: 'Right next door is the park everyone comes to see. Listen: you’ll probably hear it before you see it. Tap “I’m Here” at its gate.' },
+    { kind: 'heading', text: 'Next door', thread: true },
+    { text: 'The cinema helped the newcomers feel at home. Right next door is where they keep home alive.', thread: true },
+    { className: 'narrationClose', text: 'Right next door is the park everyone comes to see. Listen: you’ll probably hear it before you see it. Tap “I’m Here” at its gate.', thread: true },
   ],
 }
 
@@ -141,12 +154,13 @@ const dominoPark = {
   stayMinutes: [20, 30],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The game from home' },
     { text: 'This is Máximo Gómez Park, named after a general of Cuba’s wars of independence, but everyone calls it Domino Park. Since the 1970s, older Cubans have come here to play dominoes, just as they did back home: tiles slapped down on the tables, arguments, laughter, and games that go on for hours.' },
     { kind: 'heading', text: 'Watch, don’t play' },
-    { text: 'The tables are for members of the park’s domino club, who are over 50. Visitors are welcome to watch, as long as they keep it polite and quiet. After the memorial, the stars and the cinema, this is what it all comes to: people keeping a piece of home alive, one game at a time.' },
+    { text: 'The tables are for members of the park’s domino club, who are over 50. Visitors are welcome to watch, as long as they keep it polite and quiet.' },
     { kind: 'find', text: 'Listen for the clatter when a game ends and the tiles are shuffled for the next. Count the tables that are playing.' },
+    { kind: 'heading', text: 'A piece of home', thread: true },
+    { text: 'You made it. This is what the day was building toward: after the memorial, the stars and the cinema, people keeping a piece of home alive, one game at a time. One stop is left, further down Calle Ocho.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -170,9 +184,11 @@ const versailles = {
     { kind: 'heading', text: 'Miami’s Cuban living room' },
     { text: 'Versailles has served Cuban food on Calle Ocho since 1971. For the exile community it became much more than a restaurant: the place to meet, to argue about Cuba and to celebrate, and politicians still stop here to be seen. It’s family-run, and recommended by the Michelin Guide.' },
     { kind: 'heading', text: 'The window' },
-    { text: 'Outside is the ventanita, a little walk-up window where people stand and drink tiny cups of strong, sweet Cuban coffee. From the memorial to the dominoes to this table, today was about the home Cubans built here.' },
-    { kind: 'find', text: 'Before you order, check the final rooster count. Who found the most?' },
-    { className: 'narrationClose', text: 'Order something to share and stay as long as you like. That’s Little Havana.' },
+    { text: 'Outside is the ventanita, a little walk-up window where people stand and drink tiny cups of strong, sweet Cuban coffee.' },
+    { kind: 'find', text: 'Find the ventanita outside, and watch how fast the little cups of coffee go.' },
+    { kind: 'heading', text: 'The final count', thread: true },
+    { text: 'From the memorial to the dominoes to this table, today was about the home Cubans built here. Before you order, check the final rooster count. Who found the most?', thread: true },
+    { className: 'narrationClose', text: 'Order something to share and stay as long as you like. That’s Little Havana.', thread: true },
   ],
 }
 
@@ -189,6 +205,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    // Films and shows: check its listings.
+    'The Tower Theater': 'unknown',
+    // Listings say about 9 AM to 6 PM.
+    'Domino Park': 'unknown',
+    // From 8 AM (9 AM Sundays) until late: listings differ on when it closes.
+    Versailles: 'unknown',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car', 'Trolley'],
+    parking: [
+      { name: 'Calle Ocho', detail: 'Meters along the street and public lots around Domino Park. Some side streets are for residents only. Versailles has its own car park, so drive there at the end.', price: 'Rates posted' },
+    ],
+    transit: [
+      { name: 'Miami Trolley', detail: 'The City of Miami’s free trolley has a Little Havana route: check its schedule.', price: 'Free' },
+    ],
+  },
   experiences: ['Cultural', 'Historical', 'Culinary', 'Interactive'],
   departure: memorial,
   discovery: walkOfFame,
@@ -202,8 +244,9 @@ export default {
     timeOfDay: 'Afternoon into dinner',
     timeNote: 'Domino Park is liveliest in the daytime; finish at Versailles for an early dinner.',
   },
+  // Hours checked again in December 2026 (listings only: they differ).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Sun protection and water.',
       'Small bills or a card for coffee and snacks along the way.',
@@ -219,8 +262,14 @@ export default {
       'Flat pavements along Calle Ocho, with busy road crossings. Fine for strollers and wheelchairs.',
     ],
     restrictions: [
+      { lead: 'Calle Ocho', text: 'The street, its monuments and stars are open any time.' },
+      { lead: 'Tower Theater', text: 'Open for films and shows: check its listings.' },
+      { lead: 'Domino Park', text: 'Open by day: listings say about 9 AM–6 PM.' },
+      { lead: 'Versailles', text: 'From 8 AM (9 AM on Sundays) until late. Listings differ on when it closes, from midnight to 1 AM or later.' },
+    ],
+    rules: [
+      { lead: 'Domino Park', text: 'The tables are for club members. Watch quietly, and ask before taking close-up photos of the players.' },
       { lead: 'Drones', text: 'Not here: Little Havana is within five miles of Miami International Airport, which asks drone flyers that close to contact it and the FAA control tower first, and the street is crowded.' },
-      'Domino Park’s tables are for its club members. Watch quietly, and ask before taking close-up photos of the players.',
     ],
     tips: [
       'Cuban coffee is strong and very sweet: children may prefer a fresh juice or a milkshake.',

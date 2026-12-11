@@ -23,6 +23,13 @@
 // licensed photo of the museum, so its photo is a tree island out in the
 // sawgrass, the kind of island home the museum tells of. The restaurant's is
 // its sign by the road.
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/miccosukee/hero.jpg'
 import villagePhoto from '../assets/journey/miccosukee/village.jpg'
@@ -33,7 +40,7 @@ import gatorPhoto from '../assets/journey/miccosukee/gator.jpg'
 import treeIslandPhoto from '../assets/journey/miccosukee/tree-island.jpg'
 import restaurantPhoto from '../assets/journey/miccosukee/restaurant.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const trail = {
   id: 'tamiamiTrail',
@@ -54,7 +61,9 @@ const trail = {
     { text: 'The Tamiami Trail, the road you drove in on, was finished in 1928 to link Tampa and Miami straight across the Everglades. In the 1920s and 1930s many Miccosukee families set up camps along it, and became known as the Trail Indians. The Miccosukee Tribe of Indians of Florida was recognised by the United States in 1962. You’re on their land now.' },
     { text: 'Your airboat tour includes the tribe’s museum, an alligator show and the boat ride itself. The guides set the order, so tap “I’m Here” at each part as you come to it.' },
     { kind: 'find', text: 'Find the giant alligator at the entrance. Is it bigger than your car?' },
-    { className: 'narrationClose', text: 'Check in for your tour, and follow your guides. Tap “I’m Here” when you reach the museum.' },
+    { kind: 'heading', text: 'With the people who live here', thread: true },
+    { text: 'Today crosses the Everglades with the Miccosukee: their story first, then the alligators, then out across the sawgrass.', thread: true },
+    { className: 'narrationClose', text: 'Check in for your tour, and follow your guides. Tap “I’m Here” when you reach the museum.', thread: true },
   ],
 }
 
@@ -78,7 +87,9 @@ const museum = {
     { text: 'The Miccosukee once lived much farther north. In the wars of the 1800s, the United States pushed them south, deep into the Everglades. Families made their homes on hammocks, small islands of trees rising out of the sawgrass, in open-sided houses roofed with palm leaves called chickees.' },
     { text: 'The museum opened in 1983. It tells that story in old photographs, documents and things the Miccosukee made and used.' },
     { kind: 'find', text: 'Look for Miccosukee patchwork: bright bands of tiny pieces of cloth sewn together in patterns. See who can find the most colours in one piece.' },
-    { className: 'narrationClose', text: 'Next, the alligators. Tap “I’m Here” at the alligator show.' },
+    { kind: 'heading', text: 'Neighbours', thread: true },
+    { text: 'Out on those hammocks, the Miccosukee lived with alligators all around them.', thread: true },
+    { className: 'narrationClose', text: 'Next, the alligators. Tap “I’m Here” at the alligator show.', thread: true },
   ],
 }
 
@@ -102,7 +113,9 @@ const alligatorShow = {
     { text: 'For people living in the sawgrass, alligators were neighbours, and food. The tribe says wrestling alligators began as a way of hunting and surviving in the Everglades. Today its handlers use it to show visitors how powerful these animals are, and why they matter to the swamp.' },
     { text: 'After the show, you can hold a baby alligator, with a handler showing you how.' },
     { kind: 'find', text: 'When it’s your turn, feel the difference between the bumpy back and the smooth belly. Then count its toes.' },
-    { className: 'narrationClose', text: 'Now follow your guides to the airboat dock on the canal. Tap “I’m Here” when you’re on board.' },
+    { kind: 'heading', text: 'Out on the water', thread: true },
+    { text: 'Next, out into the sawgrass the alligators share with the Miccosukee, where their island camps still stand.', thread: true },
+    { className: 'narrationClose', text: 'Now follow your guides to the airboat dock on the canal. Tap “I’m Here” when you’re on board.', thread: true },
   ],
 }
 
@@ -134,12 +147,13 @@ const airboat = {
   ],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'A boat with a giant fan' },
     { text: 'An airboat has a flat bottom and a huge fan at the back, so it can skim across water only a few inches deep, and right over the grass. It’s loud and fast, and it goes where no ordinary boat could.' },
     { kind: 'heading', text: 'To the island camp' },
-    { text: 'Your tribal guides will take you out across the sawgrass for about 40 minutes, to a hammock-style camp owned by the same Miccosukee family for more than 100 years: the kind of island home you saw in the museum. There you can step ashore and walk the boardwalk.' },
+    { text: 'Your tribal guides will take you out across the sawgrass for about 40 minutes, to a hammock-style camp owned by the same Miccosukee family for more than 100 years: the kind of island home the Miccosukee made in the Everglades. There you can step ashore and walk the boardwalk.' },
     { kind: 'find', text: 'Keep watch from the boat for an alligator lying still in the water, with just its eyes and nose showing.' },
+    { kind: 'heading', text: 'Across the river of grass', thread: true },
+    { text: 'You made it. This is what the day was building toward: the Everglades, crossed with the people who call it home. One stop is left, in the national park just down the trail.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -184,10 +198,12 @@ const sharkValley = {
   narration: [
     { kind: 'heading', text: 'The river of grass' },
     { text: 'You’re now in Everglades National Park. The writer Marjory Stoneman Douglas called the Everglades a “river of grass”: a sheet of water, often only inches deep, flowing slowly south through the sawgrass toward the sea.' },
-    { kind: 'heading', text: 'Slowly, this time' },
-    { text: 'This morning you crossed it at full speed. Now walk out over it on the Bobcat Boardwalk and listen. The Miccosukee have lived in this river of grass for more than 200 years, and from here you can see why it’s worth protecting.' },
+    { kind: 'heading', text: 'Slowly' },
+    { text: 'Walk out over it on the Bobcat Boardwalk and listen. The Miccosukee have lived in this river of grass for more than 200 years, and from here you can see why it’s worth protecting.' },
     { kind: 'find', text: 'Look down into the water beside the boardwalk for fish, turtles or a gator, and up for herons standing perfectly still.' },
-    { className: 'narrationClose', text: 'That’s the river of grass. Drive back east, into the sunset’s glow behind you.' },
+    { kind: 'heading', text: 'Slowly, this time', thread: true },
+    { text: 'This morning you crossed it at full speed, with the Miccosukee. This time, take it slowly.', thread: true },
+    { className: 'narrationClose', text: 'That’s the river of grass. Drive back east, into the sunset’s glow behind you.', thread: true },
   ],
 }
 
@@ -204,6 +220,32 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'richExperience',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'America/New_York',
+  openingHours: {
+    // The village, museum and alligator show: Thursday to Sunday, with some closure days posted on its site.
+    'The Village on the Trail': 'Th-Su 09:00-16:00',
+    'The Miccosukee Museum': 'Th-Su 09:00-16:00',
+    'The Alligator Show': 'Th-Su 09:00-16:00',
+    // One tribe page says airboats run daily 9 to 5; another doesn't agree.
+    'Into the River of Grass': 'unknown',
+    // The parking gate and lot; the visitor center is open 9 AM to 5 PM.
+    'Shark Valley': '08:30-18:00',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Car'],
+    parking: [
+      { name: 'Miccosukee Indian Village', detail: 'Park at the airboat site or the village, on either side of the trail.', price: 'Free' },
+      { name: 'Shark Valley', detail: 'Its own car park, busy December to April. Cars can’t get in after 6 PM.', price: 'Park pass $20–35' },
+    ],
+  },
   experiences: ['Adventure', 'Cultural', 'Nature', 'Interactive'],
   departure: trail,
   discovery: museum,
@@ -217,8 +259,9 @@ export default {
     timeOfDay: 'Thursday to Sunday, from mid-morning',
     timeNote: 'The village is open Thursday to Sunday, 9 AM to 4 PM. The airboats run daily, with the last boat at 4 PM.',
   },
+  // Hours checked again in December 2026 (the tribe's site and the National Park Service).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Ear protection for small children: airboats are loud.',
       'Insect repellent, sun protection, hats and water.',
@@ -236,6 +279,11 @@ export default {
       'Boarding an airboat means stepping down into it: tell the crew if anyone needs help. The village paths and the Bobcat Boardwalk are flat.',
     ],
     restrictions: [
+      { lead: 'Miccosukee Indian Village', text: 'Thursday to Sunday, 9 AM–4 PM, with some closure days posted on its site. Book the airboat tour online.' },
+      { lead: 'Airboat rides', text: 'The tribe’s pages differ on the days and times: check when you book.' },
+      { lead: 'Shark Valley', text: 'The gate and car park are open 8:30 AM–6 PM, and the visitor center 9 AM–5 PM. Cars can’t enter after 6 PM.' },
+    ],
+    rules: [
       { lead: 'Drones', text: 'Not allowed: Everglades National Park, including Shark Valley, bans them, and the village and airboat tour are on Miccosukee land, where you’d need the tribe’s permission.' },
       { lead: 'Wildlife', text: 'Never feed or approach alligators, and keep children close to you near the water.' },
       'Ask before photographing tribal members, and respect areas marked private.',

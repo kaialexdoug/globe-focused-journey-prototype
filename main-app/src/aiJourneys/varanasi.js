@@ -19,6 +19,13 @@
 // cremation ghat, so its photo shows no cremations: just boats moored on the
 // misty river beside it, from its left side (the rest of the photo has a
 // pile of wood on the shore).
+//
+// Each stop's narration stands on its own, so it still reads right if the
+// stops are walked in another order. What ties a stop to the ones around it
+// (looking back, looking ahead, the way on and the ending) is in the Thread,
+// the last section of its narration, marked `thread: true`: it's only
+// shown when the journey is walked in its standard order (see
+// storyThread.js). Split this way on 11 Dec 2026.
 
 import heroPhoto from '../assets/journey/varanasi/hero.jpg'
 import assiPhoto from '../assets/journey/varanasi/assi.jpg'
@@ -27,7 +34,7 @@ import aartiPhoto from '../assets/journey/varanasi/aarti.jpg'
 import diyaPhoto from '../assets/journey/varanasi/diya.jpg'
 import mistyBoatsPhoto from '../assets/journey/varanasi/misty-boats.jpg'
 
-import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_LEAD, PEAK_CLOSE } from './parts.js'
+import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
 
 const assi = {
   id: 'assiGhat',
@@ -47,7 +54,9 @@ const assi = {
     { kind: 'heading', text: 'Steps down to the river' },
     { text: 'The ghats are great flights of stone steps running down to the Ganges, one after another for miles along the river. People come down them to bathe, to wash, to pray and to meet. Assi Ghat, at the southern end, is livelier with students and visitors, and holds its own morning ceremony at dawn.' },
     { kind: 'find', text: 'Sit on the steps for a few minutes and watch what people come down to the river to do.' },
-    { className: 'narrationClose', text: 'Walk north along the river, about 15 minutes. Tap “I’m Here” at Harishchandra Ghat, where you’ll see smoke rising.' },
+    { kind: 'heading', text: 'North along the river', thread: true },
+    { text: 'Today walks north along the ghats, past life and death on the river, to the evening’s great ceremony.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Walk north along the river, about 15 minutes. Tap “I’m Here” at Harishchandra Ghat, where you’ll see smoke rising.' },
   ],
 }
 
@@ -71,7 +80,9 @@ const harishchandra = {
     { kind: 'heading', text: 'A cremation ghat' },
     { text: 'Harishchandra is one of Varanasi’s two cremation ghats. Many Hindus believe that to be cremated here, by the sacred river, brings release from the cycle of rebirth, and families bring their dead from far away. It is named for King Harishchandra, who, the story goes, worked at a cremation ground to keep his word.' },
     { kind: 'find', text: 'Stand back respectfully and simply watch for a moment. Don’t take photographs here.' },
-    { className: 'narrationClose', text: 'Walk on a few minutes north to the striped steps of Kedar Ghat. Tap “I’m Here” at the steps.' },
+    { kind: 'heading', text: 'Side by side', thread: true },
+    { text: 'A few minutes on, people bathe and pray in the same river.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Walk on a few minutes north to the striped steps of Kedar Ghat. Tap “I’m Here” at the steps.' },
   ],
 }
 
@@ -96,7 +107,9 @@ const kedar = {
     { kind: 'heading', text: 'The same river' },
     { text: 'A few steps from the cremation fires, people are bathing, laughing and praying in the same water. In Varanasi, life and death sit side by side on the river, and no one looks away from either.' },
     { kind: 'find', text: 'Count the stripes on the steps as you climb to the temple.' },
-    { className: 'narrationClose', text: 'Now on north to Dashashwamedh Ghat for the evening aarti, about 10 minutes. Go early to find a place. Tap “I’m Here” on the steps.' },
+    { kind: 'heading', text: 'The evening', thread: true },
+    { text: 'As evening comes, the whole riverbank gathers to honour the river itself.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'Now on north to Dashashwamedh Ghat for the evening aarti, about 10 minutes. Go early to find a place. Tap “I’m Here” on the steps.' },
   ],
 }
 
@@ -116,12 +129,13 @@ const dashashwamedh = {
   stayMinutes: [60, 90],
   ...PEAK,
   narration: [
-    PEAK_LEAD,
     { kind: 'heading', text: 'The heart of the ghats' },
     { text: 'Dashashwamedh is one of the oldest and most sacred ghats in Varanasi, and every evening it holds the Ganga Aarti. A row of young priests, usually seven, in matching robes, perform a ritual of prayer to the river with bells, conch shells, incense and great tiered lamps of fire, raised and swung in slow circles.' },
     { kind: 'heading', text: 'For the river' },
     { text: 'The ceremony is an offering to the Ganges itself, honoured here as a goddess. Thousands gather on the steps and in boats on the water, and as the lamps turn, the whole riverbank seems to hold its breath.' },
     { kind: 'find', text: 'Watch one priest’s lamp and follow its circles of fire through the whole ceremony.' },
+    { kind: 'heading', text: 'At dusk', thread: true },
+    { text: 'You made it. This is what the day was building toward: the river at dusk, honoured with fire. One stop is left, right here at the water.', thread: true },
     PEAK_CLOSE,
   ],
 }
@@ -145,7 +159,9 @@ const diya = {
     { kind: 'heading', text: 'Your own offering' },
     { text: 'After the aarti, people buy little leaf cups of flowers with a small candle, a diya, and set them floating on the river with a wish or a prayer. The current carries them away downstream, a line of small lights on the dark water.' },
     { kind: 'find', text: 'If you’d like to, buy a diya from one of the sellers on the steps, light it, and set it on the water.' },
-    { className: 'narrationClose', text: 'That’s the river at dusk. Take a moment on the steps before you go.' },
+    { kind: 'heading', text: 'The whole day', thread: true },
+    { text: 'From the steps at Assi to this small light on the water, the river has carried the whole day.', thread: true },
+    { className: 'narrationClose', thread: true, text: 'That’s the river at dusk. Take a moment on the steps before you go.' },
   ],
 }
 
@@ -162,6 +178,27 @@ export default {
   stops: '~5 stops',
   difficulty: 'Easy',
   experienceLevel: 'standoutJourney',
+  // Split for the Thread (see storyThread.js), so its stops can be walked in
+  // another order: CHOOSE NEXT STOP on each arrived screen, and EDIT JOURNEY
+  // on Get Ready, which for now says it's coming soon.
+  editable: true,
+  // When its places are open, for today's hours on Get Ready (openingHours.js
+  // says how to write them), in the journey's own time zone.
+  timeZone: 'Asia/Kolkata',
+  openingHours: {
+    'Assi Ghat': '24/7',
+    'Kedar Ghat': '24/7',
+    // The aarti is every evening: about 6 PM in winter and 7 PM in summer.
+    'Dashashwamedh Ghat': '24/7',
+  },
+  // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
+  // to write it): 100 words at most. The Details tab keeps the full list.
+  transport: {
+    ways: ['Rickshaw', 'Walk'],
+    transit: [
+      { name: 'Auto-rickshaw or cycle-rickshaw', detail: 'To Assi Ghat to start, and back from Dashashwamedh after the aarti. Agree the fare before you set off.', price: 'Agree the fare' },
+    ],
+  },
   experiences: ['Cultural', 'Historical', 'Scenic'],
   departure: assi,
   discovery: harishchandra,
@@ -175,8 +212,9 @@ export default {
     timeOfDay: 'Late afternoon into evening',
     timeNote: 'The aarti starts around 6 to 7 PM in winter and around 7 PM in summer: arrive at least 30 minutes early.',
   },
+  // Aarti times checked again in December 2026 (travel guides and Amar Ujala).
   beforeYouGo: {
-    checked: 'November 2026',
+    checked: 'December 2026',
     bring: [
       'Modest clothing: shoulders and knees covered.',
       'Shoes you can slip off easily: many people go barefoot on the ghat steps.',
@@ -193,8 +231,12 @@ export default {
       'Many steep, uneven steps, sometimes slippery near the water. Crowded in the evening. Not suitable for wheelchairs.',
     ],
     restrictions: [
+      { lead: 'The ghats', text: 'Open any time.' },
+      { lead: 'The Ganga Aarti', text: 'Every evening at Dashashwamedh: about 6 PM in winter (some say 5:45) and 7 PM in summer, for about 45 minutes. Come an hour early for a place on the steps.' },
+    ],
+    rules: [
       { lead: 'Cremation ghats', text: 'Never photograph cremations, and keep a respectful distance.' },
-      'The aarti is a religious ceremony: some guides say not to use flash or film during it; follow what people around you do.',
+      { lead: 'The aarti', text: 'It’s a religious ceremony: some guides say not to use flash or film during it. Follow what people around you do.' },
     ],
     tips: [
       'Get to Dashashwamedh early and find a place on the steps facing the platforms.',
