@@ -50,6 +50,9 @@ const library = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [10, 15],
+  whileHere: {
+    restroom: 'In the library, when it’s open.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The Island City' },
@@ -155,6 +158,9 @@ const towerHouse = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Flat, back down Second Avenue' },
   stayMinutes: [20, 40],
+  whileHere: {
+    food: 'The Tower House is a coffee shop now: have a coffee inside.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The building with the tower' },

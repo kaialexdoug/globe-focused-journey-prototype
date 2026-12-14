@@ -53,6 +53,10 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    food: 'Mount Takao is known for tororo soba, with grated mountain yam. There are soba shops by the station.',
+    restroom: 'In the station.',
+  },
   nearby: [
     {
       name: 'TAKAO 599 Museum',
@@ -93,6 +97,9 @@ const cableCar = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'A short way up the road from the station' },
   stayMinutes: [15, 20],
+  whileHere: {
+    memory: 'Ride in the front of the car, to see just how steep it is.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The steepest in Japan' },
@@ -150,6 +157,10 @@ const yakuoin = {
   travelMinutes: 17,
   effort: { level: 'moderate', note: 'Up the paved path through the cedars, then the temple’s stone steps' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Ask at the temple office for a goshuin, the temple’s stamp and calligraphy written by hand.',
+    restroom: 'At the temple.',
+  },
   ...BUILD,
   detours: [monkeyPark],
   detoursNote: ONE_DETOUR_NOTE,
@@ -180,6 +191,11 @@ const summit = {
   travelMinutes: 14,
   effort: { level: 'moderate', note: 'Steeper now, the last climb to the top' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Take a photo by the summit sign, 599 metres up.',
+    food: 'The teahouses at Momijidai, just past the summit, serve soba and hot snacks.',
+    restroom: 'At the summit.',
+  },
   nearby: [
     {
       name: 'Momijidai',
@@ -221,6 +237,11 @@ const gokurakuyu = {
   travelMinutes: 63,
   effort: { level: 'moderate', note: 'Back down the mountain on foot, or by cable car for part of the way' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'Wash before you get into the bath, and keep your towel out of the water.',
+    memory: 'Sit in the outdoor bath and each pick your favourite moment of the climb.',
+    food: 'There’s a restaurant inside, for a meal after your soak.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Back down' },

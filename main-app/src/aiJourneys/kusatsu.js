@@ -53,6 +53,10 @@ const busTerminal = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    do: 'Pick up a map at the tourist information in the terminal.',
+    restroom: 'In the bus terminal.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The smell of the water' },
@@ -80,6 +84,9 @@ const sainokawaraDori = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Through the town centre, a little up and down' },
   stayMinutes: [20, 30],
+  whileHere: {
+    food: 'Try onsen tamago, eggs slow-cooked in the hot spring, as well as the manju.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The street to the park' },
@@ -110,6 +117,9 @@ const netsunoyu = {
   extraMeters: 73,
   effort: { level: 'easy', note: 'Back down into the town centre' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'After the show, visitors are often invited to try stirring the water with a board themselves.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Too hot to bathe in' },
@@ -137,6 +147,9 @@ const sainokawaraPark = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Gently uphill along the street to the park' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Bathe in the big outdoor bath at the top of the park, among the trees.',
+  },
   nearby: [
     {
       name: 'Sainokawara Rotenburo',
@@ -177,6 +190,10 @@ const yubatake = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Back down into the town centre' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Soak your feet in the free foot bath by the Yubatake.',
+    memory: 'Buy a packet of yu-no-hana, the hot spring’s own mineral flakes, to make a Kusatsu bath at home.',
+  },
   nearby: [
     {
       name: 'Kosenji',
@@ -215,6 +232,10 @@ const otakinoyu = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'A short walk east, a little downhill' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'Wash before you get into the bath, and keep your towel out of the water.',
+    memory: 'After your bath, have a cold bottle of milk: the old onsen tradition.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Hot, hotter, hottest' },

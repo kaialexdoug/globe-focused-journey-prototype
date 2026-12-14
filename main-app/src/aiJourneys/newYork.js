@@ -45,6 +45,10 @@ const lions = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 30],
+  whileHere: {
+    memory: 'Take a group photo on the steps, between the lions.',
+    restroom: 'Inside the library.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Midtown hides more than it shows. Today, look closer than everyone rushing past.' },
@@ -73,6 +77,11 @@ const bryant = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'Round behind the library' },
   stayMinutes: [10, 20],
+  whileHere: {
+    memory: 'Pull the green chairs into a circle and take a photo.',
+    food: 'Kiosks around the park sell coffee and snacks. In winter, there’s a holiday market and an ice rink.',
+    restroom: 'Bryant Park’s public restrooms, by the library, are famously clean and grand.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Under your feet' },
@@ -98,6 +107,11 @@ const concourse = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Flat, east along 42nd Street' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Take a photo from the balcony, looking down on the people crossing the concourse.',
+    food: 'The Dining Concourse downstairs has food for every budget.',
+    restroom: 'On the Dining Concourse, downstairs.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A backwards sky' },
@@ -125,6 +139,9 @@ const gallery = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Down the ramp below the concourse' },
   stayMinutes: [15, 20],
+  whileHere: {
+    food: 'The Oyster Bar, right beside it, has been serving since 1913.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The arch that carries secrets' },
@@ -150,6 +167,10 @@ const chrysler = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Out to Lexington Avenue' },
   stayMinutes: [10, 20],
+  whileHere: {
+    do: 'If it’s open, step into the lobby for its marble walls and painted ceiling.',
+    memory: 'Take a photo straight up at the crown from across the street.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A hidden spire' },

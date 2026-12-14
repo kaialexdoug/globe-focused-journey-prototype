@@ -46,6 +46,9 @@ const duomo = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Step inside the cathedral: entry is free, though the queue can be long.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Start by looking up. Then, this afternoon, you’ll keep climbing until you’re looking down on it.' },
@@ -72,6 +75,10 @@ const ponteVecchio = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Flat, through the old centre' },
   stayMinutes: [15, 25],
+  whileHere: {
+    memory: 'Come back after dark, when the jewellers’ shutters are closed and the bridge goes quiet.',
+    food: 'Gelato shops cluster at both ends of the bridge.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Gold instead of meat' },
@@ -99,6 +106,10 @@ const roses = {
   travelMinutes: 19,
   effort: { level: 'moderate', note: 'Across the river, then uphill' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Look for the bronze figures by the artist Jean-Michel Folon among the roses.',
+    memory: 'Take a photo of the two of you on the terraces, with the dome behind you.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A quiet garden on the hill' },
@@ -124,6 +135,9 @@ const sanMiniato = {
   travelMinutes: 13,
   effort: { level: 'moderate', note: 'Uphill, with steps' },
   stayMinutes: [45, 60],
+  whileHere: {
+    do: 'Look for the monks’ shop, where they sell honey, liqueurs and herbal remedies they make.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A thousand years on the hill' },
@@ -151,6 +165,10 @@ const piazzale = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Back down the steps' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Take a photo together at sunset, with the whole city behind you.',
+    food: 'There’s a café on the terrace, a few steps below the square.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The whole city' },

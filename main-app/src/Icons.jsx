@@ -904,6 +904,19 @@ export function CulinaryIcon({ className }) {
   )
 }
 
+// Restrooms: the two figures of the usual sign, a line between them.
+export function RestroomIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <circle cx="6.5" cy="4.5" r="1.7" />
+      <path d="M4.5 8.5h4v6.5h-4zM5.5 15v5.5M7.5 15v5.5" />
+      <path d="M12 3v18" />
+      <circle cx="17.5" cy="4.5" r="1.7" />
+      <path d="M17.5 8.5l-3 7h6zM16.4 15.5v5M18.6 15.5v5" />
+    </Icon>
+  )
+}
+
 // Interactive: a four-pointed sparkle, with a small one beside it.
 export function InteractiveIcon({ className }) {
   return (

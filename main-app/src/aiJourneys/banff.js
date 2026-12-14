@@ -46,6 +46,11 @@ const lakeLouise = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
+  whileHere: {
+    memory: 'Take a group photo on the shore before you set off. You’ll take another from the top.',
+    food: 'The Fairmont Château, on the shore, has cafés and restaurants open to everyone.',
+    restroom: 'By the lakeshore, near the parking lot.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Take a good look at the lake. In a few hours you’ll be looking straight down at it.' },
@@ -74,6 +79,9 @@ const mirrorLake = {
   travelMinutes: 55,
   effort: { level: 'hard', note: 'A steady climb on a forest trail with switchbacks' },
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'Catch your breath here: the steepest part is still ahead.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Halfway up' },
@@ -99,6 +107,10 @@ const lakeAgnes = {
   travelMinutes: 14,
   effort: { level: 'hard', note: 'Steep, with steps beside a waterfall at the top' },
   stayMinutes: [30, 45],
+  whileHere: {
+    food: 'The tea house serves loose-leaf tea, soup and fresh baking.',
+    restroom: 'Outhouses by the tea house.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A shelter for hikers' },
@@ -126,6 +138,10 @@ const bigBeehive = {
   travelMinutes: 38,
   effort: { level: 'hard', note: 'Round Lake Agnes, then steep switchbacks to the top' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Watch your footing near the edge: there’s no railing.',
+    memory: 'Take a group photo by the shelter at the top, with the lake far below.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Straight down' },
@@ -151,6 +167,11 @@ const backToLouise = {
   travelMinutes: 85,
   effort: { level: 'moderate', note: 'Downhill, back through the forest to the lake' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Dip your hands in the water: it’s glacier melt, cold even in summer.',
+    memory: 'Take a group photo in the same spot as this morning, to compare.',
+    restroom: 'By the lakeshore, near the parking lot.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The same lake' },

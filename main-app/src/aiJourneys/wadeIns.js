@@ -46,6 +46,10 @@ const lasOlasBeach = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [15, 20],
+  whileHere: {
+    memory: 'Take a group photo at the water’s edge, where the wade-ins began.',
+    restroom: 'Along the beach.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Today this beach is for everyone. On 4 July 1961, it wasn’t.' },
@@ -75,6 +79,9 @@ const parkEntrance = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'A drive south, past Port Everglades' },
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'Pick up a park map at the entrance station.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The “colored beach”' },
@@ -130,6 +137,11 @@ const parkBeach = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'A short drive, then a walk over the dune to the sand' },
   stayMinutes: [45, 90],
+  whileHere: {
+    do: 'From spring to fall, look out for sea turtle nests, marked off with tape, and give them space.',
+    memory: 'Read the historical markers aloud to each other.',
+    restroom: 'In the park, though some are closed because of erosion.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The last wild beach in Broward' },
@@ -155,6 +167,9 @@ const beachSouth = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'South along the sand' },
   stayMinutes: [20, 40],
+  whileHere: {
+    memory: 'Walk until you’re on your own, then turn round and take a photo of your footprints.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'An older walk' },

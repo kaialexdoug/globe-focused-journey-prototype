@@ -81,6 +81,9 @@ const museum = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short walk into the village' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Look for a piece of patchwork or beadwork in the gift shop to take home.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Pushed into the Everglades' },
@@ -107,6 +110,9 @@ const alligatorShow = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'Across the village' },
   stayMinutes: [30, 40],
+  whileHere: {
+    memory: 'Take a photo of each other’s turn touching the alligator.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Living with alligators' },
@@ -133,6 +139,10 @@ const airboat = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'To the canal by the Tamiami Trail, a fast road: cross only where your guides lead you' },
   stayMinutes: [50, 60],
+  whileHere: {
+    do: 'Hold on to hats and sunglasses: it’s fast, and very loud.',
+    food: 'The tribe’s restaurant along the trail is known for fry bread and pumpkin bread.',
+  },
   nearby: [
     {
       name: 'Miccosukee Restaurant',
@@ -172,6 +182,10 @@ const sharkValley = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A few minutes east along the trail to the park entrance' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Take a photo of an alligator from a safe distance: at least 15 feet away.',
+    restroom: 'In the visitor center.',
+  },
   nearby: [
     {
       name: 'Sunset over the Sawgrass',

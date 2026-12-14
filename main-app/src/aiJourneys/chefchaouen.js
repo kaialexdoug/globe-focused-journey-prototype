@@ -45,6 +45,9 @@ const kasbah = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Go inside the walls to the kasbah’s garden and little museum, and climb the tower for the view.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Slow down. In Chefchaouen there’s nothing to rush for.' },
@@ -71,6 +74,10 @@ const blueLanes = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Uphill through narrow lanes and steps' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Ask before you photograph people or their doorways. Some ask for a small tip, and some would rather you didn’t.',
+    memory: 'Buy a little bag of the blue pigment the walls are painted with, from a shop in the medina.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Why blue?' },
@@ -96,6 +103,9 @@ const rasElMaa = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Up through the lanes to the edge of town' },
   stayMinutes: [15, 25],
+  whileHere: {
+    do: 'Watch the women washing clothes in the stone basins, the old way. Ask before taking photos.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Head of the water' },
@@ -121,6 +131,9 @@ const mosque = {
   travelMinutes: 15,
   effort: { level: 'moderate', note: 'A steady climb on a dirt path' },
   stayMinutes: [45, 60],
+  whileHere: {
+    memory: 'Stay for sunset, as the town turns from blue to gold below you.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A mosque without worshippers' },
@@ -148,6 +161,9 @@ const plazaEvening = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'Back down the hill and through the medina' },
   stayMinutes: [60, 90],
+  whileHere: {
+    food: 'Try bissara, a warm fava-bean soup that’s a northern Moroccan favourite.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Back to the square' },

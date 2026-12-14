@@ -4870,6 +4870,52 @@ button.detailBar:active {
   margin: 28px 0 0;
 }
 
+/* While you're here (WhileHereCard in StopPages.jsx), just under the
+   suggested time and outlined like it: a row for each thing (things to do,
+   make a memory, food and drink, restrooms), its icon beside it. */
+.arrivedPage .whileHere {
+  margin: 16px 0 0;
+}
+
+.whileHereList {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whileHereRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.whileHereRow svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--accent-ink);
+}
+
+.whileHereLabel {
+  margin-bottom: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.whileHereText {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.whileHereText + .whileHereText {
+  margin-top: 6px;
+}
+
 /* Interesting spots near a stop (NearbySpots in StopPages.jsx), after the
    suggested time: a list with a small blue dot by each name. */
 .nearby {

@@ -54,6 +54,10 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    do: 'Pick up a map at the tourist information in the station before you head up.',
+    restroom: 'In the station.',
+  },
   nearby: [
     {
       name: 'JR Nikko Station',
@@ -92,6 +96,10 @@ const shinkyo = {
   travelMinutes: 26,
   effort: { level: 'easy', note: 'A steady, gentle climb up the main street' },
   stayMinutes: [10, 20],
+  whileHere: {
+    do: 'For a small fee, you can walk out onto the sacred bridge itself.',
+    food: 'Yuba, the delicate skin that forms on soy milk, is Nikko’s speciality. Restaurants along the main street serve it.',
+  },
   nearby: [
     {
       name: 'Nikko Kanaya Hotel',
@@ -132,6 +140,9 @@ const taiyuin = {
   extraMeters: 741,
   effort: { level: 'easy', note: 'Uphill through the cedars' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Take your time: it’s quieter than Toshogu, and built to be a little less showy, out of respect for Ieyasu.',
+  },
   nearby: [
     {
       name: 'Futarasan Shrine',
@@ -170,6 +181,10 @@ const rinnoji = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Up the path into the trees' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Ask at the temple office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
+    restroom: 'In the temple grounds.',
+  },
   nearby: [
     {
       name: 'Shoyoen',
@@ -210,6 +225,11 @@ const toshogu = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Up the wide avenue through the cedars' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'Climb the stone steps beyond the sleeping cat to Ieyasu’s tomb, up in the cedars.',
+    memory: 'In the Honjidō hall, hear the “crying dragon”: under the dragon painted on its ceiling, a single clap rings out like a cry. A monk will show you.',
+    restroom: 'In the shrine grounds.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Built for a shogun' },
@@ -239,6 +259,9 @@ const kanmangafuchi = {
   travelMinutes: 25,
   effort: { level: 'easy', note: 'Downhill, across the river and a little way upstream' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Take a photo looking down the long row of Jizo in their red caps.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Lava and water' },

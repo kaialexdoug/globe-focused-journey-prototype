@@ -50,6 +50,11 @@ const grandAvenue = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Wander a few blocks of shops before you head up to Summit Avenue.',
+    memory: 'Pick up something small from a local shop on Grand to remember St. Paul by.',
+    food: 'Grand Avenue is full of cafés and bakeries: start with a coffee on a porch.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'Pig’s Eye' },
@@ -78,6 +83,10 @@ const summitAvenue = {
   travelMinutes: 14,
   effort: { level: 'easy', note: 'Flat, along Grand Avenue and up a side street' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Walk slowly and read the house plaques: many of the mansions have their history by the door.',
+    memory: 'Take a photo of the front steps of 599, where Fitzgerald ran out to stop cars and tell people his first novel had been accepted.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The young novelist' },
@@ -109,6 +118,10 @@ const capitol = {
   extraMeters: 3090,
   effort: { level: 'easy', note: 'Downhill off the bluff, then flat to the Capitol' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Go inside and look up into the dome, and find the golden horses of the Quadriga high above the front steps.',
+    restroom: 'Inside the Capitol, when it’s open.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Forty-one other designs' },
@@ -137,6 +150,11 @@ const hillHouse = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'Flat, all the way along Summit Avenue' },
   stayMinutes: [45, 60],
+  whileHere: {
+    do: 'Take the guided tour, if there’s space, to see the art gallery with its pipe organ.',
+    memory: 'Take a photo from the back terrace, looking out over the river valley.',
+    restroom: 'In the house, for visitors.',
+  },
   ...BUILD,
   detours: [capitol],
   detoursNote: ONE_DETOUR_NOTE,
@@ -167,6 +185,10 @@ const cathedral = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Next door, across the end of Summit Avenue' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Sit for a few minutes in one of the pews and take in the light from the rose windows.',
+    memory: 'Take a photo from the cathedral steps, looking down the hill toward downtown.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The chapel, grown up' },
@@ -194,6 +216,12 @@ const ricePark = {
   travelMinutes: 19,
   effort: { level: 'easy', note: 'Downhill off Cathedral Hill into downtown' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Look into the Landmark Center’s courtyard, a tall, sky-lit hall in the old courthouse.',
+    memory: 'Take a photo with Snoopy, Charlie Brown and the gang in the park.',
+    food: 'Mickey’s Diner, a few blocks away, is a little 1937 dining-car diner.',
+    restroom: 'In the Landmark Center, across the park, when it’s open.',
+  },
   nearby: [
     {
       name: 'Landmark Center',

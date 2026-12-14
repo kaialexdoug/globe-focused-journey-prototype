@@ -49,6 +49,9 @@ const gyoki = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    restroom: 'In Kintetsu Nara Station.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Welcome to Nara. Thirteen hundred years ago, this was the capital of Japan.' },
@@ -76,6 +79,10 @@ const deer = {
   travelMinutes: 16,
   effort: { level: 'easy', note: 'Gently uphill along a wide road' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Keep the deer crackers out of sight until you’re ready: the deer will crowd you, and some nip.',
+    memory: 'Take a photo of a deer bowing to you.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Messengers of a god' },
@@ -103,6 +110,9 @@ const nandaimon = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short, level walk up the approach' },
   stayMinutes: [10, 15],
+  whileHere: {
+    memory: 'Take a photo of everyone pulling the guardians’ faces.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The biggest temple gate in Japan' },
@@ -130,6 +140,10 @@ const daibutsuden = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Level, through the gate and the cloister' },
   stayMinutes: [40, 60],
+  whileHere: {
+    do: 'Walk all the way around the Buddha: there are more giant statues around the hall.',
+    restroom: 'In the temple grounds.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A Buddha for everyone' },
@@ -159,6 +173,10 @@ const nigatsudo = {
   travelMinutes: 8,
   effort: { level: 'moderate', note: 'Uphill, with stone steps at the end' },
   stayMinutes: [20, 40],
+  whileHere: {
+    memory: 'Take a family photo on the balcony, with all of Nara behind you.',
+    food: 'There’s a rest house below the hall, where you can sit with a free cup of tea.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The hall of the second month' },

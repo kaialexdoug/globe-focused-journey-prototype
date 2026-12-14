@@ -54,6 +54,10 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    do: 'Check the times of the Enoden, the little green train to the Great Buddha, which leaves from the west side of the station.',
+    restroom: 'In the station.',
+  },
   nearby: [
     {
       name: 'Zeniarai Benten',
@@ -92,6 +96,10 @@ const komachiDori = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Flat, just around the corner from the station' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Eat at the stall, not as you walk: Kamakura asks for that on its crowded streets.',
+    food: 'Try a croquette, a warm rice cracker or a soft-serve. Most stalls have a spot to stand and eat.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The back way to the shrine' },
@@ -122,6 +130,9 @@ const hokokuji = {
   extraMeters: 2965,
   effort: { level: 'easy', note: 'East along the road, a little uphill at the end' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Close your eyes for a minute and listen to the wind in the bamboo.',
+  },
   nearby: [
     {
       name: 'Jomyoji',
@@ -161,6 +172,11 @@ const hachimangu = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Flat to the shrine, then its stone steps' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'At weekends, watch for a wedding procession: couples often marry here.',
+    memory: 'Ask at the shrine office for a goshuin, the shrine’s stamp and calligraphy written by hand.',
+    restroom: 'In the shrine grounds.',
+  },
   nearby: [
     {
       name: 'Kenchoji',
@@ -206,6 +222,11 @@ const greatBuddha = {
   travelMinutes: 30,
   effort: { level: 'easy', note: 'A walk back to Kamakura Station, the little Enoden train to Hase, then a gentle walk uphill' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'For a small fee, you can step inside the Buddha and see how it was cast.',
+    memory: 'Find the giant straw sandals hanging on the wall nearby, made for the Buddha by children.',
+    restroom: 'In the temple grounds.',
+  },
   nearby: [
     {
       name: 'Hasedera',
@@ -244,6 +265,10 @@ const yuigahama = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'Downhill through Hase to the sea' },
   stayMinutes: [30, 60],
+  whileHere: {
+    memory: 'Write the date in the sand, and take a photo of it with the sunset behind.',
+    restroom: 'Along the beach.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The end of the avenue' },

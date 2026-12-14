@@ -50,6 +50,9 @@ const memorial = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Find the big ceiba tree, sacred to many Cubans. You may see small offerings at its roots: leave them be.',
+  },
   nearby: [
     {
       name: 'The Map of Cuba',
@@ -88,6 +91,9 @@ const walkOfFame = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short, flat walk along Calle Ocho' },
   stayMinutes: [15, 20],
+  whileHere: {
+    memory: 'Take a family photo with one of the giant painted roosters.',
+  },
   nearby: [
     {
       name: 'The Rooster Statues',
@@ -127,6 +133,9 @@ const towerTheater = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short, flat walk along Calle Ocho' },
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'If it’s open, look in at the lobby. It still shows films today.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A cinema for newcomers' },
@@ -152,6 +161,10 @@ const dominoPark = {
   travelMinutes: 1,
   effort: { level: 'easy', note: 'Right next door' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Watch from outside the fence: the tables are for the players, and the games are serious.',
+    food: 'Azucar, a few steps away on Calle Ocho, makes Cuban-flavoured ice cream. Try Abuela María.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The game from home' },
@@ -179,6 +192,10 @@ const versailles = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'A short drive west along Calle Ocho' },
   stayMinutes: [45, 75],
+  whileHere: {
+    do: 'Have a cafecito, or a fresh juice for the children, at the ventanita.',
+    memory: 'Buy a box of pastelitos from the bakery next door to take home.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Miami’s Cuban living room' },

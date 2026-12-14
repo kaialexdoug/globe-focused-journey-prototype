@@ -62,6 +62,11 @@ const takadanobaba = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    memory: 'Record a few seconds of the Astro Boy departure tune on your phone. You won’t hear it at any other station.',
+    food: 'Takadanobaba is a student town famous for its ramen shops, if you want a bowl before you set off.',
+    restroom: 'In the station.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The shogun’s riding ground' },
@@ -91,6 +96,11 @@ const kansenen = {
   // How hard the walk here is: 'easy', 'moderate' or 'hard', and what it's like.
   effort: { level: 'easy', note: 'Gently downhill most of the way' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Find a bench by the pond and sit a while: this was a lord’s private retreat, and it’s still one of the quietest corners of Shinjuku.',
+    memory: 'Write down one sound you can hear in the garden, and one you can’t. The city is just outside the wall.',
+    restroom: 'In the garden, with an accessible one.',
+  },
   nearby: [
     {
       name: 'Mizu Inari Shrine',
@@ -133,6 +143,12 @@ const murakamiLibrary = {
   extraMeters: 275,
   effort: { level: 'easy', note: 'Downhill from the shrine, then flat across campus' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Take a book off the shelves and read a few pages. The library is free, and open to everyone.',
+    memory: 'Write down the first line of whichever book you open, and keep it.',
+    food: 'Orange Cat, the café in the basement, is open to everyone.',
+    restroom: 'In the library.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A tunnel into the stories' },
@@ -161,6 +177,11 @@ const anahachiman = {
   travelMinutes: 10,
   effort: { level: 'moderate', note: 'Uphill: a climb of about 20 metres, ending at the shrine on its hill' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Pray the way people do at a shrine: ring the bell, bow twice, clap twice and bow once more. Then look out from the top of the steps.',
+    memory: 'Ask at the shrine office for a goshuin, the shrine’s stamp and calligraphy written by hand: a keepsake many people collect.',
+    food: 'Down at the crossroads, the streets toward the university are full of cheap student restaurants.',
+  },
   nearby: [
     {
       name: 'Natsume Sōseki’s birthplace',
@@ -204,6 +225,11 @@ const okumaAuditorium = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Downhill from the shrine, then flat into the campus' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Walk round to Okuma Garden, behind the auditorium, and look back at the clock tower from the lawn.',
+    memory: 'Take your photo from the front with the clock tower behind you: the classic Waseda picture.',
+    food: 'The streets around the main gate are full of cheap student restaurants and cafés.',
+  },
   nearby: [
     {
       name: 'Okuma Garden',
@@ -243,6 +269,11 @@ const higoHosokawa = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Mostly flat, with a short rise into the garden at the end' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Walk the path round the pond, then up the wooded slope behind it for the view back over the garden.',
+    memory: 'Go home on the Toden streetcar, from the end of the line a short walk away: Tokyo’s last old streetcar, rattling past the houses.',
+    restroom: 'In the garden, with an accessible one and baby-changing.',
+  },
   nearby: [
     {
       name: 'Eisei Bunko Museum',
