@@ -48,6 +48,10 @@ const assi = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Boatmen wait at the steps to row you along the river. Agree the fare before you get in.',
+    memory: 'Have a chai from one of the stalls up the steps, sitting where you can watch the river.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'You’re at the southern end of the ghats. Walk north with the river on your right, and let the city show you its life.' },
@@ -100,6 +104,9 @@ const kedar = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A few minutes north along the ghats' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'If you go into the temple, leave your shoes outside, and dress modestly.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Shiva’s ghat' },
@@ -127,6 +134,9 @@ const dashashwamedh = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'North along the ghats, busy in the evening' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'To skip the crush on the steps, watch from a boat on the river: boatmen offer seats for the aarti.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The heart of the ghats' },
@@ -154,6 +164,9 @@ const diya = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'Down the steps to the water' },
   stayMinutes: [15, 30],
+  whileHere: {
+    food: 'The lanes behind the ghat are full of sweet shops and lassi stalls.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Your own offering' },

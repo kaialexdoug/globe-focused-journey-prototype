@@ -53,6 +53,11 @@ const shrine = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Check today’s tide times. At high tide the shrine seems to float; at low tide you can walk out to the torii later.',
+    food: 'Omotesandō, the shopping street, is full of momiji manjū, little maple-leaf cakes, and grilled oysters.',
+    restroom: 'Around the shrine.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'You’re at sea level. By lunchtime you’ll be 535 metres above it, on your own feet.' },
@@ -79,6 +84,10 @@ const daishoIn = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Gently uphill through the town' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Spin the prayer wheels set into the handrails as you climb the steps: each turn is said to be like reading a sutra.',
+    memory: 'Ask at the temple office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The temple at the foot of the mountain' },
@@ -107,6 +116,9 @@ const kuguriIwa = {
   travelMinutes: 100,
   effort: { level: 'hard', note: 'About 2.5 km of stone steps, climbing nearly 500 m' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'At Reikadō, drink a little of the water boiled over the flame said to have been lit by Kūkai 1,200 years ago. It’s said to cure all ills.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Counting stones' },
@@ -137,6 +149,9 @@ const summit = {
   travelMinutes: 5,
   effort: { level: 'moderate', note: 'A last steep climb over rock steps' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Take a group photo on the observatory’s top deck, with the sea all around you.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: '535 metres, from zero' },
@@ -164,6 +179,10 @@ const otorii = {
   travelMinutes: 55,
   effort: { level: 'easy', note: 'About 20 minutes down to the ropeway, the ropeway down, then a walk through Momijidani Park to the shore' },
   stayMinutes: [30, 60],
+  whileHere: {
+    memory: 'Take a group photo at the torii’s feet at low tide, or from the shore at sunset.',
+    restroom: 'By the ferry terminal.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A gate that stands by itself' },

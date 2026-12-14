@@ -46,6 +46,9 @@ const esplanade = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    do: 'Watch for the water taxi: you can ride it along the river and the Intracoastal another time.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'This river is why there’s a city here at all.' },
@@ -72,6 +75,10 @@ const historyFtl = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Flat, along the Riverwalk' },
   stayMinutes: [30, 60],
+  whileHere: {
+    memory: 'Find an old photo of the river in the museum, then take a picture of the same spot today.',
+    restroom: 'In the museum.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The oldest hotel in the county' },
@@ -99,6 +106,9 @@ const riverwalk = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'Flat, east along the river' },
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'If a tall boat is coming, stop and watch the drawbridge lift for it.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The man from Ohio' },
@@ -126,6 +136,9 @@ const stranahan = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Flat, along the river' },
   stayMinutes: [60, 75],
+  whileHere: {
+    memory: 'Ask your guide about the ghost stories: it’s said to be one of the most haunted houses in Florida.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A trading post, then a home' },
@@ -153,6 +166,9 @@ const lasOlas = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Flat, a few blocks north and east' },
   stayMinutes: [60, 120],
+  whileHere: {
+    do: 'Browse the galleries as the street lights come on.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A few blocks from the river' },

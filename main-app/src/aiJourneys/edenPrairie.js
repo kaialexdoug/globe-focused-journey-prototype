@@ -53,6 +53,9 @@ const purgatoryCreek = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Walk the trail and look for herons in the marsh, and turtles sunning on the logs.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'Why “Purgatory”?' },
@@ -81,6 +84,9 @@ const jeanHarrisBridge = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short, flat walk into the park' },
   stayMinutes: [10, 15],
+  whileHere: {
+    memory: 'Take a family photo of everyone in the big circle.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A bridge named for a mayor' },
@@ -108,6 +114,9 @@ const cumminsFarm = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'South on Pioneer Trail' },
   stayMinutes: [15, 25],
+  whileHere: {
+    do: 'Look round the old farm buildings, and imagine fields of asparagus where the houses are now.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Three families, one farm' },
@@ -135,6 +144,11 @@ const wingsOfTheNorth = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'Along Pioneer Trail to the airport' },
   stayMinutes: [45, 75],
+  whileHere: {
+    do: 'Ask the volunteers about the planes: many of them have worked on them, or flown.',
+    memory: 'Take a photo with a warplane, and ask a volunteer which one is their favourite.',
+    restroom: 'In the museum.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'An airport named for a cloud' },
@@ -162,6 +176,11 @@ const bryantLake = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'Back north across the city' },
   stayMinutes: [45, 90],
+  whileHere: {
+    do: 'In summer, rent a boat or a paddleboard, or swim at the beach.',
+    food: 'For burgers afterwards, Lions Tap on Flying Cloud Drive is a local favourite.',
+    restroom: 'In the park.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Sand, swings and paddleboats' },

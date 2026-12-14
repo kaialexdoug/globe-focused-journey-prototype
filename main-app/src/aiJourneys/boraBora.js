@@ -45,6 +45,11 @@ const vaitape = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Browse the village’s craft stalls for pareos, carvings and black pearls.',
+    memory: 'Choose a pareo for each other, to wear at the beach later.',
+    food: 'Roulottes, the island’s food trucks, and small snack bars in the village serve lunch.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'You’ve arrived on Bora Bora. Today is just the two of you and the island.' },
@@ -71,6 +76,9 @@ const marae = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'North along the coast road' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Speak quietly and don’t climb on the stones: it’s still a sacred place.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The first arrivals' },
@@ -125,6 +133,11 @@ const matira = {
   travelMinutes: 19,
   effort: { level: 'easy', note: 'South round the island road' },
   stayMinutes: [90, 150],
+  whileHere: {
+    do: 'Snorkel off the point at the end of the beach, where the fish gather over the coral.',
+    memory: 'Float on your backs in the shallows and look up at the mountain.',
+    food: 'Snack bars and small restaurants line the road behind the beach.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The beach for everyone' },
@@ -152,6 +165,9 @@ const evening = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'A few steps along the beach' },
   stayMinutes: [60, 120],
+  whileHere: {
+    memory: 'Each say what you’ll tell people first about Bora Bora.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'After the sun' },

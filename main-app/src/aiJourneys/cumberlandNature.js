@@ -79,6 +79,9 @@ const southBay = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'Flat, south along 1st Avenue' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Bring binoculars, and come in the morning, when the water birds are busiest.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A stop on the way south' },

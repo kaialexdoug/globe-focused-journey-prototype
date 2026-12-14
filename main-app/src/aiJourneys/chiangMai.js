@@ -46,6 +46,9 @@ const trailhead = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    do: 'Bring water, and wear shoes with good grip: the trail is steep and rough in places.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Leave the city behind. From here it’s just you, the forest and the path.' },
@@ -122,6 +125,10 @@ const phaLat = {
   travelMinutes: 8,
   effort: { level: 'moderate', note: 'The last steep stretch to the temple' },
   stayMinutes: [40, 60],
+  whileHere: {
+    do: 'Cover your shoulders and knees, and speak quietly: it’s a working temple.',
+    memory: 'Write down one thought that came to you on the climb.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A resting place on the way up' },
@@ -147,6 +154,9 @@ const terrace = {
   travelMinutes: 1,
   effort: { level: 'easy', note: 'A few steps across the temple grounds' },
   stayMinutes: [15, 30],
+  whileHere: {
+    memory: 'Take one photo of the city through the trees, then put your phone away and just look.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The city below' },

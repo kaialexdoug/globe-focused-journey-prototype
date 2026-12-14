@@ -46,6 +46,10 @@ const garden = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Look for the grey squirrels in the trees, brought here from America by Cecil Rhodes.',
+    food: 'There’s a restaurant in the garden.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Cape Town began right here, with a vegetable patch.' },
@@ -74,6 +78,9 @@ const slaveLodge = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Through the garden and across the road' },
   stayMinutes: [45, 60],
+  whileHere: {
+    restroom: 'In the museum.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A building with a hard past' },
@@ -99,6 +106,10 @@ const waleStreet = {
   travelMinutes: 12,
   effort: { level: 'moderate', note: 'Uphill along Wale Street' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Take a family photo against a house in your favourite colour, without blocking anyone’s door.',
+    food: 'Try Cape Malay food from a shop in Bo-Kaap, like a samoosa or a koesister.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'After slavery' },
@@ -127,6 +138,9 @@ const dorpStreet = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Round the corner' },
   stayMinutes: [15, 25],
+  whileHere: {
+    do: 'Look from outside unless you’re joining the prayers: it’s a working mosque.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The first mosque' },
@@ -152,6 +166,9 @@ const signalHill = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'A short drive up the hill' },
   stayMinutes: [30, 60],
+  whileHere: {
+    memory: 'Take a family photo at sunset, with Table Mountain behind you.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The view of it all' },

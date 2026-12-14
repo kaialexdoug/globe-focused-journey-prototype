@@ -52,6 +52,9 @@ const nagamachi = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Step into the Nomura family’s old samurai house, to see its tiny garden.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'A million koku' },
@@ -79,6 +82,10 @@ const oyamaShrine = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Flat, through the city centre' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Walk round the garden behind the shrine, with its pond and little bridges.',
+    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A lord and his wife' },
@@ -106,6 +113,11 @@ const kenrokuen = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'Through the castle park, gently uphill' },
   stayMinutes: [45, 75],
+  whileHere: {
+    do: 'Have a bowl of matcha at one of the old teahouses in the garden.',
+    memory: 'Take a photo of the two of you by the Kotoji lantern, the garden’s most famous view.',
+    restroom: 'In the garden.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A garden of six qualities' },
@@ -133,6 +145,11 @@ const higashiChaya = {
   travelMinutes: 21,
   effort: { level: 'easy', note: 'Downhill, then across the river' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'Look inside Kaikarō, a working teahouse with a room of gold-leaf tatami.',
+    memory: 'Buy something with gold leaf to take home: Kanazawa makes almost all of Japan’s.',
+    food: 'Try a soft-serve ice cream wrapped in gold leaf.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Since 1820' },
@@ -162,6 +179,9 @@ const kazuemachi = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Back across the Asano River' },
   stayMinutes: [20, 40],
+  whileHere: {
+    memory: 'Stop on the bridge over the Asano River and look back at the teahouses’ lights on the water.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The quieter quarter' },

@@ -129,6 +129,10 @@ const causeway = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Flat, up Arcade Avenue and along Lake Street to the park' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'In summer, swim at the beach: it’s the town’s swimming spot.',
+    restroom: 'In the park, though they may be closed outside summer.',
+  },
   ...PEAK,
   narration: [
     PEAK_LEAD,
@@ -156,6 +160,9 @@ const eaglePoint = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'Flat, west along Lake Street and Island Avenue onto the point' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Bring binoculars: in late autumn, before the ice, ducks and other water birds stop on the lake on their way south.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A point in the lake' },

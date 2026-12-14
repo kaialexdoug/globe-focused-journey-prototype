@@ -53,6 +53,10 @@ const lincolnRoad = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'Look across at the New World Center: in season, some concerts are shown for free on its outdoor wall.',
+    food: 'Lincoln Road is lined with restaurants and cafés, with tables out on the street.',
+  },
   nearby: [
     {
       name: 'New World Center',
@@ -92,6 +96,10 @@ const espanolaWay = {
   // How hard the walk here is: 'easy', 'moderate' or 'hard', and what it's like.
   effort: { level: 'easy', note: 'Flat, a few blocks south' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Come back at dusk for a photo under the string lights.',
+    food: 'Restaurants spill out onto the street, with tables under the awnings.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A village for artists' },
@@ -123,6 +131,9 @@ const wolfsonian = {
   extraMeters: 325,
   effort: { level: 'easy', note: 'Flat, two blocks inland' },
   stayMinutes: [30, 45],
+  whileHere: {
+    restroom: 'In the museum.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Where the winter people kept their things' },
@@ -151,6 +162,9 @@ const welcomeCenter = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'Flat, south and across to Ocean Drive' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Join a guided Art Deco walking tour from here, if one is setting off soon.',
+  },
   nearby: [
     {
       name: 'Lummus Park',
@@ -202,6 +216,9 @@ const colonyHotel = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'Flat, south along Ocean Drive' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Come back after dark for a photo of the neon.',
+  },
   nearby: [
     {
       name: 'Park Central Hotel',
@@ -240,6 +257,11 @@ const southPointe = {
   travelMinutes: 18,
   effort: { level: 'easy', note: 'Flat, south to the tip of the island' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Walk out on the pier and watch the cruise ships head out to sea at sunset.',
+    food: 'Joe’s Stone Crab, a few blocks away, has been a Miami Beach institution since 1913.',
+    restroom: 'In the park.',
+  },
   nearby: [
     {
       name: 'Joe’s Stone Crab',

@@ -55,6 +55,9 @@ const chiodoBlock = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [10, 15],
+  whileHere: {
+    food: 'The Corner Bar and Restaurant, in this building, opens at 10 AM every day.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'An Italian name on the corner' },

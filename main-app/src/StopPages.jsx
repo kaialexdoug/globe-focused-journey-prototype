@@ -10,9 +10,12 @@ import {
   ClockIcon,
   CloseIcon,
   CulinaryIcon,
+  HeartIcon,
+  InteractiveIcon,
   NavigateIcon,
   ParthenonIcon,
   PinIcon,
+  RestroomIcon,
   RouteIcon,
   StarIcon,
 } from './Icons.jsx'
@@ -253,6 +256,48 @@ function StayCard({ stop }) {
   )
 }
 
+// While you're here (`whileHere` on a stop, 14 Dec 2026, the developer's
+// request), under the suggested time: the bridge from the story to the stop
+// itself. Things to do here and a way to make a memory of it, written for the
+// kind of journey it is (a couple's, a family's, friends', one person's), then
+// somewhere to eat or drink nearby and the nearest restrooms. Each is a
+// sentence or two (or a list of them); any a stop doesn't have is left out,
+// and so is the whole card if it has none. Choosing these for each traveller,
+// rather than for the journey, is for later.
+const WHILE_HERE = [
+  { key: 'do', label: 'Things to do', RowIcon: InteractiveIcon },
+  { key: 'memory', label: 'Make a memory', RowIcon: HeartIcon },
+  { key: 'food', label: 'Food & drink', RowIcon: CulinaryIcon },
+  { key: 'restroom', label: 'Restrooms', RowIcon: RestroomIcon },
+]
+
+function WhileHereCard({ whileHere }) {
+  const rows = WHILE_HERE.filter(({ key }) => whileHere?.[key]?.length > 0)
+  if (rows.length === 0) {
+    return null
+  }
+  return (
+    <div className="startCard whileHere">
+      <p className="startCardLabel">While you’re here</p>
+      <ul className="whileHereList">
+        {rows.map(({ key, label, RowIcon }) => (
+          <li key={key} className="whileHereRow">
+            <RowIcon />
+            <div>
+              <p className="whileHereLabel">{label}</p>
+              {[whileHere[key]].flat().map((text) => (
+                <p key={text} className="whileHereText">
+                  {text}
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 // About how far a nearby spot is: "about 350 m away", or "about 1.5 km away".
 // In imperial, "about 400 yd away", or "about 0.9 mi away" from a quarter of
 // a mile.
@@ -446,6 +491,8 @@ export function ArrivedPage({
       <Narration paragraphs={narrationFor(stop, { standardOrder })} />
 
       {stop.stayMinutes && <StayCard stop={stop} />}
+
+      <WhileHereCard whileHere={stop.whileHere} />
 
       {stop.nearby?.length > 0 && <NearbySpots spots={stop.nearby} />}
 

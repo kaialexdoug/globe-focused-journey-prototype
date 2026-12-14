@@ -46,6 +46,10 @@ const bec = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Roll your trousers up above the knee: the crossing is barefoot, with channels to wade.',
+    restroom: 'There are none out on the sands: go before you set off.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Look across the bay. That’s where you’re walking to, barefoot.' },
@@ -74,6 +78,9 @@ const sands = {
   travelMinutes: 30,
   effort: { level: 'moderate', note: 'Barefoot across wet sand and shallow channels, with your guide' },
   stayMinutes: [10, 20],
+  whileHere: {
+    memory: 'Take a family photo out in the middle of the bay, with the Mount behind you.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Quicksand' },
@@ -99,6 +106,9 @@ const tombelaine = {
   travelMinutes: 40,
   effort: { level: 'moderate', note: 'On across the sands, with your guide' },
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'Stay off the islet itself: it’s a bird reserve, closed in the nesting season.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The other island' },
@@ -124,6 +134,10 @@ const arrival = {
   travelMinutes: 60,
   effort: { level: 'moderate', note: 'The last stretch across the sands, then up into the town' },
   stayMinutes: [45, 75],
+  whileHere: {
+    food: 'La Mère Poulard, on the Grande Rue, is famous for its fluffy omelettes, but pricey. The crêperies are cheaper.',
+    restroom: 'Near the gates, as you come in.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The archangel’s rock' },
@@ -151,6 +165,10 @@ const terrace = {
   travelMinutes: 15,
   effort: { level: 'moderate', note: 'Up many steps to the abbey' },
   stayMinutes: [30, 60],
+  whileHere: {
+    do: 'Walk through the abbey’s cloister, a garden hanging high above the sea.',
+    memory: 'Take a family photo on the terrace, with the whole bay you crossed behind you.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The view back' },

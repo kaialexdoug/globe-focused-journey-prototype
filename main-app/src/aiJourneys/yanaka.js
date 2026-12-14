@@ -54,6 +54,10 @@ const nippori = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    memory: 'Yanaka is famous for its cats. Take a photo of the first one you find on a wall or a step.',
+    restroom: 'In the station.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The Tokyo that stayed' },
@@ -79,6 +83,10 @@ const cemetery = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'A short way up the slope' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Look for the grave of Tokugawa Yoshinobu, the last shogun. It’s still a working cemetery, so go quietly.',
+    restroom: 'In the cemetery.',
+  },
   nearby: [
     {
       name: 'Tennoji',
@@ -120,6 +128,9 @@ const scai = {
   extraMeters: 1021,
   effort: { level: 'easy', note: 'Back up the slope and through the temple lanes' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Take your time with whatever’s on show: it changes every few weeks.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The old bathhouse' },
@@ -147,6 +158,10 @@ const yanakaGinza = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Through the lanes, then down a short flight of steps' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Look for the seven wooden cats carved on the shop signs, and see how many you can find.',
+    food: 'Try a menchi-katsu, a fried minced-meat cutlet, from one of the butchers: the street is known for them.',
+  },
   nearby: [
     {
       name: 'Asakura Museum of Sculpture',
@@ -187,6 +202,11 @@ const nezuShrine = {
   travelMinutes: 16,
   effort: { level: 'easy', note: 'South through the old streets of Sendagi and Nezu' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'In April, come for the azaleas, thousands of them on the slope beside the shrine.',
+    memory: 'Ask at the shrine office for a goshuin, the shrine’s stamp and calligraphy written by hand.',
+    restroom: 'At the shrine.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A shogun’s shrine' },
@@ -215,6 +235,11 @@ const shinobazu = {
   travelMinutes: 21,
   effort: { level: 'easy', note: 'Gently downhill to the pond' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Rent a swan boat and pedal out among the lotus leaves.',
+    food: 'Ameyoko, the market street by the railway, is full of food stalls and cheap places to eat.',
+    restroom: 'In Ueno Park, around the pond.',
+  },
   nearby: [
     {
       name: 'Kiyomizu Kannon-do',

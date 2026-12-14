@@ -52,6 +52,10 @@ const lesterMouth = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Walk down to where the river meets the lake, and listen to the two of them together.',
+    memory: 'Take a photo of the two of you on the stone arch bridge, with the lake behind you.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The rocky canyon river' },
@@ -77,6 +81,11 @@ const lesterPark = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'A short drive upriver' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Follow the trail upriver past the falls, taking your time.',
+    memory: 'Bring a thermos of something hot and share it by the falls.',
+    restroom: 'In the park, though they may be closed outside summer.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The river first' },
@@ -105,6 +114,10 @@ const sevenBridges = {
   travelMinutes: 1,
   effort: { level: 'easy', note: 'A minute or two up the road' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Pull over safely by one of the bridges and walk out on it to look down at the creek.',
+    memory: 'Take a photo of the two of you on one of the old stone bridges.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A road home' },
@@ -132,6 +145,10 @@ const hawkRidge = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Up Seven Bridges Road and along Skyline Parkway' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'In the fall, talk to the counters at the main overlook. They’ll point out the birds for you.',
+    memory: 'Stay for golden hour, when the whole North Shore turns gold below you.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'An old shoreline' },
@@ -159,6 +176,10 @@ const brightonBeach = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Back down the hill to the shore' },
   stayMinutes: [20, 40],
+  whileHere: {
+    memory: 'Bring a blanket and stay until the first ship’s lights appear on the horizon.',
+    food: 'For dinner afterwards, the Pickwick on East Superior Street has been at its address since 1914.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Where the Lakewalk ends' },

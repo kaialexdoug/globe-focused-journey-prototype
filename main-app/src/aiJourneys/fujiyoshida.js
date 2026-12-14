@@ -53,6 +53,9 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    restroom: 'In the station.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'At the foot of the mountain' },
@@ -81,6 +84,9 @@ const honchoDori = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Flat, along the old main street' },
   stayMinutes: [15, 30],
+  whileHere: {
+    memory: 'Take the famous photo, with Fuji at the end of the street. Stay on the pavement: it’s a busy road.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Fuji at the end of the road' },
@@ -111,6 +117,10 @@ const kitaguchiHongu = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'A short ride across town, by bus or taxi' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Find the great wooden torii that marks the start of the old trail to the summit.',
+    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Where the pilgrims set out' },
@@ -139,6 +149,11 @@ const arakuraShrine = {
   travelMinutes: 17,
   effort: { level: 'easy', note: 'Back past the station and gently uphill to the shrine' },
   stayMinutes: [15, 20],
+  whileHere: {
+    do: 'Take the steps at your own pace: there are almost 400 to the pagoda.',
+    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
+    restroom: 'By the shrine.',
+  },
   ...BUILD,
   detours: [kitaguchiHongu],
   detoursNote: ONE_DETOUR_NOTE,
@@ -168,6 +183,9 @@ const chureito = {
   travelMinutes: 14,
   effort: { level: 'moderate', note: 'Up almost 400 steps to the pagoda' },
   stayMinutes: [30, 45],
+  whileHere: {
+    memory: 'Take the photo from the deck in the early morning, when Fuji is most often clear.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The view the world knows' },
@@ -200,6 +218,10 @@ const lakeKawaguchi = {
   travelMinutes: 50,
   effort: { level: 'easy', note: 'Down the hill to Shimoyoshida Station, the train to Kawaguchiko, then down to the lake' },
   stayMinutes: [45, 60],
+  whileHere: {
+    do: 'Ride the Panoramic Ropeway up Mount Tenjo for the view over the lake to Fuji.',
+    food: 'Try hōtō, Yamanashi’s thick noodle stew, at one of the restaurants by the lake.',
+  },
   nearby: [
     {
       name: 'Mt. Fuji Panoramic Ropeway',

@@ -52,6 +52,11 @@ const canalPark = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [10, 20],
+  whileHere: {
+    do: 'Walk out along the pier toward the lighthouse, and feel how much colder the air is out over the lake.',
+    food: 'Canal Park is full of restaurants, from Grandma’s Saloon to the brewery by the lake.',
+    restroom: 'In the Lake Superior Maritime Visitor Center, by the canal.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The Zenith City' },
@@ -83,6 +88,11 @@ const liftBridge = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Flat, a few minutes across Canal Park' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Check the day’s ship schedule (the Duluth Shipping News) and time your visit for a ship coming in.',
+    memory: 'Film a ship gliding under the raised bridge, horns and all. It’s the sound of Duluth.',
+    restroom: 'In the Lake Superior Maritime Visitor Center, right by the canal.',
+  },
   nearby: [
     {
       name: 'Lake Superior Maritime Visitor Center',
@@ -131,6 +141,11 @@ const glensheen = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short drive up the shore on London Road' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'Take the self-guided tour of the house, then wander down through the gardens to the shore.',
+    memory: 'Take a photo from the end of the pier by the boathouse, looking back up at the house.',
+    restroom: 'On the estate.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The house on the lake' },
@@ -160,6 +175,11 @@ const lakewalk = {
   travelMinutes: 34,
   effort: { level: 'easy', note: 'Mostly flat, along the shore on the Lakewalk' },
   stayMinutes: [45, 60],
+  whileHere: {
+    do: 'Go down onto the rocks by the water and dip a hand in Lake Superior. Even in August, it’s cold.',
+    memory: 'Pick a smooth pebble from the shore to remember the lake by.',
+    food: 'Fitger’s, the old brewery up the Lakewalk, has places to eat and a brewpub.',
+  },
   nearby: [
     {
       name: 'Fitger’s',
@@ -200,6 +220,10 @@ const engerTower = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'A drive up the hill: the tower stands about 150 metres above the lake' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Find the peace bell in the park, a gift from Duluth’s sister city of Ohara, in Japan, with a small Zen garden beside it.',
+    memory: 'Take a photo from the top of the tower in the late afternoon, when the light is best.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A furniture seller’s hill' },
@@ -227,6 +251,12 @@ const parkPoint = {
   travelMinutes: 21,
   effort: { level: 'easy', note: 'Down the hill and over the Lift Bridge onto Park Point. If the bridge is up for a ship, it’s a short wait' },
   stayMinutes: [45, 60],
+  whileHere: {
+    do: 'Walk the beach barefoot and look for beach glass, worn smooth by the waves.',
+    memory: 'Write your names in the sand with the Lift Bridge in the background, and take a photo before the lake rubs it out.',
+    food: 'Bring a picnic and eat it on the sand.',
+    restroom: 'At the Beach House, in summer.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'An island since 1871' },

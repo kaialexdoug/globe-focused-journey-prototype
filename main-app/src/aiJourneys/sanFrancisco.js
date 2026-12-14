@@ -44,6 +44,9 @@ const powell = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 30],
+  whileHere: {
+    do: 'Buy your tickets at the booth, or on the MuniMobile app, before you join the line.',
+  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Today the city is your playground. First, the most famous ride in town.' },
@@ -72,6 +75,9 @@ const lombard = {
   travelMinutes: 26,
   effort: { level: 'easy', note: 'A cable car ride over the hills' },
   stayMinutes: [15, 25],
+  whileHere: {
+    memory: 'Take a family photo from the bottom, looking up at the bends.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Too steep to go straight' },
@@ -97,6 +103,9 @@ const hyde = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Downhill toward the bay' },
   stayMinutes: [10, 20],
+  whileHere: {
+    food: 'Ghirardelli Square, a block away, is famous for its hot fudge sundaes.',
+  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The steepest view' },
@@ -122,6 +131,10 @@ const musee = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Flat, along the waterfront' },
   stayMinutes: [45, 90],
+  whileHere: {
+    do: 'Bring quarters, or change your money at the machines inside.',
+    memory: 'Get your fortune told by one of the old fortune-telling machines.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A museum where you touch everything' },
@@ -147,6 +160,11 @@ const seaLions = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Flat, along the waterfront' },
   stayMinutes: [20, 40],
+  whileHere: {
+    memory: 'Record a few seconds of the barking to take home.',
+    food: 'Try clam chowder in a sourdough bread bowl, from one of the stands on the wharf.',
+    restroom: 'On Pier 39.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'They just moved in' },

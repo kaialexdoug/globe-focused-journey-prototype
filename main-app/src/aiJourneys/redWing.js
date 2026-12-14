@@ -55,6 +55,10 @@ const depot = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [5, 10],
+  whileHere: {
+    do: 'Look at the old photos and signs in the depot before you set off.',
+    memory: 'Take a photo of Barn Bluff from the depot: by the end of the day, you’ll have stood on top of it.',
+  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'Wheat town' },
@@ -82,6 +86,11 @@ const shoeStore = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'A gentle walk up from the river to Main Street' },
   stayMinutes: [20, 30],
+  whileHere: {
+    do: 'Go upstairs to the free museum, to see how the boots are made and the company’s story.',
+    memory: 'Take a photo of your foot beside the giant boot.',
+    food: 'The St. James Hotel, a block or so along, has places to eat.',
+  },
   nearby: [
     {
       name: 'St. James Hotel',
@@ -121,6 +130,10 @@ const potteryPlace = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'A short drive across town on Main Street' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Browse the shops in the old pottery works, and see the old crocks and jugs in the museum.',
+    memory: 'Pick up a piece of Red Wing stoneware, still made in town today, to take home.',
+  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Clay from the valley' },
@@ -149,6 +162,10 @@ const mainStreet = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Through downtown, a little up and down' },
   stayMinutes: [30, 45],
+  whileHere: {
+    do: 'Walk round Central Park and look at the old brick blocks, built with wheat money.',
+    memory: 'Find the Sheldon Theatre and take a photo of its grand entrance.',
+  },
   nearby: [
     {
       name: 'Sheldon Theatre',
@@ -192,6 +209,10 @@ const barnBluff = {
   travelMinutes: 40,
   effort: { level: 'hard', note: 'Through town to the trailhead, then a steep climb on trails and the long Kiwanis stairs' },
   stayMinutes: [60, 90],
+  whileHere: {
+    do: 'Take the stairs and the trail to the top, slowly: the views open up as you climb.',
+    memory: 'Take a photo from the top, with the river bending away below you.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The barn on the river' },
@@ -221,6 +242,10 @@ const riverfront = {
   travelMinutes: 40,
   effort: { level: 'moderate', note: 'Back down the trail and the stairs, then through town to the river' },
   stayMinutes: [20, 45],
+  whileHere: {
+    do: 'Sit on the levee and watch for a towboat on the river.',
+    memory: 'Wave to the crew of a passing towboat. They often wave back.',
+  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The park the railroad paid for' },

@@ -89,6 +89,9 @@ const metromover = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'A short, flat walk through Brickell' },
   stayMinutes: [10, 15],
+  whileHere: {
+    do: 'Ride the loop all the way round once, just for the view.',
+  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A train with no driver' },
@@ -115,6 +118,9 @@ const bayfrontPark = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Three stops on the Metromover Brickell Loop, then a short walk' },
   stayMinutes: [20, 30],
+  whileHere: {
+    restroom: 'In Bayside Marketplace, next to the park.',
+  },
   nearby: [
     {
       name: 'Bayside Marketplace',
@@ -154,6 +160,12 @@ const frost = {
   travelMinutes: 25,
   effort: { level: 'easy', note: 'A flat walk north along Biscayne Boulevard and the bay' },
   stayMinutes: [120, 180],
+  whileHere: {
+    do: 'Book your planetarium show as soon as you arrive.',
+    memory: 'Take a photo of the kids under the oculus, with the sharks swimming overhead.',
+    food: 'There’s a café in the museum.',
+    restroom: 'In the museum.',
+  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The ocean, indoors' },
@@ -180,6 +192,9 @@ const pammTerrace = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Next door, across Museum Park' },
   stayMinutes: [20, 30],
+  whileHere: {
+    memory: 'Take a family photo on the terrace with the bay behind you, the last of the day.',
+  },
   nearby: [
     {
       name: 'Verde',
