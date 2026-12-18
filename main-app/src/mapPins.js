@@ -5,10 +5,10 @@ export function canMapRoute(journey) {
 }
 
 // The pins for a stop on Google's maps, shared by the map of the whole route
-// on See Your Journey (RouteMap.jsx) and the live map on a stop's directions
-// screen (LiveMap.jsx): the stop's photo in a circle, with its number on the
-// route in a little badge if it has one, and its name beside it, on
-// whichever side is clearest. Their look is in App.css (.mapPin).
+// on See Your Journey and the Atlas (routeDrawing.js) and the live map on a
+// stop's directions screen (LiveMap.jsx): the stop's photo in a circle, with
+// its number on the route in a little badge if it has one, and its name beside
+// it, on whichever side is clearest. Their look is in App.css (.mapPin).
 
 // A stop's pin: the photo (with its number) and the name, as two pins on the
 // map. The names go over all the photos, so a name that brushes another
@@ -119,13 +119,14 @@ function spotsToTry(stops) {
 // other photos, the other names, and the edges of the map, without sitting
 // right by another stop's photo. So stops close together, like the three
 // around Waseda, don't hide each other's names or mix them up, and a stop
-// near the edge has its name on the side that's on the map.
+// near the edge has its name on the side that's on the map. `over` is whatever
+// the page has on top of the map, which is as good as off it.
 //
 // First, each name's best few spots on its own (clear of the edges and the
 // other photos and their numbers), and for a detour, leaving it off. Then
 // every way of putting those together, keeping the one where the names
 // cover least of everything, each other included.
-function placeNames(canvas, pins) {
+function placeNames(canvas, pins, over) {
   const edge = canvas.getBoundingClientRect()
   const map = { left: edge.left + 4, top: edge.top + 4, right: edge.right - 4, bottom: edge.bottom - 4 }
   const photos = pins.map((pin) => pin.photo.getBoundingClientRect())
@@ -135,6 +136,7 @@ function placeNames(canvas, pins) {
       ? { left: photo.left - NUMBER_OVERHANG, top: photo.top - NUMBER_OVERHANG, right: photo.right, bottom: photo.bottom }
       : photo
   )
+  const hidden = over.map((element) => element.getBoundingClientRect())
 
   const choices = pins.map((pin, index) => {
     const { offsetWidth: width, offsetHeight: height } = pin.name
@@ -142,6 +144,9 @@ function placeNames(canvas, pins) {
       const spot = nameAt(side, photos[index], width, height)
       // Off the map is worse than over a photo.
       let covered = (width * height - overlap(spot, map)) * 3
+      hidden.forEach((box) => {
+        covered += overlap(spot, box) * 3
+      })
       inTheWay.forEach((photo, other) => {
         if (other !== index) {
           covered += overlap(spot, photo)
@@ -193,11 +198,17 @@ function placeNames(canvas, pins) {
 
 // Something to call whenever the map's settled (Google's 'idle'), that
 // places the names (placeNames) once the pins are on it: Google adds them a
-// moment after it says the map's ready. It stops once the map's gone.
-export function namePlacer(canvas, pins) {
+// moment after it says the map's ready. It stops once the map's gone, or with
+// `stop`, for pins taken off a map that stays. `whatsOver` gives the elements
+// the page has on top of the map, if it has any.
+export function namePlacer(canvas, pins, whatsOver = () => []) {
   let waiting = 0
-  return function placeWhenShown() {
+  let stopped = false
+  function placeWhenShown() {
     cancelAnimationFrame(waiting)
+    if (stopped) {
+      return
+    }
     waiting = requestAnimationFrame(() => {
       if (!canvas.isConnected) {
         return
@@ -205,8 +216,13 @@ export function namePlacer(canvas, pins) {
       if (pins.some((pin) => !pin.namePin.isConnected || !pin.name.offsetWidth)) {
         placeWhenShown()
       } else {
-        placeNames(canvas, pins)
+        placeNames(canvas, pins, [...whatsOver()])
       }
     })
   }
+  placeWhenShown.stop = () => {
+    stopped = true
+    cancelAnimationFrame(waiting)
+  }
+  return placeWhenShown
 }

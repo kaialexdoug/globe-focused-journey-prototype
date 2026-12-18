@@ -109,6 +109,16 @@ export function MapIcon({ className }) {
   )
 }
 
+// Back out to the whole world, on the Atlas.
+export function GlobeIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c5 5.2 5 12.8 0 18M12 3c-5 5.2-5 12.8 0 18" />
+    </Icon>
+  )
+}
+
 // An adventurous journey (experienceIcons.js). It was the navbar's Find tab.
 export function CompassIcon({ className }) {
   return (
@@ -835,6 +845,49 @@ export function SlidersIcon({ className }) {
       <path d="M2.5 8h10M17.5 8h4M2.5 16h4M11.5 16h10" />
       <circle cx="15" cy="8" r="2.5" />
       <circle cx="9" cy="16" r="2.5" />
+    </Icon>
+  )
+}
+
+// On My Journeys' trips: the three dots that open a card's menu, the plus on
+// everything that adds something, and Move and Delete in those menus. The
+// triangle's on Resume Journey.
+export function DotsIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3.2" />
+    </Icon>
+  )
+}
+
+export function PlusIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+export function MoveIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M12 3.5v17M8.5 7 12 3.5 15.5 7M8.5 17l3.5 3.5 3.5-3.5" />
+    </Icon>
+  )
+}
+
+export function BinIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M4.5 6.5h15M9 6.5v-2h6v2M6.5 6.5l.8 13h9.4l.8-13M10.2 10.5v5.5M13.8 10.5v5.5" />
+    </Icon>
+  )
+}
+
+export function PlayIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M8 5.5v13l10.5-6.5z" />
     </Icon>
   )
 }

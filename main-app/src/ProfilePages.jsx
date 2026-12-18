@@ -1,24 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 
-import fujiPicture from './assets/my-journeys-fuji.jpg'
 import cityPicture from './assets/profile/profile-city.jpg'
 import cranePicture from './assets/profile/crane-avatar.jpg'
 
 import { PickManyPage } from './PickManyPage.jsx'
-import DistanceAway from './DistanceAway.jsx'
 import Header from './Header.jsx'
 import PromptBox from './PromptBox.jsx'
 import { APP_VERSION } from './config.js'
 import {
   AccessibilityIcon,
-  ArrowLeftIcon,
   ArrowRightIcon,
   BicycleIcon,
-  BookmarkIcon,
   BurgerIcon,
   CameraIcon,
   ChevronRightIcon,
-  ClockIcon,
   FishIcon,
   HikingIcon,
   HomeIcon,
@@ -27,22 +22,20 @@ import {
   ParthenonIcon,
   PencilIcon,
   PersonIcon,
-  PinIcon,
   RouteIcon,
   SettingsIcon,
   ToriiIcon,
   TrainIcon,
-  WalkIcon,
 } from './Icons.jsx'
-import { EXPERIMENTAL_CHOICES, placeName } from './journeyStops'
+import { EXPERIMENTAL_CHOICES } from './journeyStops'
 import { THEME_CHOICES } from './theme.js'
 import { UNIT_CHOICES } from './units.js'
 import { useShrinkToFit } from './shrinkToFit.js'
 
-// Everything for the profile: the navbar along the bottom of every page;
-// the My Journeys and Profile pages; and the small pieces for making a
-// profile, which is only ever a name. The profile itself is kept on this
-// device (see profileStore.js).
+// Everything for the profile: the navbar along the bottom of every page; the
+// Profile pages (My Journeys is in MyJourneysPage.jsx); and the small pieces
+// for making a profile, which is only ever a name. The profile itself is kept
+// on this device (see profileStore.js).
 
 // --- The navbar ---
 
@@ -176,7 +169,7 @@ function DeleteProfilePrompt({ onDelete, onKeep }) {
   return (
     <PromptBox
       title="Delete your profile?"
-      text="Your name, saved journeys and stats will be removed from this device. This can’t be undone."
+      text="Your name, saved journeys, trips and stats will be removed from this device. This can’t be undone."
       onDismiss={onKeep}
     >
       <button className="introBtn" onClick={onKeep} autoFocus>
@@ -187,312 +180,6 @@ function DeleteProfilePrompt({ onDelete, onKeep }) {
       </button>
     </PromptBox>
   )
-}
-
-// --- My Journeys ---
-
-const shortTime = (journey) => journey.time.replace('hours', 'hrs')
-
-// The journeys you've finished, most recently first.
-function completedJourneys(journeys, profile) {
-  if (!profile) {
-    return []
-  }
-  return journeys
-    .filter((journey) => profile.journeys[journey.id]?.timesCompleted > 0)
-    .sort((a, b) => profile.journeys[b.id].lastCompletedAt.localeCompare(profile.journeys[a.id].lastCompletedAt))
-}
-
-// The journeys you've saved, most recently first. `saved` is their ids, with
-// the latest last.
-function savedJourneys(journeys, saved) {
-  return saved
-    .map((id) => journeys.find((journey) => journey.id === id))
-    .filter(Boolean)
-    .reverse()
-}
-
-// A journey as a photo card, after the My Journeys mockup: the photo fading
-// into white, the name under it, and its time and difficulty. For saved ones
-// in the sideways row on My Journeys, and for saved and finished ones in a
-// grid on their own pages. Tapping it opens the journey, and the bookmark
-// saves it (or unsaves it).
-function JourneyCard({ journey, isSaved, onOpen, onToggleSaved }) {
-  return (
-    <div className="journeyCard">
-      <button className="journeyCardOpen" onClick={() => onOpen(journey)}>
-        <img
-          src={journey.photo}
-          alt={journey.photoAlt}
-          style={{ objectPosition: journey.photoPosition }}
-          loading="lazy"
-        />
-        <DistanceAway journey={journey} className="cardAway" />
-        <span className="journeyCardWords">
-          <span className="journeyCardTitle">{journey.name}</span>
-          <span className="journeyCardFacts">
-            <ClockIcon />
-            {shortTime(journey)}
-            <span className="journeyCardDot" aria-hidden="true">
-              •
-            </span>
-            {journey.difficulty}
-          </span>
-        </span>
-      </button>
-      {/* Beside the rest rather than in it, as a button can't hold a button. */}
-      <button
-        className={isSaved ? 'matchSave isSaved' : 'matchSave'}
-        onClick={() => onToggleSaved(journey.id)}
-        aria-pressed={isSaved}
-        aria-label={`Save ${journey.name}`}
-      >
-        <BookmarkIcon />
-      </button>
-    </div>
-  )
-}
-
-// Whether a sideways row has more to see before or after what's showing,
-// passed to `setEdges` if that's changed.
-function showEdges(row, setEdges) {
-  const before = row.scrollLeft > 2
-  const after = row.scrollLeft + row.clientWidth < row.scrollWidth - 2
-  setEdges((edges) => (edges.before === before && edges.after === after ? edges : { before, after }))
-}
-
-// A sideways row of journey cards, two to the screen, that you swipe through.
-// Its edge fades to white on whichever side there's more to see.
-function JourneyRow({ children }) {
-  const rowRef = useRef(null)
-  const [edges, setEdges] = useState({ before: false, after: false })
-
-  // Once it's drawn, and again if the screen changes size.
-  useEffect(() => {
-    const row = rowRef.current
-    const observer = new ResizeObserver(() => showEdges(row, setEdges))
-    observer.observe(row)
-    return () => observer.disconnect()
-  }, [])
-
-  const classes = ['journeyRowFrame', edges.before && 'hasBefore', edges.after && 'hasAfter'].filter(Boolean)
-  return (
-    <div className={classes.join(' ')}>
-      <div className="journeyRow" ref={rowRef} onScroll={() => showEdges(rowRef.current, setEdges)}>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-// A section of My Journeys under its heading, with the way to see all of it
-// if there's anything to see.
-function MySection({ title, onSeeAll, children }) {
-  return (
-    <section className="mySection">
-      <div className="mySectionHead">
-        <h2 className="mySectionTitle">{title}</h2>
-        {onSeeAll && (
-          <button className="mySeeAll" onClick={onSeeAll}>
-            See All
-            <ChevronRightIcon />
-          </button>
-        )}
-      </div>
-      {children}
-    </section>
-  )
-}
-
-// The journey you left partway, in its own card. Tapping it picks up where you
-// left off. `where` says how far along it is.
-function CurrentJourney({ journey, where, onResume }) {
-  return (
-    <button className="myCard myCurrent" onClick={onResume}>
-      <span className="myCardHead">
-        <span className="myCardLabel">Current Journey</span>
-        <ChevronRightIcon className="myCurrentChevron" />
-      </span>
-      <span className="myCurrentBody">
-        <img
-          className="myCurrentPhoto"
-          src={journey.photo}
-          alt={journey.photoAlt}
-          style={{ objectPosition: journey.photoPosition }}
-        />
-        <span className="myCurrentWords">
-          <span className="myCurrentTitle">{journey.name}</span>
-          <span className="myCurrentProgress">
-            <span className="myProgressBar">
-              <span style={{ width: `${(where.stopsDone / where.stopCount) * 100}%` }}></span>
-            </span>
-            {where.stopsDone} / {where.stopCount} stops
-          </span>
-          <span className="journeyFacts">
-            <span>
-              <ClockIcon />
-              {shortTime(journey)}
-            </span>
-            <span>
-              <WalkIcon />
-              {journey.difficulty}
-            </span>
-            <span>
-              <PinIcon />
-              {placeName(journey.location)}
-            </span>
-          </span>
-        </span>
-      </span>
-    </button>
-  )
-}
-
-// My Journeys, after its mockup: the heading with Mount Fuji beside it, then
-// the journey you're partway through (there's only ever one), the ones you've
-// saved in a row you swipe through, and at the bottom, the one you finished
-// last. Without a profile, the journeys you finish aren't kept, so a way to
-// make one takes the place of that.
-export function MyJourneysPage({
-  profile,
-  journeys,
-  progress,
-  where,
-  saved,
-  onResume,
-  onOpenJourney,
-  onToggleSaved,
-  onSeeCompleted,
-  onSeeSaved,
-  onBrowse,
-  onCreateProfile,
-}) {
-  const underWay = journeys.find((journey) => journey.id === progress?.journeyId)
-  const [latestCompleted] = completedJourneys(journeys, profile)
-  const savedList = savedJourneys(journeys, saved)
-
-  return (
-    <div className="myJourneysPage">
-      <div className="myHero">
-        <img className="myHeroArt" src={fujiPicture} alt="" />
-        <Header />
-        <h1 className="myTitle">
-          My
-          <br />
-          Journeys
-        </h1>
-        <p className="myText">
-          Your adventures, memories,
-          <br />
-          and where to next.
-        </p>
-      </div>
-
-      <div className="myBody">
-        {underWay && <CurrentJourney journey={underWay} where={where} onResume={onResume} />}
-        {profile && !underWay && (
-          <div className="myCard">
-            <h2 className="myCardLabel">Current Journey</h2>
-            <p className="myCardText">You’re not partway through a journey.</p>
-            <button className="myBrowse" onClick={onBrowse}>
-              Browse Journeys
-              <ArrowRightIcon />
-            </button>
-          </div>
-        )}
-
-        {/* Every journey you've saved, the latest first: two on the screen,
-            and the rest a swipe away. Unsaving one takes it straight off. */}
-        <MySection title="Saved Journeys" onSeeAll={savedList.length > 0 ? onSeeSaved : null}>
-          {savedList.length > 0 ? (
-            <JourneyRow>
-              {savedList.map((journey) => (
-                <JourneyCard
-                  key={journey.id}
-                  journey={journey}
-                  isSaved
-                  onOpen={onOpenJourney}
-                  onToggleSaved={onToggleSaved}
-                />
-              ))}
-            </JourneyRow>
-          ) : (
-            <div className="myEmptyCard">
-              <BookmarkIcon className="myEmptyIcon" />
-              <p>Journeys you save will show up here.</p>
-            </div>
-          )}
-        </MySection>
-
-        {/* The journey you finished last, with See All for the rest. */}
-        {profile && (
-          <MySection title="Completed Journeys" onSeeAll={latestCompleted ? onSeeCompleted : null}>
-            {latestCompleted ? (
-              <button className="myLatest" onClick={() => onOpenJourney(latestCompleted)}>
-                <img
-                  src={latestCompleted.photo}
-                  alt={latestCompleted.photoAlt}
-                  style={{ objectPosition: latestCompleted.photoPosition }}
-                />
-                <span className="myLatestWords">
-                  <span className="myLatestTitle">{latestCompleted.name}</span>
-                  <span className="myLatestPlace">
-                    <PinIcon />
-                    {placeName(latestCompleted.location)}
-                  </span>
-                </span>
-              </button>
-            ) : (
-              <p className="myEmpty">Your completed journeys will appear here.</p>
-            )}
-          </MySection>
-        )}
-
-        {!profile && (
-          <SignUpCard
-            label="No profile yet"
-            text="With a profile, the journeys you finish are kept here, with your stats. It’s just your name."
-            onCreate={onCreateProfile}
-          />
-        )}
-      </div>
-    </div>
-  )
-}
-
-// A page of journeys as a grid of cards, with the way back to My Journeys.
-function JourneyGridPage({ title, journeys, saved, onOpenJourney, onToggleSaved, onBack }) {
-  return (
-    <div className="stepPage myGridPage">
-      <div className="stepBar">
-        <button className="stepBack" onClick={onBack} aria-label="Back">
-          <ArrowLeftIcon />
-        </button>
-        <Header />
-      </div>
-      <h1 className="stepTitle">{title}</h1>
-      <div className="journeyGrid">
-        {journeys.map((journey) => (
-          <JourneyCard
-            key={journey.id}
-            journey={journey}
-            isSaved={saved.includes(journey.id)}
-            onOpen={onOpenJourney}
-            onToggleSaved={onToggleSaved}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export function CompletedJourneysPage({ profile, journeys, ...page }) {
-  return <JourneyGridPage title="Completed Journeys" journeys={completedJourneys(journeys, profile)} {...page} />
-}
-
-// Unsaving one takes it straight off this page.
-export function SavedJourneysPage({ journeys, saved, ...page }) {
-  return <JourneyGridPage title="Saved Journeys" journeys={savedJourneys(journeys, saved)} saved={saved} {...page} />
 }
 
 // --- Profile ---
