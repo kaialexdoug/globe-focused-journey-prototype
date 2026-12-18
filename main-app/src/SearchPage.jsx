@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 
-import { MatchCard } from './FindMyJourney.jsx'
+import { MatchCard } from './MatchCard.jsx'
 import Header from './Header.jsx'
 import { ArrowLeftIcon, CloseIcon, SearchIcon } from './Icons.jsx'
 import { searchJourneys } from './journeySearch.js'

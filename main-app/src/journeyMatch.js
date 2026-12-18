@@ -1,4 +1,6 @@
-// How well a journey matches your answers on Find My Journey, as a percentage.
+// How well a journey matches what you've picked in Home's preferences
+// (feedPrefs.js), as a percentage, for the order of the feed (feedOrder.js).
+// It was made for Find My Journey, which they took over from.
 // There's no guessing or randomness here: the same answers always give the same
 // numbers, and anyone can work one out by hand.
 //
@@ -8,25 +10,29 @@
 //
 //   Mood         how well it suits that mood (`match.moods` on its card)
 //   Who          how well it suits that group (`match.with`)
+//   When         how many of its places are open that day (dayFit)
 //   Time         how its length compares with the time you have (timeFit)
 //   Pace         how its difficulty compares with your pace (PACE_FIT)
 //   Preferences  the average of those you picked (`match.preferences`)
 //
-// Where you're going isn't part of the match: it decides which journeys there
-// are to match. Only those in that place are matched at all (rankJourneys), so
-// if it's somewhere without any journeys yet, there are none. When you're
-// going isn't part of it yet.
+// Where a journey is isn't part of the match: it decides which journeys there
+// are to match (Nearby, in feedOrder.js).
 //
 // The ratings on the cards are estimates from what's on each journey, not checked
 // facts, so a high match doesn't promise, say, that dogs are allowed everywhere.
 
+import { calendarDay, openOnDay, placeNow } from './openingHours.js'
 import { catalogPlaces, findPlace, isInPlace } from './journeyPlaces.js'
 
-const WEIGHTS = { mood: 40, companion: 20, time: 20, pace: 20, preferences: 20 }
+const WEIGHTS = { mood: 40, companion: 20, when: 20, time: 20, pace: 20, preferences: 20 }
 
-// The hours each answer on the time question covers.
+// The hours each answer on the time question covers. (The last two were Find
+// My Journey's.)
 const TIME_WINDOWS = {
+  'Under 1 hr': [0, 1],
   '1–2 hrs': [1, 2],
+  '2–3 hrs': [2, 3],
+  '3+ hrs': [3, Infinity],
   '2–4 hrs': [2, 4],
   '4+ hrs': [4, Infinity],
 }
@@ -44,6 +50,35 @@ function timeFit(hours, time) {
   return 100
 }
 
+// The days `when` could mean ({ day: 'today' | 'weekend' | 'date', date }), by
+// the calendar where the journey is. On a Sunday, this weekend is just today.
+function daysOf({ day, date }, timeZone) {
+  if (day === 'date') {
+    const [year, month, dayOfMonth] = date.split('-').map(Number)
+    return [calendarDay(year, month - 1, dayOfMonth)]
+  }
+  const today = placeNow(timeZone)
+  if (day === 'today' || today.weekday === 0) {
+    return [today]
+  }
+  const saturday = 6 - today.weekday
+  return [saturday, saturday + 1].map((ahead) => calendarDay(today.year, today.month, today.day, ahead))
+}
+
+// How many of a journey's places are open on the day, out of 100: the better
+// day of a weekend. A place whose hours aren't known counts as half, and so
+// does a journey without any, so neither passes for open.
+function dayFit(journey, when) {
+  const places = Object.values(journey.openingHours ?? {})
+  if (places.length === 0) {
+    return 50
+  }
+  const fits = daysOf(when, journey.timeZone).map((date) =>
+    average(places.map((place) => ({ open: 100, closed: 0, unknown: 50 })[openOnDay(place, date)])),
+  )
+  return Math.max(...fits)
+}
+
 // Your pace, then how well each journey difficulty suits it. Too hard loses more
 // than too easy, because you can still enjoy an easy journey.
 const PACE_FIT = {
@@ -57,8 +92,8 @@ function average(numbers) {
 }
 
 // The match for one journey: a whole number out of 100, or null if you skipped
-// everything, so there's nothing to go on. `answers` is what Find My Journey
-// collected: { place, date, mood, companion, time, pace, preferences }.
+// everything, so there's nothing to go on. `answers` is what's been picked:
+// { mood, companion, when, time, pace, preferences }.
 export function matchPercent(journey, answers) {
   const { hours, moods, with: companions, preferences } = journey.match
   const scores = {}
@@ -67,6 +102,9 @@ export function matchPercent(journey, answers) {
   }
   if (answers.companion) {
     scores.companion = companions[answers.companion]
+  }
+  if (answers.when) {
+    scores.when = dayFit(journey, answers.when)
   }
   if (answers.time) {
     scores.time = timeFit(hours, answers.time)

@@ -1,4 +1,5 @@
-// The places the journeys are in, for "Where to?" on Find My Journey: what to
+// The places the journeys are in, for "Where to?" on the old Find My Journey
+// (FindMyJourney.jsx): what to
 // suggest as you type, and whether a journey's in the place you said.
 //
 // They come from each journey's `location`, "KAMAKURA · KANAGAWA, JAPAN", so

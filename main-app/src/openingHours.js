@@ -188,14 +188,14 @@ export function placeNow(timeZone, at = new Date()) {
       .map((part) => [part.type, part.value]),
   )
   return {
-    ...dayOf(Number(parts.year), Number(parts.month) - 1, Number(parts.day)),
+    ...calendarDay(Number(parts.year), Number(parts.month) - 1, Number(parts.day)),
     minutes: (Number(parts.hour) % 24) * 60 + Number(parts.minute),
   }
 }
 
 // A calendar day, with its weekday and its month's length, counting on from
 // another by `ahead` days.
-function dayOf(year, month, day, ahead = 0) {
+export function calendarDay(year, month, day, ahead = 0) {
   const date = new Date(Date.UTC(year, month, day + ahead))
   return {
     year: date.getUTCFullYear(),
@@ -219,6 +219,20 @@ function hoursOn(rules, date) {
     }
   }
   return decided
+}
+
+// Whether a place opens at all on a day: 'open', 'closed', or 'unknown' (its
+// hours aren't known, or can't be read). For When, in Home's preferences.
+export function openOnDay(place, date) {
+  try {
+    const { hours } = hoursOn(rulesOf(typeof place === 'string' ? place : place.hours), date)
+    if (hours === 'unknown') {
+      return 'unknown'
+    }
+    return hours === 'always' || hours.length > 0 ? 'open' : 'closed'
+  } catch {
+    return 'unknown'
+  }
 }
 
 // "7 AM", "4:30 PM", "noon", "midnight".
@@ -248,7 +262,7 @@ function nextOpening(rules, now) {
     }
   }
   for (let ahead = 1; ahead <= LOOK_AHEAD_DAYS; ahead++) {
-    const date = dayOf(now.year, now.month, now.day, ahead)
+    const date = calendarDay(now.year, now.month, now.day, ahead)
     const { hours } = hoursOn(rules, date)
     if (hours === 'unknown') return null
     if (hours === 'always' || hours.length > 0) {

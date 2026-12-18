@@ -257,6 +257,28 @@
   --hours-unknown-bg: rgb(238, 239, 241);
   --hours-unknown-ink: rgb(84, 92, 98);
   --hours-unknown-dot: rgb(150, 156, 162);
+  /* Home's preferences (FeedPreferences.jsx), after the handoff's mockups:
+     what's picked, a soft orange with its words and ✕ in a deep one; the
+     sheets, white like every page (they were a warm cream until 18 Dec 2026,
+     the developer's call), with white tiles and pills outlined in gray; the
+     colour each mood's tile turns to on the right; how strong the origami is;
+     and the bar to swipe a sheet away by. */
+  --feed-picked: rgb(253, 224, 200);
+  --feed-picked-ink: rgb(150, 62, 12);
+  --feed-sheet: white;
+  --feed-tile: white;
+  --feed-tile-edge: rgb(226, 226, 232);
+  --feed-grab: rgb(206, 201, 195);
+  --feed-art-opacity: 0.8;
+  --tile-sage: rgb(228, 236, 230);
+  --tile-peach: rgb(253, 227, 206);
+  --tile-pink: rgb(252, 226, 220);
+  --tile-amber: rgb(253, 232, 206);
+  --tile-cream: rgb(252, 238, 214);
+  /* The Atlas's folded map. */
+  --atlas-paper: rgb(252, 243, 232);
+  --atlas-paper-shade: rgb(245, 232, 216);
+  --atlas-land: rgb(190, 217, 206);
   /* The main buttons, after the feed's mockup: orange, with the words in
      white. Ever so slightly paler at the top and darker at the bottom (the
      mockup's own colours, top to bottom), with the faintest light along the
@@ -367,6 +389,24 @@
   --photo-panel-soft: rgba(20, 24, 32, 0.55);
   --photo-top-shade: rgba(16, 19, 26, 0.6);
   --feed-symbol: rgb(232, 168, 104);
+  /* Home's preferences, in the app's own blue-blacks: the sheets a step up
+     from the page, and each mood's tile a deep shade of its own colour, so
+     the origami glows a little rather than glares. */
+  --feed-picked: rgb(84, 50, 28);
+  --feed-picked-ink: rgb(255, 196, 150);
+  --feed-sheet: rgb(22, 26, 34);
+  --feed-tile: rgb(32, 37, 47);
+  --feed-tile-edge: rgb(52, 57, 68);
+  --feed-grab: rgb(84, 90, 103);
+  --feed-art-opacity: 0.78;
+  --tile-sage: rgb(38, 56, 56);
+  --tile-peach: rgb(70, 49, 38);
+  --tile-pink: rgb(70, 44, 46);
+  --tile-amber: rgb(68, 52, 34);
+  --tile-cream: rgb(62, 54, 40);
+  --atlas-paper: rgb(44, 50, 62);
+  --atlas-paper-shade: rgb(36, 41, 52);
+  --atlas-land: rgb(62, 92, 88);
   /* Brighter on the dark, and the panel a step lighter than the page (in
      the app's own blue-blacks, not its browns). */
   --orange-mark: rgb(238, 128, 62);

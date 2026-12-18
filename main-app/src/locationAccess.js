@@ -1,5 +1,5 @@
 // Where you are, and which way you're facing: the app asks for both once,
-// when it opens (checkAccess, from App.jsx), and nowhere else.
+// when it opens (checkAccess, from App.jsx), and next to nowhere else.
 //
 // Where you are is the phone's own "Allow location?" box. Which way you're
 // facing is the compass, for the beam from your dot on the live map
@@ -14,7 +14,9 @@
 // asks what it doesn't know. Whatever the answer, nothing asks again until
 // the app's next opened: a page that wants where you are (Home's distances,
 // a stop's map) only looks if it's allowed (locationAllowed), and goes
-// without otherwise.
+// without otherwise. The one exception is Current location, in Home's
+// preferences: tapping it is asking for it, so it asks the phone
+// (findWhereYouAre).
 
 const COMPASS_NEEDS_ASKING =
   typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'
@@ -82,6 +84,34 @@ function askForLocation() {
     },
     { maximumAge: 60000, timeout: 20000, enableHighAccuracy: false },
   )
+}
+
+// Where you are now ({ lat, lng }), asking the phone for it if need be, so only
+// for when it's allowed already or from a tap that asks for it. Fails with
+// 'refused' as its message if the phone says no, or 'unknown' if it can't tell.
+export function findWhereYouAre() {
+  return new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) {
+      reject(new Error('refused'))
+      return
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        location = 'allowed'
+        answered()
+        resolve({ lat: coords.latitude, lng: coords.longitude })
+      },
+      (error) => {
+        const refused = error.code === error.PERMISSION_DENIED
+        if (refused) {
+          location = 'refused'
+          answered()
+        }
+        reject(new Error(refused ? 'refused' : 'unknown'))
+      },
+      { maximumAge: 60000, timeout: 15000, enableHighAccuracy: false },
+    )
+  })
 }
 
 let checking = null

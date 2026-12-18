@@ -385,9 +385,9 @@ button:focus-visible {
 }
 
 /* --- Home: the feed ---
-   Every journey, one screen at a time, its photo filling the screen above
-   the navbar (HomePage in App.jsx), after the feed's mockup. The header and
-   the search button stay put at the top while the journeys scroll underneath
+   The journeys, one screen at a time, its photo filling the screen above
+   the navbar (HomePage.jsx), after the feed's mockup. The header, search and
+   the preferences' symbol stay put at the top while the journeys scroll underneath
    them. Below them the photo's clear, until it fades to a warm near-black
    behind the words at the bottom. The same in light and dark mode. */
 
@@ -411,12 +411,12 @@ button:focus-visible {
   color: white;
 }
 
-/* A plain white magnifying glass, level with the logo, with a soft shadow so
-   it holds up over a pale sky. */
-.feedSearch {
+/* Plain white symbols either side of the logo, level with it: the
+   preferences on the left and search on the right, with a soft shadow so they
+   hold up over a pale sky. */
+.feedCorner {
   position: absolute;
   top: calc(3px + var(--frame-top));
-  right: 10px;
   z-index: 1;
   display: grid;
   place-items: center;
@@ -430,10 +430,30 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.feedSearch svg {
+.feedCorner.isLeft {
+  left: 10px;
+}
+
+.feedCorner.isRight {
+  right: 10px;
+}
+
+.feedCorner svg {
   width: 28px;
   height: 28px;
   stroke-width: 1.8;
+}
+
+/* On the preferences' symbol, when something's picked that changes the feed. */
+.feedCornerDot {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--unfold-orange);
+  border: 1.5px solid white;
+  border-radius: 50%;
 }
 
 /* Scrolling always comes to rest on one whole journey, never between two. */
@@ -487,6 +507,1203 @@ button:focus-visible {
 /* Under the logo. */
 .feedPhoto .sliderDots {
   top: calc(43px + var(--frame-top));
+}
+
+/* --- Home's preferences (FeedPreferences.jsx) ---
+   After the Home, Find & My Journeys handoff: a panel that drops down from
+   the top, under the logo, and sheets that come up from the bottom, with the
+   feed showing in between, as bright as ever. The two share the height, so a
+   sheet always stops short of the panel, however tall it is. Nothing here is
+   a photo turned to its negative in dark mode: the origami figures are cut
+   out, so they keep their own colours, on tiles with dark colours of their
+   own. */
+
+/* While they're open, the logo's over the panel, so its name's in the page's
+   own ink. */
+.homePage .title {
+  transition: color 0.25s ease;
+}
+
+.homePage.isChoosing .header {
+  z-index: 3;
+}
+
+.homePage.isChoosing .title {
+  color: var(--ink);
+}
+
+/* Narrow and short phones are told by its own size, not the window's, as on a
+   laptop it's in a phone drawn in the middle of the window. */
+.feedPrefs {
+  container: feedPrefs / inline-size;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-align: left;
+  pointer-events: none;
+}
+
+.feedPrefs button,
+.feedPrefs select,
+.feedPrefs input {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.feedPanel {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  max-height: 100%;
+  padding: calc(46px + var(--frame-top)) 14px 0;
+  overflow: hidden auto;
+  background-color: var(--surface);
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  transform: translateY(-104%);
+  visibility: hidden;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 0.8, 0.3, 1),
+    visibility 0s 0.36s;
+}
+
+.feedPrefs.isOpen .feedPanel {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.36s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* Where search is on the feed. */
+.feedReset {
+  position: absolute;
+  top: calc(3px + var(--frame-top));
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feedReset svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+  transition: transform 0.3s ease;
+}
+
+.feedReset:active svg {
+  transform: rotate(-70deg);
+}
+
+/* Nearby and Discover, with a line under the one you're on that slides from
+   one to the other. */
+.feedModes {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.feedPrefs .feedMode {
+  height: 42px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.feedPrefs .feedMode.isCurrent {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.feedModeLine {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 50%;
+  height: 3px;
+  background-color: var(--orange-mark);
+  border-radius: 3px;
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.feedModeLine.isSecond {
+  transform: translateX(100%);
+}
+
+/* The place Nearby looks from, and how far. */
+.feedPlaceChoice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.feedFrom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 4px 0 2px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feedFrom svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+
+.feedFrom svg:first-child {
+  color: var(--orange-mark);
+}
+
+.feedFrom svg:last-child {
+  transition: transform 0.2s ease;
+}
+
+.feedFrom.isOpen svg:last-child {
+  transform: rotate(180deg);
+}
+
+.feedFromName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feedWithin {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.feedWithinPick {
+  position: relative;
+  display: block;
+}
+
+/* 16px, as an iPhone zooms the page in on anything smaller when it's
+   tapped; drawn at 14px. */
+.feedWithinPick select {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 29px 0 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feedWithinPick option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.feedWithinPick svg {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+/* The place, opened out. */
+.placeEditor {
+  margin-top: 6px;
+  padding: 12px;
+  background-color: var(--box-gray);
+  border-radius: 16px;
+  animation: fadeIn 0.2s ease both;
+}
+
+.placeNow {
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.placeNowKind {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.placeSearch {
+  position: relative;
+}
+
+.placeSearch input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  padding: 0 48px 0 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.placeSearch input::placeholder {
+  color: var(--ink-faint);
+}
+
+.placeSearch input:focus {
+  border-color: var(--choice-edge);
+  outline: none;
+}
+
+.placeSearch button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--button-fill);
+  border: none;
+  border-radius: 9px;
+  color: var(--button-ink);
+  cursor: pointer;
+}
+
+.placeSearch button:disabled {
+  background: none;
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.placeSearch button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
+.placeFound {
+  max-height: 190px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  list-style: none;
+}
+
+.placeFound li + li {
+  border-top: 1px solid var(--line);
+}
+
+.placeFound button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.placeFound svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--orange-mark);
+}
+
+.placeMessage {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.placeMessage:empty {
+  display: none;
+}
+
+.placeWays {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.placeWays button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.placeWays button:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.placeWays svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--orange-mark);
+}
+
+/* The three bubbles: white until there's something picked, then a soft orange
+   with a ✕. They give up room to whichever has the longest word, and all
+   three fit with something picked in each, down to a 360px phone. */
+.feedBubbles {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.feedModes + .feedBubbles {
+  margin-top: 12px;
+}
+
+.feedBubble {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 38px;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.feedBubble.isOpen {
+  border-color: var(--ink-muted);
+}
+
+.feedBubble.isPicked {
+  background-color: var(--feed-picked);
+  border-color: var(--choice-edge);
+}
+
+.feedBubbleOpen {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feedBubbleOpen span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* As wide as the symbol is: Family's and Friends' are wider than the rest. */
+.feedBubbleOpen svg {
+  flex-shrink: 0;
+  width: auto;
+  max-width: 24px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+
+.feedBubble.isPicked .feedBubbleOpen {
+  gap: 4px;
+  padding: 0 1px 0 8px;
+  font-weight: 600;
+  color: var(--feed-picked-ink);
+}
+
+.feedBubbleClear {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 100%;
+  padding: 0 4px 0 0;
+  background: none;
+  border: none;
+  color: var(--feed-picked-ink);
+  cursor: pointer;
+}
+
+.feedBubbleClear svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+}
+
+@container feedPrefs (max-width: 389px) {
+  .feedBubbles {
+    gap: 4px;
+  }
+
+  .feedBubbleOpen {
+    gap: 4px;
+    padding: 0 5px;
+    font-size: 12px;
+  }
+
+  .feedBubble.isPicked .feedBubbleOpen {
+    gap: 3px;
+    padding-left: 6px;
+  }
+
+  .feedBubbleOpen svg {
+    max-width: 21px;
+    height: 15px;
+  }
+
+  .feedBubbleClear {
+    width: 21px;
+  }
+}
+
+/* The bar to swipe the panel (or a sheet) away by. */
+.feedGrabBar {
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto;
+  background-color: var(--feed-grab);
+  border-radius: 4px;
+}
+
+.feedPanelGrab {
+  display: block;
+  width: 100%;
+  padding: 11px 0 9px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* --- The sheets --- */
+
+.feedSheets {
+  container: feedSheets / size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.feedSheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow: hidden;
+  background-color: var(--feed-sheet);
+  border-radius: 26px 26px 0 0;
+  outline: none;
+  transform: translateY(102%);
+  visibility: hidden;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 0.8, 0.3, 1),
+    visibility 0s 0.34s;
+}
+
+.feedSheet.isOpen {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.34s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.feedSheetTop {
+  position: relative;
+  flex-shrink: 0;
+  padding: 10px 18px 12px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.feedSheetTitle {
+  font: var(--type-section-heading);
+  position: relative;
+  margin: 12px 0 0;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.feedSheetText {
+  position: relative;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* The origami crane beside the name, clear of the ✕. */
+.feedSheetCrane {
+  position: absolute;
+  top: 18px;
+  right: 46px;
+  width: 92px;
+  height: auto;
+  opacity: var(--feed-art-opacity);
+  pointer-events: none;
+}
+
+.feedSheetClose {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feedSheetClose svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.feedSheetChoices {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 2px 14px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.feedSheetEnd {
+  flex-shrink: 0;
+  padding: 8px 14px 14px;
+}
+
+.feedSheetEnd .introBtn {
+  min-height: 48px;
+  margin-top: 0;
+}
+
+/* A tick in the corner of what's picked. */
+.pickedTick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  background-color: var(--orange-mark);
+  border-radius: 50%;
+  stroke-width: 3.4;
+  color: white;
+}
+
+/* Mood: a tile for each, its name at the top left, a soft hill along the
+   bottom, and its origami figure on it, a little faint so the name comes
+   first. */
+.moodTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.moodTile {
+  position: relative;
+  height: 98px;
+  padding: 12px 13px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--feed-tile) 30%, var(--tile) 100%);
+  border: 1.5px solid var(--feed-tile-edge);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.moodTile:active,
+.whoTile:active {
+  transform: scale(0.98);
+}
+
+.moodTile::before {
+  content: '';
+  position: absolute;
+  right: -18%;
+  bottom: -46px;
+  width: 105%;
+  height: 84px;
+  background-color: var(--tile);
+  border-radius: 50%;
+}
+
+.moodTile img {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  width: auto;
+  height: 62px;
+  opacity: var(--feed-art-opacity);
+}
+
+.moodTileName {
+  position: absolute;
+  top: 11px;
+  left: 13px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.moodTile.isPicked,
+.whoTile.isPicked {
+  border-color: var(--choice-edge);
+  box-shadow: 0 0 0 1px var(--choice-edge);
+}
+
+.moodTile.is-crane {
+  --tile: var(--tile-sage);
+}
+
+.moodTile.is-mountains {
+  --tile: var(--tile-peach);
+}
+
+.moodTile.is-heart {
+  --tile: var(--tile-pink);
+}
+
+.moodTile.is-fox {
+  --tile: var(--tile-amber);
+}
+
+.moodTile.is-plane {
+  --tile: var(--tile-cream);
+}
+
+.moodTile.is-dancer {
+  --tile: var(--tile-sage);
+}
+
+/* The mountains run off the edge of the tile, as their right side does. */
+.moodTile.is-mountains img {
+  right: 0;
+  bottom: 0;
+  height: 68px;
+}
+
+.moodTile.is-heart img {
+  height: 54px;
+  bottom: 12px;
+}
+
+.moodTile.is-fox img,
+.moodTile.is-dancer img {
+  right: 14px;
+  height: 78px;
+}
+
+/* Who's going: a symbol over its name. */
+.whoTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.whoTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 92px;
+  padding: 0 8px;
+  background-color: var(--feed-tile);
+  border: 1.5px solid var(--feed-tile-edge);
+  border-radius: 16px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.whoTile span {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.whoTile svg:first-child {
+  width: auto;
+  height: 32px;
+}
+
+.whoTile.isPicked {
+  background-color: var(--choice-peach);
+}
+
+/* Refine: each question over its answers, in pills. */
+.refineQuestion {
+  padding-bottom: 14px;
+}
+
+.refineName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.refineName svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+
+.refinePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.refinePill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  background-color: var(--feed-tile);
+  border: 1px solid var(--feed-tile-edge);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.refinePill svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.refinePill.isPicked {
+  background-color: var(--feed-picked);
+  border-color: var(--choice-edge);
+  font-weight: 600;
+  color: var(--feed-picked-ink);
+}
+
+.refineMore {
+  margin-bottom: 4px;
+  background-color: var(--feed-tile);
+  border: 1px solid var(--feed-tile-edge);
+  border-radius: 14px;
+}
+
+.refineMoreOpen {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.refineMoreOpen svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.8;
+}
+
+.refineMoreOpen svg:last-child {
+  transition: transform 0.2s ease;
+}
+
+.refineMore.isOpen .refineMoreOpen svg:last-child {
+  transform: rotate(180deg);
+}
+
+.refineMoreWords {
+  flex: 1;
+  min-width: 0;
+}
+
+.refineMoreName {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.refineMorePicked {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--feed-picked-ink);
+}
+
+.refineMore .refinePills {
+  padding: 2px 10px 12px;
+}
+
+.refineMore .refinePill:not(.isPicked) {
+  background-color: var(--surface);
+}
+
+.refineClear {
+  display: block;
+  height: 34px;
+  margin: 4px auto -8px;
+  padding: 0 14px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.refineClear:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+/* Shorter phones: a little less of everything, before any of it scrolls. */
+@container feedSheets (max-height: 476px) {
+  .moodTile {
+    height: 71px;
+  }
+
+  .moodTile img {
+    height: 48px;
+  }
+
+  .moodTile.is-mountains img {
+    height: 52px;
+  }
+
+  .moodTile.is-fox img,
+  .moodTile.is-dancer img {
+    height: 60px;
+  }
+
+  .moodTile.is-heart img {
+    bottom: 9px;
+    height: 42px;
+  }
+
+  .whoTile {
+    height: 80px;
+  }
+}
+
+/* --- Nothing to show on the feed ---
+   In place of the journeys (EmptyFeed in HomePage.jsx). There's no photo
+   behind the logo, so it and the symbols beside it are in the page's ink. */
+.feedEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: calc(60px + var(--frame-top)) 34px 30px;
+  background-color: var(--bg);
+  text-align: center;
+}
+
+.feedEmpty img {
+  width: 150px;
+  opacity: var(--feed-art-opacity);
+}
+
+.feedEmpty h2 {
+  font: var(--type-page-title);
+  text-wrap: balance;
+  margin: 16px 0 0;
+  letter-spacing: 0;
+}
+
+.feedEmpty p {
+  font: var(--type-body);
+  text-wrap: balance;
+  margin: 8px 0 14px;
+  color: var(--ink-muted);
+}
+
+.homePage.isEmpty .title,
+.homePage.isEmpty .feedCorner {
+  color: var(--ink);
+}
+
+.homePage.isEmpty .feedCorner {
+  filter: none;
+}
+
+/* --- Drop a pin (PlaceMapScreen.jsx) ---
+   Open map, from the place in Home's preferences: laid out like PREVIEW
+   ROUTE's map (.mapScreen). */
+.placeMapBack {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin: -6px 0 4px -6px;
+  padding: 0 10px 0 4px;
+  background: none;
+  border: none;
+  font: var(--type-button-small);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.placeMapBack svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.placeMapScreen .mapScreenTop {
+  text-align: left;
+}
+
+.placeMapText {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.placeMapCanvas {
+  flex: 1;
+  min-height: 0;
+  background-color: var(--placeholder-dim);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* The pin: the orange of the buttons with a white middle, its point on the
+   spot. Google lines the bottom of this box up with it. */
+.placeMapPin {
+  position: relative;
+  width: 34px;
+  height: 43px;
+}
+
+.placeMapPin::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  background-color: rgb(218, 102, 42);
+  border: 2.5px solid white;
+  border-radius: 50% 50% 0 50%;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.35);
+  transform: rotate(45deg);
+}
+
+.placeMapPin::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 10px;
+  height: 10px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.placeMapPin.isDropping {
+  animation: pinDrop 0.32s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes pinDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+/* --- The Atlas (AtlasPage.jsx) ---
+   Coming soon: a folded map with the pink crane over it. */
+.atlasPage {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+  animation: fadeUp 0.5s ease both;
+}
+
+.atlasMiddle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 30px 60px;
+  text-align: center;
+}
+
+.atlasArt {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+
+.atlasArt svg {
+  display: block;
+  width: 100%;
+}
+
+.atlasArt img {
+  position: absolute;
+  top: -22%;
+  right: 4%;
+  width: 40%;
+}
+
+.atlasFold {
+  fill: var(--atlas-paper);
+}
+
+.atlasFold.isShaded {
+  fill: var(--atlas-paper-shade);
+}
+
+.atlasLand {
+  fill: var(--atlas-land);
+}
+
+.atlasRoute {
+  stroke: var(--orange-mark);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 7;
+}
+
+.atlasStop {
+  fill: var(--orange-mark);
+  stroke: var(--atlas-paper);
+  stroke-width: 2;
+}
+
+.atlasSoon {
+  font: var(--type-stage-label);
+  margin-top: 18px;
+  letter-spacing: var(--stage-tracking);
+  text-transform: uppercase;
+  color: var(--orange-mark);
+}
+
+.atlasTitle {
+  font: var(--type-hero);
+  margin: 4px 0 0;
+  letter-spacing: 0;
+}
+
+.atlasText {
+  font: var(--type-body-large);
+  max-width: 280px;
+  margin-top: 8px;
+  color: var(--ink-muted);
 }
 
 /* --- A journey's photos, to swipe through ---
@@ -7136,7 +8353,18 @@ button.profileRow {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .feedPanel,
+  .feedPrefs.isOpen .feedPanel,
+  .feedSheet,
+  .feedSheet.isOpen,
+  .feedModeLine {
+    transition: none;
+  }
+
   .homePage,
+  .atlasPage,
+  .placeEditor,
+  .placeMapPin.isDropping,
   .findPage,
   .stepPage,
   .moodChoice,

@@ -6,11 +6,12 @@ import { useUnits } from './units.js'
 // it and the number in bold: "5,832 mi", or with `away`, "5,832 mi away".
 // Nothing at all until where you are is known. `className` says where it
 // goes: on the feed after the place (feedAway), or in the top corner of a
-// journey card (cardAway).
-function DistanceAway({ journey, className, away = false }) {
+// journey card (cardAway). With `from` (a spot), it's how far from there
+// instead: on Home's Nearby, the place it looks from.
+function DistanceAway({ journey, className, away = false, from = null }) {
   const units = useUnits()
   const here = useHere()
-  const meters = metersAway(here, journey)
+  const meters = metersAway(from ?? here, journey)
   if (meters === null) {
     return null
   }

@@ -30,7 +30,7 @@
 // counts), for Cities Visited on Profile, or null if it isn't in one, like
 // a state park. The journeys in journeyStops.js and the others have it too.
 //
-// `match` is for Find My Journey (journeyMatch.js): how well it suits each
+// `match` is for Home's preferences (journeyMatch.js): how well it suits each
 // answer, out of 100. These are estimates from what's on the journey, not
 // checked facts.
 //
@@ -51,8 +51,8 @@
 //
 // `experimental: true` hides a journey that isn't ready (the Cumberland ones,
 // for now: too many of their stops have no real photo) unless Experimental
-// Journeys is turned on in Settings. Hidden means left out of Home, Search
-// and Find My Journey; one you've already saved, started or finished still
+// Journeys is turned on in Settings. Hidden means left out of Home and
+// Search; one you've already saved, started or finished still
 // shows where it did.
 //
 // The photos are from Wikimedia Commons, and need crediting (see Photo

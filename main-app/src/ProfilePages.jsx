@@ -4,7 +4,7 @@ import fujiPicture from './assets/my-journeys-fuji.jpg'
 import cityPicture from './assets/profile/profile-city.jpg'
 import cranePicture from './assets/profile/crane-avatar.jpg'
 
-import { PickManyPage } from './FindMyJourney.jsx'
+import { PickManyPage } from './PickManyPage.jsx'
 import DistanceAway from './DistanceAway.jsx'
 import Header from './Header.jsx'
 import PromptBox from './PromptBox.jsx'
@@ -19,10 +19,10 @@ import {
   CameraIcon,
   ChevronRightIcon,
   ClockIcon,
-  CompassIcon,
   FishIcon,
   HikingIcon,
   HomeIcon,
+  MapIcon,
   ModeratePaceIcon,
   ParthenonIcon,
   PencilIcon,
@@ -48,7 +48,7 @@ import { useShrinkToFit } from './shrinkToFit.js'
 
 const TABS = [
   { page: 'home', label: 'Home', Icon: HomeIcon },
-  { page: 'find', label: 'Find', Icon: CompassIcon },
+  { page: 'atlas', label: 'Atlas', Icon: MapIcon },
   { page: 'myJourneys', label: 'My Journeys', Icon: RouteIcon },
   { page: 'profile', label: 'Profile', Icon: PersonIcon },
 ]

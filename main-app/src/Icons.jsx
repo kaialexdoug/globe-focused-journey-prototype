@@ -99,7 +99,17 @@ export function HomeIcon({ className }) {
   )
 }
 
-// The navbar's Find tab.
+// The navbar's Atlas tab: a map folded in three.
+export function MapIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M3.5 6.6 9 4.2l6 2.6 5.5-2.4v13L15 19.8l-6-2.6-5.5 2.4z" />
+      <path d="M9 4.2v13M15 6.8v13" />
+    </Icon>
+  )
+}
+
+// An adventurous journey (experienceIcons.js). It was the navbar's Find tab.
 export function CompassIcon({ className }) {
   return (
     <Icon className={className}>
@@ -368,13 +378,22 @@ export function MoonIcon({ className }) {
   )
 }
 
-// The live map's button for putting you back in the middle of it.
+// The live map's button for putting you back in the middle of it, and Use
+// Current Location in Home's preferences.
 export function LocateIcon({ className }) {
   return (
     <Icon className={className}>
       <circle cx="12" cy="12" r="7" />
       <circle cx="12" cy="12" r="2.5" fill="currentColor" />
       <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+    </Icon>
+  )
+}
+
+export function ChevronDownIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="m6 9.5 6 6 6-6" />
     </Icon>
   )
 }
@@ -948,6 +967,61 @@ export function ToriiIcon({ className }) {
         <path d="M7.5 6.5V21M16.5 6.5V21" />
         <path d="M12 6.8v3.7" />
       </g>
+    </Icon>
+  )
+}
+
+// Home's preferences (FeedPreferences.jsx).
+
+// Opening them: three lines, each with a circle at one end.
+export function PreferencesIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M3 5.5h12M9 12h12M3 18.5h12" />
+      <circle cx="18" cy="5.5" r="2.6" />
+      <circle cx="6" cy="12" r="2.6" />
+      <circle cx="18" cy="18.5" r="2.6" />
+    </Icon>
+  )
+}
+
+// Reset: an arrow going back round.
+export function ResetIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M4.6 9.5a7.9 7.9 0 1 1-.4 4.6" />
+      <path d="M4.2 4.5v5h5" />
+    </Icon>
+  )
+}
+
+// Mood, before one's picked: a smiling face.
+export function MoodIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.2 14.2c.9 1.5 2.2 2.3 3.8 2.3s2.9-.8 3.8-2.3" />
+      <path d="M9 9.4v.5M15 9.4v.5" strokeWidth="2.2" />
+    </Icon>
+  )
+}
+
+// Peaceful: a lotus, after the mockup.
+export function LotusIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M12 19c-2.8-2.2-4.2-4.8-4.2-7.4S9.2 6.7 12 4.5c2.8 2.2 4.2 4.5 4.2 7.1S14.8 16.8 12 19z" />
+      <path d="M7.9 10.2C6.2 9.2 4.3 8.8 2.5 9.1c.1 5.7 3.9 9.9 9.5 9.9s9.4-4.2 9.5-9.9c-1.8-.3-3.7.1-5.4 1.1" />
+    </Icon>
+  )
+}
+
+// Playful: a paper plane.
+export function PaperPlaneIcon({ className }) {
+  return (
+    <Icon className={className}>
+      <path d="M21 4 2.8 11.2l6.4 2.6z" />
+      <path d="M21 4 9.2 13.8V20l3-4.7 4.8 1.7z" />
     </Icon>
   )
 }

@@ -1,43 +1,41 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+// Find My Journey as it was until 18 Dec 2026: the intro, its three steps and
+// Journeys for You. It isn't in the app any more: Home's preferences
+// (FeedPreferences.jsx) took over its questions, and the Atlas its tab. It's
+// kept here, out of the build, in case a search of its own comes back; App.jsx
+// before that day shows how its pages were joined up.
+
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { EXPERIENCE_ICONS, mainExperience } from './experienceIcons.js'
-import DistanceAway from './DistanceAway.jsx'
+import CalendarBox from './CalendarBox.jsx'
 import Header from './Header.jsx'
+import { MatchCard } from './MatchCard.jsx'
+import { DetailCard, PickManyPage } from './PickManyPage.jsx'
+import { dayKey, dayName } from './days.js'
 import { placeOfAnswers, rankJourneys } from './journeyMatch.js'
 import { catalogPlaces, suggestPlaces } from './journeyPlaces.js'
 import { preloadImages } from './preloadImages.js'
-import { useShrinkToFit } from './shrinkToFit.js'
+import { PREFERENCES } from './travelPreferences.js'
 import {
   ActivePaceIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
-  BeachIcon,
-  BookmarkIcon,
-  BurgerIcon,
   CalendarIcon,
-  CheckIcon,
   ChevronRightIcon,
-  CityIcon,
   ClockIcon,
   CloseIcon,
   CoupleIcon,
-  DollarIcon,
   EasyPaceIcon,
   FamilyIcon,
   GroupIcon,
-  HikingIcon,
-  LeafIcon,
   ModeratePaceIcon,
-  NoAlcoholIcon,
-  PawIcon,
   PinIcon,
   SearchIcon,
   SlidersIcon,
   SoloIcon,
-  ThreeStarsIcon,
-  WalkIcon,
 } from './Icons.jsx'
+
+import findPicture from './assets/find-my-journey.jpg'
 
 import adventurousPicture from './assets/moods/adventurous.jpg'
 import culturalPicture from './assets/moods/cultural.jpg'
@@ -209,41 +207,6 @@ const PACES = [
   { name: 'Active', about: 'More movement\nand discovery', Icon: ActivePaceIcon },
 ]
 
-// The preferences on Anything else?, each rated on every journey (in
-// `match.preferences` on its card).
-const PREFERENCES = [
-  { name: 'Pet friendly', Icon: PawIcon },
-  { name: 'Avoid alcohol', Icon: NoAlcoholIcon },
-  { name: 'More nature', Icon: LeafIcon },
-  { name: 'Food stops', Icon: BurgerIcon },
-  { name: 'Coastal', Icon: BeachIcon },
-  { name: 'More urban', Icon: CityIcon },
-  { name: 'Hiking involved', Icon: HikingIcon },
-  { name: 'Budget friendly', Icon: DollarIcon },
-]
-
-// A small card to pick: white, then a soft peach with an orange edge and a
-// tick in its corner once it's picked. `index` is its place in the order the
-// cards fade in.
-function DetailCard({ option: { name, about, Icon }, chosen, index, ...button }) {
-  return (
-    <button
-      className={chosen ? 'detailCard isChosen' : 'detailCard'}
-      style={{ '--i': index }}
-      {...button}
-    >
-      {chosen && (
-        <span className="detailCheck">
-          <CheckIcon />
-        </span>
-      )}
-      <Icon className="detailIcon" />
-      <span className="detailName">{name}</span>
-      {about && <span className="detailAbout">{about}</span>}
-    </button>
-  )
-}
-
 // A question with one answer, with its symbol beside it, over a row of
 // cards. `firstIndex` is where its cards come in the order they fade in.
 function OneAnswer({ question, Icon, options, firstIndex, chosen, onChoose }) {
@@ -401,136 +364,6 @@ function PlaceField({ journeys, value, onChange }) {
   )
 }
 
-// A day as "2026-11-14", in the phone's own time zone.
-function dayKey(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
-}
-
-function dayFromKey(key) {
-  const [year, month, day] = key.split('-').map(Number)
-  return new Date(year, month - 1, day)
-}
-
-// "Sat, Nov 14".
-function dayName(key) {
-  return dayFromKey(key).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
-}
-
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-
-// How far ahead the calendar goes.
-const MONTHS_AHEAD = 12
-
-// The calendar for When are you going?, in a box over everything: a month at a
-// time, starting with this one. Days gone by are greyed out and can't be
-// picked, and today says "Now". `date` is the day picked already, or null for
-// now; `onChoose` gets the day picked, or null for today. Tapping outside the
-// box, the ✕ or Escape closes it without changing anything.
-function CalendarBox({ today, date, onChoose, onDismiss }) {
-  const boxRef = useRef(null)
-  const [shown, setShown] = useState(() => {
-    const first = dayFromKey(date ?? today)
-    return { year: first.getFullYear(), month: first.getMonth() }
-  })
-
-  useEffect(() => {
-    boxRef.current.focus()
-    function handleKey(event) {
-      if (event.key === 'Escape') {
-        onDismiss()
-      }
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [onDismiss])
-
-  const thisMonth = dayFromKey(today)
-  const monthsOn = (shown.year - thisMonth.getFullYear()) * 12 + shown.month - thisMonth.getMonth()
-  const blanks = new Date(shown.year, shown.month, 1).getDay()
-  const dayCount = new Date(shown.year, shown.month + 1, 0).getDate()
-  const days = Array.from({ length: dayCount }, (_, index) => dayKey(new Date(shown.year, shown.month, index + 1)))
-  const picked = date ?? today
-
-  function showMonth(step) {
-    const next = new Date(shown.year, shown.month + step, 1)
-    setShown({ year: next.getFullYear(), month: next.getMonth() })
-  }
-
-  return (
-    <div className="modalScrim" onClick={onDismiss}>
-      <div
-        ref={boxRef}
-        className="calendarBox"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="calendarTitle"
-        tabIndex={-1}
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="calendarTop">
-          <h2 id="calendarTitle" className="calendarTitle">
-            When are you going?
-          </h2>
-          <button className="calendarClose" onClick={onDismiss} aria-label="Close">
-            <CloseIcon />
-          </button>
-        </div>
-
-        <div className="calendarMonth">
-          <button
-            className="calendarStep"
-            onClick={() => showMonth(-1)}
-            disabled={monthsOn <= 0}
-            aria-label="Month before"
-          >
-            <ChevronRightIcon className="isBack" />
-          </button>
-          <p aria-live="polite">
-            {new Date(shown.year, shown.month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-          </p>
-          <button
-            className="calendarStep"
-            onClick={() => showMonth(1)}
-            disabled={monthsOn >= MONTHS_AHEAD}
-            aria-label="Month after"
-          >
-            <ChevronRightIcon />
-          </button>
-        </div>
-
-        <div className="calendarDays">
-          {WEEKDAYS.map((weekday) => (
-            <abbr key={weekday} className="calendarWeekday" title={weekday}>
-              {weekday[0]}
-            </abbr>
-          ))}
-          {days.map((key, index) => {
-            const isToday = key === today
-            const classes = ['calendarDay', isToday && 'isToday', key === picked && 'isPicked'].filter(Boolean)
-            return (
-              <button
-                key={key}
-                className={classes.join(' ')}
-                // The 1st under its weekday; the rest follow on.
-                style={index === 0 ? { gridColumnStart: blanks + 1 } : undefined}
-                disabled={key < today}
-                aria-pressed={key === picked}
-                aria-label={isToday ? `Now, ${dayName(key)}` : dayName(key)}
-                onClick={() => onChoose(isToday ? null : key)}
-              >
-                {index + 1}
-                {isToday && <span className="calendarNow">Now</span>}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // When are you going?: "Now", or the day picked, and the calendar to pick
 // one from. The calendar goes over the whole phone, like the app's other
 // boxes, rather than inside the page.
@@ -640,44 +473,6 @@ export function DetailsPage({ journeys, answers, onAnswer, onMore, onFind, onSki
   )
 }
 
-// A page of cards to tap on and off, as many as you like, with the way back
-// and Done: Anything else? here, and My Interests and My Preferences on
-// Profile. `options` are the cards ({ name, Icon }), `chosen` the names of
-// those picked, and `onToggle` gets the one tapped.
-export function PickManyPage({ title, text, options, chosen, onToggle, onDone, onBack }) {
-  return (
-    <div className="stepPage detailsPage preferencesPage">
-      <div className="stepBar">
-        <button className="stepBack" onClick={onBack} aria-label="Back">
-          <ArrowLeftIcon />
-        </button>
-        <Header />
-      </div>
-
-      <h1 className="stepTitle">{title}</h1>
-      <p className="stepText">{text}</p>
-
-      <div className="preferenceCards">
-        {options.map((option, index) => (
-          <DetailCard
-            key={option.name}
-            option={option}
-            chosen={chosen.includes(option.name)}
-            index={index}
-            aria-pressed={chosen.includes(option.name)}
-            onClick={() => onToggle(option.name)}
-          />
-        ))}
-      </div>
-
-      <button className="stepFind" onClick={onDone}>
-        Done
-        <ArrowRightIcon />
-      </button>
-    </div>
-  )
-}
-
 // Anything else?, from step 3: the preferences. Done (or back) goes back to
 // step 3.
 export function PreferencesPage(page) {
@@ -688,77 +483,6 @@ export function PreferencesPage(page) {
       options={PREFERENCES}
       {...page}
     />
-  )
-}
-
-// One journey on Journeys for You, and on Search. Tapping it opens the
-// journey, and the bookmark saves it. If there's nothing to base a match on
-// (`percent` is null, because every step was skipped, or on Search), the
-// match is left off. On Search, `found` is the names of the stops it was found
-// by, if any, and the first goes where the match would be.
-export function MatchCard({ journey, percent = null, found = [], index, isSaved, onSelect, onToggleSaved }) {
-  const experience = mainExperience(journey)
-  const ExperienceIcon = EXPERIENCE_ICONS[experience]
-  // Its facts on one line, a little smaller on a journey whose are longer
-  // ("Moderate", "Hidden Gems").
-  const factsRef = useRef(null)
-  useShrinkToFit(factsRef, 9.5, journey.id)
-
-  return (
-    // Only the first few take turns to fade in: the rest are off the screen.
-    <div className="matchCard" style={{ '--i': Math.min(index, 3) }}>
-      <button className="matchOpen" onClick={() => onSelect(journey)}>
-        <img
-          src={journey.photo}
-          alt={journey.photoAlt}
-          style={{ objectPosition: journey.photoPosition }}
-          // Fetched as you get near it, so opening the page doesn't download them all.
-          loading={index < 3 ? 'eager' : 'lazy'}
-        />
-        <DistanceAway journey={journey} className="cardAway" />
-        {percent !== null && (
-          <span className="matchPercent">
-            <ThreeStarsIcon />
-            {percent}% match
-          </span>
-        )}
-        {found.length > 0 && (
-          <span className="matchPercent matchFound">
-            <PinIcon />
-            <span className="matchFoundName">{found[0]}</span>
-            {found.length > 1 && <span>+{found.length - 1}</span>}
-          </span>
-        )}
-        <span className="matchTitle">{journey.name}</span>
-        <span className="matchFacts" ref={factsRef}>
-          <span>
-            <ClockIcon />
-            {journey.time.replace('hours', 'hrs')}
-          </span>
-          <span>
-            <WalkIcon />
-            {journey.difficulty}
-          </span>
-          <span>
-            <PinIcon />
-            {journey.route.length} stops
-          </span>
-          <span>
-            <ExperienceIcon />
-            {experience}
-          </span>
-        </span>
-      </button>
-      {/* Beside the rest rather than in it, as a button can't hold a button. */}
-      <button
-        className={isSaved ? 'matchSave isSaved' : 'matchSave'}
-        onClick={() => onToggleSaved(journey.id)}
-        aria-pressed={isSaved}
-        aria-label={`Save ${journey.name}`}
-      >
-        <BookmarkIcon />
-      </button>
-    </div>
   )
 }
 
@@ -840,6 +564,35 @@ export function MatchesPage({ journeys, answers, saved, positionRef, onSelect, o
           />
         ))}
       </div>
+    </div>
+  )
+}
+
+// The first screen of Find My Journey: the question, a picture of a path
+// splitting in two, and the button that starts the steps (FindMyJourney.jsx).
+export function FindJourneyPage({ onStart }) {
+  return (
+    <div className="findPage">
+      <Header />
+      <h1 className="findTitle">
+        What kind of day
+        <br />
+        do you want?
+      </h1>
+      <p className="findText">
+        Tell us your mood, who’s coming,
+        <br />
+        and how much time you have.
+      </p>
+
+      <div className="findHero">
+        <img src={findPicture} alt="" />
+      </div>
+
+      <button className="findStart" onClick={onStart}>
+        Find My Journey
+        <ArrowRightIcon />
+      </button>
     </div>
   )
 }

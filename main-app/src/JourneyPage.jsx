@@ -26,7 +26,7 @@ import { hasRoutePreview } from './journeyTimes.js'
 import { fullPlaceName } from './journeyStops'
 
 // See Your Journey: a journey's page, after its mockup, opened from Home,
-// Search, Find My Journey or My Journeys:
+// Search or My Journeys:
 //
 // - Its photos across the top, to swipe through (PhotoSlider.jsx, as on
 //   Home's cards), turning by themselves every 7 seconds and going back to
