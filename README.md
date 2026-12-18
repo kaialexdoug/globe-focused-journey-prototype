@@ -88,15 +88,15 @@ address. Pushing any other branch doesn't change the live site.
     folder, because the map only tells Google the site's address, not the page.
   - API restrictions: only **Maps Embed API** (the simple map), **Maps
     JavaScript API** (the live map), **Routes API** (its routes) and
-    **Geocoding API** (the Studio's Location map: naming a clicked spot, and
-    its search box). The Geocoding API also has to be switched on first:
+    **Geocoding API** (the place in Home's preferences, and the Studio's
+    Location map: naming a spot, and finding an address). The Geocoding API also has to be switched on first:
     APIs & Services → Library → Geocoding API → Enable.
 - [ ] **Put a cap on it.** The embedded map is free. The live map's map loads
       and routes are free up to 10,000 a month each, then charged:
   - APIs & Services → Maps JavaScript API → Quotas: map loads per day, 300.
   - The same for Routes API's route requests: 300 a day.
-  - And for Geocoding API's requests: 300 a day (each search in the Studio, and
-    each spot clicked or the pin dragged, is one).
+  - And for Geocoding API's requests: 300 a day (each address searched,
+    and each pin or new current location named, is one).
   - 300 a day can't reach 10,000 in a month, so it stays free. Past the limit,
     the live map shows Google's error for the rest of the day; OPEN IN GOOGLE
     MAPS still works.

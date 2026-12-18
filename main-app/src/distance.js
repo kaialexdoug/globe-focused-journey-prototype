@@ -1,11 +1,12 @@
 // How far you are from each journey: from where the phone is to the
 // journey's first stop (`departure.mapPoint`), as the crow flies. On the
 // feed under each journey's name, and in the top corner of the journey cards
-// (Journeys for You, Search and My Journeys).
+// (Search and My Journeys).
 //
 // Where you are is looked up each time a page with journeys opens (useHere),
 // so it's never far out of date, and the journeys on one page share the one
-// look-up. It's worked out on the phone and never leaves it. It's only
+// look-up. It's worked out on the phone, and nothing's sent anywhere for it.
+// (Home's preferences do ask Google to name where you are: feedPlace.js.) It's only
 // looked up once you've allowed it, when the app opened (locationAccess.js),
 // so it never asks of its own. Until it's in, or if it's not allowed (or
 // location's turned off), the distances simply aren't shown.

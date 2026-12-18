@@ -1,19 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import findPicture from './assets/find-my-journey.jpg'
-
-import DistanceAway from './DistanceAway.jsx'
-import Header from './Header.jsx'
-import PhotoSlider from './PhotoSlider.jsx'
+import AtlasPage from './AtlasPage.jsx'
+import HomePage from './HomePage.jsx'
 import StopConfirmation from './StopConfirmation.jsx'
 import SkipDetourPrompt from './SkipDetourPrompt.jsx'
 import { ArrivedPage, ChooseStopPage, DetoursPage, DirectionsPage } from './StopPages.jsx'
-import { CompanionPage, DetailsPage, MatchesPage, MoodPage, PreferencesPage } from './FindMyJourney.jsx'
 import MemoryPage from './MemoryPage.jsx'
 import SurveyPage from './SurveyPage.jsx'
 import SearchPage from './SearchPage.jsx'
 import GetReadyPage from './GetReadyPage.jsx'
-import JourneyFacts from './JourneyFacts.jsx'
 import JourneyPage from './JourneyPage.jsx'
 import LocationPrompt from './LocationPrompt.jsx'
 import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
@@ -30,8 +25,8 @@ import {
   SaveProgressPrompt,
   ExitCurrentPrompt,
 } from './ProfilePages.jsx'
-import { ArrowRightIcon, BookmarkIcon, SearchIcon, SolidPinIcon } from './Icons.jsx'
-import { ALL_JOURNEYS, journeysToShow, townAndCountry } from './journeyStops'
+import { tidyFeedPrefs } from './feedPrefs.js'
+import { ALL_JOURNEYS, journeysToShow } from './journeyStops'
 import {
   loadProfile,
   storeProfile,
@@ -45,6 +40,8 @@ import {
   storeTheme,
   loadExperimental,
   storeExperimental,
+  loadFeedPrefs,
+  storeFeedPrefs,
   newProfile,
   withJourneyStarted,
   withJourneyCompleted,
@@ -52,12 +49,7 @@ import {
 import { NEW_WALK, PARTS, nextPart, stepOf, stopsLeft, withVisited } from './journeyOrder.js'
 import { UnitsContext } from './units.js'
 import { showTheme } from './theme.js'
-import { preloadImages } from './preloadImages.js'
 import './App.css'
-
-// Find My Journey's picture, fetched as soon as the app's open, so it's there
-// the moment you tap Find.
-preloadImages([findPicture])
 
 // The prototype follows the flow chart:
 //   your journey → Departure → Discovery → Build, with optional detours
@@ -66,12 +58,11 @@ preloadImages([findPicture])
 // Which stop each part is comes from the journey's card in journeyStops.js
 // (Odawara: the station, Kamaboko-dori, the Local Culture Museum with the
 // NINJA Museum as a detour, the castle, Miyuki-no-Hama).
-// Home is a feed of every journey, the shortcut straight to any of them.
-// Find My Journey is the other way in: its intro, three steps of questions, then
-// Journeys for You, every journey from the best match for your answers to the
-// worst.
-// Every page has a navbar along the bottom, for moving between Home, Find My
-// Journey, My Journeys and Profile. On a journey, it leaves the journey where
+// Home is a feed of the journeys, the way in to any of them, with preferences
+// for which ones, and in what order (HomePage.jsx). They took over from Find My
+// Journey, its questions and its matches, on 18 Dec 2026.
+// Every page has a navbar along the bottom, for moving between Home, the Atlas
+// (coming soon), My Journeys and Profile. On a journey, it leaves the journey where
 // it is, to pick up again with RESUME (on the journey's page, or its card on
 // My Journeys). A journey only ends with END JOURNEY (under each screen's main
 // button), or by beginning another one.
@@ -124,15 +115,10 @@ const SCREEN_BEFORE = {
 }
 
 // The navbar's tabs.
-const NAVBAR_TABS = ['home', 'find', 'myJourneys', 'profile']
+const NAVBAR_TABS = ['home', 'atlas', 'myJourneys', 'profile']
 
 // The pages that come under one of its tabs, so that tab is lit on them too.
 const NAVBAR_TAB_OF = {
-  findMood: 'find',
-  findWho: 'find',
-  findDetails: 'find',
-  findPreferences: 'find',
-  findMatches: 'find',
   search: 'home',
   completedJourneys: 'myJourneys',
   savedJourneys: 'myJourneys',
@@ -146,20 +132,6 @@ const NAVBAR_TAB_OF = {
 // survey).
 function navbarTabOf(page) {
   return NAVBAR_TABS.includes(page) ? page : (NAVBAR_TAB_OF[page] ?? null)
-}
-
-// What Find My Journey's answers start as: nothing yet, except that its details
-// step starts with a time and a pace already picked, as on the mockup. `place`
-// is what's typed in Where to?, and `date` the day you're going ("2026-11-14"),
-// or null for now.
-const NEW_FIND_ANSWERS = {
-  mood: null,
-  companion: null,
-  place: '',
-  date: null,
-  time: '2–4 hrs',
-  pace: 'Moderate',
-  preferences: [],
 }
 
 // Every journey's detours.
@@ -209,23 +181,16 @@ function whereLeftOff(progress) {
 }
 
 function App() {
-  // Which screen is showing: "home", "myJourneys", "profile", "find",
-  // "findMood", "findWho", "findDetails", "findPreferences", "findMatches",
+  // Which screen is showing: "home", "myJourneys", "profile", "atlas",
   // "profileInterests", "profilePreferences", "editProfile", "settings",
   // "completedJourneys",
   // "savedJourneys", "search", "seeJourney", any of the JOURNEY_PAGES above,
   // "memory" or "survey".
   const [page, setPage] = useState('home')
 
-  // What you've told Find My Journey so far, by the names on its cards: the
-  // ones `match` on a journey's card uses, for matching journeys to them later.
-  const [findAnswers, setFindAnswers] = useState(NEW_FIND_ANSWERS)
-
   // Which journey Home's feed was on, kept here because the feed itself is
-  // gone whenever you're on another screen. And how far down Journeys for You
-  // you were, the same way.
+  // gone whenever you're on another screen.
   const feedPositionRef = useRef(0)
-  const matchesPositionRef = useRef(0)
 
   // What's typed on Search, and how far down its results you were, so both are
   // as you left them when you come back from a journey.
@@ -279,7 +244,7 @@ function App() {
   const [revisitingMemory, setRevisitingMemory] = useState(false)
 
   // Where you are and which way you're facing, asked for once, as the app
-  // opens, and nowhere else (locationAccess.js). Mostly that's just the
+  // opens (locationAccess.js). Mostly that's just the
   // phone's own box, but an iPhone needs a tap to ask for the compass, so it
   // gets the app's own box (LocationPrompt.jsx), asking for both at once.
   const [askingAccess, setAskingAccess] = useState(false)
@@ -319,6 +284,35 @@ function App() {
     }
   }
 
+  // What's picked in Home's preferences (feedPrefs.js): kept on your profile,
+  // or on this device until you have one, like the units.
+  const [deviceFeedPrefs, setDeviceFeedPrefs] = useState(loadFeedPrefs)
+  const hasProfile = profile !== null
+  const keptFeedPrefs = hasProfile ? profile.feedPrefs : deviceFeedPrefs
+  const feedPrefs = useMemo(() => tidyFeedPrefs(keptFeedPrefs), [keptFeedPrefs])
+
+  useEffect(() => {
+    storeFeedPrefs(deviceFeedPrefs)
+  }, [deviceFeedPrefs])
+
+  // `change` is what's changed, or a function that gives it from the
+  // preferences as they are at that moment, or null for nothing (a place's name
+  // comes a moment after it's picked, say, and by then it may have changed).
+  const changeFeedPrefs = useCallback(
+    (change) => {
+      function changed(kept) {
+        const prefs = tidyFeedPrefs(kept)
+        return { ...prefs, ...(typeof change === 'function' ? change(prefs) : change) }
+      }
+      if (hasProfile) {
+        setProfile((current) => current && { ...current, feedPrefs: changed(current.feedPrefs) })
+      } else {
+        setDeviceFeedPrefs(changed)
+      }
+    },
+    [hasProfile],
+  )
+
   // Light or dark (Settings), kept on this device (theme.js). While Settings
   // is open, the one being tried there (`themePreview`) shows instead, until
   // it's saved, or not: leaving Settings any way at all goes back to `theme`.
@@ -340,11 +334,10 @@ function App() {
   }
 
   // Experimental Journeys (Settings), kept on this device: whether the
-  // journeys still being tested show on Home, in Search and in Find My
-  // Journey (`shownJourneys`). The pages for what you've saved, started or
+  // journeys still being tested show on Home and in Search (`shownJourneys`). The pages for what you've saved, started or
   // finished go by every journey, so nothing you've done goes missing.
   const [experimental, setExperimental] = useState(loadExperimental)
-  const shownJourneys = journeysToShow(experimental)
+  const shownJourneys = useMemo(() => journeysToShow(experimental), [experimental])
 
   useEffect(() => {
     storeExperimental(experimental)
@@ -361,12 +354,14 @@ function App() {
   }, [onJourney, page, detour, detoursTaken, trail, walk, journey.id])
 
   function createProfile(name) {
-    setProfile(newProfile(name, units))
+    setProfile(newProfile(name, units, feedPrefs))
   }
 
-  // Everything on the profile goes, but the units you'd picked stay.
+  // Everything on the profile goes, Home's preferences and their place with it,
+  // but the units you'd picked stay.
   function deleteProfile() {
     setDeviceUnits(units)
+    setDeviceFeedPrefs(null)
     setProfile(null)
     storeProgress(null)
     setProgress(null)
@@ -458,12 +453,6 @@ function App() {
       setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail, walk })
     }
     setPage(tab)
-  }
-
-  // A new set of matches, so from the top of the list.
-  function seeMatches() {
-    matchesPositionRef.current = 0
-    setPage('findMatches')
   }
 
   // A new search from Home, so with nothing typed yet.
@@ -562,7 +551,7 @@ function App() {
 
   // Making a profile from the Memory page: this journey goes on it, finished.
   function createProfileFromMemory(name) {
-    const started = withJourneyStarted(newProfile(name, units), journey.id)
+    const started = withJourneyStarted(newProfile(name, units, feedPrefs), journey.id)
     const stopCount = journey.route.length + detoursTaken.length
     setProfile(withJourneyCompleted(started, journey.id, detoursTaken, stopCount))
   }
@@ -861,92 +850,14 @@ function App() {
         onBack={() => setPage('home')}
       />
     )
-  } else if (page === 'findMatches') {
-    content = (
-      <MatchesPage
-        journeys={shownJourneys}
-        answers={findAnswers}
-        saved={saved}
-        positionRef={matchesPositionRef}
-        onSelect={(chosen) => openJourney(chosen, 'findMatches')}
-        onToggleSaved={toggleSaved}
-        onBack={() => setPage('findDetails')}
-      />
-    )
-  } else if (page === 'findPreferences') {
-    content = (
-      <PreferencesPage
-        chosen={findAnswers.preferences}
-        // From the answers as they are at that moment, so taps in quick
-        // succession all count.
-        onToggle={(name) =>
-          setFindAnswers((answers) => ({
-            ...answers,
-            preferences: answers.preferences.includes(name)
-              ? answers.preferences.filter((each) => each !== name)
-              : [...answers.preferences, name],
-          }))
-        }
-        onDone={() => setPage('findDetails')}
-        onBack={() => setPage('findDetails')}
-      />
-    )
-  } else if (page === 'findDetails') {
-    content = (
-      <DetailsPage
-        journeys={shownJourneys}
-        answers={findAnswers}
-        onAnswer={(change) => setFindAnswers((answers) => ({ ...answers, ...change }))}
-        onMore={() => setPage('findPreferences')}
-        onFind={seeMatches}
-        onSkip={() => {
-          setFindAnswers({ ...findAnswers, place: '', date: null, time: null, pace: null, preferences: [] })
-          seeMatches()
-        }}
-        onBack={() => setPage('findWho')}
-      />
-    )
-  } else if (page === 'findWho') {
-    content = (
-      <CompanionPage
-        onChoose={(companion) => {
-          setFindAnswers({ ...findAnswers, companion })
-          setPage('findDetails')
-        }}
-        onSkip={() => {
-          setFindAnswers({ ...findAnswers, companion: null })
-          setPage('findDetails')
-        }}
-        onBack={() => setPage('findMood')}
-      />
-    )
-  } else if (page === 'findMood') {
-    content = (
-      <MoodPage
-        onChoose={(mood) => {
-          setFindAnswers({ ...findAnswers, mood })
-          setPage('findWho')
-        }}
-        onSkip={() => {
-          setFindAnswers({ ...findAnswers, mood: null })
-          setPage('findWho')
-        }}
-        onBack={() => setPage('find')}
-      />
-    )
-  } else if (page === 'find') {
-    content = (
-      <FindJourneyPage
-        onStart={() => {
-          setFindAnswers(NEW_FIND_ANSWERS)
-          setPage('findMood')
-        }}
-      />
-    )
+  } else if (page === 'atlas') {
+    content = <AtlasPage />
   } else {
     content = (
       <HomePage
         journeys={shownJourneys}
+        prefs={feedPrefs}
+        onChangePrefs={changeFeedPrefs}
         saved={saved}
         onSelect={openJourney}
         onToggleSaved={toggleSaved}
@@ -1061,7 +972,7 @@ function App() {
           <SaveProgressPrompt
             onSave={(name) => {
               setPendingStart(null)
-              startJourney(pendingStart, newProfile(name, units))
+              startJourney(pendingStart, newProfile(name, units, feedPrefs))
             }}
             onSkip={() => {
               setPendingStart(null)
@@ -1072,141 +983,6 @@ function App() {
         )}
       </div>
     </UnitsContext>
-  )
-}
-
-// Home is a feed: every journey, one screen at a time, after the feed's
-// mockup. The logo and search stay at the top, over the photo, which swipes
-// left and right through the journey's photos and its stops' (PhotoSlider.jsx,
-// with its dots under the logo). Lower down,
-// the photo fades into the page (white, or dark in dark mode) and ends there,
-// and on the page: where it is (in a bubble), its name with the bookmark
-// beside it, what it's about, its three facts, and Unfold This Journey. `positionRef` remembers which one
-// you were on, so you come back to it after opening a journey or going to
-// another tab. Tapping anywhere on one opens it. Its button is there to make
-// that obvious, and for the keyboard; its click reaches the card too. The
-// bookmark's click stops short of the card, so saving a journey doesn't open
-// it.
-function HomePage({ journeys, saved, onSelect, onToggleSaved, onSearch, positionRef }) {
-  const feedRef = useRef(null)
-
-  // Before it's drawn, so the first journey doesn't flash up on the way.
-  useLayoutEffect(() => {
-    feedRef.current.scrollTop = positionRef.current * feedRef.current.clientHeight
-  }, [positionRef])
-
-  // A mouse wheel moves the feed only a little each turn, and the snapping pulls
-  // that back to where it started. So a turn goes to the next journey. A trackpad
-  // swipe sends a stream of these, which count as one turn until they stop.
-  useEffect(() => {
-    const feed = feedRef.current
-    let lastWheelAt = 0
-
-    function turnThePage(event) {
-      // Ctrl and the wheel, or a pinch on a trackpad, is the browser zooming.
-      if (event.ctrlKey) {
-        return
-      }
-      event.preventDefault()
-      const sameTurn = event.timeStamp - lastWheelAt < 200
-      lastWheelAt = event.timeStamp
-      if (sameTurn) {
-        return
-      }
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      feed.scrollBy({
-        top: Math.sign(event.deltaY) * feed.clientHeight,
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      })
-    }
-
-    // Added by hand, because React's onWheel isn't allowed to preventDefault.
-    feed.addEventListener('wheel', turnThePage, { passive: false })
-    return () => feed.removeEventListener('wheel', turnThePage)
-  }, [])
-
-  function rememberPosition(event) {
-    const { scrollTop, clientHeight } = event.currentTarget
-    positionRef.current = Math.round(scrollTop / clientHeight)
-  }
-
-  return (
-    <div className="homePage">
-      <Header />
-      <button className="feedSearch" onClick={onSearch} aria-label="Search journeys">
-        <SearchIcon />
-      </button>
-      <div className="feed" ref={feedRef} onScroll={rememberPosition}>
-        {journeys.map((journey, index) => (
-          <div key={journey.id} className="feedCard" onClick={() => onSelect(journey)}>
-            <PhotoSlider className="feedPhoto" journey={journey} first={index === 0} remember />
-            <div className="feedInfo">
-              <div className="feedPlaceRow">
-                <p className="feedPlace">
-                  <SolidPinIcon />
-                  {townAndCountry(journey.location)}
-                </p>
-                <DistanceAway journey={journey} className="feedAway" away />
-                {/* The AI Generated and Unfold Verified tags (AiBadge and
-                    VerifiedBadge in Header.jsx) are left off for now. Each
-                    journey still says which it is (`aiMade` or `verified`),
-                    so they can go back here: {journey.aiMade && <AiBadge />}
-                    and {journey.verified && <VerifiedBadge />}. */}
-              </div>
-              <div className="feedTitleRow">
-                <h2 className="feedTitle">{journey.name}</h2>
-                <button
-                  className={saved.includes(journey.id) ? 'feedSave isSaved' : 'feedSave'}
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    onToggleSaved(journey.id)
-                  }}
-                  aria-pressed={saved.includes(journey.id)}
-                  aria-label={`Save ${journey.name}`}
-                >
-                  <BookmarkIcon />
-                </button>
-              </div>
-              <p className="feedTeaser">{journey.blurb}</p>
-              <JourneyFacts journey={journey} />
-              <button className="feedDiscover">
-                Unfold This Journey
-                <ArrowRightIcon />
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// The first screen of Find My Journey: the question, a picture of a path
-// splitting in two, and the button that starts the steps (FindMyJourney.jsx).
-function FindJourneyPage({ onStart }) {
-  return (
-    <div className="findPage">
-      <Header />
-      <h1 className="findTitle">
-        What kind of day
-        <br />
-        do you want?
-      </h1>
-      <p className="findText">
-        Tell us your mood, who’s coming,
-        <br />
-        and how much time you have.
-      </p>
-
-      <div className="findHero">
-        <img src={findPicture} alt="" />
-      </div>
-
-      <button className="findStart" onClick={onStart}>
-        Find My Journey
-        <ArrowRightIcon />
-      </button>
-    </div>
   )
 }
 

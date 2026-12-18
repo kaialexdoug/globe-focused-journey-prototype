@@ -1,6 +1,7 @@
 // The profile: just a name, kept on this device (in the browser's storage),
 // with the journeys you've started and finished, and a few totals. There's no
-// account or password, and nothing leaves the device.
+// account or password, and the profile never leaves the device.
+// (The place in Home's preferences goes to Google to be named: feedPlace.js.)
 //
 // The journey you're partway through is kept separately, and saved at every
 // step, so you can pick it up again even after closing the app.
@@ -13,6 +14,7 @@ const OLD_LIKES_KEY = 'unfold.likes'
 const UNITS_KEY = 'unfold.units'
 const THEME_KEY = 'unfold.theme'
 const EXPERIMENTAL_KEY = 'unfold.experimental'
+const FEED_PREFS_KEY = 'unfold.feedPrefs'
 
 // Browser storage can be switched off or full. Then nothing is kept, and the
 // app carries on without it.
@@ -70,8 +72,14 @@ export const storeTheme = (theme) => write(THEME_KEY, theme)
 export const loadExperimental = () => (read(EXPERIMENTAL_KEY) === 'on' ? 'on' : 'off')
 export const storeExperimental = (experimental) => write(EXPERIMENTAL_KEY, experimental)
 
-// `units` is what you'd chosen before having a profile, carried onto it.
-export function newProfile(name, units = 'metric') {
+// Home's preferences (feedPrefs.js), for when there's no profile to keep them
+// on. With one, they're kept on it instead (`feedPrefs`), as the units are.
+export const loadFeedPrefs = () => read(FEED_PREFS_KEY)
+export const storeFeedPrefs = (feedPrefs) => write(FEED_PREFS_KEY, feedPrefs)
+
+// `units` and `feedPrefs` are what you'd chosen before having a profile,
+// carried onto it.
+export function newProfile(name, units = 'metric', feedPrefs = null) {
   return {
     name,
     createdAt: new Date().toISOString(),
@@ -86,6 +94,9 @@ export function newProfile(name, units = 'metric') {
     // 'metric' or 'imperial', from Settings. (Older profiles don't have it,
     // and go by what's kept on the device.)
     units,
+    // What's picked in Home's preferences. (Older profiles don't have it, and
+    // start with nothing picked.)
+    feedPrefs,
   }
 }
 

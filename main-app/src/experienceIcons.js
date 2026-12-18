@@ -12,7 +12,7 @@ import {
 // The kinds of experience a journey can be, each with its symbol and what it
 // means. A journey has as many as fit it (`experiences` on its card), its main
 // one first: that's the one shown with it, beside its time, difficulty and
-// stops. They're kept apart from the moods on Find My Journey, and are there
+// stops. They're kept apart from the moods in Home's preferences, and are there
 // to help match journeys to people later.
 export const EXPERIENCES = {
   Scenic: { Icon: ScenicIcon, about: 'Views & landscapes' },

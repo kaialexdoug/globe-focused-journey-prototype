@@ -468,7 +468,7 @@ export const kawagoeJourney = {
   // Under the first stop, in the Route tab on See Your Journey (JourneyPage.jsx).
   startArea: 'Kawagoe, Saitama, Japan',
 
-  // For matching it to your answers on Find My Journey (journeyMatch.js): how
+  // For matching it to Home's preferences (journeyMatch.js): how
   // well it suits each answer, out of 100, and how many hours it takes, which
   // is worked out from its stops. These are estimates from what's on the
   // journey, not checked facts.
@@ -1061,8 +1061,8 @@ export const ALL_JOURNEYS = [
 ]
 
 // Experimental Journeys, in Settings: whether the journeys that aren't ready
-// yet (`experimental: true`, see aiJourneys/index.js) show on Home, in
-// Search and in Find My Journey. Off unless it's been turned on, kept on this
+// yet (`experimental: true`, see aiJourneys/index.js) show on Home and
+// in Search. Off unless it's been turned on, kept on this
 // device.
 export const EXPERIMENTAL_CHOICES = [
   { value: 'off', label: 'Off', means: 'Only the journeys that are ready' },
