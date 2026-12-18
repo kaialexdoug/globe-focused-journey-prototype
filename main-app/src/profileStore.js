@@ -15,6 +15,7 @@ const UNITS_KEY = 'unfold.units'
 const THEME_KEY = 'unfold.theme'
 const EXPERIMENTAL_KEY = 'unfold.experimental'
 const FEED_PREFS_KEY = 'unfold.feedPrefs'
+const TRIPS_KEY = 'unfold.trips'
 
 // Browser storage can be switched off or full. Then nothing is kept, and the
 // app carries on without it.
@@ -55,6 +56,11 @@ export function storeSaved(saved) {
   write(SAVED_KEY, saved)
   write(OLD_LIKES_KEY, null)
 }
+
+// The trips put together in Trip Planner (trips.js), newest first, with or
+// without a profile, like the saved journeys.
+export const loadTrips = () => read(TRIPS_KEY)
+export const storeTrips = (trips) => write(TRIPS_KEY, trips)
 
 // Metric or imperial (units.js), for when there's no profile to keep it on.
 // With a profile, it's kept on the profile instead (`units`).

@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 
 import DistanceAway from './DistanceAway.jsx'
-import FeedPreferences from './FeedPreferences.jsx'
 import Header from './Header.jsx'
 import JourneyFacts from './JourneyFacts.jsx'
 import PhotoSlider from './PhotoSlider.jsx'
 import { distanceParts } from './distance.js'
-import { arrangeFeed, nearestJourney, withinText } from './feedOrder.js'
-import { hasFeedPrefs } from './feedPrefs.js'
+import { arrangeFeed, countWithin, nearestJourney, withinText } from './feedOrder.js'
+import { hasFeedPrefs, hasPicks, NO_PICKS } from './feedPrefs.js'
 import { ArrowRightIcon, BookmarkIcon, PreferencesIcon, SearchIcon, SolidPinIcon } from './Icons.jsx'
 import { townAndCountry } from './journeyStops'
 import { useUnits } from './units.js'
+import { useFeedPlace } from './useFeedPlace.js'
 
 import cranePicture from './assets/origami/crane-peach.webp'
 
@@ -28,42 +28,38 @@ import cranePicture from './assets/origami/crane-peach.webp'
 // open it.
 //
 // Which journeys, and in what order, is down to the preferences (`prefs`,
-// feedPrefs.js), from the symbol at the top left (FeedPreferences.jsx). While
-// they're open the feed still scrolls, and tapping it puts them away rather
-// than opening a journey.
-function HomePage({ journeys, prefs, onChangePrefs, saved, onSelect, onToggleSaved, onSearch, positionRef }) {
+// feedPrefs.js), from the symbol at the top left, which opens their page
+// (FeedPreferences.jsx).
+function HomePage({
+  journeys,
+  prefs,
+  onChangePrefs,
+  saved,
+  onSelect,
+  onToggleSaved,
+  onSearch,
+  onOpenPrefs,
+  positionRef,
+}) {
   const feedRef = useRef(null)
   const units = useUnits()
   const nearby = prefs.mode === 'nearby'
 
-  const [prefsOpen, setPrefsOpen] = useState(false)
-  // What's open in the preferences (FeedPreferences.jsx).
-  const [showing, setShowing] = useState(null)
-  function openPrefs(what = null) {
-    setShowing(what)
-    setPrefsOpen(true)
-  }
-  const closePrefs = useCallback(() => {
-    setShowing(null)
-    setPrefsOpen(false)
-  }, [])
+  // With Nearby looking from where you are, that's looked up as the app opens.
+  useFeedPlace(prefs, onChangePrefs, false)
 
   const shown = useMemo(() => arrangeFeed(journeys, prefs, units), [journeys, prefs, units])
 
-  // Before it's drawn, so the first journey doesn't flash up on the way.
-  useLayoutEffect(() => {
-    feedRef.current.scrollTop = positionRef.current * feedRef.current.clientHeight
-  }, [positionRef])
-
-  // A different feed starts from the top, with the best match first.
+  // Back to the journey you were on, before it's drawn, so the first one
+  // doesn't flash up on the way. A different feed (from the preferences, say)
+  // starts from the top, with the closest or the best match.
   const order = shown.map((journey) => journey.id).join(' ')
-  const orderRef = useRef(order)
   useLayoutEffect(() => {
-    if (orderRef.current !== order) {
-      orderRef.current = order
-      feedRef.current.scrollTop = 0
+    if (positionRef.current.order !== order) {
+      positionRef.current = { order, index: 0 }
     }
-  }, [order])
+    feedRef.current.scrollTop = positionRef.current.index * feedRef.current.clientHeight
+  }, [order, positionRef])
 
   // A mouse wheel moves the feed only a little each turn, and the snapping pulls
   // that back to where it started. So a turn goes to the next journey. A trackpad
@@ -97,42 +93,34 @@ function HomePage({ journeys, prefs, onChangePrefs, saved, onSelect, onToggleSav
 
   function rememberPosition(event) {
     const { scrollTop, clientHeight } = event.currentTarget
-    positionRef.current = Math.round(scrollTop / clientHeight)
+    positionRef.current.index = Math.round(scrollTop / clientHeight)
   }
 
-  // With the preferences open, a tap on the feed puts them away: the panel, and
-  // the sheet if one's open. (The buttons when there's nothing to show still do
-  // what they say.)
-  function putAway(event) {
-    if (!prefsOpen || event.target.closest('.feedEmpty button')) {
-      return
-    }
-    event.preventDefault()
-    event.stopPropagation()
-    closePrefs()
-  }
-
-  const classes = ['homePage', prefsOpen && 'isChoosing', shown.length === 0 && 'isEmpty'].filter(Boolean)
   const hasPrefs = hasFeedPrefs(prefs)
 
   return (
-    <div className={classes.join(' ')}>
+    <div className={shown.length === 0 ? 'homePage isEmpty' : 'homePage'}>
       <Header />
       <button
         className="feedCorner isLeft"
-        onClick={() => openPrefs()}
+        onClick={() => onOpenPrefs()}
         aria-label={hasPrefs ? 'Feed preferences, some chosen' : 'Feed preferences'}
-        inert={prefsOpen}
       >
-        <PreferencesIcon />
-        {/* Something's picked that changes the feed. */}
-        {hasPrefs && <span className="feedCornerDot" aria-hidden="true"></span>}
+        <span className="feedCornerIcon">
+          <PreferencesIcon />
+          {/* Something's picked that changes the feed. */}
+          {hasPrefs && <span className="feedCornerDot" aria-hidden="true"></span>}
+        </span>
+        <span className="feedCornerName">Preferences</span>
       </button>
-      <button className="feedCorner isRight" onClick={onSearch} aria-label="Search journeys" inert={prefsOpen}>
-        <SearchIcon />
+      <button className="feedCorner isRight" onClick={onSearch} aria-label="Search journeys">
+        <span className="feedCornerIcon">
+          <SearchIcon />
+        </span>
+        <span className="feedCornerName">Search</span>
       </button>
 
-      <div className="feed" ref={feedRef} onScroll={rememberPosition} onClickCapture={putAway}>
+      <div className="feed" ref={feedRef} onScroll={rememberPosition}>
         {shown.map((journey, index) => (
           <div key={journey.id} className="feedCard" onClick={() => onSelect(journey)}>
             <PhotoSlider className="feedPhoto" journey={journey} first={index === 0} remember />
@@ -179,57 +167,73 @@ function HomePage({ journeys, prefs, onChangePrefs, saved, onSelect, onToggleSav
             prefs={prefs}
             units={units}
             onChangePrefs={onChangePrefs}
-            onPickPlace={() => openPrefs('place')}
+            onPickPlace={() => onOpenPrefs(true)}
           />
         )}
       </div>
-
-      <FeedPreferences
-        isOpen={prefsOpen}
-        showing={showing}
-        prefs={prefs}
-        onShow={setShowing}
-        onChange={onChangePrefs}
-        onClose={closePrefs}
-      />
     </div>
   )
 }
 
 // In place of the journeys, when there aren't any: on Nearby without a place to
-// look from, or without a journey close enough to it. It says which, and what
-// to do about it.
+// look from, without a journey close enough to it, or with none of the close
+// ones fitting what's picked. It says which, and the two best things to do
+// about it, the first in orange.
 function EmptyFeed({ journeys, prefs, units, onChangePrefs, onPickPlace }) {
+  const discover = { label: 'See Discover', act: () => onChangePrefs({ mode: 'discover' }) }
   let title = 'Where should we look?'
   let text = 'Pick a place to see the journeys near it.'
-  let label = 'Choose a Location'
-  let act = onPickPlace
+  let ways = []
 
   if (prefs.place.point) {
+    const distance = withinText(prefs.within, units)
+    const leftOut = countWithin(journeys, prefs, units)
+    const picky = hasPicks(prefs)
     const nearest = nearestJourney(journeys, prefs, units)
-    title = `Nothing within ${withinText(prefs.within, units)}`
-    text = 'There aren’t any journeys close to here yet.'
-    if (nearest) {
-      const { value, unit } = distanceParts(nearest.meters, units)
-      text = `The nearest journey to ${prefs.place.area ?? 'here'} is ${value} ${unit} away.`
-      if (nearest.reachedBy) {
-        label = `Look Within ${withinText(nearest.reachedBy, units)}`
-        act = () => onChangePrefs({ within: nearest.reachedBy })
+    const away = nearest && Object.values(distanceParts(nearest.meters, units)).join(' ')
+
+    if (leftOut > 0) {
+      title = 'Nothing nearby fits your picks'
+      text =
+        leftOut === 1
+          ? `There’s a journey within ${distance}, but it doesn’t fit everything you picked.`
+          : `There are ${leftOut} journeys within ${distance}, but none fit everything you picked.`
+      if (nearest) {
+        text += ` The nearest that does is ${away} away.`
+      }
+    } else {
+      title = `Nothing within ${distance}`
+      text = 'There aren’t any journeys close to here yet.'
+      if (nearest) {
+        text = `The nearest journey to ${prefs.place.area ?? 'here'}${picky ? ' that fits your picks' : ''} is ${away} away.`
       }
     }
+
+    if (nearest?.reachedBy) {
+      ways.push({
+        label: `Look Within ${withinText(nearest.reachedBy, units)}`,
+        act: () => onChangePrefs({ within: nearest.reachedBy }),
+      })
+    }
+    if (leftOut > 0 || (picky && !nearest?.reachedBy)) {
+      ways.push({ label: 'Clear My Picks', act: () => onChangePrefs(NO_PICKS) })
+    }
   }
+  if (ways.length === 0) {
+    ways.push({ label: 'Choose a Location', act: onPickPlace })
+  }
+  ways.push(discover)
 
   return (
     <div className="feedEmpty">
       <img src={cranePicture} alt="" />
       <h2>{title}</h2>
       <p>{text}</p>
-      <button className="introBtn" onClick={act}>
-        {label}
-      </button>
-      <button className="introBtn isGhost" onClick={() => onChangePrefs({ mode: 'discover' })}>
-        See Discover
-      </button>
+      {ways.slice(0, 2).map(({ label, act }, index) => (
+        <button key={label} className={index === 0 ? 'introBtn' : 'introBtn isGhost'} onClick={act}>
+          {label}
+        </button>
+      ))}
     </div>
   )
 }

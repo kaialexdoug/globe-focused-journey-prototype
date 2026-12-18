@@ -18,6 +18,9 @@
 // Where a journey is isn't part of the match: it decides which journeys there
 // are to match (Nearby, in feedOrder.js).
 //
+// Nearby also leaves out the journeys that don't fit (fitsAnswers): there, each
+// thing you picked has to score at least so much on its own (FITS_FROM).
+//
 // The ratings on the cards are estimates from what's on each journey, not checked
 // facts, so a high match doesn't promise, say, that dogs are allowed everywhere.
 
@@ -91,10 +94,9 @@ function average(numbers) {
   return numbers.reduce((total, number) => total + number, 0) / numbers.length
 }
 
-// The match for one journey: a whole number out of 100, or null if you skipped
-// everything, so there's nothing to go on. `answers` is what's been picked:
-// { mood, companion, when, time, pace, preferences }.
-export function matchPercent(journey, answers) {
+// The score out of 100 for each thing you answered. `answers` is what's been
+// picked: { mood, companion, when, time, pace, preferences }.
+function scoresOf(journey, answers) {
   const { hours, moods, with: companions, preferences } = journey.match
   const scores = {}
   if (answers.mood) {
@@ -115,7 +117,13 @@ export function matchPercent(journey, answers) {
   if (answers.preferences.length > 0) {
     scores.preferences = average(answers.preferences.map((each) => preferences[each]))
   }
+  return scores
+}
 
+// The match for one journey: a whole number out of 100, or null if you skipped
+// everything, so there's nothing to go on.
+export function matchPercent(journey, answers) {
+  const scores = scoresOf(journey, answers)
   const answered = Object.keys(scores)
   if (answered.length === 0) {
     return null
@@ -123,6 +131,24 @@ export function matchPercent(journey, answers) {
   const totalWeight = answered.reduce((total, part) => total + WEIGHTS[part], 0)
   const weighted = answered.reduce((total, part) => total + scores[part] * WEIGHTS[part], 0)
   return Math.round(weighted / totalWeight)
+}
+
+// What each thing you picked has to score for a journey to fit it. Time and pace
+// have to be just what you picked, as each journey says which it is; and at
+// least half of its places have to be open on the day.
+const FITS_FROM = { mood: 60, companion: 60, when: 50, time: 100, pace: 100, preferences: 60 }
+
+// Whether a journey fits everything you picked, each on its own, so being right
+// for one doesn't make up for being wrong for another, and picking more never
+// brings a journey back. Every one of the preferences you picked counts by
+// itself too.
+export function fitsAnswers(journey, answers) {
+  const { preferences, ...scores } = scoresOf(journey, answers)
+  return (
+    Object.entries(scores).every(([part, score]) => score >= FITS_FROM[part]) &&
+    (preferences === undefined ||
+      answers.preferences.every((each) => journey.match.preferences[each] >= FITS_FROM.preferences))
+  )
 }
 
 // Where you said you're going, if any journey's there (or near it).

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import AddJourneyPage from './AddJourneyPage.jsx'
 import AtlasPage from './AtlasPage.jsx'
+import FeedPreferences from './FeedPreferences.jsx'
 import HomePage from './HomePage.jsx'
 import StopConfirmation from './StopConfirmation.jsx'
 import SkipDetourPrompt from './SkipDetourPrompt.jsx'
@@ -11,12 +13,13 @@ import SearchPage from './SearchPage.jsx'
 import GetReadyPage from './GetReadyPage.jsx'
 import JourneyPage from './JourneyPage.jsx'
 import LocationPrompt from './LocationPrompt.jsx'
+import MyJourneysPage from './MyJourneysPage.jsx'
+import TripPage from './TripPage.jsx'
+import TripPlannerPage from './TripPlannerPage.jsx'
+import { SaveTripPrompt } from './TripPrompts.jsx'
 import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
 import {
   NavBar,
-  MyJourneysPage,
-  CompletedJourneysPage,
-  SavedJourneysPage,
   ProfilePage,
   EditProfilePage,
   InterestsPage,
@@ -34,6 +37,8 @@ import {
   storeProgress,
   loadSaved,
   storeSaved,
+  loadTrips,
+  storeTrips,
   loadUnits,
   storeUnits,
   loadTheme,
@@ -47,6 +52,17 @@ import {
   withJourneyCompleted,
 } from './profileStore'
 import { NEW_WALK, PARTS, nextPart, stepOf, stopsLeft, withVisited } from './journeyOrder.js'
+import {
+  dayTitles,
+  newDay,
+  newTrip,
+  tidyTrips,
+  tripTitle,
+  untitledName,
+  withDay,
+  withJourneys,
+  withTripSaved,
+} from './trips.js'
 import { UnitsContext } from './units.js'
 import { showTheme } from './theme.js'
 import './App.css'
@@ -62,10 +78,12 @@ import './App.css'
 // for which ones, and in what order (HomePage.jsx). They took over from Find My
 // Journey, its questions and its matches, on 18 Dec 2026.
 // Every page has a navbar along the bottom, for moving between Home, the Atlas
-// (coming soon), My Journeys and Profile. On a journey, it leaves the journey where
+// (every journey on a map of the world), My Journeys and Profile. On a journey, it leaves the journey where
 // it is, to pick up again with RESUME (on the journey's page, or its card on
 // My Journeys). A journey only ends with END JOURNEY (under each screen's main
 // button), or by beginning another one.
+// My Journeys also has your trips: journeys put together day by day, in Trip
+// Planner (TripPlannerPage.jsx).
 //
 // On the journey's screens, ← (top left) goes back to the screen before, the
 // way you came, and SKIP (top right) past the rest of the part of the journey
@@ -120,8 +138,10 @@ const NAVBAR_TABS = ['home', 'atlas', 'myJourneys', 'profile']
 // The pages that come under one of its tabs, so that tab is lit on them too.
 const NAVBAR_TAB_OF = {
   search: 'home',
-  completedJourneys: 'myJourneys',
-  savedJourneys: 'myJourneys',
+  feedPreferences: 'home',
+  trip: 'myJourneys',
+  tripPlanner: 'myJourneys',
+  addJourney: 'myJourneys',
   profileInterests: 'profile',
   profilePreferences: 'profile',
   editProfile: 'profile',
@@ -140,6 +160,9 @@ const ALL_DETOURS = ALL_JOURNEYS.flatMap((journey) => journey.route.flatMap((sto
 function journeyWithId(id) {
   return ALL_JOURNEYS.find((journey) => journey.id === id) ?? null
 }
+
+// How long the word that something's been added to a trip stays up.
+const ADDED_NOTE_TIME = 5000
 
 // Where a saved journey was left off, in words, and how many of its stops are
 // done (detours aren't counted, as they're not on every run).
@@ -183,19 +206,21 @@ function whereLeftOff(progress) {
 function App() {
   // Which screen is showing: "home", "myJourneys", "profile", "atlas",
   // "profileInterests", "profilePreferences", "editProfile", "settings",
-  // "completedJourneys",
-  // "savedJourneys", "search", "seeJourney", any of the JOURNEY_PAGES above,
-  // "memory" or "survey".
+  // "trip", "tripPlanner", "addJourney", "search", "feedPreferences",
+  // "seeJourney", "getReady", any of the JOURNEY_PAGES above, "memory" or
+  // "survey".
   const [page, setPage] = useState('home')
 
-  // Which journey Home's feed was on, kept here because the feed itself is
-  // gone whenever you're on another screen.
-  const feedPositionRef = useRef(0)
+  // Which journey Home's feed was on (`index`), and the journeys it had, in
+  // order, kept here because the feed itself is gone whenever you're on another
+  // screen. With different ones, it starts again from the top.
+  const feedPositionRef = useRef({ order: null, index: 0 })
 
-  // What's typed on Search, and how far down its results you were, so both are
-  // as you left them when you come back from a journey.
+  // What's typed on Search, and how far down some of the pages you were, by
+  // page (useKeptScroll.js), so both are as you left them when you come back
+  // from a journey.
   const [searchQuery, setSearchQuery] = useState('')
-  const searchPositionRef = useRef(0)
+  const keptScroll = useRef({})
 
   // Where the journey you've opened goes back to when you close it.
   const [journeyOpenedFrom, setJourneyOpenedFrom] = useState('home')
@@ -266,6 +291,43 @@ function App() {
   useEffect(() => {
     storeSaved(saved)
   }, [saved])
+
+  // Your trips (trips.js), newest first, kept on this device.
+  const [trips, setTrips] = useState(() => tidyTrips(loadTrips()))
+
+  useEffect(() => {
+    storeTrips(trips)
+  }, [trips])
+
+  // The tab My Journeys is on, so it's still that one when you come back to
+  // it. Leaving a journey partway turns it to Current, where the journey's
+  // waiting, and finishing one to Completed.
+  const [myTab, setMyTab] = useState(() => (progress ? 'current' : 'saved'))
+
+  // The trip you're looking at, and the one in Trip Planner: { trip, before,
+  // from }, as it is now, as it was when it was opened, and the page it was
+  // opened from. It's kept here so it's still there after Add Journey, or
+  // after a look at a journey in it. Then the day a journey's being added to.
+  const [openTripId, setOpenTripId] = useState(null)
+  const [planning, setPlanning] = useState(null)
+  const [addingTo, setAddingTo] = useState(null)
+  // Where you were going, while "Save your trip?" asks first.
+  const [leavingPlanner, setLeavingPlanner] = useState(null)
+
+  // Add to Trip says where it's put the journey, for a few seconds: { text,
+  // tripId }.
+  const [addedNote, setAddedNote] = useState(null)
+
+  useEffect(() => {
+    if (addedNote) {
+      const timer = setTimeout(() => setAddedNote(null), ADDED_NOTE_TIME)
+      return () => clearTimeout(timer)
+    }
+  }, [addedNote])
+
+  // The journey picked on the Atlas, and whether its route's showing
+  // (AtlasPage.jsx), so it's as you left it when you come back from a journey.
+  const [atlasPick, setAtlasPick] = useState({ pickedId: null, withRoute: false })
 
   // Metric or imperial (Settings): kept on your profile, or on this device
   // until you have one. Every page reads it from UnitsContext (units.js).
@@ -366,6 +428,8 @@ function App() {
     storeProgress(null)
     setProgress(null)
     setSaved([])
+    setTrips([])
+    setMyTab('saved')
   }
 
   function toggleSaved(journeyId) {
@@ -395,6 +459,7 @@ function App() {
     const before = last?.page ?? SCREEN_BEFORE[page]
     if (!(before in JOURNEY_PAGES)) {
       setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail, walk })
+      setMyTab('current')
       setPage(before)
     } else if (last) {
       setTrail(trail.slice(0, -1))
@@ -435,7 +500,8 @@ function App() {
   // A tab on the navbar. On a journey, it leaves the journey where it is, as
   // the one you're on, to pick up again later. A page with changes still to
   // save (Settings) can ask first: its check (`leaveGuard`, set with
-  // guardLeaving) gets the way to go on, and says whether it's asking.
+  // guardLeaving) gets the way to go on, and says whether it's asking. Trip
+  // Planner's is leavePlanner.
   const leaveGuard = useRef(null)
   const guardLeaving = useCallback((guard) => {
     leaveGuard.current = guard
@@ -445,27 +511,141 @@ function App() {
     if (leaveGuard.current?.(() => leaveForTab(tab))) {
       return
     }
-    leaveForTab(tab)
+    leavePlanner(() => leaveForTab(tab))
   }
 
   function leaveForTab(tab) {
     if (onJourney) {
       setProgress({ journeyId: journey.id, page, detourId: detour?.id ?? null, detoursTaken, trail, walk })
+      setMyTab('current')
     }
+    setAddedNote(null)
+    keptScroll.current = {}
     setPage(tab)
   }
 
   // A new search from Home, so with nothing typed yet.
   function openSearch() {
     setSearchQuery('')
-    searchPositionRef.current = 0
+    delete keptScroll.current.search
     setPage('search')
+  }
+
+  // Home's preferences, with the place opened out to pick one if `atPlace`.
+  const [prefsAtPlace, setPrefsAtPlace] = useState(false)
+  function openFeedPrefs(atPlace = false) {
+    setPrefsAtPlace(atPlace)
+    setPage('feedPreferences')
   }
 
   function openJourney(chosen, from = 'home') {
     setJourneyId(chosen.id)
     setJourneyOpenedFrom(from)
+    setAddedNote(null)
     setPage('seeJourney')
+  }
+
+  // Another tab on My Journeys.
+  function changeMyTab(tab) {
+    setAddedNote(null)
+    setMyTab(tab)
+  }
+
+  // Start Again, on a journey you've finished: to Get Ready, as from the
+  // journey's page, which is where ← goes back to (and its memory is). One
+  // you're partway through again already is picked up instead.
+  function startAgain(chosen) {
+    if (underWay?.journeyId === chosen.id) {
+      resumeJourney()
+      return
+    }
+    setJourneyId(chosen.id)
+    setJourneyOpenedFrom('myJourneys')
+    setPage('getReady')
+  }
+
+  function openTrip(tripId) {
+    setOpenTripId(tripId)
+    setAddedNote(null)
+    delete keptScroll.current.trip
+    setPage('trip')
+  }
+
+  // Trip Planner, on one of your trips (less any journeys that aren't in the
+  // app any more), or a new one, with a journey on its first day already if
+  // it's from Add to Trip. ← goes back to the page it was opened from.
+  function openPlanner(trip, from = 'myJourneys') {
+    const before = {
+      ...trip,
+      days: trip.days.map((day) => ({ ...day, journeys: day.journeys.filter((entry) => journeyWithId(entry.journeyId)) })),
+    }
+    showPlanner({ trip: before, before, from })
+  }
+
+  function openNewTrip(journeyId = null) {
+    const before = newTrip()
+    const trip = journeyId ? withJourneys(before, before.days[0].id, [journeyId]) : before
+    showPlanner({ trip, before, from: 'myJourneys' })
+  }
+
+  function showPlanner(plan) {
+    setPlanning(plan)
+    setAddedNote(null)
+    delete keptScroll.current.tripPlanner
+    setPage('tripPlanner')
+  }
+
+  // `change` is a function that gives the trip with something changed.
+  const changeTrip = useCallback((change) => {
+    setPlanning((plan) => {
+      const trip = change(plan.trip)
+      return trip === plan.trip ? plan : { ...plan, trip }
+    })
+  }, [])
+
+  // Out of Trip Planner to anywhere else (`goOn`), from any of its pages: if
+  // there's something to save, "Save your trip?" asks first.
+  function leavePlanner(goOn) {
+    const leave = () => {
+      setPlanning(null)
+      setLeavingPlanner(null)
+      if (journeyOpenedFrom === 'tripPlanner') {
+        setJourneyOpenedFrom('myJourneys')
+      }
+      goOn()
+    }
+    if (planning && JSON.stringify(planning.trip) !== JSON.stringify(planning.before)) {
+      setLeavingPlanner(() => leave)
+    } else {
+      leave()
+    }
+  }
+
+  // The trip in Trip Planner goes on My Trips, a new one at the top.
+  function saveTrip() {
+    setTrips(withTripSaved(trips, planning.trip))
+    setMyTab('trips')
+  }
+
+  // SAVE AND EXIT.
+  function saveAndExit() {
+    if (!trips.some((each) => each.id === planning.trip.id)) {
+      delete keptScroll.current.myJourneys
+    }
+    saveTrip()
+    setPlanning(null)
+    setPage('myJourneys')
+  }
+
+  // Add to Trip, on a saved journey, once the trip and the day are picked: a
+  // `dayId` of null is a new day, on the end.
+  function addToTrip(trip, dayId, journeyId) {
+    const day = trip.days.find((each) => each.id === dayId) ?? newDay()
+    const withItsDay = dayId ? trip : withDay(trip, day)
+    const changed = withJourneys(withItsDay, day.id, [journeyId])
+    const number = changed.days.findIndex((each) => each.id === day.id) + 1
+    setTrips(trips.map((each) => (each.id === trip.id ? changed : each)))
+    setAddedNote({ text: `Added to Day ${number} of ${tripTitle(trip)}`, tripId: trip.id })
   }
 
   // BEGIN JOURNEY on Get Ready, once it knows which screen to begin on (the
@@ -526,6 +706,7 @@ function App() {
     setWalk(NEW_WALK)
     setChoosingOn(null)
     setRevisitingMemory(false)
+    setMyTab('completed')
     setPage('memory')
   }
 
@@ -539,6 +720,9 @@ function App() {
     setTrail([])
     setWalk(NEW_WALK)
     setChoosingOn(null)
+    if (myTab === 'current') {
+      setMyTab('saved')
+    }
     setPage('home')
   }
 
@@ -680,11 +864,7 @@ function App() {
         onSave={(chosenUnits, chosenTheme, chosenExperimental) => {
           changeUnits(chosenUnits)
           setTheme(chosenTheme)
-          if (chosenExperimental !== experimental) {
-            // Home's journeys have changed, so it starts again from the top.
-            feedPositionRef.current = 0
-            setExperimental(chosenExperimental)
-          }
+          setExperimental(chosenExperimental)
           setPage('profile')
         }}
         onClose={() => setPage('profile')}
@@ -693,39 +873,75 @@ function App() {
   } else if (page === 'myJourneys') {
     content = (
       <MyJourneysPage
+        tab={myTab}
+        onTab={changeMyTab}
+        keptScroll={keptScroll}
         profile={profile}
         journeys={ALL_JOURNEYS}
         progress={underWay}
         where={underWay ? whereLeftOff(underWay) : null}
         saved={saved}
+        trips={trips}
         onResume={resumeJourney}
         onOpenJourney={(chosen) => openJourney(chosen, 'myJourneys')}
         onToggleSaved={toggleSaved}
-        onSeeCompleted={() => setPage('completedJourneys')}
-        onSeeSaved={() => setPage('savedJourneys')}
+        onStartAgain={startAgain}
         onBrowse={() => setPage('home')}
         onCreateProfile={createProfile}
+        onNewTrip={openNewTrip}
+        onOpenTrip={(trip) => openTrip(trip.id)}
+        onEditTrip={openPlanner}
+        onDeleteTrip={(trip) => setTrips(trips.filter((each) => each.id !== trip.id))}
+        onAddToTrip={addToTrip}
       />
     )
-  } else if (page === 'completedJourneys') {
+  } else if (page === 'trip' && trips.some((trip) => trip.id === openTripId)) {
+    const trip = trips.find((each) => each.id === openTripId)
     content = (
-      <CompletedJourneysPage
-        profile={profile}
+      <TripPage
+        trip={trip}
         journeys={ALL_JOURNEYS}
-        saved={saved}
-        onOpenJourney={(chosen) => openJourney(chosen, 'completedJourneys')}
-        onToggleSaved={toggleSaved}
-        onBack={() => setPage('myJourneys')}
+        keptScroll={keptScroll}
+        onOpenJourney={(chosen) => openJourney(chosen, 'trip')}
+        onEdit={() => openPlanner(trip, 'trip')}
+        onBack={() => {
+          setMyTab('trips')
+          setPage('myJourneys')
+        }}
       />
     )
-  } else if (page === 'savedJourneys') {
+  } else if (page === 'tripPlanner' && planning) {
     content = (
-      <SavedJourneysPage
+      <TripPlannerPage
+        trip={planning.trip}
+        blankName={untitledName(trips, planning.trip)}
         journeys={ALL_JOURNEYS}
-        saved={saved}
-        onOpenJourney={(chosen) => openJourney(chosen, 'savedJourneys')}
-        onToggleSaved={toggleSaved}
-        onBack={() => setPage('myJourneys')}
+        keptScroll={keptScroll}
+        onChange={changeTrip}
+        onAddJourney={(dayId) => {
+          setAddingTo(dayId)
+          setPage('addJourney')
+        }}
+        onOpenJourney={(chosen) => openJourney(chosen, 'tripPlanner')}
+        onSave={saveAndExit}
+        onBack={() => leavePlanner(() => setPage(planning.from))}
+      />
+    )
+  } else if (page === 'addJourney' && planning) {
+    // The day's journeys go on it as they're added, but like everything in
+    // Trip Planner, only for good with SAVE AND EXIT.
+    const index = planning.trip.days.findIndex((day) => day.id === addingTo)
+    content = (
+      <AddJourneyPage
+        dayName={`Day ${index + 1} · ${dayTitles(planning.trip.days)[index]}`}
+        there={planning.trip.days[index].journeys.map((entry) => entry.journeyId)}
+        savedJourneys={saved.map(journeyWithId).filter(Boolean).reverse()}
+        journeys={shownJourneys}
+        onAdd={(journeyIds) => {
+          changeTrip((trip) => withJourneys(trip, addingTo, journeyIds))
+          setPage('tripPlanner')
+        }}
+        onBack={() => setPage('tripPlanner')}
       />
     )
   } else if (page === 'survey') {
@@ -822,16 +1038,17 @@ function App() {
     content = <GetReadyPage journey={journey} onBack={() => setPage('seeJourney')} onBegin={beginJourney} />
   } else if (page === 'seeJourney') {
     // The journey's page, in three tabs (JourneyPage.jsx). Back is to where
-    // it was opened from.
+    // it was opened from. Opened from Trip Planner, going on with the journey
+    // is leaving the trip, so it might need saving first.
     content = (
       <JourneyPage
         journey={journey}
         saved={saved.includes(journey.id)}
         onToggleSaved={() => toggleSaved(journey.id)}
         onClose={() => setPage(journeyOpenedFrom)}
-        onGetReady={() => setPage('getReady')}
-        onResume={resumeJourney}
-        onViewMemory={viewMemory}
+        onGetReady={() => leavePlanner(() => setPage('getReady'))}
+        onResume={() => leavePlanner(resumeJourney)}
+        onViewMemory={() => leavePlanner(viewMemory)}
         completed={journeyRecord?.timesCompleted > 0}
         // Only if it's this journey that was left partway.
         underWay={underWay?.journeyId === journey.id ? whereLeftOff(underWay) : null}
@@ -844,14 +1061,31 @@ function App() {
         query={searchQuery}
         onQueryChange={setSearchQuery}
         saved={saved}
-        positionRef={searchPositionRef}
+        keptScroll={keptScroll}
         onSelect={(chosen) => openJourney(chosen, 'search')}
         onToggleSaved={toggleSaved}
         onBack={() => setPage('home')}
       />
     )
+  } else if (page === 'feedPreferences') {
+    content = (
+      <FeedPreferences
+        prefs={feedPrefs}
+        startAtPlace={prefsAtPlace}
+        onChange={changeFeedPrefs}
+        onDone={() => setPage('home')}
+      />
+    )
   } else if (page === 'atlas') {
-    content = <AtlasPage />
+    content = (
+      <AtlasPage
+        journeys={shownJourneys}
+        pickedId={atlasPick.pickedId}
+        withRoute={atlasPick.withRoute}
+        onChange={setAtlasPick}
+        onOpenJourney={(chosen) => openJourney(chosen, 'atlas')}
+      />
+    )
   } else {
     content = (
       <HomePage
@@ -862,6 +1096,7 @@ function App() {
         onSelect={openJourney}
         onToggleSaved={toggleSaved}
         onSearch={openSearch}
+        onOpenPrefs={openFeedPrefs}
         positionRef={feedPositionRef}
       />
     )
@@ -877,7 +1112,12 @@ function App() {
   }
 
   const boxOpen =
-    askingAccess || showStopConfirmation || showSkipDetour || pendingStart !== null || pendingSwitch !== null
+    askingAccess ||
+    showStopConfirmation ||
+    showSkipDetour ||
+    pendingStart !== null ||
+    pendingSwitch !== null ||
+    leavingPlanner !== null
 
   // On a phone this is the whole screen. On a laptop it's drawn as a phone
   // in the middle of the window — see the bottom of App.css.
@@ -900,6 +1140,27 @@ function App() {
           journeyGoing={underWay !== null && !onJourney}
           inert={boxOpen}
         />
+
+        {/* Always there, so a screen reader says what turns up in it. */}
+        <div className="addedNote" role="status">
+          {addedNote && (
+            <div className="addedNoteBox">
+              <p>{addedNote.text}</p>
+              <button onClick={() => openTrip(addedNote.tripId)}>See Trip</button>
+            </div>
+          )}
+        </div>
+
+        {leavingPlanner && (
+          <SaveTripPrompt
+            onSave={() => {
+              saveTrip()
+              leavingPlanner()
+            }}
+            onDontSave={leavingPlanner}
+            onStay={() => setLeavingPlanner(null)}
+          />
+        )}
 
         {askingAccess && (
           <LocationPrompt

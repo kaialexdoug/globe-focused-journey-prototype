@@ -411,18 +411,21 @@ button:focus-visible {
   color: white;
 }
 
-/* Plain white symbols either side of the logo, level with it: the
-   preferences on the left and search on the right, with a soft shadow so they
-   hold up over a pale sky. */
+/* Small white symbols either side of the logo, level with it, each with its
+   name in small letters underneath: the preferences on the left and search on
+   the right, with a soft shadow so they hold up over a pale sky. */
 .feedCorner {
   position: absolute;
-  top: calc(3px + var(--frame-top));
+  top: calc(2px + var(--frame-top));
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 46px;
+  height: 46px;
+  padding: 0 6px;
   background: none;
   border: none;
   color: white;
@@ -431,26 +434,46 @@ button:focus-visible {
 }
 
 .feedCorner.isLeft {
-  left: 10px;
+  left: 8px;
 }
 
 .feedCorner.isRight {
-  right: 10px;
+  right: 8px;
 }
 
-.feedCorner svg {
-  width: 28px;
-  height: 28px;
-  stroke-width: 1.8;
+.feedCornerIcon {
+  position: relative;
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
+.feedCornerIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.9;
+}
+
+.feedCornerName {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  /* Stronger than the symbols', as thin letters get lost sooner on white. */
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.5),
+    0 0 7px rgba(0, 0, 0, 0.45);
 }
 
 /* On the preferences' symbol, when something's picked that changes the feed. */
 .feedCornerDot {
   position: absolute;
-  top: 6px;
-  right: 5px;
-  width: 9px;
-  height: 9px;
+  top: -3px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
   background-color: var(--unfold-orange);
   border: 1.5px solid white;
   border-radius: 50%;
@@ -510,40 +533,36 @@ button:focus-visible {
 }
 
 /* --- Home's preferences (FeedPreferences.jsx) ---
-   After the Home, Find & My Journeys handoff: a panel that drops down from
-   the top, under the logo, and sheets that come up from the bottom, with the
-   feed showing in between, as bright as ever. The two share the height, so a
-   sheet always stops short of the panel, however tall it is. Nothing here is
-   a photo turned to its negative in dark mode: the origami figures are cut
-   out, so they keep their own colours, on tiles with dark colours of their
-   own. */
+   After the Home, Find & My Journeys handoff, on a page of their own: which
+   journeys, the place and the three bubbles at the top, then a line, and under
+   it the choices for the bubble you're on. Nothing here is a photo turned to
+   its negative in dark mode: the origami figures are cut out, so they keep
+   their own colours, on tiles with dark colours of their own. */
 
-/* While they're open, the logo's over the panel, so its name's in the page's
-   own ink. */
-.homePage .title {
-  transition: color 0.25s ease;
-}
-
-.homePage.isChoosing .header {
-  z-index: 3;
-}
-
-.homePage.isChoosing .title {
-  color: var(--ink);
-}
-
-/* Narrow and short phones are told by its own size, not the window's, as on a
-   laptop it's in a phone drawn in the middle of the window. */
+/* Narrow phones are told by its own size, not the window's, as on a laptop
+   it's in a phone drawn in the middle of the window. */
 .feedPrefs {
   container: feedPrefs / inline-size;
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+  height: 100%;
+  overflow: hidden auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  /* As on the feed, or it'd push everything over on a laptop, on just the
+     choices long enough to scroll. */
+  scrollbar-width: none;
+  text-align: left;
+  animation: fadeUp 0.5s ease both;
+}
+
+.feedPrefs::-webkit-scrollbar {
+  display: none;
+}
+
+/* At least as tall as the screen, so Done's always along the bottom. */
+.feedPrefsPage {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  text-align: left;
-  pointer-events: none;
+  min-height: 100%;
 }
 
 .feedPrefs button,
@@ -553,32 +572,28 @@ button:focus-visible {
   letter-spacing: 0;
 }
 
-.feedPanel {
-  position: relative;
-  z-index: 1;
+/* It stays at the top as the choices scroll under it, except with the place
+   opened out, when it could leave no room for them. */
+.feedPrefsTop {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   flex-shrink: 0;
-  box-sizing: border-box;
-  max-height: 100%;
-  padding: calc(46px + var(--frame-top)) 14px 0;
-  overflow: hidden auto;
-  background-color: var(--surface);
-  border-radius: 0 0 24px 24px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
-  transform: translateY(-104%);
-  visibility: hidden;
-  transition:
-    transform 0.36s cubic-bezier(0.22, 0.8, 0.3, 1),
-    visibility 0s 0.36s;
+  padding: 0 16px 15px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 
-.feedPrefs.isOpen .feedPanel {
-  transform: none;
-  visibility: visible;
-  pointer-events: auto;
-  transition: transform 0.36s cubic-bezier(0.22, 0.8, 0.3, 1);
+.feedPrefs.isPlacing .feedPrefsTop {
+  position: relative;
 }
 
-/* Where search is on the feed. */
+.feedPrefsBar {
+  position: relative;
+  margin: 0 -16px;
+}
+
+/* Opposite ←, where search is on the feed. */
 .feedReset {
   position: absolute;
   top: calc(3px + var(--frame-top));
@@ -917,6 +932,7 @@ button:focus-visible {
 }
 
 .feedBubble {
+  position: relative;
   flex: 1 1 auto;
   display: flex;
   align-items: center;
@@ -931,13 +947,30 @@ button:focus-visible {
     border-color 0.2s ease;
 }
 
-.feedBubble.isOpen {
-  border-color: var(--ink-muted);
-}
-
 .feedBubble.isPicked {
   background-color: var(--feed-picked);
   border-color: var(--choice-edge);
+}
+
+/* The one you're on: outlined in ink, with an orange mark on the line under
+   them, like the one under Nearby or Discover. */
+.feedBubble.isCurrent {
+  border-color: var(--ink);
+}
+
+.feedBubble.isCurrent::after {
+  content: '';
+  position: absolute;
+  right: 24%;
+  bottom: -18px;
+  left: 24%;
+  height: 3px;
+  background-color: var(--orange-mark);
+  border-radius: 3px;
+}
+
+.feedBubble.isCurrent .feedBubbleOpen {
+  font-weight: 600;
 }
 
 .feedBubbleOpen {
@@ -1025,136 +1058,65 @@ button:focus-visible {
   }
 }
 
-/* The bar to swipe the panel (or a sheet) away by. */
-.feedGrabBar {
-  display: block;
-  width: 40px;
-  height: 4px;
-  margin: 0 auto;
-  background-color: var(--feed-grab);
-  border-radius: 4px;
-}
-
-.feedPanelGrab {
-  display: block;
-  width: 100%;
-  padding: 11px 0 9px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  touch-action: none;
-}
-
-/* --- The sheets --- */
-
-.feedSheets {
-  container: feedSheets / size;
+/* Under the line: the choices for the bubble you're on. */
+.feedSection {
   position: relative;
-  flex: 1;
-  min-height: 0;
-  margin-top: 8px;
-  overflow: hidden;
-}
-
-.feedSheet {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
-  max-height: 100%;
-  overflow: hidden;
-  background-color: var(--feed-sheet);
-  border-radius: 26px 26px 0 0;
-  outline: none;
-  transform: translateY(102%);
-  visibility: hidden;
-  transition:
-    transform 0.34s cubic-bezier(0.22, 0.8, 0.3, 1),
-    visibility 0s 0.34s;
+  padding: 16px 16px 14px;
+  animation: fadeIn 0.25s ease both;
 }
 
-.feedSheet.isOpen {
-  transform: none;
-  visibility: visible;
-  pointer-events: auto;
-  transition: transform 0.34s cubic-bezier(0.22, 0.8, 0.3, 1);
-}
-
-.feedSheetTop {
-  position: relative;
-  flex-shrink: 0;
-  padding: 10px 18px 12px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.feedSheetTitle {
+.feedSectionTitle {
   font: var(--type-section-heading);
   position: relative;
-  margin: 12px 0 0;
+  margin: 0;
   letter-spacing: 0;
   color: var(--ink);
 }
 
-.feedSheetText {
+.feedSectionText {
   position: relative;
-  margin-top: 2px;
+  margin: 2px 0 12px;
   font-size: 13.5px;
   line-height: 1.4;
   color: var(--ink-muted);
 }
 
-/* The origami crane beside the name, clear of the ✕. */
-.feedSheetCrane {
+/* The origami crane beside the name. */
+.feedSectionCrane {
   position: absolute;
-  top: 18px;
-  right: 46px;
+  top: 8px;
+  right: 18px;
   width: 92px;
   height: auto;
   opacity: var(--feed-art-opacity);
   pointer-events: none;
 }
 
-.feedSheetClose {
-  position: absolute;
-  top: 10px;
-  right: 8px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.feedSheetClose svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 2;
-}
-
-.feedSheetChoices {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 2px 14px 4px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.feedSheetEnd {
+/* Done, along the bottom, with the choices fading out under it. */
+.feedPrefsEnd {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   flex-shrink: 0;
-  padding: 8px 14px 14px;
+  padding: 0 16px 14px;
+  background-color: var(--bg);
 }
 
-.feedSheetEnd .introBtn {
+.feedPrefsEnd::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 14px;
+  background: linear-gradient(to top, var(--bg), transparent);
+  pointer-events: none;
+}
+
+.feedPrefsEnd .introBtn {
   min-height: 48px;
   margin-top: 0;
 }
@@ -1176,16 +1138,19 @@ button:focus-visible {
 
 /* Mood: a tile for each, its name at the top left, a soft hill along the
    bottom, and its origami figure on it, a little faint so the name comes
-   first. */
+   first. They share the height there is, taller on a taller phone, and what's
+   on them grows with them. */
 .moodTiles {
+  flex: 1 0 auto;
   display: grid;
+  grid-template-rows: repeat(3, minmax(72px, 1fr));
   grid-template-columns: 1fr 1fr;
   gap: 9px;
+  max-height: 378px;
 }
 
 .moodTile {
   position: relative;
-  height: 98px;
   padding: 12px 13px;
   overflow: hidden;
   background: linear-gradient(135deg, var(--feed-tile) 30%, var(--tile) 100%);
@@ -1204,9 +1169,9 @@ button:focus-visible {
   content: '';
   position: absolute;
   right: -18%;
-  bottom: -46px;
+  bottom: -47%;
   width: 105%;
-  height: 84px;
+  height: 86%;
   background-color: var(--tile);
   border-radius: 50%;
 }
@@ -1216,7 +1181,7 @@ button:focus-visible {
   right: 8px;
   bottom: 7px;
   width: auto;
-  height: 62px;
+  height: 64%;
   opacity: var(--feed-art-opacity);
 }
 
@@ -1265,25 +1230,28 @@ button:focus-visible {
 .moodTile.is-mountains img {
   right: 0;
   bottom: 0;
-  height: 68px;
+  height: 71%;
 }
 
 .moodTile.is-heart img {
-  height: 54px;
-  bottom: 12px;
+  bottom: 12%;
+  height: 56%;
 }
 
 .moodTile.is-fox img,
 .moodTile.is-dancer img {
   right: 14px;
-  height: 78px;
+  height: 81%;
 }
 
 /* Who's going: a symbol over its name. */
 .whoTiles {
+  flex: 1 0 auto;
   display: grid;
+  grid-template-rows: repeat(2, minmax(80px, 1fr));
   grid-template-columns: 1fr 1fr;
   gap: 9px;
+  max-height: 241px;
 }
 
 .whoTile {
@@ -1293,7 +1261,6 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 92px;
   padding: 0 8px;
   background-color: var(--feed-tile);
   border: 1.5px solid var(--feed-tile-edge);
@@ -1321,7 +1288,7 @@ button:focus-visible {
 
 /* Refine: each question over its answers, in pills. */
 .refineQuestion {
-  padding-bottom: 14px;
+  padding-bottom: 12px;
 }
 
 .refineName {
@@ -1447,8 +1414,8 @@ button:focus-visible {
 
 .refineClear {
   display: block;
-  height: 34px;
-  margin: 4px auto -8px;
+  height: 40px;
+  margin: 6px auto 0;
   padding: 0 14px;
   background: none;
   border: none;
@@ -1461,35 +1428,6 @@ button:focus-visible {
 .refineClear:disabled {
   color: var(--ink-faint);
   cursor: default;
-}
-
-/* Shorter phones: a little less of everything, before any of it scrolls. */
-@container feedSheets (max-height: 476px) {
-  .moodTile {
-    height: 71px;
-  }
-
-  .moodTile img {
-    height: 48px;
-  }
-
-  .moodTile.is-mountains img {
-    height: 52px;
-  }
-
-  .moodTile.is-fox img,
-  .moodTile.is-dancer img {
-    height: 60px;
-  }
-
-  .moodTile.is-heart img {
-    bottom: 9px;
-    height: 42px;
-  }
-
-  .whoTile {
-    height: 80px;
-  }
 }
 
 /* --- Nothing to show on the feed ---
@@ -1533,6 +1471,10 @@ button:focus-visible {
 
 .homePage.isEmpty .feedCorner {
   filter: none;
+}
+
+.homePage.isEmpty .feedCornerName {
+  text-shadow: none;
 }
 
 /* --- Drop a pin (PlaceMapScreen.jsx) ---
@@ -1623,87 +1565,337 @@ button:focus-visible {
 }
 
 /* --- The Atlas (AtlasPage.jsx) ---
-   Coming soon: a folded map with the pink crane over it. */
+   A map of the world filling the screen above the navbar, with the logo, its
+   buttons and the panel over it. */
 .atlasPage {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  min-height: 100%;
-  animation: fadeUp 0.5s ease both;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease both;
 }
 
-.atlasMiddle {
-  flex: 1;
+.atlasMap,
+.atlasCanvas {
+  position: absolute;
+  inset: 0;
+  background-color: var(--placeholder-dim);
+}
+
+/* The logo, on the page's colour fading into the map. Taps and swipes go
+   through it. */
+.atlasTop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  padding-bottom: 16px;
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 30%,
+    color-mix(in srgb, var(--bg) 72%, transparent) 62%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* A journey on the map: its photo in a circle, centred on its peak (Google
+   puts the bottom of it there). The one that's picked is bigger, and ringed in
+   orange. */
+.atlasPin,
+.atlasGroup {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.35);
+  transform: translateY(50%);
+  transition: scale 0.2s ease;
+  animation: atlasPop 0.28s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+.atlasPin {
+  overflow: hidden;
+  background-color: var(--placeholder-dim);
+}
+
+.atlasPin img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.atlasPin.isPicked {
+  border-color: var(--unfold-orange);
+  scale: 1.2;
+}
+
+/* Journeys too close together to tap apart: how many there are. */
+.atlasGroup {
+  display: grid;
+  place-items: center;
+  background-color: var(--unfold-blue);
+  font: 700 15px/1 var(--font-sans);
+  letter-spacing: 0;
+  color: white;
+}
+
+@media (hover: hover) {
+  .atlasPin:not(.isPicked):hover,
+  .atlasGroup:hover {
+    scale: 1.08;
+  }
+}
+
+@keyframes atlasPop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* View Route, to the right of the journey that's picked. */
+.atlasViewRoute {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 14px 0 11px;
+  background-color: var(--surface);
+  border-radius: 999px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.28);
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink);
+  transform: translate(calc(50% + 35px), calc(50% + 3px));
+  animation: atlasPop 0.28s 0.1s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+.atlasViewRoute svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  color: var(--orange-mark);
+}
+
+/* Hide Route on the left, and back out to the whole world on the right,
+   under the logo. */
+.atlasButtons {
+  position: absolute;
+  top: calc(var(--frame-top) + 52px);
+  right: 12px;
+  left: 12px;
+  display: flex;
+  pointer-events: none;
+}
+
+.atlasHideRoute,
+.atlasWorld {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 40px;
+  background-color: var(--surface);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.22);
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: fadeIn 0.2s ease both;
+}
+
+.atlasHideRoute {
+  padding: 0 16px 0 12px;
+}
+
+.atlasHideRoute svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
+}
+
+.atlasWorld {
+  width: 40px;
+  margin-left: auto;
+  padding: 0;
+}
+
+.atlasWorld svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Along the bottom until a journey's picked. This, and the panel, sit just
+   high enough to leave Google's name and the map's credits showing, as its
+   terms ask. */
+.atlasHint {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  left: 12px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 9px 16px;
+  background-color: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-body);
+  pointer-events: none;
+  animation: fadeIn 0.3s ease both;
+}
+
+/* The journey that's picked: its photos on the left, turning by themselves,
+   what it is beside them, and Unfold This Journey under both. */
+.atlasPanel {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  left: 12px;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  overflow: hidden;
+  background-color: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.26);
+  text-align: left;
+  animation: atlasPanelUp 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes atlasPanelUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.atlasPanelPhoto {
+  position: relative;
+  min-height: 158px;
+  overflow: hidden;
+  background-color: var(--placeholder-dim);
+}
+
+.atlasPanelPhoto .sliderDots {
+  bottom: 5px;
+  width: 100%;
+}
+
+.atlasPanelWords {
+  min-width: 0;
+  padding: 13px 14px 4px;
+}
+
+/* Clear of the ✕. */
+.atlasPanelPlace {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding-right: 28px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.atlasPanelPlace svg {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  color: var(--unfold-orange);
+}
+
+.atlasPanelTitle {
+  font: var(--type-experience-title);
+  margin: 6px 0 0;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--text-h);
+}
+
+.atlasPanelText {
+  display: -webkit-box;
+  margin: 4px 0 8px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink-body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.atlasPanelClose {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.atlasPanelClose svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.atlasPanel .introBtn {
+  grid-column: 1 / -1;
+  width: auto;
+  min-height: 46px;
+  margin: 12px;
+}
+
+.atlasFailed {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 30px 60px;
+  padding: 24px 40px;
+  background-color: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
   text-align: center;
-}
-
-.atlasArt {
-  position: relative;
-  width: 100%;
-  max-width: 300px;
-}
-
-.atlasArt svg {
-  display: block;
-  width: 100%;
-}
-
-.atlasArt img {
-  position: absolute;
-  top: -22%;
-  right: 4%;
-  width: 40%;
-}
-
-.atlasFold {
-  fill: var(--atlas-paper);
-}
-
-.atlasFold.isShaded {
-  fill: var(--atlas-paper-shade);
-}
-
-.atlasLand {
-  fill: var(--atlas-land);
-}
-
-.atlasRoute {
-  stroke: var(--orange-mark);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 1 7;
-}
-
-.atlasStop {
-  fill: var(--orange-mark);
-  stroke: var(--atlas-paper);
-  stroke-width: 2;
-}
-
-.atlasSoon {
-  font: var(--type-stage-label);
-  margin-top: 18px;
-  letter-spacing: var(--stage-tracking);
-  text-transform: uppercase;
-  color: var(--orange-mark);
-}
-
-.atlasTitle {
-  font: var(--type-hero);
-  margin: 4px 0 0;
-  letter-spacing: 0;
-}
-
-.atlasText {
-  font: var(--type-body-large);
-  max-width: 280px;
-  margin-top: 8px;
+  text-wrap: balance;
   color: var(--ink-muted);
+}
+
+.atlasFailed .introBtn {
+  width: auto;
+  margin-top: 16px;
+  padding: 8px 28px;
+}
+
+@media (max-width: 350px) {
+  .atlasPanelTitle {
+    font: var(--type-compact-title);
+  }
 }
 
 /* --- A journey's photos, to swipe through ---
@@ -7268,10 +7460,9 @@ button.detailBar:active {
   animation: fadeUp 0.5s ease both;
 }
 
-/* My Journeys (MyJourneysPage in ProfilePages.jsx), after its mockup: a white
-   page, with Mount Fuji to the right of the heading. Then the journey you're
-   partway through in an outlined card, and the ones you've finished and saved
-   under headings in capitals, straight on the page. */
+/* My Journeys (MyJourneysPage.jsx), after the Home, Find & My Journeys
+   handoff's mockups, on white: the heading with Mount Fuji beside it, then four
+   tabs, Saved, Current, My Trips and Completed. */
 .myJourneysPage {
   box-sizing: border-box;
   min-height: 100%;
@@ -7286,19 +7477,18 @@ button.detailBar:active {
   padding: 0 22px;
 }
 
-/* Up against the right of the screen, its top level with the logo, so the
-   mountain sits beside the title. Its reflection fades out at the bottom, and
-   its far side gently on the left, under the words. */
+/* At the right of the screen, beside the title, so the mountain stands on
+   the words under it, with its reflection fading out behind them. */
 .myHeroArt {
   position: absolute;
   z-index: -1;
-  top: calc(var(--frame-top) + 16px);
+  top: calc(var(--frame-top) + 6px);
   right: 0;
-  width: min(214px, 55vw);
+  width: 130px;
   height: auto;
   pointer-events: none;
-  --fade-left: linear-gradient(to right, transparent, black 18%);
-  --fade-bottom: linear-gradient(to bottom, black 70%, transparent 98%);
+  --fade-left: linear-gradient(to right, transparent, black 30%);
+  --fade-bottom: linear-gradient(to bottom, black 76%, transparent 92%);
   -webkit-mask-image: var(--fade-left), var(--fade-bottom);
   -webkit-mask-composite: source-in;
   mask-image: var(--fade-left), var(--fade-bottom);
@@ -7309,7 +7499,6 @@ button.detailBar:active {
   margin: 0 -22px;
 }
 
-/* As wide as the mockup's, so "Journeys" ends before the mountain. */
 .myTitle {
   font: var(--type-page-title);
   margin: 4px 0 0;
@@ -7318,351 +7507,210 @@ button.detailBar:active {
 }
 
 .myText {
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.1;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
   letter-spacing: 0;
   color: var(--ink-navy);
 }
 
-.myBody {
+/* The tabs, with an orange line under the one you're on. They're on Add
+   Journey too (AddJourneyPage.jsx). */
+.myTabs {
   display: flex;
-  flex-direction: column;
-  margin-top: 24px;
-  padding: 0 16px;
-}
-
-/* An outlined card: the journey you're partway through, the way to browse
-   when there isn't one, and making a profile. */
-.myCard,
-.myBody .signUpCard {
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0;
-  padding: 13px 18px 12px;
-  background-color: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  text-align: left;
-}
-
-/* Without a profile, the way to make one goes under the journey you're on,
-   if there is one. */
-.myBody .myCurrent + .signUpCard {
-  margin-top: 14px;
-}
-
-.myCardHead {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
+  margin: 14px 16px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.myCardLabel {
-  margin: 0;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0;
-  color: var(--night);
-}
-
-.myCardText {
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.3;
-  letter-spacing: 0;
-  color: var(--night);
-}
-
-/* BROWSE JOURNEYS, in the navbar's orange, with an arrow. */
-.myBrowse {
+.myTab {
+  position: relative;
+  flex: 0 1 auto;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 5px 0 0 -2px;
-  padding: 4px 2px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 6px 10px;
   background: none;
   border: none;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--nav-current);
-  cursor: pointer;
-}
-
-.myBrowse svg {
-  width: 16px;
-  height: 16px;
-  stroke-width: 2.4;
-}
-
-/* The journey under way. */
-.myCurrent {
-  display: block;
-  color: var(--night);
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.myCurrent:active {
-  transform: scale(0.99);
-}
-
-.myCurrentChevron {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-}
-
-.myCurrentBody {
-  display: flex;
-  gap: 14px;
-  margin-top: 8px;
-}
-
-.myCurrentPhoto {
-  flex-shrink: 0;
-  width: 104px;
-  height: 104px;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-.myCurrentWords {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-.myCurrentTitle {
-  font: var(--type-experience-title);
-  letter-spacing: 0;
-}
-
-.myCurrentProgress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: 12.5px;
+  font: 400 0.90625rem/1.25rem var(--font-serif);
   letter-spacing: 0;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--night) 75%, transparent);
+  color: var(--nav-ink);
+  cursor: pointer;
 }
 
-.myProgressBar {
-  flex: 1;
-  height: 7px;
+.myTab.isCurrent {
+  font-weight: 700;
+  color: var(--night);
+}
+
+.myTab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  background-color: var(--unfold-orange);
+  border-radius: 3px 3px 0 0;
+  transform: scaleX(0.4);
+  opacity: 0;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.myTab.isCurrent::after {
+  transform: none;
+  opacity: 1;
+}
+
+/* Its name in bold, unseen, so it takes the same room whether it's the one
+   you're on or not. */
+.myTabName::after {
+  content: attr(data-name);
+  display: block;
+  height: 0;
   overflow: hidden;
-  background-color: var(--track-cool);
-  border-radius: 4px;
+  font-weight: 700;
+  visibility: hidden;
 }
 
-.myProgressBar span {
-  display: block;
-  height: 100%;
-  background-color: var(--unfold-peach);
-  border-radius: 4px;
+.myTabPanel {
+  padding: 18px 16px 0;
+  animation: fadeIn 0.3s ease both;
 }
 
-/* A journey's small facts, each with its symbol, moving to a second line if
-   they don't all fit on one. */
-.journeyFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  margin-top: 8px;
-  font-size: 12.5px;
-  letter-spacing: 0;
-  color: var(--night);
-}
-
-.journeyFacts > span {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  white-space: nowrap;
-}
-
-.journeyFacts svg {
-  flex-shrink: 0;
-  width: 15px;
-  height: 15px;
-}
-
-/* Saved Journeys and Completed Journeys: a heading in capitals on the page, with
-   See All in orange beside it. */
-.mySection {
-  margin-top: 18px;
-}
-
-.mySectionHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.mySectionTitle {
+.myTabTitle {
   font: var(--type-section-heading);
   margin: 0;
   letter-spacing: 0;
   color: var(--night);
 }
 
-.mySeeAll {
+/* My Trips' title, with New Trip across from it. */
+.myTabHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.newTrip {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 0;
+  gap: 5px;
+  min-height: 36px;
+  margin: -4px -6px -4px 0;
+  padding: 4px 6px;
   background: none;
   border: none;
-  font-size: 13.5px;
+  font: var(--type-button-small);
   letter-spacing: 0;
   color: var(--nav-current);
   cursor: pointer;
-  font-weight: 600;
 }
 
-.mySeeAll svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2;
+.newTrip svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
 }
 
-.myEmpty {
-  margin-top: 8px;
-  font-size: 12.5px;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: color-mix(in srgb, var(--night) 60%, transparent);
-}
-
-/* Before you've saved one: a card in their place, saying they'll be here. */
-.myEmptyCard {
+/* A tab with nothing on it yet. */
+.nothingYet {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 12px;
-  padding: 22px 18px;
+  margin-top: 14px;
+  padding: 20px 18px;
   border: 1px solid var(--rule);
-  border-radius: 12px;
-  font-size: 13px;
-  line-height: 1.35;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
   letter-spacing: 0;
   color: var(--ink-navy);
 }
 
-.myEmptyIcon {
+.nothingYetIcon {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
   color: var(--unfold-orange);
 }
 
-/* The saved journeys, swiped through sideways: right across the screen,
-   so they slide under its edges, two cards to the width of the page and
-   each stopping where the page's words start. Whichever side has more to see
-   fades to white. */
-.journeyRowFrame {
-  position: relative;
-  margin: 8px -16px 0;
-}
-
-.journeyRowFrame::before,
-.journeyRowFrame::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 30px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.journeyRowFrame::before {
-  left: 0;
-  background: linear-gradient(to right, var(--bg) 20%, transparent);
-}
-
-.journeyRowFrame::after {
-  right: 0;
-  background: linear-gradient(to left, var(--bg) 20%, transparent);
-}
-
-.journeyRowFrame.hasBefore::before,
-.journeyRowFrame.hasAfter::after {
-  opacity: 1;
-}
-
-/* Room above and below for the cards' shadows, which the row would cut off. */
-.journeyRow {
+.nothingYetGo {
   display: flex;
-  gap: 12px;
-  padding: 4px 0 10px 16px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-padding-left: 16px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 -4px;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--nav-current);
+  cursor: pointer;
 }
 
-.journeyRow::-webkit-scrollbar {
-  display: none;
+.nothingYetGo svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
 }
 
-/* The space after the last card, as some browsers leave off a row's padding
-   at the end: with the gap before it, the same 16px as at the start. */
-.journeyRow::after {
-  content: '';
-  flex: 0 0 4px;
+/* "~2½ hrs • Easy", with the clock in front (JourneyRow.jsx). */
+.timeAndPace {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink-navy);
 }
 
-/* Its width less the space on the right and the gap, shared by two (the
-   space on the left is already outside 100%, as the row's padding). */
-.journeyRow .journeyCard {
-  flex: 0 0 calc((100% - 16px - 12px) / 2);
-  scroll-snap-align: start;
+.timeAndPace svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
 }
 
-.journeyGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 16px;
+.timeAndPaceDot {
+  margin: 0 2px;
+  font-size: 10px;
 }
 
-.myGridPage {
-  background-color: var(--bg);
+/* A journey as a photo card, on Saved and Completed. The photo fades into the
+   white a little at a time, so it shows most of the way down, with the name
+   and facts on what's left of it. */
+.photoCards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
 }
 
-/* A journey as a card: its photo fades into white, with its name and facts on
-   the white. */
-.journeyCard {
+.photoCard {
   position: relative;
   box-sizing: border-box;
-  aspect-ratio: 0.78;
+  aspect-ratio: 1.36;
   overflow: hidden;
   isolation: isolate;
   background-color: var(--surface);
   border: 1px solid var(--card-edge);
-  border-radius: 13px;
-  box-shadow: 0 2px 8px rgba(12, 23, 43, 0.06);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12, 23, 43, 0.07);
   transition: transform 0.15s ease;
 }
 
-.journeyCard:active {
-  transform: scale(0.98);
+.photoCard:active {
+  transform: scale(0.99);
 }
 
-.journeyCardOpen {
+.photoCardOpen {
   position: absolute;
   inset: 0;
   display: flex;
@@ -7676,16 +7724,16 @@ button.detailBar:active {
   cursor: pointer;
 }
 
-/* White behind the words, reaching as high as they do, however long the title. */
-.journeyCardWords {
-  display: flex;
-  flex-direction: column;
-  padding: 22px 13px 13px;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface) 86%, transparent) 20px, var(--surface) 34px);
-}
-
-.journeyCardOpen img {
-  --fade: linear-gradient(to bottom, black 55%, transparent 82%);
+.photoCardOpen img {
+  --fade: linear-gradient(
+    to bottom,
+    black 45%,
+    rgba(0, 0, 0, 0.88) 54%,
+    rgba(0, 0, 0, 0.6) 65%,
+    rgba(0, 0, 0, 0.28) 77%,
+    rgba(0, 0, 0, 0.08) 86%,
+    transparent 92%
+  );
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -7696,134 +7744,1154 @@ button.detailBar:active {
   mask-image: var(--fade);
 }
 
-.journeyCardTitle {
-  font: var(--type-compact-title);
-  letter-spacing: 0;
+/* A little more white behind the words, as high as they reach, however long
+   the name is, coming in as gently as the photo goes. */
+.photoCardWords {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 44px 150px 14px 14px;
+  --white: var(--surface);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--white) 22%, transparent) 18px,
+    color-mix(in srgb, var(--white) 58%, transparent) 38px,
+    color-mix(in srgb, var(--white) 82%, transparent) 60px,
+    var(--white) 100%
+  );
 }
 
-/* "~2½ hrs • Easy", with the clock in front. */
-.journeyCardFacts {
+/* With a soft glow of the white behind it, for the top line of a long one. */
+.photoCardTitle {
+  font: var(--type-experience-title);
+  letter-spacing: 0;
+  text-wrap: balance;
+  text-shadow:
+    0 0 5px var(--surface),
+    0 0 12px var(--surface);
+}
+
+/* Add to Trip, and Start Again: the main buttons' orange, smaller. */
+.photoCardAction {
+  position: absolute;
+  right: 12px;
+  bottom: 13px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 5px;
-  margin-top: 7px;
-  font-size: 12.5px;
+  min-height: 38px;
+  padding: 6px 15px 6px 12px;
+  background: var(--button-fill);
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--button-edge);
+  font: var(--type-button-small);
   letter-spacing: 0;
   white-space: nowrap;
+  color: var(--button-ink);
+  cursor: pointer;
 }
 
-.journeyCardFacts svg {
+span.photoCardAction {
+  padding-left: 15px;
+}
+
+.photoCardAction:active {
+  background: var(--button-fill-pressed);
+}
+
+.photoCardAction svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.4;
+}
+
+/* White, with a soft shadow so it shows on a pale sky. */
+.photoCardSave {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: white;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.photoCardSave:active {
+  transform: scale(0.88);
+}
+
+.photoCardSave svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.photoCardDone {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background-color: rgb(46, 158, 79);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: white;
+  pointer-events: none;
+}
+
+.photoCardDone svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* The journey you're partway through, on Current. */
+.currentCard {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12, 23, 43, 0.07);
+  color: var(--night);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.currentCard:active {
+  transform: scale(0.99);
+}
+
+.currentCard > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.76;
+  object-fit: cover;
+}
+
+.currentWords {
+  display: block;
+  padding: 16px 18px 18px;
+}
+
+.currentTitle {
+  font: var(--type-card-title);
+  display: block;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.currentProgress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--ink-navy);
+}
+
+.currentBar {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  background-color: var(--track-cool);
+  border-radius: 4px;
+}
+
+.currentBar span {
+  display: block;
+  height: 100%;
+  background-color: var(--orange-mark);
+  border-radius: 4px;
+}
+
+/* Moving to a second line if they don't all fit on one. */
+.currentFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 13px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink-navy);
+}
+
+.currentFacts > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.currentFacts svg {
   flex-shrink: 0;
   width: 17px;
   height: 17px;
 }
 
-.journeyCardDot {
-  margin: 0 3px;
-  font-size: 10px;
+.currentCard .introBtn {
+  margin-top: 18px;
 }
 
-/* An outline, with a soft shadow so it shows on a pale sky. */
-.journeyCard .matchSave {
-  top: 3px;
-  right: 7px;
-  bottom: auto;
-  width: 34px;
-  height: 34px;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
-}
-
-.journeyCard .matchSave svg {
-  width: 23px;
-  height: 23px;
-}
-
-/* On the narrowest phones the cards are narrower, so their words are a
-   little smaller to keep "~2½ hrs • Easy" on one line, and the words under
-   the title a little smaller to keep clear of the mountain. */
-@media (max-width: 350px) {
-  .myText {
-    font-size: 12.5px;
-  }
-
-  .myHeroArt {
-    width: 50vw;
-  }
-
-  .journeyCardWords {
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-
-  .journeyCardTitle {
-
-    font-size: 0.875rem;
-    line-height: 1.125rem;
-  }
-
-  .journeyCardFacts {
-    gap: 4px;
-    font-size: 11px;
-  }
-
-  .journeyCardFacts svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  .journeyCardDot {
-    margin: 0 1px;
-  }
-}
-
-/* The journey you finished last, under Completed Journeys. */
-.myLatest {
+/* --- My Trips ---
+   One of your trips: its name and how big it is, its dots, and its journeys'
+   photos in a row you swipe through, off the edge of the card. */
+.tripCards {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 14px;
-  width: 100%;
   margin-top: 12px;
-  padding: 0;
+}
+
+.tripCard {
+  position: relative;
+  padding: 14px 0 14px;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12, 23, 43, 0.07);
+}
+
+.tripCardOpen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 54px 0 16px;
   background: none;
   border: none;
-  color: var(--night);
   text-align: left;
+  color: var(--night);
   cursor: pointer;
 }
 
-.myLatest img {
+.tripCardOpen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tripCardTitle {
+  font: var(--type-experience-title);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.tripCardSize {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.tripCard .dotsButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.tripPhotos {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.tripPhotos::-webkit-scrollbar {
+  display: none;
+}
+
+/* Narrower on small phones, so some of the next one always shows, and it's
+   clear there's more. */
+.tripPhoto {
+  flex: 0 0 min(128px, 42%);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.tripPhoto img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  border-radius: 11px;
+  object-fit: cover;
+}
+
+.tripPhotoDay {
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--nav-current);
+}
+
+.tripPhotoTitle {
+  display: -webkit-box;
+  margin-top: 1px;
+  overflow: hidden;
+  font: 700 0.8125rem/1.125rem var(--font-serif);
+  letter-spacing: 0;
+  color: var(--night);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@media (max-width: 350px) {
+  .tripPhotoTitle {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+.tripCardEmpty {
+  padding: 10px 16px 2px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* --- A card's "…", and its little menu (DotsMenu.jsx) --- */
+.dotsButton {
   flex-shrink: 0;
-  width: 92px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--night);
+  cursor: pointer;
+}
+
+.dotsButton svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dotsButton[aria-expanded='true'] {
+  background-color: var(--pressed);
+}
+
+/* Over the whole phone, navbar and all, unseen, for the tap that closes it. */
+.dotsScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+}
+
+.dotsMenu {
+  position: absolute;
+  min-width: 168px;
+  padding: 5px;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(12, 23, 43, 0.2);
+  animation: dotsOpen 0.14s ease-out both;
+}
+
+@keyframes dotsOpen {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.dotsLine {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px 8px 11px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  font: 500 0.9375rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+  color: var(--night);
+  cursor: pointer;
+}
+
+.dotsLine:active {
+  background-color: var(--pressed);
+}
+
+@media (hover: hover) {
+  .dotsLine:hover {
+    background-color: var(--pressed);
+  }
+}
+
+.dotsLine svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+
+.dotsLine.isRed {
+  color: var(--danger-ink);
+}
+
+/* --- A trip's days ---
+   Each a white card with its name at the top and its journeys under it: on a
+   trip's own page (TripPage.jsx), and to change in Trip Planner
+   (TripPlannerPage.jsx). */
+.tripPage {
+  padding: 0 16px 24px;
+}
+
+.tripPage .stepBar,
+.tripMaker .stepBar {
+  margin: 0 -16px;
+}
+
+.tripPage .stepTitle {
+  overflow-wrap: anywhere;
+}
+
+.tripPage .stepText {
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+
+.tripEdit {
+  gap: 5px;
+  font: var(--type-button-small);
+  color: var(--nav-current);
+}
+
+.tripEdit svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+
+.planDay {
+  margin-top: 14px;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(12, 23, 43, 0.06);
+}
+
+.planDayHead {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  font: var(--type-experience-title);
+  letter-spacing: 0;
+  color: var(--night);
+}
+
+.planDayNumber {
+  flex-shrink: 0;
+}
+
+.planDayNumber::after {
+  content: '·';
+  margin: 0 7px;
+}
+
+.planDayName {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+/* One journey on a day. */
+.planEntry {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.planEntryOpen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--night);
+  cursor: pointer;
+}
+
+.planEntryOpen:active {
+  background-color: var(--pressed);
+}
+
+.planEntryGo {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin: 0 -3px 0 8px;
+  color: var(--ink-muted);
+}
+
+.journeyRow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  text-align: left;
+}
+
+.journeyRow img {
+  flex-shrink: 0;
+  width: 88px;
   height: 58px;
   border-radius: 10px;
   object-fit: cover;
 }
 
-.myLatestWords {
+.journeyRowWords {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
-.myLatestTitle {
+.journeyRowTitle {
   font: var(--type-compact-title);
-  display: block;
   letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--night);
 }
 
-.myLatestPlace {
+.journeyRow .timeAndPace,
+.journeyRowNote {
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.planDayEmpty {
+  padding: 0 14px 14px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.planNoDays {
+  margin-top: 18px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* --- Trip Planner, and Add Journey ---
+   As tall as the screen, with the middle scrolling and its button always at
+   the bottom. */
+.tripMaker {
+  height: 100%;
+  padding: 0;
+}
+
+.tripMaker > .scroller {
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px 22px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.tripMaker > .scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.tripMakerEnd {
+  position: relative;
+  flex-shrink: 0;
+  padding: 2px 16px 12px;
+  background-color: var(--bg);
+}
+
+/* What scrolls fades out above it. */
+.tripMakerEnd::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 16px;
+  background: linear-gradient(to top, var(--bg), transparent);
+  pointer-events: none;
+}
+
+.tripMakerEnd .introBtn {
+  min-height: 50px;
+  margin-top: 0;
+}
+
+/* The trip's name: a line to write on, with a pencil at the end. */
+.tripName {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-  font-size: 12.5px;
-  letter-spacing: 0;
-  color: color-mix(in srgb, var(--night) 65%, transparent);
+  gap: 8px;
+  margin-top: 10px;
+  border-bottom: 1.5px solid var(--outline);
+  cursor: text;
+  transition: border-color 0.2s ease;
 }
 
-.myLatestPlace svg {
+.tripName:focus-within {
+  border-color: var(--accent-ink);
+}
+
+.tripName input,
+input.planDayName {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  color: var(--night);
+}
+
+.tripName input {
+  padding: 8px 0;
+  font: 400 1.1875rem/1.625rem var(--font-serif);
+}
+
+input.planDayName {
+  padding: 10px 0;
+  font: inherit;
+}
+
+.tripName input::placeholder,
+input.planDayName::placeholder {
+  font-weight: 400;
+  opacity: 1;
+  color: var(--ink-faint);
+}
+
+.tripName > svg {
   flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-faint);
+}
+
+/* A line under a day's name while you're writing it. */
+input.planDayName:focus {
+  box-shadow: inset 0 -1.5px 0 var(--accent-ink);
+}
+
+/* What's dragged is measured from here (useDragToMove.js). */
+.planDays {
+  position: relative;
+  margin-top: 4px;
+}
+
+.tripMaker .planDayHead {
+  padding-right: 6px;
+}
+
+.tripMaker .planEntryOpen {
+  padding-right: 4px;
+}
+
+.tripMaker .planEntry .dotsButton {
+  margin-right: 6px;
+}
+
+.planAdd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 24px);
+  min-height: 42px;
+  margin: 0 12px 12px;
+  padding: 6px 12px;
+  background-color: color-mix(in srgb, var(--unfold-orange) 8%, var(--surface));
+  border: none;
+  border-radius: 11px;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--nav-current);
+  cursor: pointer;
+}
+
+.planEntry + .planAdd {
+  margin-top: 4px;
+}
+
+.planAdd:active,
+.planAddDay:active {
+  background-color: color-mix(in srgb, var(--unfold-orange) 16%, var(--surface));
+}
+
+.planAdd svg,
+.planAddDay svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
+}
+
+.planAddDay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: none;
+  border: 1.5px solid var(--nav-current);
+  border-radius: 14px;
+  font: 600 0.9375rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+  color: var(--nav-current);
+  cursor: pointer;
+}
+
+/* --- Moving days and journeys (Trip Planner, useDragToMove.js) ---
+   What can be moved shakes a little, like the apps on an iPhone, and the rest
+   goes faint. */
+.isMoving [inert] {
+  opacity: 0.35;
+}
+
+/* The days on their own, small, with their journeys as a row of photos. */
+.planDay.isSmall .planDayHead {
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.planDay.isSmall .planDayName {
+  padding: 4px 0 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.planThumbs {
+  display: flex;
+  gap: 7px;
+  padding: 2px 14px 13px;
+  overflow: hidden;
+}
+
+.planThumbs img {
+  flex-shrink: 0;
+  width: 64px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.planEntry.canMove,
+.dragGhost .planEntry {
+  box-sizing: border-box;
+  padding: 10px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(12, 23, 43, 0.08);
+}
+
+.planEntry.canMove {
+  margin: 0 8px 7px;
+}
+
+.canMove {
+  cursor: grab;
+  /* A finger on it drags it, rather than scrolling the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  animation: gentleShake 0.17s ease-in-out infinite alternate;
+}
+
+/* Not all in step. */
+.canMove:nth-child(even) {
+  animation-duration: 0.19s;
+  animation-direction: alternate-reverse;
+}
+
+.canMove:nth-child(3n) {
+  animation-delay: -0.09s;
+}
+
+@keyframes gentleShake {
+  from {
+    rotate: calc(-1 * var(--shake, 0.45deg));
+  }
+  to {
+    rotate: var(--shake, 0.45deg);
+  }
+}
+
+/* Less on the days, as they're wider. */
+.planDay.canMove {
+  --shake: 0.35deg;
+}
+
+/* The place left for what's being dragged. */
+.canMove.isDragged {
+  animation: none;
+  background-color: color-mix(in srgb, var(--unfold-orange) 7%, var(--surface));
+  border: 1.5px dashed color-mix(in srgb, var(--unfold-orange) 55%, var(--surface));
+  box-shadow: none;
+}
+
+.canMove.isDragged > * {
+  opacity: 0;
+}
+
+.planDays:has(.isDragged) .canMove {
+  cursor: grabbing;
+}
+
+/* Under your finger, lifted off the page a little. */
+.dragGhost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.dragGhost > * {
+  margin: 0;
+  scale: 1.03;
+  box-shadow: 0 12px 30px rgba(12, 23, 43, 0.26);
+}
+
+/* A day with nothing on it, to drag a journey to. */
+.planDrop {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  height: 78px;
+  margin: 0 8px 7px;
+  border: 1.5px dashed var(--outline);
+  border-radius: 13px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.planHint {
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+/* --- Add Journey (AddJourneyPage.jsx) --- */
+.addJourneyTop {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 0 16px;
+}
+
+.addJourneyTop .stepText {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.addJourneyTop .myTabs {
+  margin: 8px 0 0;
+}
+
+.addJourneyTop .myTab {
+  flex: 1;
+}
+
+.pickRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pickRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px 9px 9px;
+  background-color: var(--surface);
+  border: 1.5px solid var(--card-edge);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.pickRow.isPicked {
+  background-color: color-mix(in srgb, var(--unfold-orange) 6%, var(--surface));
+  border-color: var(--orange-mark);
+}
+
+.pickRow:disabled {
+  cursor: default;
+}
+
+.pickRow:disabled .journeyRow {
+  opacity: 0.5;
+}
+
+.pickTick {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid var(--outline);
+  border-radius: 50%;
+  color: white;
+}
+
+.pickTick svg {
   width: 15px;
   height: 15px;
+}
+
+.pickRow.isPicked .pickTick {
+  background-color: var(--orange-mark);
+  border-color: var(--orange-mark);
+}
+
+.pickRow:disabled .pickTick {
+  border-color: transparent;
+  color: var(--ink-muted);
+}
+
+/* --- Add to Trip's box (TripPrompts.jsx): a list to pick from, that scrolls
+   if it's long --- */
+.promptList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(44vh, 330px);
+  margin: 0 -6px 6px;
+  padding: 2px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.promptLine {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 12px;
+  text-align: left;
+  color: var(--night);
+  cursor: pointer;
+}
+
+.promptLine:active {
+  background-color: var(--pressed);
+}
+
+.promptLine:disabled {
+  background-color: transparent;
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.promptLine svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+}
+
+.promptLineWords {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.promptLineName {
+  font: 600 0.9375rem/1.3125rem var(--font-sans);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.promptLineNote {
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.promptLine.isNew {
+  justify-content: center;
+  gap: 7px;
+  background-color: color-mix(in srgb, var(--unfold-orange) 8%, var(--surface));
+  border-color: transparent;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--nav-current);
+}
+
+.promptLine.isNew svg {
+  color: inherit;
+  stroke-width: 2.2;
+}
+
+/* Where Add to Trip's put a journey, for a few seconds, just above the
+   navbar: the same dark box in light and dark mode. */
+.addedNote {
+  position: absolute;
+  right: 14px;
+  bottom: calc(60px + var(--frame-bottom) + 12px);
+  left: 14px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.addedNoteBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 16px;
+  background-color: rgb(34, 39, 50);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+  animation: fadeUp 0.25s ease both;
+}
+
+.addedNoteBox p {
+  min-width: 0;
+  padding: 5px 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  color: rgb(240, 242, 246);
+}
+
+.addedNoteBox button {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: rgb(255, 176, 120);
+  cursor: pointer;
+}
+
+/* Making a profile, on Completed, without one. */
+.myTabPanel .signUpCard {
+  margin-top: 14px;
+}
+
+/* On the narrowest phones. */
+@media (max-width: 350px) {
+  .myHeroArt {
+    width: 120px;
+  }
+
+  .myText {
+    font-size: 12px;
+  }
+
+  .myTab {
+    padding-right: 3px;
+    padding-left: 3px;
+    font-size: 0.84375rem;
+  }
+
+  .photoCard {
+    aspect-ratio: 1.24;
+  }
+
+  .photoCardWords {
+    padding-right: 132px;
+  }
+
+  .photoCardAction {
+    padding-right: 12px;
+    padding-left: 9px;
+    font-size: 0.8125rem;
+  }
+
+  span.photoCardAction {
+    padding-left: 12px;
+  }
+
+  .photoCardTitle {
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+
+  .journeyRow {
+    gap: 10px;
+  }
+
+  .journeyRow img {
+    width: 72px;
+    height: 52px;
+  }
 }
 
 /* Making a profile: just a name. */
@@ -8353,16 +9421,21 @@ button.profileRow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feedPanel,
-  .feedPrefs.isOpen .feedPanel,
-  .feedSheet,
-  .feedSheet.isOpen,
   .feedModeLine {
     transition: none;
   }
 
   .homePage,
+  .feedPrefs,
+  .feedSection,
   .atlasPage,
+  .atlasPin,
+  .atlasGroup,
+  .atlasViewRoute,
+  .atlasHideRoute,
+  .atlasWorld,
+  .atlasHint,
+  .atlasPanel,
   .placeEditor,
   .placeMapPin.isDropping,
   .findPage,
@@ -8385,7 +9458,11 @@ button.profileRow {
   .mapPlaceholder,
   .narrationPlay.isPlaying,
   .modalScrim,
-  .promptBox {
+  .promptBox,
+  .myTabPanel,
+  .dotsMenu,
+  .canMove,
+  .addedNoteBox {
     animation: none;
   }
 }

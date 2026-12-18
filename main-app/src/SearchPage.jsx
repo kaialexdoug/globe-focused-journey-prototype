@@ -1,9 +1,11 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useRef } from 'react'
 
 import { MatchCard } from './MatchCard.jsx'
 import Header from './Header.jsx'
-import { ArrowLeftIcon, CloseIcon, SearchIcon } from './Icons.jsx'
+import SearchField, { SearchCount } from './SearchField.jsx'
+import { ArrowLeftIcon } from './Icons.jsx'
 import { searchJourneys } from './journeySearch.js'
+import { useKeptScroll } from './useKeptScroll.js'
 
 // Search, from the magnifying glass on Home. Type a journey's name, where it
 // is, or the name of a stop on it, and the journeys that match show as you
@@ -11,35 +13,13 @@ import { searchJourneys } from './journeySearch.js'
 // found by one of its stops says which stop on its card. With nothing typed,
 // it's every journey.
 //
-// `query` is kept by App, along with how far down you were (`positionRef`), so
+// `query` is kept by App, along with how far down you were (`keptScroll`), so
 // both are as you left them when you come back from a journey.
-function SearchPage({ journeys, query, onQueryChange, saved, positionRef, onSelect, onToggleSaved, onBack }) {
+function SearchPage({ journeys, query, onQueryChange, saved, keptScroll, onSelect, onToggleSaved, onBack }) {
   const pageRef = useRef(null)
-  const inputRef = useRef(null)
+  useKeptScroll(pageRef, keptScroll, 'search')
 
-  // Before it's drawn, so the top of the list doesn't flash up on the way.
-  useLayoutEffect(() => {
-    const screen = pageRef.current.closest('.screen')
-    screen.scrollTop = positionRef.current
-
-    function rememberPosition() {
-      positionRef.current = screen.scrollTop
-    }
-    screen.addEventListener('scroll', rememberPosition, { passive: true })
-    return () => screen.removeEventListener('scroll', rememberPosition)
-  }, [positionRef])
-
-  const typed = query.trim()
   const results = searchJourneys(journeys, query)
-
-  let count
-  if (!typed) {
-    count = `All ${journeys.length} journeys`
-  } else if (results.length === 0) {
-    count = `No journeys match “${typed}”`
-  } else {
-    count = results.length === 1 ? '1 journey' : `${results.length} journeys`
-  }
 
   return (
     <div className="stepPage searchPage" ref={pageRef}>
@@ -56,48 +36,12 @@ function SearchPage({ journeys, query, onQueryChange, saved, positionRef, onSele
         <h1 className="stepTitle">Search journeys</h1>
         <p className="stepText">By name, by place, or by a stop along the way.</p>
 
-        {/* Search on the phone's keyboard puts it away, as the results are
-            already showing. */}
-        <form
-          className="searchField"
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault()
-            inputRef.current.blur()
-          }}
-        >
-          <SearchIcon />
-          <input
-            ref={inputRef}
-            type="search"
-            enterKeyHint="search"
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Journey, place or stop"
-            aria-label="Search journeys"
-            autoComplete="off"
-            // Straight away, unless you're coming back to a search already typed.
-            autoFocus={!typed}
-          />
-          {query && (
-            <button
-              type="button"
-              className="searchClear"
-              onClick={() => {
-                onQueryChange('')
-                inputRef.current.focus()
-              }}
-              aria-label="Clear search"
-            >
-              <CloseIcon />
-            </button>
-          )}
-        </form>
+        {/* Ready to type in straight away, unless you're coming back to a
+            search already typed. */}
+        <SearchField query={query} onQueryChange={onQueryChange} autoFocus={!query.trim()} />
       </div>
 
-      <p className="searchCount" aria-live="polite">
-        {count}
-      </p>
+      <SearchCount query={query} found={results.length} />
 
       {results.length > 0 ? (
         <div className="matchCards">

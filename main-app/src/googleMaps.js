@@ -1,9 +1,9 @@
 import { MAPS_API_KEY } from './config.js'
 
 // Google's maps, shared by the live map on a stop's directions screen
-// (LiveMap.jsx) and the map of the whole route on See Your Journey
-// (RouteMap.jsx): loading Google's map script, and finding the route from one
-// place to a stop.
+// (LiveMap.jsx), the map of the whole route on See Your Journey
+// (RouteMap.jsx) and the Atlas (atlasMap.js): loading Google's map script,
+// and finding the route from one place to a stop.
 
 // Google's map script, loaded the first time a map's needed, and shared by
 // every one after.
@@ -26,6 +26,19 @@ export function loadGoogleMaps() {
     })
   }
   return mapsLoading
+}
+
+// What a map with a route on it needs from Google (routeDrawing.js).
+export async function mapLibraries() {
+  await loadGoogleMaps()
+  const { importLibrary } = window.google.maps
+  const [{ LatLngBounds, SymbolPath }, { Map, Polyline }, { AdvancedMarkerElement }, { Route }] = await Promise.all([
+    importLibrary('core'),
+    importLibrary('maps'),
+    importLibrary('marker'),
+    importLibrary('routes'),
+  ])
+  return { LatLngBounds, SymbolPath, Map, Polyline, AdvancedMarkerElement, Route }
 }
 
 // A stop's travelMode, in Google's words (Unfold Studio uses them too).

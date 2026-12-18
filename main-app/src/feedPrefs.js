@@ -31,6 +31,9 @@ export const CURRENT_PLACE = { kind: 'current', point: null, area: null, detail:
 // ("2026-12-24").
 export const NO_REFINEMENTS = { when: null, date: null, time: null, pace: null, preferences: [] }
 
+// Nothing picked at all: no mood, nobody in mind, and nothing under Refine.
+export const NO_PICKS = { mood: null, who: null, ...NO_REFINEMENTS }
+
 // What they start as, and go back to with Reset. The feed starts on Discover,
 // which without a place is every journey in the usual order, so it opens the
 // way it always has until you choose something.
@@ -38,9 +41,7 @@ export const NEW_FEED_PREFS = {
   mode: 'discover',
   place: CURRENT_PLACE,
   within: 50,
-  mood: null,
-  who: null,
-  ...NO_REFINEMENTS,
+  ...NO_PICKS,
 }
 
 // The preferences as kept, with anything missing (or from an older version)
@@ -57,8 +58,13 @@ export function isRefined(prefs) {
   return Boolean(prefs.when || prefs.time || prefs.pace || prefs.preferences.length > 0)
 }
 
+// Whether there's a mood, who's going, or anything under Refine.
+export function hasPicks(prefs) {
+  return Boolean(prefs.mood || prefs.who || isRefined(prefs))
+}
+
 // Whether anything's been picked that changes the feed, for the dot on the
 // preferences symbol while the panel's closed.
 export function hasFeedPrefs(prefs) {
-  return Boolean(prefs.mode === 'nearby' || prefs.mood || prefs.who || isRefined(prefs))
+  return prefs.mode === 'nearby' || hasPicks(prefs)
 }
