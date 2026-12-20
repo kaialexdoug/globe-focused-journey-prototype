@@ -37,10 +37,10 @@ import { CATEGORIES, monthChecked } from './whileHere.js'
 
 // While You're Here, the bridge from a stop's story to the stop itself, after
 // the handoff of 18 Dec 2026 (whileHere.js has what's in it, and how it's
-// picked). It's a card on the stop's arrived screen, and three screens over
-// it: the suggestions, a Photo Op Spot, and the way to that spot. They open on
-// top of the stop (App.jsx), so where you are on the journey never changes,
-// and Resume Journey goes back to it just as it was.
+// picked). It's a card on the stop's arrived screen, and two screens over it:
+// the suggestions, and a Photo Op Spot, with the way to it. They open on top
+// of the stop (App.jsx), so where you are on the journey never changes, and
+// Resume Journey goes back to it just as it was.
 
 const ICONS = {
   lookCloser: BinocularsIcon,
@@ -243,26 +243,7 @@ export function SuggestionsPage({ stop, kicker, whileHere, fromSpot, onOpenSpot,
   )
 }
 
-// The top of the two Photo Op Spot screens: ← and where it goes back to (no
-// logo, as it's during a journey), then the screen's name.
-function SpotPage({ backTo, title, onBack, children }) {
-  return (
-    <div className="detoursPage spotPage">
-      <div className="stepBar noLogo">
-        <button className="stepBack hasLabel" onClick={onBack}>
-          <ArrowLeftIcon />
-          {backTo}
-        </button>
-      </div>
-      <div className="pageBody">
-        <h1 className="spotPageTitle">{title}</h1>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-// What a Photo Op Spot says, in order (its `guide`).
+// What a Photo Op Spot says about taking the photo, in order (its `guide`).
 const GUIDE = [
   { key: 'stand', label: 'Stand here' },
   { key: 'face', label: 'Face' },
@@ -272,82 +253,65 @@ const GUIDE = [
   { key: 'access', label: 'Access' },
 ]
 
-// A Photo Op Spot: the photo it's after (a real one, with who took it), and
-// how to take your own. With an exact spot to stand, checked, Get Directions
-// goes to it. Without one, it says so, and there's nothing to navigate to.
-export function PhotoSpotPage({ spot, onDirections, onResume, onBack }) {
+// How to take the photo, in a card that opens, like the ones in Before You Go
+// (BeforeYouGo.jsx): only for whoever wants it. It starts open on a spot with
+// no map, where it's all there is to say where to stand.
+function SpotTips({ spot }) {
   const units = useUnits()
-  const { photo, guide, place } = spot
+  const { guide, place } = spot
+  const [isOpen, setIsOpen] = useState(!place)
 
   return (
-    <SpotPage backTo="Back to Suggestions" title="Photo Op Spot" onBack={onBack}>
-      <figure className="spotPhoto">
-        <img src={photo.src} alt={photo.alt} />
-        <figcaption>
-          Photo:{' '}
-          <a href={photo.source} target="_blank" rel="noopener noreferrer">
-            {photo.author}
-          </a>
-          ,{' '}
-          <a href={photo.licenseUrl} target="_blank" rel="license noopener noreferrer">
-            {photo.license}
-          </a>
-        </figcaption>
-      </figure>
-
-      <h2 className="spotName">{spot.title}</h2>
-      <p className="hereText">{inUnits(spot.body, units)}</p>
-
-      <dl className="spotGuide">
-        {GUIDE.filter(({ key }) => guide[key]).map(({ key, label }) => (
-          <div key={key}>
-            <dt>{label}</dt>
-            <dd>{inUnits(guide[key], units)}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="spotBox">
-        {place ? <PinIcon /> : <InfoIcon />}
-        {place ? (
-          <div>
-            <p className="spotBoxName">Where to stand: {place.name}</p>
-            <p>
-              {place.point.lat}, {place.point.lng}. From {place.from}, {monthChecked(place.checked)}.
-            </p>
-            <p>Get Directions shows how far it is from where you are.</p>
-          </div>
-        ) : (
-          <div>
-            <p className="spotBoxName">General guidance</p>
-            <p>We haven’t checked the exact spot to stand, so there’s no pin or directions. Go by the landmarks above.</p>
-          </div>
-        )}
-      </div>
-
-      {place && (
-        <button className="introBtn" onClick={onDirections}>
-          Get Directions
-          <ArrowRightIcon />
+    <section className={isOpen ? 'beforeGoCard spotTips isOpen' : 'beforeGoCard spotTips'}>
+      <h2 className="beforeGoHeading">
+        <button
+          className="beforeGoToggle"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-controls="spotTips"
+        >
+          <CameraIcon className="beforeGoIcon" />
+          <span className="spotTipsWords">
+            <span className="spotTipsTitle">How to take this photo</span>
+            <span className="spotTipsHint">Angle, framing and the best light</span>
+          </span>
+          <ChevronRightIcon className="beforeGoChevron" />
         </button>
-      )}
-      <button className={place ? 'introBtn isGhost' : 'introBtn'} onClick={onResume}>
-        Resume Journey
-        {!place && <ArrowRightIcon />}
-      </button>
-    </SpotPage>
+      </h2>
+      {/* Opens out smoothly (the routeFold classes in App.css). */}
+      <div className={isOpen ? 'routeFold isOpen' : 'routeFold'} id="spotTips" inert={!isOpen}>
+        <div className="routeFoldInner">
+          <dl className="spotGuide">
+            {GUIDE.filter(({ key }) => guide[key]).map(({ key, label }) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd>{inUnits(guide[key], units)}</dd>
+              </div>
+            ))}
+            {place && (
+              <div>
+                <dt>Where the pin’s from</dt>
+                <dd>
+                  {place.from}, {monthChecked(place.checked)}.
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </div>
+    </section>
   )
 }
 
 // "2:14 PM", kept on one line.
 const timeNow = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(' ', '\u00a0')
 
-// The way to a Photo Op Spot: the live map, from where you are to the spot to
-// stand (not the stop), how far that is, the last of the way in words, and
-// Resume Journey. How far comes from Google as the map opens, from where you
-// are then, and is only there if it does: with no location, or no way on foot,
-// the map shows the spot, and the words and Open in Google Maps do the rest.
-export function SpotDirectionsPage({ spot, returnsTo, onResume, onBack }) {
+// The way to a Photo Op Spot: the live map, from where you are to the exact
+// spot to stand (not the stop), how far that is, and the last of the way in
+// words. How far comes from Google as the map opens, from where you are then,
+// and is only there if it does: with no location, or no way on foot, the map
+// shows the spot, and the words and Open in Google Maps do the rest.
+function SpotMap({ spot }) {
   const units = useUnits()
   const { name, point, approach } = spot.place
   const [liveFailed, setLiveFailed] = useState(false)
@@ -377,16 +341,18 @@ export function SpotDirectionsPage({ spot, returnsTo, onResume, onBack }) {
   )
 
   return (
-    <SpotPage backTo="Photo Op Spot" title="Get to the Photo Spot" onBack={onBack}>
+    <section>
+      <h2 className="spotWhere">
+        <PinIcon />
+        <span>Where to stand: {name}</span>
+      </h2>
       {liveFailed ? (
         <EmbedMap stop={place}>{mapsLink}</EmbedMap>
       ) : (
-        <LiveMap stop={place} onFail={() => setLiveFailed(true)} onRoute={keepRoute}>
+        <LiveMap stop={place} onFail={() => setLiveFailed(true)} onRoute={keepRoute} twoFingers>
           {mapsLink}
         </LiveMap>
       )}
-
-      <h2 className="spotName">{name}</h2>
       <div role="status">
         {route === 'none' && (
           <p className="spotRouteNote">We couldn’t find a way there on foot from where you are, so here’s the spot itself.</p>
@@ -401,19 +367,67 @@ export function SpotDirectionsPage({ spot, returnsTo, onResume, onBack }) {
           </>
         )}
       </div>
+      <p className="hereText spotApproach">{inUnits(approach, units)}</p>
+    </section>
+  )
+}
 
-      <div className="spotBox">
-        <PinIcon />
-        <div>
-          <p className="spotBoxName">Final approach</p>
-          <p>{inUnits(approach, units)}</p>
-        </div>
+// A Photo Op Spot: the photo it's after (a real one, with who took it), the
+// map to where to stand for it, and how to take your own, if you'd like to
+// know. Without an exact spot that's been checked, it says so, and there's no
+// map. Until 20 Dec 2026 the tips were all laid out, with the spot's
+// coordinates, and the map had a screen of its own behind Get Directions.
+export function PhotoSpotPage({ spot, returnsTo, onResume, onBack }) {
+  const units = useUnits()
+  const { photo, place } = spot
+
+  return (
+    <div className="detoursPage spotPage">
+      {/* ← and where it goes back to (no logo, as it's during a journey). */}
+      <div className="stepBar noLogo">
+        <button className="stepBack hasLabel" onClick={onBack}>
+          <ArrowLeftIcon />
+          Back to Suggestions
+        </button>
       </div>
+      <div className="pageBody">
+        <h1 className="spotPageTitle">Photo Op Spot</h1>
+        <figure className="spotPhoto">
+          <img src={photo.src} alt={photo.alt} />
+          <figcaption>
+            Photo:{' '}
+            <a href={photo.source} target="_blank" rel="noopener noreferrer">
+              {photo.author}
+            </a>
+            ,{' '}
+            <a href={photo.licenseUrl} target="_blank" rel="license noopener noreferrer">
+              {photo.license}
+            </a>
+          </figcaption>
+        </figure>
 
-      <button className="introBtn isGhost" onClick={onResume}>
-        Resume Journey
-      </button>
-      <p className="nextStopLine">Returns to {returnsTo}</p>
-    </SpotPage>
+        <h2 className="spotName">{spot.title}</h2>
+        <p className="hereText">{inUnits(spot.body, units)}</p>
+
+        {place ? (
+          <SpotMap spot={spot} />
+        ) : (
+          <div className="spotBox">
+            <InfoIcon />
+            <div>
+              <p className="spotBoxName">No map for this one</p>
+              <p>We haven’t checked the exact spot to stand, so go by the landmarks below.</p>
+            </div>
+          </div>
+        )}
+        <SpotTips spot={spot} />
+
+        <button className="introBtn" onClick={onResume}>
+          Resume Journey
+          <ArrowRightIcon />
+        </button>
+        <p className="nextStopLine">Returns to {returnsTo}</p>
+      </div>
+    </div>
   )
 }

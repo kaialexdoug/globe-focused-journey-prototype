@@ -6484,8 +6484,8 @@ button.detailBar:active {
   text-align: left;
 }
 
-/* A Photo Op Spot, and the way to it: ← and where it goes, the screen's name
-   in the serif, then everything down the left. */
+/* A Photo Op Spot: ← and where it goes, the screen's name in the serif, then
+   everything down the left. */
 .spotPage {
   text-align: left;
 }
@@ -6528,11 +6528,79 @@ button.detailBar:active {
   color: var(--text-h);
 }
 
-/* STAND HERE, FACE and so on, each with its words under it. */
+/* Where to stand, over the map to it. */
+.spotWhere {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 20px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-h);
+}
+
+.spotWhere svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--accent-ink);
+}
+
+.spotWhere + .liveMap,
+.spotWhere + .mapContainer,
+.spotWhere + .mapPlaceholder {
+  margin-top: 10px;
+}
+
+/* No way on foot: just the note, under the map. */
+.spotRouteNote:first-child {
+  margin-top: 12px;
+}
+
+/* The last of the way, in words, under the map. */
+.spotApproach {
+  margin-top: 12px;
+}
+
+/* How to take the photo: a card that opens, like Before You Go's, with a
+   line under its name for what's inside. */
+.spotTips {
+  margin-top: 20px;
+}
+
+.spotTipsWords {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.spotTipsTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-h);
+}
+
+.spotTipsHint {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* STAND HERE, FACE and so on, each with its words under it, lined up under
+   the card's name. */
 .spotGuide {
   display: grid;
   gap: 14px;
-  margin: 18px 0 0;
+  margin: 0;
+  padding: 4px 16px 16px 48px;
 }
 
 .spotGuide dt {
@@ -6549,8 +6617,7 @@ button.detailBar:active {
   color: var(--ink-body);
 }
 
-/* A gray panel with a symbol: the exact spot (or that there isn't one), and
-   the last of the way there. */
+/* A gray panel with a symbol, for a spot without a map. */
 .spotBox {
   display: flex;
   align-items: flex-start;
@@ -6580,16 +6647,8 @@ button.detailBar:active {
   color: var(--text-h);
 }
 
-.spotBox p + p:not(.spotBoxName) {
-  margin-top: 3px;
-}
-
 .spotPage .introBtn {
   margin-top: 20px;
-}
-
-.spotPage .introBtn + .introBtn {
-  margin-top: 10px;
 }
 
 /* How far the photo spot is from where you are, once the map's found out. */
@@ -6597,6 +6656,7 @@ button.detailBar:active {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-top: 12px;
   font: var(--type-duration);
   letter-spacing: 0;
   color: var(--text-h);
