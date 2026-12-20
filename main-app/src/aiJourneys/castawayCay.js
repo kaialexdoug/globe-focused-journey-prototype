@@ -52,9 +52,6 @@ const pier = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    restroom: 'By Arrival Plaza, and around the island.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Your ship has tied up right alongside the island. Welcome ashore, castaways.' },
@@ -85,9 +82,6 @@ const tower = {
   travelMinutes: 30,
   effort: { level: 'moderate', note: 'Long and flat, in the sun, along the old runway and island trails' },
   stayMinutes: [15, 25],
-  whileHere: {
-    memory: 'Take a family photo at the top, with your ship behind you.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The smugglers’ runway' },
@@ -116,11 +110,6 @@ const lagoon = {
   travelMinutes: 18,
   effort: { level: 'easy', note: 'Flat, back down the island to the beach' },
   stayMinutes: [45, 90],
-  whileHere: {
-    do: 'Rent snorkel gear on the beach if you haven’t brought your own.',
-    food: 'Lunch is included at the island’s barbecue, near the beach.',
-    restroom: 'By the beach.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A beach made by hand' },
@@ -148,9 +137,6 @@ const pelicanPlunge = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'Along the beach' },
   stayMinutes: [45, 90],
-  whileHere: {
-    memory: 'Film each other’s splash at the bottom of the slides.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Out in the lagoon' },
@@ -176,9 +162,6 @@ const postOffice = {
   travelMinutes: 16,
   effort: { level: 'easy', note: 'Back toward the ship, or take the tram' },
   stayMinutes: [10, 20],
-  whileHere: {
-    memory: 'Ask for the island’s own postmark on your card.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Mail from a castaway' },

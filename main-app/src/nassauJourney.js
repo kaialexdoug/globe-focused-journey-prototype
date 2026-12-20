@@ -53,9 +53,6 @@ const parliamentSquare = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [10, 15],
-  whileHere: {
-    do: 'Browse the Straw Market on Bay Street, a short walk away, for handwoven straw work.',
-  },
   nearby: [
     {
       name: 'Nassau Straw Market',
@@ -96,10 +93,6 @@ const queensStaircase = {
   // How hard the walk here is: 'easy', 'moderate' or 'hard', and what it's like.
   effort: { level: 'moderate', note: 'Flat at first, then uphill: the staircase itself climbs about 30 metres' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Walk on up to Fort Fincastle at the top, for the view over the harbour.',
-    memory: 'Take a photo looking up the staircase, between the limestone walls.',
-  },
   nearby: [
     {
       name: 'Fort Fincastle',
@@ -144,9 +137,6 @@ const watlingsDistillery = {
   extraMeters: 194,
   effort: { level: 'easy', note: 'Mostly flat, west along the hilltop' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Take the tour, to see how the rum is made in the old estate.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A pirate’s name' },
@@ -174,9 +164,6 @@ const governmentHouse = {
   travelMinutes: 19,
   effort: { level: 'moderate', note: 'Back down the hill, then a short, steep climb up to Government House' },
   stayMinutes: [15, 20],
-  whileHere: {
-    food: 'Graycliff, just down the street, has its own chocolatier: try something made there.',
-  },
   nearby: [
     {
       name: 'Graycliff',
@@ -217,9 +204,6 @@ const fortCharlotte = {
   travelMinutes: 29,
   effort: { level: 'easy', note: 'Downhill to the harbour, then flat along West Bay Street, with a short rise up to the fort' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Explore the dungeons and tunnels under the walls.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Dunmore’s biggest fort' },
@@ -249,9 +233,6 @@ const fishFry = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Down from the fort, then along West Bay Street to the water' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Try something Bahamian you’ve never had: cracked conch, fried snapper, or guava duff for dessert.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'An island made from the harbour' },

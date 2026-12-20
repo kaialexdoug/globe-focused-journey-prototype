@@ -47,9 +47,6 @@ const harbourFront = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [10, 15],
-  whileHere: {
-    do: 'Rent a golf cart, the way most people get around the island.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Welcome to Briland, as the people who live here call Harbour Island.' },
@@ -77,9 +74,6 @@ const dunmoreTown = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Flat, up from the waterfront into the lanes' },
   stayMinutes: [20, 30],
-  whileHere: {
-    memory: 'Take a photo of the two of you by the cottage you chose.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A governor’s summer town' },
@@ -107,9 +101,6 @@ const pinkSands = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Flat, across the island' },
   stayMinutes: [60, 150],
-  whileHere: {
-    memory: 'Write your initials in the wet pink sand, and take a photo before the waves take them.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Three miles of pink' },
@@ -162,9 +153,6 @@ const bayStreet = {
   travelMinutes: 24,
   effort: { level: 'easy', note: 'Flat, north along the harbour' },
   stayMinutes: [60, 120],
-  whileHere: {
-    memory: 'Share a dessert, and each name your favourite moment of the day.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Back along the water' },

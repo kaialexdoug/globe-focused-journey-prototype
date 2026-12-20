@@ -46,9 +46,6 @@ const birchPark = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
-  whileHere: {
-    restroom: 'In the visitor center, which keeps shorter hours than the park.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'A quiet morning, in a green island in the middle of the city.' },
@@ -77,10 +74,6 @@ const lagoon = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Flat, along the park road and paths' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'If the rental stand is open, take a kayak out on the quiet water.',
-    memory: 'Sit on a bench by the water and give yourself ten minutes without your phone.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Between the ocean and the waterway' },
@@ -106,9 +99,6 @@ const bonnetGardens = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Flat, back south across Sunrise Boulevard' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Look in at the orchid house on your way through the gardens.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A wedding gift' },
@@ -136,10 +126,6 @@ const bonnetHouse = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Through the grounds' },
   stayMinutes: [60, 90],
-  whileHere: {
-    memory: 'Pick a favourite among the old carousel animals the Bartletts collected.',
-    restroom: 'On the grounds, for visitors.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Loss, and a second life' },
@@ -167,10 +153,6 @@ const beach = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'Out to A1A and across to the sand' },
   stayMinutes: [20, 45],
-  whileHere: {
-    memory: 'Write down one thing from today’s quiet that you want to take home with you.',
-    food: 'Cafés and restaurants line the beach road, south of Sunrise Boulevard.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The coast he loved' },

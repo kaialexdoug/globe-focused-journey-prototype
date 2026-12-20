@@ -62,10 +62,6 @@ const hibiyaPark = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [15, 25],
-  whileHere: {
-    food: 'Matsumoto-rō, right by the ginkgo, has served Western food in the park since 1903.',
-    restroom: 'In Hibiya Park.',
-  },
   nearby: [
     {
       name: 'The Crane Fountain',
@@ -111,10 +107,6 @@ const nijubashi = {
   travelMinutes: 14,
   effort: { level: 'easy', note: 'Flat, out of the park and across the road to the palace plaza' },
   stayMinutes: [10, 15],
-  whileHere: {
-    memory: 'Take a photo of the two of you with the double bridge behind you.',
-    restroom: 'Around the palace plaza, but most are locked at night.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The double bridge' },
@@ -145,10 +137,6 @@ const wadakura = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'Flat, along the moat on wide gravel and paved paths' },
   stayMinutes: [15, 25],
-  whileHere: {
-    do: 'Sit by the fountains for a while and watch them change.',
-    restroom: 'In the park, from 9 AM to 4 PM.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Built for a wedding' },
@@ -177,10 +165,6 @@ const kitte = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'Flat, all the way down Gyōkō-dōri to the station' },
   stayMinutes: [30, 45],
-  whileHere: {
-    memory: 'Take a photo of the two of you with Tokyo Station lit up below.',
-    restroom: 'In KITTE.',
-  },
   nearby: [
     {
       name: 'Intermediatheque',
@@ -222,11 +206,6 @@ const stationDome = {
   travelMinutes: 1,
   effort: { level: 'easy', note: 'A few steps across to the station' },
   stayMinutes: [10, 20],
-  whileHere: {
-    memory: 'Cross the plaza and take a photo of the two of you in front of the red-brick station.',
-    food: 'Below ground, the station is full of restaurants and food halls.',
-    restroom: 'In the station.',
-  },
   nearby: [
     {
       name: 'Naka-dōri',

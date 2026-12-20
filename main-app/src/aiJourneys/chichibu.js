@@ -52,10 +52,6 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    food: 'Matsuri no Yu, right by the station, has a food court and a hot-spring bath, for the end of the day.',
-    restroom: 'In the station.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The valley town' },
@@ -81,10 +77,6 @@ const hitsujiyama = {
   travelMinutes: 23,
   effort: { level: 'moderate', note: 'Uphill most of the way, onto the hill above town' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Out of the flower season, it’s quiet up here: find a bench and look out over the town.',
-    restroom: 'In the park.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The hill of flowers' },
@@ -116,9 +108,6 @@ const festivalHall = {
   extraMeters: 0,
   effort: { level: 'easy', note: 'Just across the road from the shrine' },
   stayMinutes: [30, 45],
-  whileHere: {
-    restroom: 'In the museum.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The floats up close' },
@@ -146,9 +135,6 @@ const chichibuShrine = {
   travelMinutes: 25,
   effort: { level: 'easy', note: 'Downhill off the hill and through town' },
   stayMinutes: [20, 30],
-  whileHere: {
-    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
-  },
   ...BUILD,
   detours: [festivalHall],
   detoursNote: ONE_DETOUR_NOTE,
@@ -182,10 +168,6 @@ const iwadatami = {
   travelMinutes: 45,
   effort: { level: 'easy', note: 'A short walk to Chichibu Station, the train down the valley, then a short walk to the river' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Ride one of the long wooden boats down the river, when they’re running.',
-    food: 'In summer, Nagatoro is known for kakigōri, shaved ice made from natural ice.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Stone tatami' },
@@ -213,10 +195,6 @@ const hodosan = {
   travelMinutes: 19,
   effort: { level: 'easy', note: 'A gentle climb up the road from the river' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Take the ropeway up Mount Hodo for the view, and in winter the yellow wintersweet near the top.',
-    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
-  },
   nearby: [
     {
       name: 'Hodosan Ropeway',

@@ -54,10 +54,6 @@ const harbor = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'Walk along the harbor past the fishing boats, and look into the old blacksmith shop’s windows.',
-    food: 'Sven and Ole’s, a block from the harbor, has been the town’s pizza place for decades.',
-  },
   nearby: [
     {
       name: 'Bally Blacksmith Shop',
@@ -96,9 +92,6 @@ const donuts = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Flat, along the waterfront' },
   stayMinutes: [15, 30],
-  whileHere: {
-    memory: 'Try a skizzle, the shop’s flat, buttery, sugared specialty.',
-  },
   nearby: [
     {
       name: 'Lightkeeper’s House',
@@ -140,9 +133,6 @@ const cascadeRiver = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'A ten-minute drive down the shore on Highway 61' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Cross the footbridge over the river and look up the gorge at the falls.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A river in steps' },
@@ -171,10 +161,6 @@ const northHouse = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Along the harbor, a little uphill at the end' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Look in at the workshops, and in summer ask about sailing on the school’s old schooner.',
-    memory: 'If there’s a short class on, sign up and take home something you made yourself.',
-  },
   nearby: [
     {
       name: 'Jim Scott Fishhouse',
@@ -215,10 +201,6 @@ const artistsPoint = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Around the harbor, then out over uneven rock' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Pick your way out over the ledges to the far end. Go carefully: they’re slippery when wet.',
-    memory: 'Stay for sunset over the harbor, the town’s lights coming on behind you.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The island that made a harbor' },
@@ -249,10 +231,6 @@ const lighthouse = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Out along the breakwall, which gets wet and slippery when the waves are up' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Walk out along the breakwall to the light, if the waves are calm.',
-    memory: 'Look back at the town’s lights from the end of the breakwall. On a clear, dark night, look north for the northern lights.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The light at the end' },

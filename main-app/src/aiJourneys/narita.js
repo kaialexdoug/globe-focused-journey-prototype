@@ -51,10 +51,6 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    do: 'If you’ve got luggage, leave it in a coin locker at the station.',
-    restroom: 'In the station.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'Before the planes' },
@@ -84,9 +80,6 @@ const omotesando = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Gently down the old street' },
   stayMinutes: [30, 45],
-  whileHere: {
-    food: 'Chiba is famous for peanuts: several shops along the street sell peanut sweets and snacks.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The pilgrims’ street' },
@@ -117,9 +110,6 @@ const calligraphyMuseum = {
   extraMeters: 679,
   effort: { level: 'easy', note: 'Through the park behind the temple, with some steps' },
   stayMinutes: [30, 45],
-  whileHere: {
-    restroom: 'In the museum.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The art of the brush' },
@@ -149,11 +139,6 @@ const shinshoji = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'Down the rest of the street to the gate' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Sit in on the Goma fire ritual in the Great Main Hall, if one is about to start.',
-    memory: 'Ask at the temple office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
-    restroom: 'In the temple grounds.',
-  },
   nearby: [
     {
       name: 'Three-storied pagoda',
@@ -195,10 +180,6 @@ const pagoda = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Up through the temple grounds, with steps' },
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Walk on into Naritasan Park behind it, with its ponds and waterfalls.',
-    memory: 'Take a photo of the pagoda from the park below.',
-  },
   nearby: [
     {
       name: 'Naritasan Park',
@@ -237,10 +218,6 @@ const kawatoyo = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Back down through the temple and up the old street' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Sprinkle a little sanshō, the tingly Japanese pepper on the table, over your eel.',
-    memory: 'If you’re flying, make this the last meal of the trip.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The old eel house' },

@@ -46,10 +46,6 @@ const bec = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'Roll your trousers up above the knee: the crossing is barefoot, with channels to wade.',
-    restroom: 'There are none out on the sands: go before you set off.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Look across the bay. That’s where you’re walking to, barefoot.' },
@@ -78,9 +74,6 @@ const sands = {
   travelMinutes: 30,
   effort: { level: 'moderate', note: 'Barefoot across wet sand and shallow channels, with your guide' },
   stayMinutes: [10, 20],
-  whileHere: {
-    memory: 'Take a family photo out in the middle of the bay, with the Mount behind you.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Quicksand' },
@@ -106,13 +99,10 @@ const tombelaine = {
   travelMinutes: 40,
   effort: { level: 'moderate', note: 'On across the sands, with your guide' },
   stayMinutes: [10, 15],
-  whileHere: {
-    do: 'Stay off the islet itself: it’s a bird reserve, closed in the nesting season.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The other island' },
-    { text: 'Tombelaine is the Mount’s small, wild neighbour, a granite islet in the bay that is now left to the seabirds. Some walks visit it in its own right. On a crossing from Genêts it’s the halfway mark.' },
+    { text: 'Tombelaine is the Mount’s small, wild neighbour, a granite islet in the bay that is now left to the seabirds. Some walks come out just to see it, but the only path up is crumbling, so for now nobody’s allowed onto the rock. On a crossing from Genêts it’s the halfway mark.' },
     { kind: 'find', text: 'Turn round and look back at Genêts. How far have you come?' },
     { kind: 'heading', text: 'The last stretch', thread: true },
     { text: 'Halfway. From here the Mount grows bigger with every step.', thread: true },
@@ -134,10 +124,6 @@ const arrival = {
   travelMinutes: 60,
   effort: { level: 'moderate', note: 'The last stretch across the sands, then up into the town' },
   stayMinutes: [45, 75],
-  whileHere: {
-    food: 'La Mère Poulard, on the Grande Rue, is famous for its fluffy omelettes, but pricey. The crêperies are cheaper.',
-    restroom: 'Near the gates, as you come in.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The archangel’s rock' },
@@ -165,10 +151,6 @@ const terrace = {
   travelMinutes: 15,
   effort: { level: 'moderate', note: 'Up many steps to the abbey' },
   stayMinutes: [30, 60],
-  whileHere: {
-    do: 'Walk through the abbey’s cloister, a garden hanging high above the sea.',
-    memory: 'Take a family photo on the terrace, with the whole bay you crossed behind you.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The view back' },
@@ -259,6 +241,9 @@ export default {
     ],
     rules: [
       { lead: 'Never cross alone', text: 'The tide comes in very fast and there is quicksand. Only cross with a guide certified for the bay.' },
+      // The town of Genêts' order 2024/31, still on the bay guides' site in
+      // December 2026. It lasts until the path up has been made safe.
+      { lead: 'Stay off Tombelaine', text: 'The islet has been closed since 2024, because the only path up isn’t safe. You can still walk past it with your guide.' },
     ],
     tips: [
       'Book your crossing well ahead in summer, and check the tide times when you do.',

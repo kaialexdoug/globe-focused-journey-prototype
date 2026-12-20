@@ -52,10 +52,6 @@ const angelHill = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'If the Folsom House is open, step inside and see the rooms as the family left them.',
-    memory: 'Take a photo of the white church against the sky.',
-  },
   nearby: [
     {
       name: 'Folsom House',
@@ -94,10 +90,6 @@ const benchStreet = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Down the hill into town' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Pick up a picnic for later, at the potholes or the sculpture park.',
-    memory: 'Peek into the little yellow library, one of the oldest buildings in town.',
-  },
   nearby: [
     {
       name: 'Taylors Falls Public Library',
@@ -139,10 +131,6 @@ const riverboat = {
   extraMeters: 517,
   effort: { level: 'easy', note: 'Down to the boat landing by the river' },
   stayMinutes: [60, 90],
-  whileHere: {
-    do: 'Sit on the open deck for the best view of the cliffs.',
-    memory: 'Take a photo of the cliffs from the water, the way the river sees them.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The river’s view' },
@@ -171,11 +159,6 @@ const potholes = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Down Bench Street to the park by the river' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Follow the trail through the potholes and peer into the deep ones. Hold on to children: the rock is steep in places.',
-    memory: 'Take a photo looking up from inside one of the big potholes.',
-    restroom: 'In the visitor center.',
-  },
   ...BUILD,
   detours: [riverboat],
   detoursNote: ONE_DETOUR_NOTE,
@@ -207,10 +190,6 @@ const dalles = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Along the trail above the gorge. Watch your step near the edges' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Walk the river trail slowly and watch for climbers on the rock.',
-    memory: 'Sit on the rocks above the river and watch the water swirl through the gorge.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A billion years of rock' },
@@ -239,10 +218,6 @@ const franconia = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Back to the car, then a short drive out of town' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Wander the meadow, and touch and climb on the sculptures where the signs say you can.',
-    memory: 'Take a photo with the sculpture that surprised you most, as the light gets low.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Art in a meadow' },

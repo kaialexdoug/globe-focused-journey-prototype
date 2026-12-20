@@ -4,7 +4,7 @@ import { LocateIcon } from './Icons.jsx'
 import { MAP_ID } from './config.js'
 import { compassAllowed, locationAllowed, onAccessAnswer } from './locationAccess.js'
 import { isDark } from './theme.js'
-import { findRoute, loadGoogleMaps } from './googleMaps.js'
+import { findRoute, findTimedRoute, loadGoogleMaps } from './googleMaps.js'
 import { makePin, namePlacer } from './mapPins.js'
 
 // The live map on a stop's directions screen: Google's interactive map, with
@@ -32,6 +32,11 @@ import { makePin, namePlacer } from './mapPins.js'
 // `children` go on top of the map, like Open in Google Maps in the top corner
 // on a stop's directions screen (StopPages.jsx).
 
+// With `onRoute` (the way to a Photo Op Spot, WhileHere.jsx), it's told how
+// far and how long the route is ({ meters, minutes }) once it's found, or null
+// if there isn't one. Then the map stays, showing just the spot, rather than
+// failing: the embedded map would have no more luck finding a way on foot.
+
 // How far the screen's turned from upright (on its side, say), so the beam
 // still points the way the top of the phone does.
 function screenTurn() {
@@ -52,9 +57,10 @@ function compassHeading(event) {
   return null
 }
 
-function LiveMap({ stop, onFail, children }) {
+function LiveMap({ stop, onFail, onRoute, children }) {
   const canvasRef = useRef(null)
   const failRef = useRef(onFail)
+  const routeRef = useRef(onRoute)
   // Puts you back in the middle, once the map's up.
   const recenterRef = useRef(null)
   // No location yet (or not allowed): the map just shows the stop.
@@ -64,6 +70,7 @@ function LiveMap({ stop, onFail, children }) {
 
   useEffect(() => {
     failRef.current = onFail
+    routeRef.current = onRoute
   })
 
   useEffect(() => {
@@ -223,11 +230,26 @@ function LiveMap({ stop, onFail, children }) {
             map.fitBounds(view, 48)
             let path = null
             try {
-              path = await findRoute(Route, here, stop)
+              if (routeRef.current) {
+                const found = await findTimedRoute(Route, here, stop)
+                path = found?.path ?? null
+                if (!cancelled) {
+                  routeRef.current(found && { meters: found.meters, minutes: found.minutes })
+                }
+              } else {
+                path = await findRoute(Route, here, stop)
+              }
             } catch (error) {
               console.warn(`No route to ${stop.name}:`, error)
             }
             if (cancelled) {
+              return
+            }
+            if (!path && routeRef.current) {
+              // Just the spot, without following you off somewhere else.
+              following = false
+              map.setCenter(stop.mapPoint)
+              map.setZoom(17)
               return
             }
             if (!path) {

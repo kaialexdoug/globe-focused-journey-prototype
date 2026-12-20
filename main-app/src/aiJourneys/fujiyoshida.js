@@ -12,8 +12,16 @@
 // mountain that people have worshipped and climbed as pilgrims for
 // centuries, from the street that frames it to the shrine where the
 // pilgrims set out, the pagoda in the photo the world knows, and the lake
-// below it. The history was checked against published sources (Wikipedia,
-// in English and Japanese) in November 2026.
+// where they washed, and where the mountain's own lava meets the water. The
+// history was checked against published sources (Wikipedia, in English and
+// Japanese) in November 2026.
+//
+// The lake's story was rewritten on 20 Dec 2026. It had Fuji across the water,
+// but that's the north shore's view: from this shore, by Kawaguchiko Station,
+// Fuji is behind you. The pilgrims and the name Funatsu are from the Japan
+// Tourism Agency's page on the lake (mlit.go.jp/tagengo-db/common/001556197.pdf),
+// and Tatami-iwa being the end of a lava flow from the sign beside it
+// (townphoto.net/yamanashi/kawaguchiko2.html).
 //
 // Each stop's narration stands on its own, so it still reads right if the
 // stops are walked in another order. What ties a stop to the ones around it
@@ -21,6 +29,9 @@
 // the last section of its narration, marked `thread: true`: it's only
 // shown when the journey is walked in its standard order (see
 // storyThread.js). Split this way on 11 Dec 2026.
+//
+// What to do at each stop (While You're Here) is in
+// suggestions/fujiyoshida.js, not here: it's the first journey with its own.
 //
 // The photos are from Wikimedia Commons, and need crediting (see Photo
 // credits in the README). Nobody from Unfold has walked it yet, and the
@@ -31,7 +42,7 @@ import honchoDoriPhoto from '../assets/journey/fujiyoshida/honcho-dori.jpg'
 import arakuraShrinePhoto from '../assets/journey/fujiyoshida/arakura-shrine.jpg'
 import kitaguchiHonguPhoto from '../assets/journey/fujiyoshida/kitaguchi-hongu.jpg'
 import chureitoPhoto from '../assets/journey/fujiyoshida/chureito.jpg'
-import lakeKawaguchiPhoto from '../assets/journey/fujiyoshida/lake-kawaguchi.jpg'
+import lakeKawaguchiPhoto from '../assets/journey/fujiyoshida/lake-kawaguchi-shore.jpg'
 
 // The spots near the stops.
 import ropewayPhoto from '../assets/journey/fujiyoshida/panoramic-ropeway.jpg'
@@ -53,9 +64,6 @@ const station = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    restroom: 'In the station.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'At the foot of the mountain' },
@@ -84,9 +92,6 @@ const honchoDori = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Flat, along the old main street' },
   stayMinutes: [15, 30],
-  whileHere: {
-    memory: 'Take the famous photo, with Fuji at the end of the street. Stay on the pavement: it’s a busy road.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Fuji at the end of the road' },
@@ -117,10 +122,6 @@ const kitaguchiHongu = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'A short ride across town, by bus or taxi' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Find the great wooden torii that marks the start of the old trail to the summit.',
-    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Where the pilgrims set out' },
@@ -149,11 +150,6 @@ const arakuraShrine = {
   travelMinutes: 17,
   effort: { level: 'easy', note: 'Back past the station and gently uphill to the shrine' },
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'Take the steps at your own pace: there are almost 400 to the pagoda.',
-    memory: 'Ask at the shrine office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
-    restroom: 'By the shrine.',
-  },
   ...BUILD,
   detours: [kitaguchiHongu],
   detoursNote: ONE_DETOUR_NOTE,
@@ -183,9 +179,6 @@ const chureito = {
   travelMinutes: 14,
   effort: { level: 'moderate', note: 'Up almost 400 steps to the pagoda' },
   stayMinutes: [30, 45],
-  whileHere: {
-    memory: 'Take the photo from the deck in the early morning, when Fuji is most often clear.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The view the world knows' },
@@ -202,10 +195,12 @@ const chureito = {
 const lakeKawaguchi = {
   id: 'lakeKawaguchi',
   name: 'Lake Kawaguchi',
-  summary: 'A lake at Fuji’s foot, for one last look at the mountain.',
+  summary: 'A lake at Fuji’s foot, where the mountain’s old lava meets the water.',
   photo: lakeKawaguchiPhoto,
-  photoAlt: 'Mount Fuji across the blue water of Lake Kawaguchi, with a bare tree and golden grass on the shore',
-  memory: 'Fuji over the lake at the end of the day.',
+  photoAlt: 'Dark lava rocks reaching into the blue water of Lake Kawaguchi, with a long bridge and snow-dusted mountains on the far side',
+  // Keeps the lava rocks, which the story's about, in the picture.
+  photoPosition: 'left bottom',
+  memory: 'Where the mountain meets the water.',
   // The shore nearest Kawaguchiko Station.
   mapPlace: 'Lake Kawaguchi',
   mapPoint: { lat: 35.503768, lng: 138.769307 },
@@ -218,14 +213,10 @@ const lakeKawaguchi = {
   travelMinutes: 50,
   effort: { level: 'easy', note: 'Down the hill to Shimoyoshida Station, the train to Kawaguchiko, then down to the lake' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Ride the Panoramic Ropeway up Mount Tenjo for the view over the lake to Fuji.',
-    food: 'Try hōtō, Yamanashi’s thick noodle stew, at one of the restaurants by the lake.',
-  },
   nearby: [
     {
       name: 'Mt. Fuji Panoramic Ropeway',
-      note: 'A short ride up Mount Tenjo, for a view over the lake to Fuji',
+      note: 'A short ride up Mount Tenjo, with the lake on one side and Fuji on the other',
       meters: 460,
       photo: ropewayPhoto,
       photoAlt: 'The view from inside a ropeway cabin, looking down over Lake Kawaguchi and the town on its shore',
@@ -235,13 +226,13 @@ const lakeKawaguchi = {
   ],
   ...AFTERGLOW,
   narration: [
-    { kind: 'heading', text: 'The lake below the mountain' },
-    { text: 'Lake Kawaguchi is the second largest of the five lakes around the foot of Fuji, the lowest of them, and the one with the longest shore.' },
-    { kind: 'heading', text: 'Fuji in the water' },
-    { text: 'Find a spot by the water and look across for the mountain. On a still evening, Fuji is reflected right there in the lake.' },
-    { kind: 'find', text: 'Find Fuji across the water, and look for its reflection if the lake is still.' },
-    { kind: 'heading', text: 'In view all day', thread: true },
-    { text: 'That’s the last stop. You’ve had the mountain in view all day, at the end of the old main street and behind the pagoda, and here it is in the water.', thread: true },
+    { kind: 'heading', text: 'Where the pilgrims washed' },
+    { text: 'Lake Kawaguchi has the longest shore of the five lakes around the foot of Fuji. This corner of it is called Funatsu, the place where boats land. Pilgrims on their way to climb the mountain often called the whole lake by that name, and here they stopped to purify themselves in the water.' },
+    { kind: 'heading', text: 'The edge of the mountain' },
+    { text: 'When you face the water, Fuji is behind you, beyond the town. But part of it is down here too. The dark rocks reaching out into the lake are called Tatami-iwa, and they’re the very end of one of Fuji’s lava flows. It ran this far, and cooled.' },
+    { kind: 'find', text: 'Find Tatami-iwa, a short walk along the shore to your left as you face the water. Put your hand on the rock: you’re touching Mount Fuji.' },
+    { kind: 'heading', text: 'Down to the water', thread: true },
+    { text: 'That’s the last stop. All day you’ve looked up at the mountain, at the end of the old main street and behind the pagoda. Here, it comes down to meet you.', thread: true },
     { ...DINNER, thread: true },
   ],
 }
@@ -352,7 +343,7 @@ export default {
   },
   description: [
     'Fujiyoshida sits right at the foot of Mount Fuji, a mountain people have worshipped and climbed as pilgrims for centuries. On a clear day it fills the sky above the town, at the end of the main street and behind a red pagoda in a photo known all over the world.',
-    'This journey walks from the old main street to the shrine at the foot of the hill, up almost 400 steps to the pagoda and its view, and on to Lake Kawaguchi to watch the mountain in the water as the day ends.',
+    'This journey walks from the old main street to the shrine at the foot of the hill, up almost 400 steps to the pagoda and its view, and on to Lake Kawaguchi, where the mountain’s old lava runs down to the water, as the day ends.',
   ],
   // Why It's Cool on the journey's page (JourneyPage.jsx): what you'll
   // discover, why it matters, and what it feels like, a sentence each.

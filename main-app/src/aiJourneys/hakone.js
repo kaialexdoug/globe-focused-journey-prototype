@@ -56,12 +56,6 @@ const yumoto = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    do: 'Check that the ropeway and the boats are running today before you head up. The station has the notices.',
-    memory: 'Many stations on the way have a stamp to press in a notebook. Start your collection here.',
-    food: 'The shopping street across from the station is full of manjū and fish-cake shops, good for snacks on the way up.',
-    restroom: 'In the station.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'Into the mountains' },
@@ -92,12 +86,6 @@ const openAirMuseum = {
   travelMinutes: 40,
   effort: { level: 'easy', note: 'The mountain railway up the switchbacks, then a short walk from Chokoku-no-Mori Station' },
   stayMinutes: [60, 90],
-  whileHere: {
-    do: 'Rest your legs in the museum’s foot bath, fed by a hot spring. It’s free with your ticket.',
-    memory: 'Pick a favourite sculpture each, and take a photo copying its pose.',
-    food: 'The museum has a café and a restaurant, with views over the grounds.',
-    restroom: 'In the museum.',
-  },
   nearby: [
     {
       name: 'Gora Park',
@@ -143,11 +131,6 @@ const checkpoint = {
   extraMeters: 1010,
   effort: { level: 'easy', note: 'The ropeway and the boat, then a short walk along the shore' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Walk through the gates and look into the rebuilt guardhouses, where life-size figures show how travellers were checked.',
-    memory: 'Take a photo through the gate toward the lake, where the travellers were heading.',
-    food: 'Cafés and soba shops line the lake road toward Moto-Hakone.',
-  },
   nearby: [
     {
       name: 'Onshi-Hakone Park',
@@ -188,12 +171,6 @@ const owakudani = {
   travelMinutes: 40,
   effort: { level: 'easy', note: 'The railway to Gora, the cable car up the hill, then the ropeway over the ridge' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Stand on the terrace by the ropeway station and look across the steaming valley. On a clear day, Fuji is right behind it.',
-    memory: 'Take a photo with the steam rising behind you, and Fuji over your shoulder if it’s out.',
-    food: 'Black eggs are sold by the bag at the shop by the ropeway station, and there’s a restaurant in the station.',
-    restroom: 'In the ropeway station.',
-  },
   ...BUILD,
   detours: [checkpoint],
   detoursNote: ONE_DETOUR_NOTE,
@@ -226,18 +203,12 @@ const hakoneShrine = {
   travelMinutes: 75,
   effort: { level: 'easy', note: 'The ropeway, the boat across the lake, then a walk up through the cedars with some steps' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Climb the steps through the cedars to the main hall, rinsing your hands at the water basin on the way, as visitors do before they pray.',
-    memory: 'Queue for a photo at the torii in the lake. The line gets long by midday, so earlier is better.',
-    food: 'Bakery & Table, a few minutes along the lake at Moto-Hakone, has a foot bath on its terrace by the water.',
-    restroom: 'At the shrine.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The samurai’s shrine' },
     { text: 'Hakone Shrine is said to have been founded in 757. Minamoto no Yoritomo, the first shogun, took refuge with its god after losing a battle, and when he came to power he became its patron. For centuries, it was a favorite of the samurai.' },
     { kind: 'heading', text: 'A gate in the water' },
-    { text: 'Legend says a nine-headed dragon once lived at the bottom of the lake, until a priest named Mangan calmed it. The shrine’s red torii stands right out in the water. Climb up through the tall cedars to the shrine, then come back down to the gate by the lake.' },
+    { text: 'Legend says a nine-headed dragon once lived at the bottom of the lake, until a priest named Mangan calmed it. The shrine’s red torii stands right out in the water. Climb up through the tall cedars to the shrine, then come back down to the gate by the lake. If the way to the gate is closed, as it can be around New Year, you can still see it from the lakeside at Moto-Hakone.' },
     { kind: 'find', text: 'Find the red torii standing in the lake. On a clear day, look for Fuji over the hills across the water.' },
     { kind: 'heading', text: 'Down to the lake', thread: true },
     { text: 'You made it. This is what the day was building toward: up the mountain to where it still steams, and down to the lake in its crater. One stop is left, on the old road travelers walked over these mountains.', thread: true },
@@ -260,10 +231,6 @@ const cedarAvenue = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'Down from the shrine and along the lake' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Walk a stretch of it, the way travellers on the Tokaido did, and listen to how quiet it gets under the trees.',
-    memory: 'Take one last photo looking down the avenue, with the light coming through the trunks.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Shade for the old road' },
@@ -391,6 +358,9 @@ export default {
       { lead: 'Hakone Checkpoint', text: '9 AM–5 PM (to 4:30 PM, December to February), last entry 30 minutes before closing. Open every day.' },
       { lead: 'Onshi-Hakone Park', text: 'Open day and night (its path lights go off at 9 PM). The lakeside lookout building is open 9 AM–4:30 PM, and closed over New Year.' },
       { lead: 'Hakone Shrine', text: 'The grounds are open day and night. The shrine office, for charms and seals, is open 8:15 AM–5 PM, and the treasure hall 9 AM–4:30 PM (last entry 4 PM), closing between exhibitions.' },
+      // From the shrine's own notice of December 11, 2026 (hakonejinja.or.jp).
+      // Take it out once the date has passed.
+      { lead: 'The torii in the lake, this winter', text: 'The shrine closes the area around it from the evening of December 28, 2026 to February 10, 2027, to keep the crowds safe. The rest of the shrine stays open, and you can still see the torii from the boat and from the lakeside at Moto-Hakone.' },
       { lead: 'Old Tokaido cedar avenue', text: 'An open path, so any time works, but it’s best walked in daylight.' },
     ],
     rules: [

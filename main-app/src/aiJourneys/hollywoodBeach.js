@@ -46,10 +46,6 @@ const johnsonStreet = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [10, 15],
-  whileHere: {
-    food: 'Ice-cream and snack shops line the Broadwalk.',
-    restroom: 'By Johnson Street, on the Broadwalk.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Today you’ve got two beaches: the one people built, and the wild one next door.' },
@@ -78,9 +74,6 @@ const broadwalk = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'Flat, along the Broadwalk' },
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Rent bikes, or a four-wheeled surrey for the whole family, from one of the shops along the Broadwalk.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Everyone’s promenade' },
@@ -106,9 +99,6 @@ const northBroadwalk = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Flat, along the Broadwalk' },
   stayMinutes: [20, 45],
-  whileHere: {
-    memory: 'Bury someone’s feet in the sand and take a photo.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Time for the sea' },
@@ -134,10 +124,6 @@ const kolbTower = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'A short drive across the Intracoastal, then the tower’s stairs' },
   stayMinutes: [30, 60],
-  whileHere: {
-    memory: 'Take a family photo at the top, with the mangroves all around you.',
-    restroom: 'In the nature center.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Up the tower' },
@@ -165,9 +151,6 @@ const kolbBoardwalk = {
   travelMinutes: 2,
   effort: { level: 'easy', note: 'Down the tower and onto the boardwalk' },
   stayMinutes: [20, 40],
-  whileHere: {
-    do: 'Look for fiddler crabs, waving their one big claw.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A nursery in the roots' },

@@ -50,9 +50,6 @@ const approach = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    food: 'Ōhara is known for shibazuke, pickles dyed red with shiso grown in the valley. Shops along the lane up sell them.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'You’ve come an hour north of Kyoto, into the hills. This morning is yours.' },
@@ -81,10 +78,6 @@ const sanzenIn = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Gently uphill along a lane of small shops' },
   stayMinutes: [40, 60],
-  whileHere: {
-    do: 'Walk slowly through the moss garden under the cedars, and find the little stone jizo smiling among the moss.',
-    memory: 'Ask at the temple office for a goshuin, its stamp and calligraphy written by hand: a keepsake many people collect.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'A garden for sitting' },
@@ -113,9 +106,6 @@ const raigoIn = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Gently uphill, past Sanzen-in' },
   stayMinutes: [30, 45],
-  whileHere: {
-    memory: 'Write down, in a word or two, what you heard at the waterfall.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'A hall for learning to chant' },
@@ -143,10 +133,6 @@ const hosenIn = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Back down the path and along the lane' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Your entry comes with a cup of matcha and a sweet: have it on the tatami, facing the garden.',
-    memory: 'Take a photo of the garden framed by the pillars, like a painting in its frame.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A garden in a frame' },
@@ -176,10 +162,6 @@ const jakkoIn = {
   travelMinutes: 26,
   effort: { level: 'easy', note: 'Down through the village and across the valley, with a gentle climb at the end' },
   stayMinutes: [30, 45],
-  whileHere: {
-    memory: 'Sit on a bench by the pond and write a few lines about the day.',
-    food: 'Back down in the village, small restaurants serve set meals with the valley’s vegetables and pickles.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Where the story ends' },
