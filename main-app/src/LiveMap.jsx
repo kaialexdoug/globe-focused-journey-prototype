@@ -37,6 +37,9 @@ import { makePin, namePlacer } from './mapPins.js'
 // if there isn't one. Then the map stays, showing just the spot, rather than
 // failing: the embedded map would have no more luck finding a way on foot.
 
+// With `twoFingers` (there too, as the map's partway down a page you scroll),
+// one finger scrolls the page past the map, and two move the map.
+
 // How far the screen's turned from upright (on its side, say), so the beam
 // still points the way the top of the phone does.
 function screenTurn() {
@@ -57,7 +60,7 @@ function compassHeading(event) {
   return null
 }
 
-function LiveMap({ stop, onFail, onRoute, children }) {
+function LiveMap({ stop, onFail, onRoute, twoFingers = false, children }) {
   const canvasRef = useRef(null)
   const failRef = useRef(onFail)
   const routeRef = useRef(onRoute)
@@ -164,8 +167,8 @@ function LiveMap({ stop, onFail, onRoute, children }) {
         // Light or dark, to match the app (theme.js).
         colorScheme: isDark() ? 'DARK' : 'LIGHT',
         disableDefaultUI: true,
-        // One finger moves the map, as in Google Maps.
-        gestureHandling: 'greedy',
+        // One finger moves the map, as in Google Maps, unless it's in the way.
+        gestureHandling: twoFingers ? 'cooperative' : 'greedy',
         clickableIcons: false,
       })
 
@@ -182,9 +185,17 @@ function LiveMap({ stop, onFail, onRoute, children }) {
       const halo = new Circle({ clickable: false, strokeOpacity: 0, fillColor: '#4285f4', fillOpacity: 0.15 })
 
       let following = true
+      // Only once the map's really moved: with `twoFingers`, one finger going
+      // past it on the way down the page starts a drag too, and it stays put.
+      let heldAt = null
       map.addListener('dragstart', () => {
-        following = false
-        setWandered(true)
+        heldAt = map.getCenter()
+      })
+      map.addListener('drag', () => {
+        if (following && !map.getCenter().equals(heldAt)) {
+          following = false
+          setWandered(true)
+        }
       })
       recenterRef.current = () => {
         following = true
@@ -296,7 +307,7 @@ function LiveMap({ stop, onFail, onRoute, children }) {
         navigator.geolocation.clearWatch(watchId)
       }
     }
-  }, [stop])
+  }, [stop, twoFingers])
 
   return (
     <>

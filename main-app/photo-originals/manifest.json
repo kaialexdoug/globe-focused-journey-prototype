@@ -11294,6 +11294,1051 @@
       },
       "quality_status": "passed",
       "processed_at": "2026-12-08T14:40:25.818Z"
+    },
+    {
+      "image_id": "wirth-winter-hero",
+      "journey_id": "wirthWinter",
+      "stop_id": null,
+      "role": "hero",
+      "primary_mood": "Adventurous",
+      "title": "Theodore Wirth Sledding Hill at 26th (Flickr 3320599270)",
+      "source_url": "https://www.flickr.com/photos/edkohler/3320599270",
+      "creator": "edkohler",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title: the sledding hill at 26th, on Theodore Wirth Parkway (March 2009). Not the hill by the Chalet, so its description says which it is",
+      "original": "wirth-winter/hero.jpg",
+      "processed": "src/assets/journey/wirth-winter/hero.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://live.staticflickr.com/3643/3320599270_6ab295054f_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 1,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.12,
+          "saturation": 0.03,
+          "brightness": 0,
+          "warmth": 0.015,
+          "green": 0,
+          "sharpen": 1.1
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 192066
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0.0003
+        },
+        "crushed": {
+          "before": 0.0001,
+          "after": 0.0014
+        },
+        "saturation": {
+          "before": 0.2392,
+          "after": 0.2561
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:23.903Z"
+    },
+    {
+      "image_id": "wirth-winter-45th-parallel",
+      "journey_id": "wirthWinter",
+      "stop_id": "parallelMarker",
+      "role": "stop",
+      "primary_mood": "Adventurous",
+      "title": "45thParallelMinneapolis.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:45thParallelMinneapolis.jpg",
+      "creator": "Baseball Bugs",
+      "license": "Public domain",
+      "location_verified": "Commons description: the 45th parallel marker at Golden Valley Road and Wirth Parkway (30 June 2007); the plaque can be read",
+      "original": "wirth-winter/45th-parallel.jpg",
+      "processed": "src/assets/journey/wirth-winter/45th-parallel.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/45thParallelMinneapolis.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.08,
+          "saturation": 0,
+          "brightness": 0,
+          "warmth": 0.0125,
+          "green": 0,
+          "sharpen": 0.85
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 266643
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0002,
+          "after": 0.0002
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.2174,
+          "after": 0.2265
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:27.191Z"
+    },
+    {
+      "image_id": "wirth-winter-chalet",
+      "journey_id": "wirthWinter",
+      "stop_id": "wirthStatue",
+      "role": "stop",
+      "primary_mood": "Adventurous",
+      "title": "Theodore Wirth Chalet.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Theodore_Wirth_Chalet.jpg",
+      "creator": "Joe Passe",
+      "license": "CC BY-SA 2.0",
+      "location_verified": "Commons title: the Theodore Wirth Chalet (18 October 2015)",
+      "original": "wirth-winter/chalet.jpg",
+      "processed": "src/assets/journey/wirth-winter/chalet.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Theodore%20Wirth%20Chalet.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.08,
+          "saturation": 0,
+          "brightness": 0,
+          "warmth": 0.0125,
+          "green": 0,
+          "sharpen": 0.85
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 825,
+        "bytes": 472818
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0016,
+          "after": 0.003
+        },
+        "crushed": {
+          "before": 0.0003,
+          "after": 0.002
+        },
+        "saturation": {
+          "before": 0.3147,
+          "after": 0.3363
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:30.175Z"
+    },
+    {
+      "image_id": "wirth-winter-ski-slide-1926",
+      "journey_id": "wirthWinter",
+      "stop_id": "sleddingHill",
+      "role": "stop",
+      "primary_mood": "Adventurous",
+      "title": "Glenwood Park Ski Slide - DPLA - 2bc2b0549671b09daa14fca5ccfed6ba.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Glenwood_Park_Ski_Slide_-_DPLA_-_2bc2b0549671b09daa14fca5ccfed6ba.jpg",
+      "creator": "Unknown (Minneapolis parks, through the Digital Public Library of America)",
+      "license": "Public domain",
+      "location_verified": "Commons description: the ski slide in what’s now Theodore Wirth Park, just north of the Chalet (1926)",
+      "original": "wirth-winter/ski-slide-1926.jpg",
+      "processed": "src/assets/journey/wirth-winter/ski-slide-1926.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Glenwood%20Park%20Ski%20Slide%20-%20DPLA%20-%202bc2b0549671b09daa14fca5ccfed6ba.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.08,
+          "saturation": 0,
+          "brightness": 0,
+          "warmth": 0.0125,
+          "green": 0,
+          "sharpen": 0.85
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 918,
+        "bytes": 181482
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0
+        },
+        "crushed": {
+          "before": 0.0014,
+          "after": 0.0116
+        },
+        "saturation": {
+          "before": 0,
+          "after": 0.029
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:33.403Z"
+    },
+    {
+      "image_id": "wirth-winter-slope",
+      "journey_id": "wirthWinter",
+      "stop_id": "tubingHill",
+      "role": "stop",
+      "primary_mood": "Adventurous",
+      "title": "The slope (Flickr 13347081404)",
+      "source_url": "https://www.flickr.com/photos/iindu/13347081404",
+      "creator": "iinduuu",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr description: a slope at Theodore Wirth Park (22 March 2014). It doesn’t say whether it’s the tubing hill, so its description doesn’t either",
+      "original": "wirth-winter/slope.jpg",
+      "processed": "src/assets/journey/wirth-winter/slope.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://live.staticflickr.com/2807/13347081404_c678803dac_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.08,
+          "saturation": 0,
+          "brightness": 0,
+          "warmth": 0.0125,
+          "green": 0,
+          "sharpen": 0.85
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 681,
+        "bytes": 152539
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0.0002
+        },
+        "saturation": {
+          "before": 0.2149,
+          "after": 0.2271
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:35.354Z"
+    },
+    {
+      "image_id": "wirth-winter-loppet-cup",
+      "journey_id": "wirthWinter",
+      "stop_id": "trailhead",
+      "role": "stop",
+      "primary_mood": "Adventurous",
+      "title": "Jessie Diggins Loppet Cup in Minneapolis 18 February 2024.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jessie_Diggins_Loppet_Cup_in_Minneapolis_18_February_2024.jpg",
+      "creator": "Lorie Shaull",
+      "license": "CC BY 2.0",
+      "location_verified": "Commons description: Jessie Diggins at the Loppet Cup in Theodore Wirth Park (18 February 2024)",
+      "original": "wirth-winter/loppet-cup.jpg",
+      "processed": "src/assets/journey/wirth-winter/loppet-cup.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jessie%20Diggins%20Loppet%20Cup%20in%20Minneapolis%2018%20February%202024.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "adventurous",
+        "mood_filter_version": 1,
+        "strength": 0,
+        "reduced": true,
+        "settings": {
+          "contrast": 0.04,
+          "saturation": -0.03,
+          "brightness": 0,
+          "warmth": 0.01,
+          "green": 0,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 240197
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.003,
+          "after": 0.0031
+        },
+        "crushed": {
+          "before": 0.0126,
+          "after": 0.0225
+        },
+        "saturation": {
+          "before": 0.3746,
+          "after": 0.3807
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:39.632Z"
+    },
+    {
+      "image_id": "como-winter-hero",
+      "journey_id": "comoWinter",
+      "stop_id": null,
+      "role": "hero",
+      "primary_mood": "Peaceful",
+      "title": "Neil, a 24 year old polar bear at Como Zoo in St Paul, Minnesota copy.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Neil,_a_24_year_old_polar_bear_at_Como_Zoo_in_St_Paul,_Minnesota_copy.jpg",
+      "creator": "Lorie Shaull",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons description and map tag: Neil, a polar bear at Como Zoo (15 December 2019)",
+      "original": "como-winter/hero.jpg",
+      "processed": "src/assets/journey/como-winter/hero.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neil%2C%20a%2024%20year%20old%20polar%20bear%20at%20Como%20Zoo%20in%20St%20Paul%2C%20Minnesota%20copy.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 1,
+        "reduced": false,
+        "settings": {
+          "contrast": -0.02,
+          "saturation": -0.11,
+          "brightness": 0.02,
+          "warmth": -0.005,
+          "green": 0.01,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1600,
+        "height": 1067,
+        "bytes": 204447
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0524,
+          "after": 0.0157
+        },
+        "crushed": {
+          "before": 0.0002,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.3707,
+          "after": 0.336
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:42.359Z"
+    },
+    {
+      "image_id": "como-winter-polar-bears",
+      "journey_id": "comoWinter",
+      "stop_id": "polarBears",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Polar bears at Como Zoo in St Paul, Minnesota copy.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Polar_bears_at_Como_Zoo_in_St_Paul,_Minnesota_copy.jpg",
+      "creator": "Lorie Shaull",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons description and map tag: polar bears at Como Zoo (1 January 2020)",
+      "original": "como-winter/polar-bears.jpg",
+      "processed": "src/assets/journey/como-winter/polar-bears.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Polar%20bears%20at%20Como%20Zoo%20in%20St%20Paul%2C%20Minnesota%20copy.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 207081
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0093,
+          "after": 0.004
+        },
+        "crushed": {
+          "before": 0.0003,
+          "after": 0.0003
+        },
+        "saturation": {
+          "before": 0.1471,
+          "after": 0.1399
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:45.079Z"
+    },
+    {
+      "image_id": "como-winter-chloe",
+      "journey_id": "comoWinter",
+      "stop_id": "tropicalEncounters",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Chloe the Sloth, Como Park Zoo, St. Paul 6-22-23 - Flickr - Sharon Mollerus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chloe_the_Sloth,_Como_Park_Zoo,_St._Paul_6-22-23_-_Flickr_-_Sharon_Mollerus.jpg",
+      "creator": "Sharon Mollerus",
+      "license": "CC BY 2.0",
+      "location_verified": "Commons title: Chloe the sloth, Como Park Zoo (22 June 2023)",
+      "original": "como-winter/chloe.jpg",
+      "processed": "src/assets/journey/como-winter/chloe.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chloe%20the%20Sloth%2C%20Como%20Park%20Zoo%2C%20St.%20Paul%206-22-23%20-%20Flickr%20-%20Sharon%20Mollerus.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 914,
+        "height": 1280,
+        "bytes": 276747
+      },
+      "qa": {
+        "clipped": {
+          "before": 0,
+          "after": 0.0001
+        },
+        "crushed": {
+          "before": 0.0081,
+          "after": 0.0082
+        },
+        "saturation": {
+          "before": 0.2181,
+          "after": 0.2092
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:48.272Z"
+    },
+    {
+      "image_id": "como-winter-palm-dome",
+      "journey_id": "comoWinter",
+      "stop_id": "palmDome",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Como Conservatory Center Garden.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Como_Conservatory_Center_Garden.JPG",
+      "creator": "Robert Francis",
+      "license": "CC BY-SA 2.5",
+      "location_verified": "Commons description: the Palm Dome with Crest of the Wave (August 2007)",
+      "original": "como-winter/palm-dome.jpg",
+      "processed": "src/assets/journey/como-winter/palm-dome.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Como%20Conservatory%20Center%20Garden.JPG?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 173351
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0133,
+          "after": 0.0109
+        },
+        "crushed": {
+          "before": 0.0007,
+          "after": 0.0007
+        },
+        "saturation": {
+          "before": 0.3809,
+          "after": 0.3631
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:50.767Z"
+    },
+    {
+      "image_id": "como-winter-sunken-garden",
+      "journey_id": "comoWinter",
+      "stop_id": "sunkenGarden",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Como Park Conservatory, St. Paul 12/22/23 (Flickr 53414906871)",
+      "source_url": "https://www.flickr.com/photos/clairity/53414906871",
+      "creator": "Sharon Mollerus",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title: Como Park Conservatory, 22 December 2023 (the holiday show, in the Sunken Garden)",
+      "original": "como-winter/sunken-garden.jpg",
+      "processed": "src/assets/journey/como-winter/sunken-garden.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://live.staticflickr.com/65535/53414906871_bfec0cdefb_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 683,
+        "bytes": 277577
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0191,
+          "after": 0.0201
+        },
+        "crushed": {
+          "before": 0.0148,
+          "after": 0.0155
+        },
+        "saturation": {
+          "before": 0.3729,
+          "after": 0.3415
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:52.907Z"
+    },
+    {
+      "image_id": "como-winter-bonsai",
+      "journey_id": "comoWinter",
+      "stop_id": "bonsaiPavilion",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Ponderosa Pine bonsai, Marjorie McNeely Conservatory (Flickr 36903726416)",
+      "source_url": "https://www.flickr.com/photos/stella12/36903726416",
+      "creator": "Tatiana12",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title: a ponderosa pine bonsai at the Marjorie McNeely Conservatory",
+      "original": "como-winter/bonsai.jpg",
+      "processed": "src/assets/journey/como-winter/bonsai.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://live.staticflickr.com/4439/36903726416_58c7df3bfd_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 913,
+        "bytes": 267874
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.008,
+          "after": 0.009
+        },
+        "crushed": {
+          "before": 0.0002,
+          "after": 0.0004
+        },
+        "saturation": {
+          "before": 0.3155,
+          "after": 0.2917
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:54.954Z"
+    },
+    {
+      "image_id": "big-little-trains-hero",
+      "journey_id": "bigLittleTrains",
+      "stop_id": null,
+      "role": "hero",
+      "primary_mood": "Playful",
+      "title": "BN6234JSRH.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BN6234JSRH.jpg",
+      "creator": "Keon McGarvey",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons description and map tag: BN 6234 at the Minnesota Transportation Museum (14 February 2018)",
+      "original": "big-little-trains/hero.jpg",
+      "processed": "src/assets/journey/big-little-trains/hero.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BN6234JSRH.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 1,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.07,
+          "saturation": 0.05,
+          "brightness": 0.04,
+          "warmth": 0.03,
+          "green": 0,
+          "sharpen": 0.8
+        }
+      },
+      "processed_size": {
+        "width": 1600,
+        "height": 1143,
+        "bytes": 361461
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0008,
+          "after": 0.004
+        },
+        "crushed": {
+          "before": 0.0007,
+          "after": 0.0031
+        },
+        "saturation": {
+          "before": 0.522,
+          "after": 0.5653
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:19:58.742Z"
+    },
+    {
+      "image_id": "big-little-trains-union-depot",
+      "journey_id": "bigLittleTrains",
+      "stop_id": "unionDepot",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Saint Paul Union Depot at Christmastime 02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Paul_Union_Depot_at_Christmastime_02.jpg",
+      "creator": "Runner1928",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons title: Union Depot at Christmastime (2 December 2017); its columns match",
+      "original": "big-little-trains/union-depot.jpg",
+      "processed": "src/assets/journey/big-little-trains/union-depot.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Paul%20Union%20Depot%20at%20Christmastime%2002.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 233225
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0005,
+          "after": 0.0008
+        },
+        "crushed": {
+          "before": 0.0046,
+          "after": 0.0069
+        },
+        "saturation": {
+          "before": 0.2427,
+          "after": 0.2618
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:20:01.440Z"
+    },
+    {
+      "image_id": "big-little-trains-waiting-room",
+      "journey_id": "bigLittleTrains",
+      "stop_id": "waitingRoom",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Saint Paul Union Depot at Christmastime 07.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saint_Paul_Union_Depot_at_Christmastime_07.jpg",
+      "creator": "Runner1928",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons title: Union Depot at Christmastime (2 December 2017); the Waiting Room’s ceiling matches",
+      "original": "big-little-trains/waiting-room.jpg",
+      "processed": "src/assets/journey/big-little-trains/waiting-room.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Paul%20Union%20Depot%20at%20Christmastime%2007.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 328254
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0093,
+          "after": 0.0091
+        },
+        "crushed": {
+          "before": 0.0058,
+          "after": 0.0099
+        },
+        "saturation": {
+          "before": 0.505,
+          "after": 0.5353
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:20:04.250Z"
+    },
+    {
+      "image_id": "big-little-trains-roundhouse",
+      "journey_id": "bigLittleTrains",
+      "stop_id": "roundhouse",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Museum floor, Minnesota Transportation Museum.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Museum_floor,_Minnesota_Transportation_Museum.jpg",
+      "creator": "Myotus",
+      "license": "CC BY 4.0",
+      "location_verified": "Commons description and map tag: the museum floor at the Jackson Street Roundhouse (9 September 2025), with No. 328",
+      "original": "big-little-trains/roundhouse.jpg",
+      "processed": "src/assets/journey/big-little-trains/roundhouse.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Museum%20floor%2C%20Minnesota%20Transportation%20Museum.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 310465
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0071,
+          "after": 0.0077
+        },
+        "crushed": {
+          "before": 0.0011,
+          "after": 0.0026
+        },
+        "saturation": {
+          "before": 0.355,
+          "after": 0.3858
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:20:07.172Z"
+    },
+    {
+      "image_id": "big-little-trains-model-museum",
+      "journey_id": "bigLittleTrains",
+      "stop_id": "nightTrains",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Twin City Model Railroad Museum.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Twin_City_Model_Railroad_Museum.jpg",
+      "creator": "McGhiever",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons description and map tag: the front of the Twin City Model Railroad Museum (5 June 2020). No licensed photo of its layouts was found",
+      "original": "big-little-trains/model-museum.jpg",
+      "processed": "src/assets/journey/big-little-trains/model-museum.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Twin%20City%20Model%20Railroad%20Museum.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 689,
+        "bytes": 214246
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0015,
+          "after": 0.0032
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0.0001
+        },
+        "saturation": {
+          "before": 0.2926,
+          "after": 0.3197
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:20:09.842Z"
+    },
+    {
+      "image_id": "big-little-trains-mickeys",
+      "journey_id": "bigLittleTrains",
+      "stop_id": "mickeysDiner",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Mickey's Dining Car.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mickey's_Dining_Car.JPG",
+      "creator": "MJIphotos",
+      "license": "CC BY-SA 3.0",
+      "location_verified": "Commons description: Mickey’s Dining Car in a December blizzard (9 December 2012)",
+      "original": "big-little-trains/mickeys.jpg",
+      "processed": "src/assets/journey/big-little-trains/mickeys.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mickey's%20Dining%20Car.JPG?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 863,
+        "bytes": 373012
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0002,
+          "after": 0.0002
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.1314,
+          "after": 0.1574
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:20:12.638Z"
+    },
+    {
+      "image_id": "big-little-trains-photo-spot-mickeys",
+      "journey_id": "bigLittleTrains",
+      "stop_id": "mickeysDiner",
+      "role": "nearby",
+      "primary_mood": "Playful",
+      "title": "Late Saturday Night at Mickey's Diner.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Late_Saturday_Night_at_Mickey's_Diner.jpg",
+      "creator": "kkmarais",
+      "license": "CC BY 2.0",
+      "location_verified": "Commons title and description: Mickey’s Diner at night (28 November 2009). For its Photo Op Spot",
+      "original": "big-little-trains/photo-spot-mickeys.jpg",
+      "processed": "src/assets/journey/big-little-trains/photo-spot-mickeys.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Late%20Saturday%20Night%20at%20Mickey's%20Diner.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 961,
+        "bytes": 278124
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0182,
+          "after": 0.0185
+        },
+        "crushed": {
+          "before": 0.1574,
+          "after": 0.1696
+        },
+        "saturation": {
+          "before": 0.5712,
+          "after": 0.576
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-20T15:20:15.248Z"
     }
   ]
 }

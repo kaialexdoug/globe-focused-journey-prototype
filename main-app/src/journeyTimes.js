@@ -45,7 +45,7 @@ export function durationText(minutes) {
 }
 
 // "30–45 min", or in hours if it's an hour or more at the short end:
-// "1–1½ hours". Just the one if they're the same.
+// "1–1½ hours", to the nearest quarter. Just the one if they're the same.
 function rangeText(shortest, longest) {
   if (shortest === longest) {
     return durationText(shortest)
@@ -53,7 +53,8 @@ function rangeText(shortest, longest) {
   if (shortest < 60) {
     return `${shortest}–${longest} min`
   }
-  return `${hoursNumber(shortest / 60)}–${hoursNumber(longest / 60)} hours`
+  const [from, to] = [shortest, longest].map((minutes) => Math.round(minutes / 15) / 4)
+  return from === to ? durationText(longest) : `${hoursNumber(from)}–${hoursNumber(to)} hours`
 }
 
 // The suggested time to spend at a stop: "About 30–45 min".

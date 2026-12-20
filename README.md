@@ -612,6 +612,25 @@ too.
 | [Watchful Alligator (6743023761)](https://commons.wikimedia.org/wiki/File:Watchful_Alligator_%286743023761%29.jpg) | `miccosukee/gator.jpg` | KimonBerlin | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [Tree island (53409283100)](https://commons.wikimedia.org/wiki/File:Tree_island_%2853409283100%29.jpg) | `miccosukee/tree-island.jpg` | National Park Service (evergladesnps) | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
 | [Miccosukee restaurant, Everglades](https://www.flickr.com/photos/96265651@N00/5285541054) (Flickr) | `miccosukee/restaurant.jpg` | Henrik Jagels | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Theodore Wirth Sledding Hill at 26th](https://www.flickr.com/photos/edkohler/3320599270) (Flickr) | `wirth-winter/hero.jpg` | edkohler | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [45thParallelMinneapolis](https://commons.wikimedia.org/wiki/File:45thParallelMinneapolis.jpg) | `wirth-winter/45th-parallel.jpg` | Baseball Bugs | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
+| [Theodore Wirth Chalet](https://commons.wikimedia.org/wiki/File:Theodore_Wirth_Chalet.jpg) | `wirth-winter/chalet.jpg` | Joe Passe | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [Glenwood Park Ski Slide - DPLA - 2bc2b0549671b09daa14fca5ccfed6ba](https://commons.wikimedia.org/wiki/File:Glenwood_Park_Ski_Slide_-_DPLA_-_2bc2b0549671b09daa14fca5ccfed6ba.jpg) | `wirth-winter/ski-slide-1926.jpg` | Unknown (Minneapolis parks, through the Digital Public Library of America) | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
+| [The slope](https://www.flickr.com/photos/iindu/13347081404) (Flickr) | `wirth-winter/slope.jpg` | iinduuu | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Jessie Diggins Loppet Cup in Minneapolis 18 February 2024](https://commons.wikimedia.org/wiki/File:Jessie_Diggins_Loppet_Cup_in_Minneapolis_18_February_2024.jpg) | `wirth-winter/loppet-cup.jpg` | Lorie Shaull | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Neil, a 24 year old polar bear at Como Zoo in St Paul, Minnesota copy](https://commons.wikimedia.org/wiki/File:Neil,_a_24_year_old_polar_bear_at_Como_Zoo_in_St_Paul,_Minnesota_copy.jpg) | `como-winter/hero.jpg` | Lorie Shaull | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Polar bears at Como Zoo in St Paul, Minnesota copy](https://commons.wikimedia.org/wiki/File:Polar_bears_at_Como_Zoo_in_St_Paul,_Minnesota_copy.jpg) | `como-winter/polar-bears.jpg` | Lorie Shaull | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Chloe the Sloth, Como Park Zoo, St. Paul 6-22-23 - Flickr - Sharon Mollerus](https://commons.wikimedia.org/wiki/File:Chloe_the_Sloth,_Como_Park_Zoo,_St._Paul_6-22-23_-_Flickr_-_Sharon_Mollerus.jpg) | `como-winter/chloe.jpg` | Sharon Mollerus | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Como Conservatory Center Garden](https://commons.wikimedia.org/wiki/File:Como_Conservatory_Center_Garden.JPG) | `como-winter/palm-dome.jpg` | Robert Francis | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
+| [Como Park Conservatory, St. Paul 12/22/23](https://www.flickr.com/photos/clairity/53414906871) (Flickr) | `como-winter/sunken-garden.jpg` | Sharon Mollerus | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Ponderosa Pine bonsai, Marjorie McNeely Conservatory](https://www.flickr.com/photos/stella12/36903726416) (Flickr) | `como-winter/bonsai.jpg` | Tatiana12 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [BN6234JSRH](https://commons.wikimedia.org/wiki/File:BN6234JSRH.jpg) | `big-little-trains/hero.jpg` | Keon McGarvey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Saint Paul Union Depot at Christmastime 02](https://commons.wikimedia.org/wiki/File:Saint_Paul_Union_Depot_at_Christmastime_02.jpg) | `big-little-trains/union-depot.jpg` | Runner1928 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Saint Paul Union Depot at Christmastime 07](https://commons.wikimedia.org/wiki/File:Saint_Paul_Union_Depot_at_Christmastime_07.jpg) | `big-little-trains/waiting-room.jpg` | Runner1928 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Museum floor, Minnesota Transportation Museum](https://commons.wikimedia.org/wiki/File:Museum_floor,_Minnesota_Transportation_Museum.jpg) | `big-little-trains/roundhouse.jpg` | Myotus | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [Twin City Model Railroad Museum](https://commons.wikimedia.org/wiki/File:Twin_City_Model_Railroad_Museum.jpg) | `big-little-trains/model-museum.jpg` | McGhiever | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Mickey's Dining Car](https://commons.wikimedia.org/wiki/File:Mickey's_Dining_Car.JPG) | `big-little-trains/mickeys.jpg` | MJIphotos | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Late Saturday Night at Mickey's Diner](https://commons.wikimedia.org/wiki/File:Late_Saturday_Night_at_Mickey's_Diner.jpg) | `big-little-trains/photo-spot-mickeys.jpg` | kkmarais | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
 `journey/no-image.svg` is a plain "No image available" card made for the
 app (no credit needed), for a stop with no licensed photo yet. Since 8
@@ -625,6 +644,9 @@ reef, and a tree island in the sawgrass for the Miccosukee museum.
 Harishchandra Ghat in Varanasi is a cremation ghat, so its photo is of boats
 moored on the river beside it, cropped to leave out a pile of wood on the
 shore; the Miccosukee Restaurant's is its roadside sign.
+The sledding photo for Theodore Wirth Park is of another hill on the same
+parkway, and the Twin City Model Railroad Museum's is of its front door, as no
+licensed photo of its layouts was found.
 
 These five Cumberland photos were found in a web search in November 2026,
 for the Cumberland test. Who took them, where the sunset and the pond were
@@ -648,7 +670,8 @@ The journeys made to the V2 handoff (so far `marunouchi/`, `duluth-romantic/`,
 `wade-ins/`, `barefoot-mailman/`, `hollywood-beach/` and the eleven flagship
 folders: `bora-bora/`, `mont-saint-michel/`, `florence/`, `chefchaouen/`, `new-york/`,
 `san-francisco/`, `la-jolla/`, `banff/`, `varanasi/`, `chiang-mai/`, `cape-town/`, and the four
-Miami family journeys' `key-biscayne/`, `miami-downtown/`, `little-havana/` and `miccosukee/`) keep their
+Miami family journeys' `key-biscayne/`, `miami-downtown/`, `little-havana/` and `miccosukee/`, and the three
+winter family journeys' `wirth-winter/`, `como-winter/` and `big-little-trains/`) keep their
 untouched downloads in `main-app/photo-originals/` (on the computer that made
 them, not in git: `npm run photos -- --fetch` downloads any that are missing,
 from exactly where they came from), and the app uses treated copies: Unfold's base look plus the journey's mood on top, at full strength

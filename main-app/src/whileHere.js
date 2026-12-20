@@ -26,8 +26,8 @@
 // A Photo Op Spot also has the `photo` it's after, with who took it and its
 // licence, and a `guide` (where to stand, which way to face, how to frame it,
 // the camera, the best light, and how easy it is to get to). Its `place` is
-// the exact spot to stand, and only goes on once it's been checked: it's what
-// Get Directions goes to. Without it, the screen says it's general guidance.
+// the exact spot to stand, and only goes on once it's been checked: it's where
+// the screen's map goes to. Without it, there's no map, and the screen says so.
 //
 // Every file in suggestions/ is picked up by itself. Fujiyoshida was the
 // first, and all the others got theirs on 20 Dec 2026, except the four

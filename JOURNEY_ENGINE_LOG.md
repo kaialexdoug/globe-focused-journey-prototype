@@ -1117,3 +1117,103 @@ it couldn't be confirmed to show the Miccosukee village.
   "history museum" is the village's own; the restaurant's hours.
 - **Self-check scores:** 22, 23, 17, 13, 8, 5. **88/100.** Held back by: one
   placeholder stop, and the village's layout unconfirmed.
+
+## The winter family group (20 and 21 Dec 2026)
+
+The first three made to Dad's *Journey Generator — Master Handoff*
+(`JOURNEY_GENERATOR.md`), at the developer's request: the Minneapolis metro
+area, for families with children, and right for winter. They're for Dad to
+try. Every stop has an Unfold Suggestion and two to four categories, and each
+journey has one Photo Op Spot, with no pin, as none of the standing points
+could be checked.
+
+- **Not repeats (DISC-06).** The ten earlier Minnesota journeys include *Where
+  the City Began*, *The Falls in the City* and *Up on Summit Avenue* here, all
+  outdoor walks for grown-ups, plus *From Purgatory to the Clouds* (Eden
+  Prairie), a family one for warmer months. The only place they share is
+  Mickey's Diner, listed as close by on *Up on Summit Avenue* and the dinner
+  that ends *Big Trains, Little Trains*.
+- **Different from each other (DISC-05):** an active day in the snow, a short
+  and mostly indoor morning, and a long Saturday by car.
+- **Turned down:** tubing at Elm Creek with the Eastman Nature Center (a
+  second tubing day, and almost no licensed winter photos); the American
+  Swedish Institute (its site couldn't be read to check it); the Bell Museum,
+  the Raptor Center, Wild Rumpus and the Science Museum (good stops, but no
+  story joining them); the Minnesota Zoo (too close to Como); Hyland Hills;
+  the Minneapolis ice rinks; and the Art Shanty Projects (January 16 to
+  February 7, 2027: worth another look as an event).
+- **Nobody has walked these.** Everything was looked up online on 20 December
+  2026. The scores are Claude's own, in the same six parts as the ones above.
+
+## 33. Halfway to the North Pole (`wirthWinter`)
+
+- **Primary mood:** Adventurous (secondary: Playful). **Audience:** a family,
+  children about 5 and up. **Tags:** Adventure, Interactive, Nature,
+  Historical. **Level:** Local Discovery.
+- **Route:** the 45th parallel marker (Departure) → Theodore Wirth's statue
+  and the Chalet (Discovery) → the free sledding hill (Build) → the tubing
+  hill (Peak) → the Trailhead (Afterglow, indoors). A 3-minute drive, then
+  about 680 m on foot. About 3½ hours.
+- **Peak, and why:** the tubing hill, with its tow rope: the ride the sledding
+  hill builds up to, without the climb.
+- **Thread:** Theodore Wirth, sent in 1917 to find the line the day starts on.
+- **Checked against:** the Minneapolis Park and Recreation Board (the park's
+  history, the statue, the sledding hill), the Loppet Foundation (tubing,
+  prices, the Trailhead's hours), MinnPost and CCX Media (the marker),
+  Wikipedia (Wirth, the 2024 World Cup). OpenStreetMap for the spots and the
+  distances.
+- **Uncertain, and marked so:** this winter's tubing dates and hours weren't
+  posted; the sledding hill's closing time (9 PM or 10 PM); what the pay lot
+  costs; where to park for the marker. Both hills depend on the weather. Their
+  map pins are the Chalet's and the Trailhead's, and the two 100 m walks are
+  estimates.
+- **Photos:** the cover is another sledding hill on the same parkway, and the
+  tubing hill's is a slope in the park that may not be that one. Both
+  descriptions say only what's known.
+- **Self-check scores:** 21, 22, 17, 13, 9, 5. **87/100.** Held back by: a peak
+  that needs snow, with no dates posted.
+
+## 34. From Polar Bears to Palm Trees (`comoWinter`)
+
+- **Primary mood:** Peaceful (secondary: Curious). **Audience:** a family with
+  children of any age. **Tags:** Nature, Interactive, Scenic, Historical.
+  **Level:** Simple Escape.
+- **Route:** Polar Bear Odyssey (Departure, outdoors) → Tropical Encounters
+  (Discovery) → the Palm Dome (Build) → the Sunken Garden (Peak) → the Bonsai
+  Pavilion (Afterglow). About 720 m on foot, mostly indoors. About 2 hours.
+- **Peak, and why:** the Sunken Garden, a long glass room in full flower with
+  snow outside. It's free, it's indoors, and it's open nearly every day.
+- **Thread:** from the coldest place to the warmest, one door at a time.
+- **Checked against:** Como Park Zoo & Conservatory (hours, the flower shows
+  and the garden's closures, the animals, the bonsai, its photo rules, getting
+  there) and Wikipedia. The polar bears are the ones there after Nan died
+  on 1 December 2026.
+- **Uncertain, and marked so:** the walks between rooms (40 m and 60 m) are
+  estimates. The Sunken Garden is closed between shows, January 4 to 8, 2027.
+- **Self-check scores:** 22, 22, 18, 14, 9, 5. **90/100.**
+
+## 35. Big Trains, Little Trains (`bigLittleTrains`)
+
+- **Primary mood:** Playful (secondary: Curious). **Audience:** a family,
+  from toddlers up. **Tags:** Interactive, Historical, Hidden Gems, Culinary.
+  **Level:** Rich Experience.
+- **Route:** Union Depot (Departure) → its Waiting Room (Discovery) → the
+  Jackson Street Roundhouse (Build) → Night Trains at the Twin City Model
+  Railroad Museum (Peak) → Mickey's Diner (Afterglow, dinner). About 210 m on
+  foot and 21 km by car. About 5½ hours, Saturdays only.
+- **Peak, and why:** Night Trains, when the museum turns its lights down and
+  the model towns light up. It only runs on winter Saturdays.
+- **Thread:** the model club that began in a room in Union Depot, so the last
+  trains of the day are small ones of the first.
+- **Checked against:** Union Depot (its history, the art, parking), the
+  Minnesota Transportation Museum (hours, prices, the caboose ride), the Twin
+  City Model Railroad Museum (Night Trains' dates and price, its history),
+  MNopedia and Wikipedia.
+- **Uncertain, and marked so:** Mickey's hours (sources disagree: call first).
+  In December the roundhouse's Saturdays are a ticketed Santa event, so the
+  first ordinary Saturday is January 2, 2027. Night Trains ends on February
+  27.
+- **Photos:** no licensed photo of the model layouts was found, so the peak
+  shows the museum's front door. One from Dad would fix it.
+- **Self-check scores:** 22, 22, 17, 11, 9, 5. **86/100.** Held back by: the
+  peak's photo, and only working on Saturdays.

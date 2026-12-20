@@ -122,6 +122,12 @@ import keyBiscayne from './keyBiscayne.js'
 import miamiDowntown from './miamiDowntown.js'
 import littleHavana from './littleHavana.js'
 import miccosukee from './miccosukee.js'
+// Minneapolis and St. Paul in winter, for families (21 Dec 2026): the first
+// ones made to Dad's Journey Generator handoff (JOURNEY_GENERATOR.md), for him
+// to try out.
+import wirthWinter from './wirthWinter.js'
+import comoWinter from './comoWinter.js'
+import bigLittleTrains from './bigLittleTrains.js'
 
 // The Kanto ones first, then Minnesota, then Cumberland, Wisconsin, then the
 // ones made to the V2 handoff.
@@ -136,4 +142,5 @@ export const AI_JOURNEYS = [
   boraBora, montSaintMichel, florence, chefchaouen, newYork, sanFrancisco,
   laJolla, banff, varanasi, chiangMai, capeTown,
   keyBiscayne, miamiDowntown, littleHavana, miccosukee,
+  wirthWinter, comoWinter, bigLittleTrains,
 ]

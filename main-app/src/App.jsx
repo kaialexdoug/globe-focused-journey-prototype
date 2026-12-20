@@ -16,7 +16,7 @@ import LocationPrompt from './LocationPrompt.jsx'
 import MyJourneysPage from './MyJourneysPage.jsx'
 import TripPage from './TripPage.jsx'
 import TripPlannerPage from './TripPlannerPage.jsx'
-import { PhotoSpotPage, SpotDirectionsPage, SuggestionsPage } from './WhileHere.jsx'
+import { PhotoSpotPage, SuggestionsPage } from './WhileHere.jsx'
 import { SaveTripPrompt } from './TripPrompts.jsx'
 import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
 import {
@@ -263,10 +263,10 @@ function App() {
   // screen's page.
   const [choosingOn, setChoosingOn] = useState(null)
   // While You're Here, the same way: { page, screen, spotId }, the arrived
-  // screen it's over, and which of its own screens is open: 'suggestions', a
-  // Photo Op Spot ('spot', whose id is `spotId`) or the way there ('way').
-  // 'back' is none of them: the stop again, where you left it. None of this
-  // is kept, so opening the app again is back at the stop.
+  // screen it's over, and which of its own screens is open: 'suggestions', or
+  // a Photo Op Spot ('spot', whose id is `spotId`). 'back' is neither of them:
+  // the stop again, where you left it. None of this is kept, so opening the
+  // app again is back at the stop.
   const [lookingAt, setLookingAt] = useState(null)
   function closeOverStop() {
     setChoosingOn(null)
@@ -829,25 +829,16 @@ function App() {
       />
     )
   } else if (overStop) {
-    // While You're Here: the suggestions, then a Photo Op Spot, then the way
-    // to it, each with ← to the one before. Resume Journey is the stop again.
+    // While You're Here: the suggestions, then a Photo Op Spot, each with ←
+    // to the one before. Resume Journey is the stop again.
     const step = stepText(journey, hereStop, hereStop.arrivedHeading, walkStep(here))
     if (overStop === 'spot') {
       content = (
         <PhotoSpotPage
           spot={photoSpot}
-          onDirections={() => lookAt('way', photoSpot.id)}
-          onResume={() => lookAt('back')}
-          onBack={() => lookAt('suggestions', photoSpot.id)}
-        />
-      )
-    } else if (overStop === 'way') {
-      content = (
-        <SpotDirectionsPage
-          spot={photoSpot}
           returnsTo={step}
           onResume={() => lookAt('back')}
-          onBack={() => lookAt('spot', photoSpot.id)}
+          onBack={() => lookAt('suggestions', photoSpot.id)}
         />
       )
     } else {
