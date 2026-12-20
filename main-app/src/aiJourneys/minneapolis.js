@@ -52,11 +52,6 @@ const stadium = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    do: 'Walk through The Commons, the park between the stadium and downtown, on your way to the river.',
-    food: 'There are plenty of cafés around The Commons and along Washington Avenue.',
-    restroom: 'Light-rail stations don’t have any. The next ones are at Mill City Museum.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'The whirlpool' },
@@ -84,10 +79,6 @@ const goldMedalPark = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'Flat, through the Downtown East streets' },
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Rest a minute at the top of the mound and look out over the river and the Guthrie’s blue walls.',
-    memory: 'Take a photo at the top with the Gold Medal Flour sign over your shoulder.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Named for a flour' },
@@ -119,11 +110,6 @@ const guthrie = {
   extraMeters: 450,
   effort: { level: 'easy', note: 'Next door, then up inside the theater' },
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'The lobby is open to everyone, not just theatre-goers. Take the escalator up to the Endless Bridge, then on up to the Amber Box.',
-    memory: 'Look at the city through the yellow glass of the Amber Box and take a photo: everything turns gold.',
-    restroom: 'In the theatre’s lobby.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A bridge to nowhere' },
@@ -152,12 +138,6 @@ const millCity = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Flat, gently down toward the river' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'After the Flour Tower, go up to the observation deck for the view down on St. Anthony Falls.',
-    memory: 'Stand in the ruin courtyard and take a photo of the sky framed by one of the burned-out windows.',
-    food: 'On summer Saturday mornings, the Mill City Farmers Market fills the train shed next door.',
-    restroom: 'In the museum.',
-  },
   nearby: [
     {
       name: 'Mill Ruins Park',
@@ -198,10 +178,6 @@ const stoneArchBridge = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'Flat, along the riverbank to the bridge' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Stop in the middle: it’s the one place where you can see the mills, the falls and the lock all together.',
-    memory: 'Take a photo of the skyline from the east end, with the arches curving toward it. It’s best at sunset.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Hill’s Folly' },
@@ -229,11 +205,6 @@ const stAnthonyMain = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Across the bridge, then a gentle rise up the east bank' },
   stayMinutes: [30, 60],
-  whileHere: {
-    do: 'Walk Main Street’s cobbles, then down to the path along the water.',
-    memory: 'Sit by the river with a drink and look back across at where you started: the mills, the falls and the bridge.',
-    food: 'Restaurants and bars line Main Street, several with patios on the river.',
-  },
   nearby: [
     {
       name: 'Pillsbury A-Mill',

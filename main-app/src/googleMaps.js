@@ -57,9 +57,9 @@ function metersBetween(a, b) {
   return Math.hypot(x, y) * 6371000
 }
 
-// The route from `from` to the stop, as points along it, or null if there
-// isn't one. `Route` is Google's, from its routes library.
-export async function findRoute(Route, from, stop) {
+// Google's route from `from` to the stop, or null if there isn't one, with
+// just the `fields` asked for. `Route` is Google's, from its routes library.
+async function askForRoute(Route, from, stop, fields) {
   let travelMode = TRAVEL_MODES[stop.travelMode] ?? 'WALKING'
   if (stop.travelMode === 'transit') {
     if (metersBetween(from, stop.mapPoint) >= WALKABLE_METERS) {
@@ -72,8 +72,37 @@ export async function findRoute(Route, from, stop) {
     origin: from,
     destination: stop.mapPoint,
     travelMode,
-    // Only the line itself: asking for more costs more.
-    fields: ['path'],
+    fields,
   })
-  return routes?.[0]?.path?.map((point) => ({ lat: point.lat, lng: point.lng })) ?? null
+  return routes?.[0]?.path ? routes[0] : null
+}
+
+const pointsOf = (route) => route.path.map((point) => ({ lat: point.lat, lng: point.lng }))
+
+// The route from `from` to the stop, as points along it, or null if there
+// isn't one. Only the line itself, as that's all these maps need.
+export async function findRoute(Route, from, stop) {
+  const route = await askForRoute(Route, from, stop, ['path'])
+  return route && pointsOf(route)
+}
+
+// The same, with how far it is and how long it takes: { path, meters,
+// minutes }. For the way to a Photo Op Spot (WhileHere.jsx), which nobody has
+// measured beforehand, as it depends on where you are. It's still one request.
+export async function findTimedRoute(Route, from, stop) {
+  const route = await askForRoute(Route, from, stop, ['path', 'distanceMeters', 'durationMillis'])
+  return (
+    route && {
+      path: pointsOf(route),
+      meters: route.distanceMeters,
+      minutes: Math.max(1, Math.round(route.durationMillis / 60000)),
+    }
+  )
+}
+
+// The same route in Google Maps itself (its app, if it's on the phone), with
+// turn-by-turn directions. Google Maps finds where you are on its own.
+export function googleMapsUrl(stop) {
+  const params = new URLSearchParams({ api: '1', destination: stop.mapPlace, travelmode: stop.travelMode })
+  return `https://www.google.com/maps/dir/?${params}`
 }

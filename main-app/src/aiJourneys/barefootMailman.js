@@ -43,9 +43,6 @@ const pier = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 20],
-  whileHere: {
-    food: 'There are restaurants right by the pier.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Take your shoes off. Today you’re carrying the mail.' },
@@ -72,10 +69,6 @@ const mailmansBeach = {
   travelMinutes: 22,
   effort: { level: 'moderate', note: 'North along the beach, on sand' },
   stayMinutes: [5, 10],
-  whileHere: {
-    do: 'Take your shoes off for the walk, the way the mailmen did.',
-    memory: 'Take a photo of your bare footprints side by side in the wet sand.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'The barefoot mailmen' },
@@ -127,10 +120,6 @@ const lighthouse = {
   travelMinutes: 1,
   effort: { level: 'easy', note: 'A few steps to the water' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'The lighthouse opens for tours a few times a year, run by its preservation society: check ahead if you’d like to climb it.',
-    memory: 'Take a photo of the two of you with the black-and-white tower behind you.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The light' },
@@ -156,9 +145,6 @@ const walkBack = {
   travelMinutes: 45,
   effort: { level: 'moderate', note: 'Back south along the beach' },
   stayMinutes: [15, 30],
-  whileHere: {
-    food: 'Reward yourselves at one of the restaurants by the pier.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Every week' },

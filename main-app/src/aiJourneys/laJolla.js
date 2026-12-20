@@ -73,9 +73,6 @@ const seals = {
   travelMinutes: 1,
   effort: { level: 'easy', note: 'A few steps to the railing' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Stay behind the rope and keep your voices down: the seals spook easily, especially when there are pups.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Taken over' },
@@ -101,10 +98,6 @@ const cove = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Flat, along the cliff-top path' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Keep well back from the sea lions: they look lazy, but they can bite.',
-    food: 'Ice cream and coffee shops are just up the hill on Prospect Street.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Louder neighbours' },
@@ -130,9 +123,6 @@ const cave = {
   travelMinutes: 6,
   effort: { level: 'moderate', note: 'Along Coast Boulevard, then about 145 steps down through the tunnel and back up' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Pay at the Cave Store, at the top of the steps, to go down.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A tunnel dug by hand' },
@@ -160,10 +150,6 @@ const coveSunset = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Back along Coast Boulevard' },
   stayMinutes: [30, 60],
-  whileHere: {
-    memory: 'Bring a blanket for the grass in Scripps Park, and stay until the sky turns pink.',
-    restroom: 'In Scripps Park, by the cove.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Everyone settles down' },

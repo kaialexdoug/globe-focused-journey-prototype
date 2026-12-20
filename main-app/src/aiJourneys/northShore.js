@@ -54,10 +54,6 @@ const lighthouse = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Walk out along the long breakwater toward the little light at its end, if the waves are calm.',
-    memory: 'Take a photo of the red brick lighthouse with the lake behind it: the first of the day’s lighthouses.',
-  },
   nearby: [
     {
       name: 'Two Harbors Breakwater Light',
@@ -97,10 +93,6 @@ const ednaG = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Flat, along the harbor' },
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'In summer, climb aboard on a tour and see the boiler room and the crew’s quarters.',
-    food: 'Betty’s Pies, just up Highway 61 from town, has been serving pie to North Shore travellers since the 1950s.',
-  },
   nearby: [
     {
       name: '3M Birthplace Museum',
@@ -149,9 +141,6 @@ const ionasBeach = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'A few minutes further up Highway 61, then a short path down to the beach' },
   stayMinutes: [20, 30],
-  whileHere: {
-    memory: 'Record a few seconds of the waves rolling the flat pink stones. It sounds like wind chimes.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'A beach of pink stone' },
@@ -179,11 +168,6 @@ const gooseberryFalls = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'Up the shore on Highway 61, then short paths to the falls' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Walk the river path from the upper falls down to the lower ones, then on to where the river meets the lake.',
-    memory: 'Take a photo of the Upper Falls from the walkway under the highway bridge.',
-    restroom: 'In the visitor center.',
-  },
   ...BUILD,
   detours: [ionasBeach],
   detoursNote: ONE_DETOUR_NOTE,
@@ -217,11 +201,6 @@ const splitRock = {
   travelMinutes: 12,
   effort: { level: 'easy', note: 'Up Highway 61, past the turn for Iona’s Beach' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Climb to the top of the lighthouse if it’s open, and see the lens that once flashed out across the lake.',
-    memory: 'Find the spot by the shore where the lighthouse stands right above you, and take the classic photo.',
-    restroom: 'In the history center.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'After the storm' },
@@ -249,11 +228,6 @@ const palisadeHead = {
   travelMinutes: 19,
   effort: { level: 'easy', note: 'Up Highway 61, then a narrow, steep road to the top' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Stay well back from the edge. There are no railings, and the drop is straight down to the lake.',
-    memory: 'Sit on the rock and watch the light change on the water: the last view of the day.',
-    restroom: 'The nearest are at Tettegouche’s visitor center, just up the shore.',
-  },
   nearby: [
     {
       name: 'Tettegouche State Park',

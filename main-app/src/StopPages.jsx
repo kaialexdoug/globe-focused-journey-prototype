@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import EmbedMap from './EmbedMap.jsx'
 import { SectionHeader } from './Header.jsx'
 import {
   ArrowLeftIcon,
@@ -10,12 +11,9 @@ import {
   ClockIcon,
   CloseIcon,
   CulinaryIcon,
-  HeartIcon,
-  InteractiveIcon,
   NavigateIcon,
   ParthenonIcon,
   PinIcon,
-  RestroomIcon,
   RouteIcon,
   StarIcon,
 } from './Icons.jsx'
@@ -23,10 +21,10 @@ import LiveMap from './LiveMap.jsx'
 import Narration from './Narration.jsx'
 import PhotoScreen from './PhotoScreen.jsx'
 import StopWeather from './StopWeather.jsx'
-import { MAPS_API_KEY } from './config.js'
-import { PARTS } from './journeyOrder.js'
+import { WhileHereCard } from './WhileHere.jsx'
+import { googleMapsUrl } from './googleMaps.js'
+import { PARTS, stepText } from './journeyOrder.js'
 import { detourAddsText, stayText } from './journeyTimes.js'
-import { locationAllowed } from './locationAccess.js'
 import { narrationFor } from './storyThread.js'
 import { isImperial, toMiles, toYards, useUnits, YARDS_UP_TO } from './units.js'
 
@@ -45,39 +43,33 @@ function numberWord(count) {
 // and which step of the journey it is ("Discovery · Step 2 of 5"), its label
 // and its name. What to do there (`children`) is under that, and scrolls,
 // with a small END JOURNEY under its main button (unless the screen has an
-// END JOURNEY button of its own: `endLink`). A detour isn't one of the
-// journey's steps, so it just says Detour. Off the journey's order, the step
-// is which stop of the walk it is (`step`, journeyOrder.js), not of the
-// journey.
+// END JOURNEY button of its own: `endLink`). `step` is which stop of the walk
+// it is, off the journey's order (stepText in journeyOrder.js).
 function StopScreen({
   className,
   journey,
   stop,
   heading,
   label,
-  step: walkStep,
+  step,
   endLink = true,
   onBack,
   onSkip,
   onStopJourney,
   children,
 }) {
-  const index = journey.route.indexOf(stop)
-  const step = walkStep ?? index + 1
-  const kicker = index === -1 ? heading : `${heading} · Step ${step} of ${journey.route.length}`
-
   return (
     <PhotoScreen
       className={className}
       photo={stop.photo}
       photoAlt={stop.photoAlt}
       photoPosition={stop.photoPosition}
-      kicker={kicker}
+      kicker={stepText(journey, stop, heading, step)}
       label={label}
       title={stop.name}
       onBack={onBack}
       onSkip={onSkip}
-      skipLabel={index === -1 ? 'Skip this detour' : 'Skip this step'}
+      skipLabel={journey.route.includes(stop) ? 'Skip this step' : 'Skip this detour'}
     >
       {children}
       {endLink && <EndJourney onStopJourney={onStopJourney} />}
@@ -92,74 +84,6 @@ export function EndJourney({ onStopJourney }) {
     <button className="backBtn pageEndLink endJourney" onClick={onStopJourney}>
       End Journey
     </button>
-  )
-}
-
-// The same route in Google Maps itself (its app, if it's on the phone), with
-// turn-by-turn directions. Google Maps finds where you are on its own.
-function googleMapsUrl(stop) {
-  const params = new URLSearchParams({ api: '1', destination: stop.mapPlace, travelmode: stop.travelMode })
-  return `https://www.google.com/maps/dir/?${params}`
-}
-
-// The simpler map, Google's embedded one: the route from where you were
-// when it opened, without following you. For stops without an exact spot on
-// their card, and whenever the live map can't load. `children` go on top of
-// the map, like Open in Google Maps on a stop's directions screen, and on
-// top of the placeholder while it loads, so they can be used straight away.
-function EmbedMap({ stop, children }) {
-  const [origin, setOrigin] = useState(null)
-  // No location (not allowed when the app opened, unavailable, or too slow)
-  // still gets a map: just the stop on its own, without directions to it.
-  const [locationFailed, setLocationFailed] = useState(() => !locationAllowed() || !('geolocation' in navigator))
-
-  useEffect(() => {
-    if (!locationAllowed() || !('geolocation' in navigator)) {
-      return
-    }
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setOrigin({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        })
-      },
-      () => setLocationFailed(true),
-      { timeout: 10000 },
-    )
-  }, [])
-
-  const place = encodeURIComponent(stop.mapPlace)
-  let mapSrc = null
-  if (origin) {
-    mapSrc = `https://www.google.com/maps/embed/v1/directions?key=${MAPS_API_KEY}&origin=${origin.lat},${origin.lng}&destination=${place}&mode=${stop.travelMode}`
-  } else if (locationFailed) {
-    mapSrc = `https://www.google.com/maps/embed/v1/place?key=${MAPS_API_KEY}&q=${place}`
-  }
-
-  if (!mapSrc) {
-    // The same size as the map, so nothing jumps when it arrives.
-    return (
-      <div className="mapPlaceholder">
-        <span role="status">Loading your location and map…</span>
-        {children}
-      </div>
-    )
-  }
-
-  return (
-    <>
-      {locationFailed && <p className="mapNote">We couldn't find your location — here's {stop.name}.</p>}
-      <div className="mapContainer">
-        <iframe
-          title={`Map to ${stop.name}`}
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          src={mapSrc}
-        ></iframe>
-        {children}
-      </div>
-    </>
   )
 }
 
@@ -252,48 +176,6 @@ function StayCard({ stop }) {
           <p className="startCardNote">Just a guide for planning your day. There’s no rush.</p>
         </div>
       </div>
-    </div>
-  )
-}
-
-// While you're here (`whileHere` on a stop, 14 Dec 2026, the developer's
-// request), under the suggested time: the bridge from the story to the stop
-// itself. Things to do here and a way to make a memory of it, written for the
-// kind of journey it is (a couple's, a family's, friends', one person's), then
-// somewhere to eat or drink nearby and the nearest restrooms. Each is a
-// sentence or two (or a list of them); any a stop doesn't have is left out,
-// and so is the whole card if it has none. Choosing these for each traveller,
-// rather than for the journey, is for later.
-const WHILE_HERE = [
-  { key: 'do', label: 'Things to do', RowIcon: InteractiveIcon },
-  { key: 'memory', label: 'Make a memory', RowIcon: HeartIcon },
-  { key: 'food', label: 'Food & drink', RowIcon: CulinaryIcon },
-  { key: 'restroom', label: 'Restrooms', RowIcon: RestroomIcon },
-]
-
-function WhileHereCard({ whileHere }) {
-  const rows = WHILE_HERE.filter(({ key }) => whileHere?.[key]?.length > 0)
-  if (rows.length === 0) {
-    return null
-  }
-  return (
-    <div className="startCard whileHere">
-      <p className="startCardLabel">While you’re here</p>
-      <ul className="whileHereList">
-        {rows.map(({ key, label, RowIcon }) => (
-          <li key={key} className="whileHereRow">
-            <RowIcon />
-            <div>
-              <p className="whileHereLabel">{label}</p>
-              {[whileHere[key]].flat().map((text) => (
-                <p key={text} className="whileHereText">
-                  {text}
-                </p>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }
@@ -451,9 +333,11 @@ function DetourAdds({ detours }) {
 }
 
 // Being there: the stop again, then its narration, the suggested time to
-// spend there, and any interesting spots nearby. If there are detours to offer (`detoursLeft`, the ones not
-// taken yet), they come next, saying how much time they'd add, with CONTINUE
-// underneath for skipping them. On a detour, `detoursFrom` is the stop the
+// spend there, While You're Here (`whileHere`, from whileHere.js, with View
+// Suggestions going to its own screen), and any interesting spots nearby. If
+// there are detours to offer (`detoursLeft`, the ones not taken yet), they
+// come next, saying how much time they'd add, with CONTINUE underneath for
+// skipping them. On a detour, `detoursFrom` is the stop the
 // detours belong to. The last stop says Finish Journey instead of Continue
 // (`continueLabel`).
 export function ArrivedPage({
@@ -468,6 +352,9 @@ export function ArrivedPage({
   onChooseStop,
   standardOrder = true,
   step,
+  whileHere,
+  cameBack,
+  onSeeSuggestions,
   onBack,
   onSkip,
   onStopJourney,
@@ -492,7 +379,7 @@ export function ArrivedPage({
 
       {stop.stayMinutes && <StayCard stop={stop} />}
 
-      <WhileHereCard whileHere={stop.whileHere} />
+      {whileHere && <WhileHereCard whileHere={whileHere} cameBack={cameBack} onOpen={onSeeSuggestions} />}
 
       {stop.nearby?.length > 0 && <NearbySpots spots={stop.nearby} />}
 

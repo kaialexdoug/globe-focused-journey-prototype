@@ -54,10 +54,6 @@ const hobie = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'Watch the windsurfers and kitesurfers out on the water.',
-    memory: 'Take a family photo with downtown Miami across the bay behind you.',
-  },
   nearby: [
     {
       name: 'The Rusty Pelican',
@@ -96,10 +92,6 @@ const natureCenter = {
   travelMinutes: 9,
   effort: { level: 'easy', note: 'A short drive over the Bear Cut bridge' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Ask about the center’s guided seagrass walks, when you wade into the bay with nets.',
-    restroom: 'In the nature center.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Before the coconuts' },
@@ -126,10 +118,6 @@ const beach = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short drive to the beach car park, or about 1 km on foot' },
   stayMinutes: [60, 90],
-  whileHere: {
-    food: 'There are snack stands along the beach.',
-    restroom: 'Along the beach.',
-  },
   nearby: [
     {
       name: 'The Plantation Palms',
@@ -169,9 +157,6 @@ const gardens = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'A short drive south through the park' },
   stayMinutes: [30, 45],
-  whileHere: {
-    memory: 'Take a photo of a peacock with its tail fanned out, if one will show off for you.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Miami’s first zoo' },
@@ -199,9 +184,6 @@ const noNameHarbor = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Through the village to the state park at the island’s tip' },
   stayMinutes: [45, 75],
-  whileHere: {
-    restroom: 'In the park.',
-  },
   nearby: [
     {
       name: 'Boater’s Grill',

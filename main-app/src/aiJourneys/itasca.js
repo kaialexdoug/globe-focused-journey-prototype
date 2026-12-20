@@ -51,11 +51,6 @@ const douglasLodge = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Step into the lodge and look at the old photos of the park’s early days.',
-    memory: 'Take a photo on the lodge’s porch, at the start of the day.',
-    food: 'In summer, Douglas Lodge’s dining room serves meals.',
-  },
   nearby: [
     {
       name: 'Forest Inn',
@@ -94,10 +89,6 @@ const preachersGrove = {
   travelMinutes: 19,
   effort: { level: 'easy', note: 'A gentle trail along the lake, a little up and down' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Walk the short trail through the grove, and put a hand on the bark of a pine that’s older than Minnesota.',
-    memory: 'Lie down on the soft needles and take a photo straight up the trunks.',
-  },
   nearby: [
     {
       name: 'Old Timer’s Cabin',
@@ -140,9 +131,6 @@ const fireTower = {
   travelMinutes: 24,
   effort: { level: 'moderate', note: 'A drive around Wilderness Drive and a short walk, then 100 feet of stairs to the top' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Climb the tower only if you’re happy with heights: it’s about 100 feet up, and open to the wind.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'Watching for smoke' },
@@ -173,10 +161,6 @@ const headwatersCenter = {
   travelMinutes: 32,
   effort: { level: 'easy', note: 'A 19-minute walk back to the lodge, then a 13-minute drive up the lake' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Look at the exhibits on the river’s whole journey, about 2,300 miles to the Gulf of Mexico.',
-    restroom: 'In the center.',
-  },
   ...BUILD,
   detours: [fireTower],
   detoursNote: ONE_DETOUR_NOTE,
@@ -206,11 +190,6 @@ const headwaters = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'A short, flat path to the shore' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Dip a hand in the water. It takes about three months to reach the Gulf of Mexico.',
-    memory: 'Take a photo of everyone on the stepping stones, with the whole Mississippi under your feet.',
-    restroom: 'At the Headwaters Center, a short walk back.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The river at its start' },
@@ -240,10 +219,6 @@ const lakeItasca = {
   travelMinutes: 18,
   effort: { level: 'easy', note: 'Back to the car, then the drive back down to the lodge' },
   stayMinutes: [30, 60],
-  whileHere: {
-    do: 'In summer, rent a canoe or kayak, or take the boat tour from the dock below the lodge.',
-    memory: 'Sit on the end of a dock with your feet over the water, and stay while the light goes.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'On the shore' },

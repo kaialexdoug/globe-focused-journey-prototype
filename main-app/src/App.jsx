@@ -16,6 +16,7 @@ import LocationPrompt from './LocationPrompt.jsx'
 import MyJourneysPage from './MyJourneysPage.jsx'
 import TripPage from './TripPage.jsx'
 import TripPlannerPage from './TripPlannerPage.jsx'
+import { PhotoSpotPage, SpotDirectionsPage, SuggestionsPage } from './WhileHere.jsx'
 import { SaveTripPrompt } from './TripPrompts.jsx'
 import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
 import {
@@ -51,7 +52,8 @@ import {
   withJourneyStarted,
   withJourneyCompleted,
 } from './profileStore'
-import { NEW_WALK, PARTS, nextPart, stepOf, stopsLeft, withVisited } from './journeyOrder.js'
+import { NEW_WALK, PARTS, nextPart, stepOf, stepText, stopsLeft, withVisited } from './journeyOrder.js'
+import { suggestionsFor } from './whileHere.js'
 import {
   dayTitles,
   newDay,
@@ -260,6 +262,16 @@ function App() {
   // Choose Next Stop, while it's open over a stop's arrived screen: that
   // screen's page.
   const [choosingOn, setChoosingOn] = useState(null)
+  // While You're Here, the same way: { page, screen, spotId }, the arrived
+  // screen it's over, and which of its own screens is open: 'suggestions', a
+  // Photo Op Spot ('spot', whose id is `spotId`) or the way there ('way').
+  // 'back' is none of them: the stop again, where you left it. None of this
+  // is kept, so opening the app again is back at the stop.
+  const [lookingAt, setLookingAt] = useState(null)
+  function closeOverStop() {
+    setChoosingOn(null)
+    setLookingAt(null)
+  }
 
   // The page a journey will start on, while "Make a profile?" asks first.
   const [pendingStart, setPendingStart] = useState(null)
@@ -447,7 +459,7 @@ function App() {
     setWalk(leaving ? withVisited(nextWalk, leaving) : nextWalk)
     setTrail([...trail, { page, detourId: detour?.id ?? null }])
     setDetour(nextDetour)
-    setChoosingOn(null)
+    closeOverStop()
     setPage(next)
   }
 
@@ -671,7 +683,7 @@ function App() {
     setDetour(null)
     setDetoursTaken([])
     setWalk(NEW_WALK)
-    setChoosingOn(null)
+    closeOverStop()
     setTrail([{ page: 'getReady', detourId: null }])
     setRevisitingMemory(false)
     setProgress(null)
@@ -687,7 +699,7 @@ function App() {
     setDetoursTaken(progress.detoursTaken)
     setTrail(progress.trail ?? [])
     setWalk(progress.walk ?? walkBefore(progress))
-    setChoosingOn(null)
+    closeOverStop()
     setRevisitingMemory(false)
     setPage(progress.page)
   }
@@ -704,7 +716,7 @@ function App() {
     setProgress(null)
     setTrail([])
     setWalk(NEW_WALK)
-    setChoosingOn(null)
+    closeOverStop()
     setRevisitingMemory(false)
     setMyTab('completed')
     setPage('memory')
@@ -719,7 +731,7 @@ function App() {
     setDetoursTaken([])
     setTrail([])
     setWalk(NEW_WALK)
-    setChoosingOn(null)
+    closeOverStop()
     if (myTab === 'current') {
       setMyTab('saved')
     }
@@ -756,6 +768,19 @@ function App() {
   const here = onJourney ? (JOURNEY_PAGES[page] ?? 'build') : null
   const nextUp = here ? nextPart(journey, here, walk) : null
 
+  // While You're Here, on a stop's arrived screen: what there is to do there
+  // for whoever's picked in Home's preferences, and which of its screens is
+  // open over the stop, if any.
+  let hereStop = null
+  if (onJourney && page.endsWith('Info')) {
+    hereStop = page === 'detourInfo' ? detour : journey[here]
+  }
+  const whileHere = hereStop && suggestionsFor(journey, hereStop, feedPrefs)
+  const looking = whileHere && lookingAt?.page === page ? lookingAt : null
+  const photoSpot = whileHere?.rows.find((each) => each.id === looking?.spotId)
+  const lookAt = (screen, spotId = null) => setLookingAt({ page, screen, spotId })
+  const overStop = looking && looking.screen !== 'back' ? looking.screen : null
+
   // The bottom of a stop's arrived screen: CONTINUE to the recommended next
   // stop (FINISH JOURNEY from the last one left), "Next stop: …", and on the
   // journeys made for it (`editable`), CHOOSE NEXT STOP, while there's a stop
@@ -767,6 +792,9 @@ function App() {
     nextStop: nextUp ? journey[nextUp] : null,
     onChooseStop: canChoose ? () => setChoosingOn(page) : null,
     standardOrder: !walk.offOrder,
+    whileHere,
+    cameBack: looking?.screen === 'back',
+    onSeeSuggestions: () => lookAt('suggestions'),
   }
 
   // Off the journey's order, a stop's directions say "Your next stop", or
@@ -800,6 +828,40 @@ function App() {
         onBack={() => setChoosingOn(null)}
       />
     )
+  } else if (overStop) {
+    // While You're Here: the suggestions, then a Photo Op Spot, then the way
+    // to it, each with ← to the one before. Resume Journey is the stop again.
+    const step = stepText(journey, hereStop, hereStop.arrivedHeading, walkStep(here))
+    if (overStop === 'spot') {
+      content = (
+        <PhotoSpotPage
+          spot={photoSpot}
+          onDirections={() => lookAt('way', photoSpot.id)}
+          onResume={() => lookAt('back')}
+          onBack={() => lookAt('suggestions', photoSpot.id)}
+        />
+      )
+    } else if (overStop === 'way') {
+      content = (
+        <SpotDirectionsPage
+          spot={photoSpot}
+          returnsTo={step}
+          onResume={() => lookAt('back')}
+          onBack={() => lookAt('spot', photoSpot.id)}
+        />
+      )
+    } else {
+      content = (
+        <SuggestionsPage
+          stop={hereStop}
+          kicker={step}
+          whileHere={whileHere}
+          fromSpot={looking.spotId}
+          onOpenSpot={(id) => lookAt('spot', id)}
+          onBack={() => lookAt('back')}
+        />
+      )
+    }
   } else if (page === 'profile') {
     content = (
       <ProfilePage
@@ -1119,6 +1181,14 @@ function App() {
     pendingSwitch !== null ||
     leavingPlanner !== null
 
+  // Each screen's own, as two of them can be over a stop's arrived screen.
+  let screenKey = page
+  if (choosingOn === page) {
+    screenKey = `${page}:choose`
+  } else if (overStop) {
+    screenKey = `${page}:${overStop}`
+  }
+
   // On a phone this is the whole screen. On a laptop it's drawn as a phone
   // in the middle of the window — see the bottom of App.css.
 
@@ -1129,7 +1199,7 @@ function App() {
         {/* Keyed by page so each screen starts scrolled to the top. Inert while
             a box is up over it, so nothing behind can be tapped or tabbed to,
             and the same goes for the navbar. */}
-        <div className="screen" key={choosingOn === page ? `${page}:choose` : page} inert={boxOpen}>
+        <div className="screen" key={screenKey} inert={boxOpen}>
           {content}
         </div>
 

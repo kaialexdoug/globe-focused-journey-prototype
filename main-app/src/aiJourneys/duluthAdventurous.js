@@ -51,10 +51,6 @@ const trailhead = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    do: 'Check you’ve both got water and a light: there’s nothing on the trail.',
-    restroom: 'None here. The nearest are at Jay Cooke State Park.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'A missionary’s hill' },
@@ -81,9 +77,6 @@ const tunnel = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'A short walk along the trail' },
   stayMinutes: [10, 15],
-  whileHere: {
-    memory: 'Take a photo of the two of you in silhouette against the tunnel’s mouth.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Straight through' },
@@ -111,10 +104,6 @@ const summit = {
   travelMinutes: 13,
   effort: { level: 'moderate', note: 'A climb of about 80 m, steep and rocky on the summit spur' },
   stayMinutes: [15, 25],
-  whileHere: {
-    do: 'Find a ledge to sit on, have a snack and get your breath back.',
-    memory: 'Take a photo at the top, with the whole valley behind you.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The whole valley' },
@@ -143,10 +132,6 @@ const swingingBridge = {
   travelMinutes: 32,
   effort: { level: 'easy', note: 'Back down to the car (about 15 minutes), then a drive up the river' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Look down at the tilted slate ledges the river pours over. Stay off the rocks near the water: the current is dangerous.',
-    restroom: 'At the River Inn visitor center, by the bridge.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The bridge the river keeps taking back' },
@@ -174,9 +159,6 @@ const oldenburgPoint = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'A short drive along the park road' },
   stayMinutes: [20, 30],
-  whileHere: {
-    memory: 'Bring a picnic and eat it at one of the old stone tables, looking out over the valley.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Built by hand' },

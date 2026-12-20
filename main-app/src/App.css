@@ -6279,14 +6279,86 @@ button.detailBar:active {
   margin: 28px 0 0;
 }
 
-/* While you're here (WhileHereCard in StopPages.jsx), just under the
-   suggested time and outlined like it: a row for each thing (things to do,
-   make a memory, food and drink, restrooms), its icon beside it. */
-.arrivedPage .whileHere {
+/* While you're here (WhileHere.jsx), just under the suggested time and
+   outlined like it: the Unfold Suggestion, and View Suggestions. Then the
+   same card on a screen of its own, with a row for each category, and a Photo
+   Op Spot's two screens. */
+.whileHere {
   margin: 16px 0 0;
+  background-color: var(--surface);
 }
 
-.whileHereList {
+.suggestionsPage .whileHere {
+  margin-top: 14px;
+  padding-bottom: 4px;
+}
+
+.hereHeading {
+  margin: 0 0 12px;
+  font: var(--type-experience-title);
+  letter-spacing: 0;
+  color: var(--text-h);
+}
+
+/* UNFOLD SUGGESTION, in orange with its sparkle, then the suggestion. */
+.hereLeadLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font: var(--type-duration);
+  letter-spacing: 0;
+  color: var(--orange-mark);
+}
+
+.hereLeadLabel svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+
+.hereLeadText {
+  font: var(--type-body-large);
+  color: var(--text-h);
+}
+
+/* On the suggestions screen, on a pale peach panel. */
+.hereLeadBox {
+  padding: 13px 14px 14px;
+  border-radius: 12px;
+  background-color: var(--choice-peach);
+}
+
+/* Tall enough to tap, with its words still lined up with the card's. */
+.hereView {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  margin: 4px 0 -10px;
+  padding: 0;
+  background: none;
+  border: none;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.hereView svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
+}
+
+.hereText {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+/* Only practical things, with no suggestion to lead with. */
+.herePlain {
   display: grid;
   gap: 16px;
   margin: 0;
@@ -6294,13 +6366,13 @@ button.detailBar:active {
   list-style: none;
 }
 
-.whileHereRow {
+.herePlain li {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
 
-.whileHereRow svg {
+.herePlain svg {
   flex-shrink: 0;
   width: 22px;
   height: 22px;
@@ -6308,21 +6380,246 @@ button.detailBar:active {
   color: var(--accent-ink);
 }
 
-.whileHereLabel {
+/* A row for each category, with a thin line between them. */
+.hereRows {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hereRow + .hereRow {
+  border-top: 1px solid var(--border);
+}
+
+.hereRowHeading {
+  margin: 0;
+}
+
+.hereRowToggle {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hereRowIcon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--accent-ink);
+}
+
+.hereRowWords {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hereRowName {
+  font: var(--type-duration);
+  letter-spacing: 0;
+  color: var(--accent-ink);
+}
+
+.hereRowTitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.hereRowEnd {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+}
+
+/* The plus turns into a cross once the row's open. */
+.hereRowEnd.isPlus {
+  transition: transform 0.3s ease;
+}
+
+.hereRow.isOpen .hereRowEnd.isPlus {
+  transform: rotate(45deg);
+}
+
+/* Lined up under the row's words. */
+.hereRowBody {
+  display: grid;
+  gap: 9px;
+  padding: 0 4px 16px 35px;
+}
+
+/* When it's open, say, with a small symbol. */
+.hereFact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.hereFact svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--accent-ink);
+}
+
+.hereChecked {
+  margin-top: 14px;
+  text-align: left;
+}
+
+/* A Photo Op Spot, and the way to it: ← and where it goes, the screen's name
+   in the serif, then everything down the left. */
+.spotPage {
+  text-align: left;
+}
+
+.spotPageTitle {
+  margin: 0 0 14px;
+  font: var(--type-page-title);
+  letter-spacing: 0;
+  color: var(--text-h);
+}
+
+/* The whole photo, so you can see how it's framed. An upright one is no
+   taller than this, in the middle. */
+.spotPhoto {
+  margin: 0;
+}
+
+.spotPhoto img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 0 auto;
+  border-radius: 15px;
+}
+
+.spotPhoto figcaption {
+  margin-top: 7px;
+  font: var(--type-caption);
+  color: var(--ink-faint);
+}
+
+.spotPhoto a {
+  color: inherit;
+}
+
+.spotName {
+  margin: 18px 0 6px;
+  font: var(--type-card-title);
+  letter-spacing: 0;
+  color: var(--text-h);
+}
+
+/* STAND HERE, FACE and so on, each with its words under it. */
+.spotGuide {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.spotGuide dt {
+  margin-bottom: 2px;
+  font: var(--type-duration);
+  letter-spacing: 0;
+  color: var(--accent-ink);
+}
+
+.spotGuide dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+/* A gray panel with a symbol: the exact spot (or that there isn't one), and
+   the last of the way there. */
+.spotBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--outline);
+  border-radius: 15px;
+  background-color: var(--box-gray);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.spotBox svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--accent-ink);
+}
+
+.spotBoxName {
   margin-bottom: 3px;
   font-size: 14px;
   font-weight: 600;
   color: var(--text-h);
 }
 
-.whileHereText {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-body);
+.spotBox p + p:not(.spotBoxName) {
+  margin-top: 3px;
 }
 
-.whileHereText + .whileHereText {
-  margin-top: 6px;
+.spotPage .introBtn {
+  margin-top: 20px;
+}
+
+.spotPage .introBtn + .introBtn {
+  margin-top: 10px;
+}
+
+/* How far the photo spot is from where you are, once the map's found out. */
+.spotRoute {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--type-duration);
+  letter-spacing: 0;
+  color: var(--text-h);
+}
+
+.spotRoute svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--accent-ink);
+}
+
+.spotRouteNote {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hereRowEnd.isPlus {
+    transition: none;
+  }
 }
 
 /* Interesting spots near a stop (NearbySpots in StopPages.jsx), after the

@@ -50,10 +50,6 @@ const lowellPark = {
   travelMode: 'driving',
   travelMinutes: 0,
   stayMinutes: [10, 20],
-  whileHere: {
-    do: 'Walk down to the water’s edge and watch the boats on the St. Croix.',
-    memory: 'Take a photo of the Lift Bridge from the park: you’ll be back here at dusk to see it lit up.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'A town named for calm water' },
@@ -81,11 +77,6 @@ const mainStreet = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Flat, a block in from the river' },
   stayMinutes: [45, 60],
-  whileHere: {
-    do: 'Browse the antique and book shops: Stillwater was America’s first “booktown”.',
-    memory: 'Pick up an old postcard of Stillwater in an antique shop, and send it to someone.',
-    food: 'Main Street has cafés, bakeries and restaurants, some with river views.',
-  },
   nearby: [
     {
       name: 'Isaac Staples’ Sawmill',
@@ -128,9 +119,6 @@ const wardensHouse = {
   extraMeters: 1364,
   effort: { level: 'easy', note: 'Down off the hill and north along the edge of town' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Walk round the rooms, set out as they were when the prison warden’s family lived here.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The warden’s house' },
@@ -158,10 +146,6 @@ const courthouse = {
   travelMinutes: 13,
   effort: { level: 'moderate', note: 'Uphill: a climb of about 40 metres to the courthouse on its hill' },
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Look in, if it’s open, at the old courtroom.',
-    food: 'Nelson’s Ice Cream is just up the hill. The smallest size is plenty.',
-  },
   nearby: [
     {
       name: 'Nelson’s Ice Cream',
@@ -203,10 +187,6 @@ const liftBridge = {
   travelMinutes: 14,
   effort: { level: 'easy', note: 'Downhill all the way back to the river' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'If the bridge goes up while you’re here, stop and watch the middle lift straight up for a boat.',
-    memory: 'Stand with one foot in each state at the middle, and take a photo.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The last of its kind' },
@@ -235,11 +215,6 @@ const riverfront = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Back off the bridge into Lowell Park' },
   stayMinutes: [30, 60],
-  whileHere: {
-    do: 'Find a bench and stay until the bridge lights come on.',
-    memory: 'Take a photo of the lit-up bridge with its reflection on the water.',
-    food: 'The restaurants along Main Street, just behind the park, are open into the evening.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'Where the town began' },

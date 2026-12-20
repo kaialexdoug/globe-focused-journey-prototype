@@ -95,15 +95,9 @@ export const kawagoeStation = {
   // (`effort`), for the route preview (RoutePreview.jsx).
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  // While you're here, the card under the suggested time (WhileHereCard in
-  // StopPages.jsx): `do` (things to do here) and `memory` (a way to make
-  // a memory of it), written for the kind of journey it is, then `food`
-  // (somewhere to eat or drink nearby) and `restroom` (the nearest). Each
-  // is a sentence or two; leave out any there's nothing reliable to say.
-  whileHere: {
-    do: 'Pick up a map of the old town at the tourist information center in the station.',
-    restroom: 'In the station.',
-  },
+  // While You're Here, the card under the suggested time, isn't here: what
+  // to do at each stop is in suggestions/, a file for each journey
+  // (whileHere.js).
   // Optional: interesting spots close by, each with what it is and about how
   // far it is from here, listed after the suggested time. Only ones that are
   // really worth it, so most stops have none. With a `photo` (and
@@ -153,9 +147,6 @@ export const imofukudo = {
   travelMinutes: 22,
   effort: { level: 'easy', note: 'Flat, straight up through town' },
   stayMinutes: [20, 30],
-  whileHere: {
-    memory: 'Take a photo of your torched sweet potato before the first bite.',
-  },
 
   directionsHeading: 'Discovery',
   directionsLabel: 'Your next stop',
@@ -200,9 +191,6 @@ export const kawagoeMuseum = {
   extraMeters: 432,
   effort: { level: 'easy', note: 'Flat, east through town' },
   stayMinutes: [30, 45],
-  whileHere: {
-    restroom: 'In the museum.',
-  },
 
   directionsHeading: 'Detour',
   directionsLabel: 'Your detour',
@@ -239,9 +227,6 @@ export const kawagoeCastle = {
   extraMeters: 618,
   effort: { level: 'easy', note: 'Flat, east through town' },
   stayMinutes: [20, 30],
-  whileHere: {
-    memory: 'Hum the old song “Tōryanse” as you walk the narrow path to Miyoshino Shrine.',
-  },
   nearby: [
     {
       name: 'Miyoshino Shrine',
@@ -286,10 +271,6 @@ export const tokiNoKane = {
   travelMinutes: 7,
   effort: { level: 'easy', note: 'Flat, up the old merchant street' },
   stayMinutes: [10, 20],
-  whileHere: {
-    do: 'If you can, be here when the bell rings: at 6 AM, noon, 3 PM and 6 PM.',
-    memory: 'Wander into Kashiya Yokocho, the old sweet-shop alley, and try the famous long fu-gashi stick.',
-  },
   nearby: [
     {
       name: 'Kashiya Yokocho',
@@ -340,11 +321,6 @@ export const hikawaShrine = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Flat, through quieter streets' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Fish for your fortune: the shrine’s omikuji come inside little paper sea bream, which you catch with a tiny rod.',
-    memory: 'Write a wish on an ema, the shrine’s wooden prayer plaques, and hang it in the tunnel with the others.',
-    restroom: 'At the shrine.',
-  },
 
   directionsHeading: 'Peak',
   directionsLabel: 'Your next stop',
@@ -379,9 +355,6 @@ export const maruya = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Flat, back toward the old merchant street' },
   stayMinutes: [45, 60],
-  whileHere: {
-    memory: 'Before you leave, each pick the best thing you ate today.',
-  },
 
   directionsHeading: 'Afterglow',
   directionsLabel: 'Your last stop',
@@ -609,10 +582,6 @@ export const odawaraStation = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    do: 'Pick up a map at the tourist information center in the station.',
-    restroom: 'In the station.',
-  },
   nearby: [
     {
       name: 'Hōjō Sōun statue',
@@ -662,11 +631,6 @@ export const kamabokoDori = {
   travelMinutes: 20,
   effort: { level: 'easy', note: 'Gently downhill through town toward the sea' },
   stayMinutes: [30, 60],
-  whileHere: {
-    do: 'Try a few different fish cakes: several shops sell them hot, to eat on the spot.',
-    memory: 'Buy a box of kamaboko to take home. It’s Odawara’s best-known gift.',
-    restroom: 'At Nariwai Kōryūkan, the old net merchant’s building, now a rest stop.',
-  },
   nearby: [
     {
       name: 'Nariwai Kōryūkan',
@@ -715,9 +679,6 @@ export const ninjaMuseum = {
   extraMeters: 161,
   effort: { level: 'easy', note: 'A few steps through the castle grounds' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Try the hands-on exhibits, and see how a ninja would have moved.',
-  },
 
   directionsHeading: 'Detour',
   directionsLabel: 'Your detour',
@@ -752,10 +713,6 @@ export const cultureMuseum = {
   travelMinutes: 17,
   effort: { level: 'easy', note: 'Back inland, with a gentle climb at the end into the castle grounds' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Wash your hands at the water basin and bow at Hōtoku Ninomiya Shrine, next door.',
-    memory: 'Find the statue of the young Ninomiya Kinjirō, reading as he carries firewood: the statue that once stood at schools all over Japan.',
-  },
   nearby: [
     {
       name: 'Hōtoku Ninomiya Shrine',
@@ -807,10 +764,6 @@ export const odawaraCastle = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'Up through the castle grounds, with some steps' },
   stayMinutes: [45, 60],
-  whileHere: {
-    memory: 'Take a photo of the white keep from the park below, framed by the pines.',
-    restroom: 'In the castle park.',
-  },
 
   directionsHeading: 'Peak',
   directionsLabel: 'Your next stop',
@@ -844,10 +797,6 @@ export const miyukinohama = {
   travelMinutes: 15,
   effort: { level: 'easy', note: 'Downhill through town to the sea' },
   stayMinutes: [30, 60],
-  whileHere: {
-    memory: 'Watch the sun go down over the bay, and each pick your favourite moment of the day.',
-    food: 'Uirō, on the old Tokaido a few minutes away, sells the soft sweet of the same name, made on the same spot for centuries.',
-  },
   nearby: [
     {
       name: 'Uirō',

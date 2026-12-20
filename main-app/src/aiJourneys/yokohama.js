@@ -56,9 +56,6 @@ const motomachi = {
   travelMode: 'transit',
   travelMinutes: 0,
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Look in at the old family shops, some going since the port opened.',
-  },
   nearby: [
     {
       name: 'Foreign General Cemetery',
@@ -98,11 +95,6 @@ const chinatown = {
   travelMinutes: 6,
   effort: { level: 'easy', note: 'Flat, just across the canal' },
   stayMinutes: [45, 60],
-  whileHere: {
-    memory: 'Take a photo under one of the big painted gates at dusk, when the lanterns glow.',
-    food: 'Try a nikuman, a steamed pork bun, hot from one of the stalls.',
-    restroom: 'There are public restrooms in Chinatown, and in Yamashita Park, next to it.',
-  },
   nearby: [
     {
       name: 'Kanteibyo',
@@ -144,10 +136,6 @@ const hikawaMaru = {
   extraMeters: 158,
   effort: { level: 'easy', note: 'Downhill from the Bluff to the waterfront' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Go on board and see the 1930s first-class lounges and the bridge.',
-    restroom: 'In Yamashita Park.',
-  },
   nearby: [
     {
       name: 'Hotel New Grand',
@@ -186,10 +174,6 @@ const harborViewPark = {
   travelMinutes: 17,
   effort: { level: 'moderate', note: 'Uphill at the end, onto the Bluff' },
   stayMinutes: [15, 30],
-  whileHere: {
-    memory: 'Take a photo of the Bay Bridge framed by roses, in May or the autumn.',
-    restroom: 'In the park.',
-  },
   nearby: [
     {
       name: 'British House Yokohama',
@@ -230,11 +214,6 @@ const osanbashi = {
   travelMinutes: 29,
   effort: { level: 'easy', note: 'Down off the Bluff, then flat along the waterfront' },
   stayMinutes: [30, 45],
-  whileHere: {
-    do: 'Walk up onto the rooftop deck: it’s free, and open all hours.',
-    memory: 'Take a photo of the skyline at blue hour, as the lights come on.',
-    restroom: 'In the terminal building.',
-  },
   nearby: [
     {
       name: 'Zō-no-hana Park',
@@ -273,11 +252,6 @@ const redBrick = {
   travelMinutes: 18,
   effort: { level: 'easy', note: 'Flat, around the water' },
   stayMinutes: [45, 60],
-  whileHere: {
-    memory: 'Make your own cup of instant noodles at the Cup Noodles Museum nearby: you design the cup and pick the flavours.',
-    food: 'Both warehouses have food stalls and restaurants inside.',
-    restroom: 'In the warehouses.',
-  },
   nearby: [
     {
       name: 'Cup Noodles Museum',

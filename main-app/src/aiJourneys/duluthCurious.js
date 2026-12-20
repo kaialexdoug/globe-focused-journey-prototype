@@ -51,10 +51,6 @@ const depot = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Look in at the old trains in the Lake Superior Railroad Museum, inside the Depot.',
-    restroom: 'In the Depot.',
-  },
   ...DEPARTURE,
   narration: [
     { kind: 'heading', text: 'A station for seven railways' },
@@ -83,10 +79,6 @@ const memorial = {
   travelMinutes: 17,
   effort: { level: 'easy', note: 'Through downtown, gently uphill' },
   stayMinutes: [15, 20],
-  whileHere: {
-    do: 'Stand for a quiet moment before you go on.',
-    memory: 'Bring a flower to leave, as many people do.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'June 15, 1920' },
@@ -115,9 +107,6 @@ const dylanHome = {
   travelMinutes: 12,
   effort: { level: 'hard', note: 'Steeply uphill: a climb of about 45 m in a few blocks' },
   stayMinutes: [10, 15],
-  whileHere: {
-    memory: 'Play one of his early songs as you walk back down the hill.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'Upstairs in a yellow duplex' },
@@ -146,9 +135,6 @@ const armory = {
   travelMinutes: 28,
   effort: { level: 'easy', note: 'Across the hillside and down toward the lake' },
   stayMinutes: [15, 25],
-  whileHere: {
-    memory: 'Play Buddy Holly’s “That’ll Be the Day” outside the hall where Dylan saw him play, three days before Holly died.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'January 31, 1959' },
@@ -176,10 +162,6 @@ const roseGarden = {
   travelMinutes: 3,
   effort: { level: 'easy', note: 'Just across London Road' },
   stayMinutes: [15, 30],
-  whileHere: {
-    memory: 'Take a photo among the roses, with the lake behind you. They’re at their best from late June to September.',
-    food: 'Fitger’s, a short walk back along the Lakewalk, has places to eat.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'A garden on a lid' },

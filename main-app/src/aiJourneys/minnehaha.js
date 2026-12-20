@@ -77,10 +77,6 @@ const depot = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Flat, into the park' },
   stayMinutes: [10, 15],
-  whileHere: {
-    do: 'On summer Sunday afternoons, volunteers often open the depot up. Step inside if they’re there.',
-    memory: 'Take a photo of the depot with the light-rail line behind it: two stations for the same park, 150 years apart.',
-  },
   nearby: [
     {
       name: 'John H. Stevens House',
@@ -123,9 +119,6 @@ const statue = {
   extraMeters: 112,
   effort: { level: 'easy', note: 'Flat, along the creek' },
   stayMinutes: [10, 15],
-  whileHere: {
-    memory: 'Take a photo of the two of you posed like the statue.',
-  },
   ...DETOUR,
   narration: [
     { kind: 'heading', text: 'The lovers of the poem' },
@@ -153,9 +146,6 @@ const longfellowHouse = {
   travelMinutes: 5,
   effort: { level: 'easy', note: 'Flat, through the park' },
   stayMinutes: [15, 20],
-  whileHere: {
-    memory: 'Read the opening lines of Longfellow’s The Song of Hiawatha aloud by the house: the poem that made the falls famous.',
-  },
   ...BUILD,
   detours: [statue],
   detoursNote: ONE_DETOUR_NOTE,
@@ -185,12 +175,6 @@ const falls = {
   travelMinutes: 4,
   effort: { level: 'easy', note: 'Flat, along the creek to the top of the falls' },
   stayMinutes: [20, 30],
-  whileHere: {
-    do: 'Before you go down, cross the little bridge above the falls and look over the edge.',
-    memory: 'Take a photo from the foot of the falls. Come back in winter, when they freeze, for a whole different picture.',
-    food: 'Sea Salt Eatery, by the falls, serves seafood from spring to fall. Expect lines at weekends.',
-    restroom: 'In the park, near the top of the falls.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'Falls on the move' },
@@ -219,10 +203,6 @@ const glen = {
   travelMinutes: 17,
   effort: { level: 'moderate', note: 'Down steps into the glen, then along the creek to the river. Coming back means climbing out again' },
   stayMinutes: [30, 60],
-  whileHere: {
-    do: 'In summer, when the water’s low and slow, take your shoes off and wade where the creek meets the Mississippi.',
-    memory: 'Skip a flat stone into the Mississippi from the mouth of the creek.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'The path the falls carved' },

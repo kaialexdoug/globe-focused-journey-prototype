@@ -49,9 +49,6 @@ const entrance = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [5, 10],
-  whileHere: {
-    restroom: 'At the park.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'You’re in what the Bahamas National Trust calls the jewel of Grand Bahama. Today, follow the water.' },
@@ -134,11 +131,6 @@ const goldRockBeach = {
   travelMinutes: 13,
   effort: { level: 'easy', note: 'Across the highway, then a level boardwalk through the mangroves' },
   stayMinutes: [60, 120],
-  whileHere: {
-    do: 'Time it for low tide, when wide flats of sand open up.',
-    memory: 'Walk out across the flats and take a photo of your footprints leading toward Gold Rock.',
-    food: 'Bring a picnic, and take everything back out with you.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'The Welcome Mat' },

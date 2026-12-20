@@ -44,9 +44,6 @@ const powell = {
   travelMode: 'walking',
   travelMinutes: 0,
   stayMinutes: [15, 30],
-  whileHere: {
-    do: 'Buy your tickets at the booth, or on the MuniMobile app, before you join the line.',
-  },
   ...DEPARTURE,
   narration: [
     { className: 'narrationLead', text: 'Today the city is your playground. First, the most famous ride in town.' },
@@ -75,9 +72,6 @@ const lombard = {
   travelMinutes: 26,
   effort: { level: 'easy', note: 'A cable car ride over the hills' },
   stayMinutes: [15, 25],
-  whileHere: {
-    memory: 'Take a family photo from the bottom, looking up at the bends.',
-  },
   ...DISCOVERY,
   narration: [
     { kind: 'heading', text: 'Too steep to go straight' },
@@ -103,9 +97,6 @@ const hyde = {
   travelMinutes: 11,
   effort: { level: 'easy', note: 'Downhill toward the bay' },
   stayMinutes: [10, 20],
-  whileHere: {
-    food: 'Ghirardelli Square, a block away, is famous for its hot fudge sundaes.',
-  },
   ...BUILD,
   narration: [
     { kind: 'heading', text: 'The steepest view' },
@@ -131,10 +122,6 @@ const musee = {
   travelMinutes: 8,
   effort: { level: 'easy', note: 'Flat, along the waterfront' },
   stayMinutes: [45, 90],
-  whileHere: {
-    do: 'Bring quarters, or change your money at the machines inside.',
-    memory: 'Get your fortune told by one of the old fortune-telling machines.',
-  },
   ...PEAK,
   narration: [
     { kind: 'heading', text: 'A museum where you touch everything' },
@@ -160,11 +147,6 @@ const seaLions = {
   travelMinutes: 10,
   effort: { level: 'easy', note: 'Flat, along the waterfront' },
   stayMinutes: [20, 40],
-  whileHere: {
-    memory: 'Record a few seconds of the barking to take home.',
-    food: 'Try clam chowder in a sourdough bread bowl, from one of the stands on the wharf.',
-    restroom: 'On Pier 39.',
-  },
   ...AFTERGLOW,
   narration: [
     { kind: 'heading', text: 'They just moved in' },
@@ -211,7 +193,7 @@ export default {
       { name: 'Pier 39 garage', detail: 'By the end, at Fisherman’s Wharf: park there and take the cable car back up to the start. No overnight parking.', price: 'Rates posted' },
     ],
     transit: [
-      { name: 'Powell-Hyde cable car', detail: 'Part of the journey. Buy your ticket at the turntable booth or from the conductor.', price: '$9 a ride' },
+      { name: 'Powell-Hyde cable car', detail: 'Part of the journey. Buy your ticket at the turntable booth or from the conductor: $9 until January 3, 2027, then $12.', price: '$9–12 a ride' },
     ],
   },
   experiences: ['Interactive', 'Historical', 'Scenic', 'Hidden Gems'],
@@ -235,7 +217,10 @@ export default {
       'A warm layer, even in summer: the bay is often cool and windy.',
     ],
     costs: [
-      { lead: 'Cable car', text: '$9 a ride (SFMTA, from December 2025), one way, with no transfers. A Muni visitor passport covers unlimited rides.' },
+      // The new prices and pass are from SFMTA's notice of the fare changes
+      // on January 4, 2027. Once that day has passed, take out the old ones.
+      { lead: 'Cable car', text: '$9 a ride, going up to $12 on January 4, 2027. That’s one way, with no transfers.' },
+      { lead: 'Cable Car Plus pass', text: '$18 from January 4, 2027, for a day of unlimited cable car and Muni rides. One pass covers an adult and two children aged 18 or under. It replaces the visitor passports, and any you already have must be used by January 31, 2027.' },
       { lead: 'Musée Mécanique', text: 'Free to enter; most machines cost 25¢ to $1 a play.' },
       'Lombard Street and the sea lions are free.',
     ],

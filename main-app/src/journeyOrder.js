@@ -54,6 +54,15 @@ export function stepOf(walk, part) {
   )
 }
 
+// A stop's heading, and which step of the journey it is: "Discovery · Step 2
+// of 5". Off the journey's order, the step is which stop of the walk it is
+// (`walkStep`, from stepOf), not of the journey. A detour isn't one of the
+// journey's steps, so it's just its heading.
+export function stepText(journey, stop, heading, walkStep) {
+  const index = journey.route.indexOf(stop)
+  return index === -1 ? heading : `${heading} · Step ${walkStep ?? index + 1} of ${journey.route.length}`
+}
+
 // The walk with `part` visited (once).
 export function withVisited(walk, part) {
   return walk.visited.includes(part) ? walk : { ...walk, visited: [...walk.visited, part] }
