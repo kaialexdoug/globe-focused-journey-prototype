@@ -10,6 +10,7 @@ import {
   NavigateIcon,
   RouteIcon,
   SlidersIcon,
+  TicketIcon,
   WalkIcon,
 } from './Icons.jsx'
 import PromptBox from './PromptBox.jsx'
@@ -18,6 +19,7 @@ import GettingThere from './GettingThere.jsx'
 import TodaysHours from './TodaysHours.jsx'
 import WeatherReport from './WeatherReport.jsx'
 import { sectionsOf } from './beforeYouGoSections.js'
+import { eventNow } from './events.js'
 import { metersAway, useHere } from './distance.js'
 import { journeyPlaceName } from './journeyPlaces.js'
 import { RIDE_WORDS, durationText, journeyHours, metersText, rideTotals, walkingTotals } from './journeyTimes.js'
@@ -43,6 +45,10 @@ import { useUnits } from './units.js'
 // - PREVIEW ROUTE, the map of the stops filling the screen
 //   (RouteMapScreen.jsx), and, on the journeys being readied for it
 //   (`editable`), EDIT JOURNEY, which for now just says it's coming soon;
+// - on a journey made around an event (events.js), whether it's on today,
+//   over the weather, and TICKETS; and on one inside a place with a marked
+//   route of its own (VenueWay.jsx), VENUE MAP, the place's own, in place of
+//   PREVIEW ROUTE;
 // - and BEGIN JOURNEY.
 //
 // Just looking at it starts nothing: the journey only begins with BEGIN
@@ -120,6 +126,7 @@ function GetReadyPage({ journey, onBack, onBegin }) {
   const ride = rideTotals(journey)
   const summary = conditions ? forecastSummary(conditions, hours, units) : null
   const canPreview = canMapRoute(journey)
+  const event = journey.event ? eventNow(journey) : null
 
   return (
     <div className="stepPage getReadyPage">
@@ -162,6 +169,16 @@ function GetReadyPage({ journey, onBack, onBegin }) {
         </div>
       </div>
 
+      {event && (
+        <div className="readyNotice" role="status">
+          <TicketIcon className="readyNoticeIcon" />
+          <div>
+            <p className="readyNoticeTitle">{event.title}</p>
+            <p className="readyNoticeText">{event.text}</p>
+          </div>
+        </div>
+      )}
+
       {conditions ? (
         <WeatherReport
           conditions={conditions}
@@ -192,13 +209,25 @@ function GetReadyPage({ journey, onBack, onBegin }) {
 
       <ReadyFolds journey={journey} />
 
-      {(canPreview || journey.editable) && (
+      {(canPreview || journey.editable || journey.venue || event?.tickets) && (
         <div className="readyActions">
           {canPreview && (
             <button ref={previewRef} className="readyAction" onClick={() => setPreviewing(true)}>
               <RouteIcon className="readyActionIcon" />
               Preview Route
             </button>
+          )}
+          {journey.venue && (
+            <a className="readyAction" href={journey.venue.map} target="_blank" rel="noopener noreferrer">
+              <RouteIcon className="readyActionIcon" />
+              Venue Map
+            </a>
+          )}
+          {event?.tickets && (
+            <a className="readyAction" href={journey.event.tickets} target="_blank" rel="noopener noreferrer">
+              <TicketIcon className="readyActionIcon" />
+              Tickets
+            </a>
           )}
           {journey.editable && (
             <button className="readyAction" onClick={() => setEditSoon(true)}>

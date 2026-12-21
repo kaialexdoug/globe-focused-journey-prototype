@@ -5083,6 +5083,11 @@ button.detailBar:active {
   color: var(--unfold-orange);
 }
 
+/* The same as a link: the venue's own map, and an event's tickets. */
+a.readyAction {
+  text-decoration: none;
+}
+
 /* BEGIN JOURNEY, at the end of Get Ready. */
 .readyStart {
   margin-top: 16px;
@@ -6051,6 +6056,17 @@ button.detailBar:active {
 .directionsPage .introBtn {
   flex-shrink: 0;
   margin-top: 14px;
+}
+
+/* Which way to go by the signs, inside a place with a marked route of its own
+   (VenueWay.jsx), where the map would be. */
+.venueWay .startCardNote {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.directionsPage .venueWay {
+  margin: 14px 0 auto;
 }
 
 /* The weather where a stop is, above its map (StopWeather.jsx): a small,

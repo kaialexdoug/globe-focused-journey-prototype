@@ -131,6 +131,10 @@ import bigLittleTrains from './bigLittleTrains.js'
 // Fukuroda Falls in Daigo, Ibaraki (21 Dec 2026), to the same handoff, for a
 // winter day trip the developer is planning.
 import fukuroda from './fukuroda.js'
+// Dad's own, from a file he sent (22 Dec 2026): the Arboretum's Northern
+// Lights in Chaska, Minnesota. The first made around an event (events.js), so
+// it leaves Home, Search and the Atlas by itself after 3 January 2027.
+import forestFilledWithLight from './forestFilledWithLight.js'
 
 // The Kanto ones first, then Minnesota, then Cumberland, Wisconsin, then the
 // ones made to the V2 handoff.
@@ -147,4 +151,5 @@ export const AI_JOURNEYS = [
   keyBiscayne, miamiDowntown, littleHavana, miccosukee,
   wirthWinter, comoWinter, bigLittleTrains,
   fukuroda,
+  forestFilledWithLight,
 ]

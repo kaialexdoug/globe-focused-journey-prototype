@@ -639,6 +639,12 @@ too.
 | [袋田の滝 - panoramio - saku5885](https://commons.wikimedia.org/wiki/File:%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D_-_panoramio_-_saku5885.jpg) | `fukuroda/suspension-bridge.jpg` | saku5885 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Fukuroda Falls 61](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_61.jpg) | `fukuroda/photo-spot-first-deck.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Fukuroda Falls 67](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_67.jpg) | `fukuroda/photo-spot-bridge.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Christmas lights at the Minnesota Landscape Arboretum](https://www.flickr.com/photos/smoses/31537383346/) (Flickr) | `forest-filled-with-light/hero.jpg` | Minnesota Denizen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Christmas lights at the Minnesota Landscape Arboretum](https://www.flickr.com/photos/smoses/31459361191/) (Flickr) | `forest-filled-with-light/snyder-building.jpg` | Minnesota Denizen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Christmas lights at the Minnesota Landscape Arboretum](https://www.flickr.com/photos/smoses/31459321411/) (Flickr) | `forest-filled-with-light/vibrant-vitae.jpg` | Minnesota Denizen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [HYBYCOZO 2](https://www.flickr.com/photos/hockeyholic/33195939922/) (Flickr) | `forest-filled-with-light/geometric-gardens.jpg` | HockeyholicAZ | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Coloured Shadows](https://www.flickr.com/photos/fred_stampach/24348469492/) (Flickr) | `forest-filled-with-light/shadow-play.jpg` | Fred Stampach | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Christmas lights at the Minnesota Landscape Arboretum](https://www.flickr.com/photos/smoses/30765528513/) (Flickr) | `forest-filled-with-light/rootstock.jpg` | Minnesota Denizen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
 `journey/no-image.svg` is a plain "No image available" card made for the
 app (no credit needed), for a stop with no licensed photo yet. Since 8
@@ -657,6 +663,12 @@ parkway, and the Twin City Model Railroad Museum's is of its front door, as no
 licensed photo of its layouts was found.
 The Fukuroda Falls Tunnel's is of the end of it, where it opens onto the first
 deck, as no good licensed photo of the inside was found.
+None of the six for *A Forest Filled with Light* are of its event, Northern
+Lights (2026–27), as no licensed photo of it was found: four are of the
+Arboretum's holiday lights in 2016, one is of sculptures by the same artists in
+Arizona, and one is of colored shadows at another exhibition. The journey's
+page says so too. The licence on the sculptures' photo is the photographer's;
+the sculptures are HYBYCOZO's, so check that one before a public launch.
 
 These five Cumberland photos were found in a web search in November 2026,
 for the Cumberland test. Who took them, where the sunset and the pond were
@@ -681,7 +693,8 @@ The journeys made to the V2 handoff (so far `marunouchi/`, `duluth-romantic/`,
 folders: `bora-bora/`, `mont-saint-michel/`, `florence/`, `chefchaouen/`, `new-york/`,
 `san-francisco/`, `la-jolla/`, `banff/`, `varanasi/`, `chiang-mai/`, `cape-town/`, and the four
 Miami family journeys' `key-biscayne/`, `miami-downtown/`, `little-havana/` and `miccosukee/`, and the three
-winter family journeys' `wirth-winter/`, `como-winter/` and `big-little-trains/`, and Daigo's `fukuroda/`) keep their
+winter family journeys' `wirth-winter/`, `como-winter/` and `big-little-trains/`, Daigo's `fukuroda/`,
+and Chaska's `forest-filled-with-light/`) keep their
 untouched downloads in `main-app/photo-originals/` (on the computer that made
 them, not in git: `npm run photos -- --fetch` downloads any that are missing,
 from exactly where they came from), and the app uses treated copies: Unfold's base look plus the journey's mood on top, at full strength

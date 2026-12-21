@@ -1,5 +1,6 @@
 import { MAP_ID } from './config.js'
 import { cameraFor, fromWorld, makeFlyer, nearestX, toWorld } from './mapCamera.js'
+import { canMapRoute } from './mapPins.js'
 import { drawRoute } from './routeDrawing.js'
 import { isDark } from './theme.js'
 
@@ -47,11 +48,16 @@ const CLOSEST_ZOOM = 15.5
 const GROUP_ROOM = 46
 const ROUTE_ROOM = { top: 30, right: 34, bottom: 34, left: 34 }
 
+// Where a journey goes on the map: its peak, or its start, if the peak's
+// somewhere without a spot of its own (inside a place with a marked route:
+// VenueWay.jsx).
+const spotOf = (journey) => journey.peak.mapPoint ?? journey.departure.mapPoint
+
 // Journeys' places in the flat world (mapCamera.js), grouped for a zoom:
 // [{ x, y, journeys }].
 function groupJourneys(journeys, zoom) {
   const near = TOO_CLOSE / 2 ** zoom
-  let groups = journeys.map((journey) => ({ ...toWorld(journey.peak.mapPoint), journeys: [journey] }))
+  let groups = journeys.map((journey) => ({ ...toWorld(spotOf(journey)), journeys: [journey] }))
   // The closest two at a time, each pair in the middle of the journeys it has,
   // until there's room between them all.
   for (;;) {
@@ -170,7 +176,7 @@ function makeAtlasMap(box, libraries, camera) {
       circle.append(photo)
     }
     const marker = new AdvancedMarkerElement({
-      position: many ? fromWorld(group) : group.journeys[0].peak.mapPoint,
+      position: many ? fromWorld(group) : spotOf(group.journeys[0]),
       content: circle,
       title: many ? `${group.journeys.length} journeys: zoom in` : group.journeys[0].name,
       gmpClickable: true,
@@ -195,7 +201,7 @@ function makeAtlasMap(box, libraries, camera) {
       left: GROUP_ROOM,
     }
     const camera = cameraFor(
-      group.journeys.map((journey) => journey.peak.mapPoint),
+      group.journeys.map(spotOf),
       size(),
       room,
       CLOSEST_ZOOM,
@@ -219,7 +225,7 @@ function makeAtlasMap(box, libraries, camera) {
         zoom,
       )
       if (picked) {
-        groups.push({ ...toWorld(picked.peak.mapPoint), journeys: [picked] })
+        groups.push({ ...toWorld(spotOf(picked)), journeys: [picked] })
       }
       groupedAt = zoom
     }
@@ -257,8 +263,10 @@ function makeAtlasMap(box, libraries, camera) {
     }
     showing = new Set(wanted.keys())
 
-    viewRoute.position = picked?.peak.mapPoint ?? null
-    viewRoute.map = picked && !route ? map : null
+    // Not for a journey whose route isn't ours to draw.
+    const hasRoute = Boolean(picked) && canMapRoute(picked)
+    viewRoute.position = hasRoute ? spotOf(picked) : null
+    viewRoute.map = hasRoute && !route ? map : null
   }
 
   // View Route, beside the journey that's picked. What's in it is the page's.
@@ -358,7 +366,7 @@ function makeAtlasMap(box, libraries, camera) {
         flyTo(beforeRoute)
       } else if (journey && repicked) {
         const room = { ...clear, right: VIEW_ROUTE_ROOM }
-        flyTo(cameraFor([journey.peak.mapPoint], size(), room, Math.max(map.getZoom(), PICKED_ZOOM)))
+        flyTo(cameraFor([spotOf(journey)], size(), room, Math.max(map.getZoom(), PICKED_ZOOM)))
       }
       placeCircles(true)
     },

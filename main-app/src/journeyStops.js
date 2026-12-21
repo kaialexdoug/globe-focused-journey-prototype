@@ -18,6 +18,7 @@ import { AI_JOURNEYS } from './aiJourneys/index.js'
 import wasedaTestJourney from './testJourney.js'
 import miamiJourney from './miamiJourney.js'
 import nassauJourney from './nassauJourney.js'
+import { isOver } from './events.js'
 import { hoursText, journeyHours } from './journeyTimes.js'
 
 import emaTunnelPhoto from './assets/journey/ema-tunnel.jpg'
@@ -1019,8 +1020,12 @@ export const EXPERIMENTAL_CHOICES = [
   { value: 'on', label: 'On', means: 'Also the ones still being tested' },
 ]
 
-export function journeysToShow(experimental) {
-  return experimental === 'on' ? ALL_JOURNEYS : ALL_JOURNEYS.filter((journey) => !journey.experimental)
+// Journeys made around an event are left out too once it's over (events.js),
+// `at` being the time it is.
+export function journeysToShow(experimental, at = Date.now()) {
+  return ALL_JOURNEYS.filter(
+    (journey) => (experimental === 'on' || !journey.experimental) && !isOver(journey, new Date(at)),
+  )
 }
 
 // Each journey's time, "~4 hours" on its card and 4 for matching, is worked

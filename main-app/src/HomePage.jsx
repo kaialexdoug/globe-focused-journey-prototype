@@ -177,15 +177,22 @@ function HomePage({
 
 // In place of the journeys, when there aren't any: on Nearby without a place to
 // look from, without a journey close enough to it, or with none of the close
-// ones fitting what's picked. It says which, and the two best things to do
-// about it, the first in orange.
+// ones fitting what's picked; or on Discover, without an event on. It says
+// which, and the two best things to do about it, the first in orange.
 function EmptyFeed({ journeys, prefs, units, onChangePrefs, onPickPlace }) {
   const discover = { label: 'See Discover', act: () => onChangePrefs({ mode: 'discover' }) }
   let title = 'Where should we look?'
   let text = 'Pick a place to see the journeys near it.'
   let ways = []
 
-  if (prefs.place.point) {
+  // Discover only runs out with Events only picked.
+  if (prefs.mode === 'discover') {
+    title = 'No events just now'
+    text = prefs.when
+      ? 'None of the events here are on then. Try another day, or see every journey.'
+      : 'There aren’t any on at the moment. New ones will turn up here.'
+    ways = [{ label: 'See Every Journey', act: () => onChangePrefs({ events: false }) }]
+  } else if (prefs.place.point) {
     const distance = withinText(prefs.within, units)
     const leftOut = countWithin(journeys, prefs, units)
     const picky = hasPicks(prefs)
@@ -222,7 +229,9 @@ function EmptyFeed({ journeys, prefs, units, onChangePrefs, onPickPlace }) {
   if (ways.length === 0) {
     ways.push({ label: 'Choose a Location', act: onPickPlace })
   }
-  ways.push(discover)
+  if (prefs.mode === 'nearby') {
+    ways.push(discover)
+  }
 
   return (
     <div className="feedEmpty">

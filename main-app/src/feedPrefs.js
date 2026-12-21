@@ -28,8 +28,9 @@ export const CURRENT_PLACE = { kind: 'current', point: null, area: null, detail:
 
 // The part of them Refine sets, and what it goes back to. `when` is null for
 // any time, 'today', 'weekend', or 'date' with the day in `date`
-// ("2026-12-24").
-export const NO_REFINEMENTS = { when: null, date: null, time: null, pace: null, preferences: [] }
+// ("2026-12-24"). `events` is whether it's only journeys made around an event
+// (events.js).
+export const NO_REFINEMENTS = { when: null, date: null, events: false, time: null, pace: null, preferences: [] }
 
 // Nothing picked at all: no mood, nobody in mind, and nothing under Refine.
 export const NO_PICKS = { mood: null, who: null, ...NO_REFINEMENTS }
@@ -55,7 +56,7 @@ export function tidyFeedPrefs(kept) {
 }
 
 export function isRefined(prefs) {
-  return Boolean(prefs.when || prefs.time || prefs.pace || prefs.preferences.length > 0)
+  return Boolean(prefs.when || prefs.events || prefs.time || prefs.pace || prefs.preferences.length > 0)
 }
 
 // Whether there's a mood, who's going, or anything under Refine.

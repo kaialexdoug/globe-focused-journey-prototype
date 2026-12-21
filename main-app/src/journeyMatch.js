@@ -82,6 +82,13 @@ function dayFit(journey, when) {
   return Math.max(...fits)
 }
 
+// Whether a journey made around an event has it on, on the day (or either day
+// of the weekend). See events.js.
+export function eventIsOn(journey, when) {
+  const place = journey.openingHours[journey.event.name]
+  return daysOf(when, journey.timeZone).some((date) => openOnDay(place, date) !== 'closed')
+}
+
 // Your pace, then how well each journey difficulty suits it. Too hard loses more
 // than too easy, because you can still enjoy an easy journey.
 const PACE_FIT = {

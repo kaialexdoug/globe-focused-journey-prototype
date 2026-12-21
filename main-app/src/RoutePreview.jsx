@@ -12,6 +12,7 @@ import {
   wayTo,
 } from './journeyTimes.js'
 import RouteMap from './RouteMap.jsx'
+import VenueWay from './VenueWay.jsx'
 import { useUnits } from './units.js'
 
 // The whole journey before you start, in the Route tab on a journey's page
@@ -35,6 +36,10 @@ import { useUnits } from './units.js'
 // It needs the walk to every stop (`distanceMeters` and `effort` on each
 // stop's card), which every journey has (hasRoutePreview in journeyTimes.js).
 // One without it gets just where to start instead (JourneyPage.jsx).
+//
+// Inside a place with a marked route of its own (`venue` on the journey), only
+// how long it takes is shown between stops, and the place's own map is linked
+// at the end in place of ours (VenueWay.jsx).
 
 // A journey's five parts, in order, and what each is called on its card.
 const PARTS = ['departure', 'discovery', 'build', 'peak', 'afterglow']
@@ -141,7 +146,7 @@ function RouteDetails({ journey }) {
         </div>
       </div>
 
-      <RouteMap journey={journey} />
+      {journey.venue ? <VenueWay venue={journey.venue} text={journey.venue.way} /> : <RouteMap journey={journey} />}
     </>
   )
 }
@@ -154,7 +159,8 @@ function RouteLeg({ to }) {
     <div className="routeLeg">
       <p className="routeLegWay">
         {to.travelMode === 'walking' ? <WalkIcon /> : <RouteIcon />}
-        {metersText(to.distanceMeters, units)} · {durationText(to.travelMinutes)} {TRAVEL_WORDS[wayTo(to)]}
+        {!to.followSigns && `${metersText(to.distanceMeters, units)} · `}
+        {durationText(to.travelMinutes)} {TRAVEL_WORDS[wayTo(to)]}
       </p>
       <p className="routeLegEffort">
         <span className={`routeEffort is-${level}`}>{EFFORT_LABELS[level]}</span>
