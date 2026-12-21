@@ -7,7 +7,9 @@ import {
   stayRangeText,
   rideTotals,
   walkingTotals,
+  RIDE_WORDS,
   TRAVEL_WORDS,
+  wayTo,
 } from './journeyTimes.js'
 import RouteMap from './RouteMap.jsx'
 import { useUnits } from './units.js'
@@ -54,13 +56,13 @@ function partOf(journey, stop, index) {
 const EFFORT_LABELS = { easy: 'Easy', moderate: 'Moderate', hard: 'Hard' }
 
 // The rest of the way, besides walking: "by car", or "by car and train".
-const RIDE_WORDS = { driving: 'car', transit: 'train', bicycling: 'bike' }
 function rideWords(modes) {
   return `by ${modes.map((mode) => RIDE_WORDS[mode]).join(' and ')}`
 }
 
-// What that time is: "of driving", or "on the train".
-const RIDE_TIME_WORDS = { driving: 'of driving', transit: 'on the train', bicycling: 'on the bike' }
+// What that time is: "of driving", or "on the train". A bus's has the walk
+// from where it stops in it too, so it isn't all on the bus.
+const RIDE_TIME_WORDS = { driving: 'of driving', transit: 'on the train', bus: 'on the way', bicycling: 'on the bike' }
 function rideTimeWords(modes) {
   return modes.length === 1 ? RIDE_TIME_WORDS[modes[0]] : 'on the way'
 }
@@ -152,7 +154,7 @@ function RouteLeg({ to }) {
     <div className="routeLeg">
       <p className="routeLegWay">
         {to.travelMode === 'walking' ? <WalkIcon /> : <RouteIcon />}
-        {metersText(to.distanceMeters, units)} · {durationText(to.travelMinutes)} {TRAVEL_WORDS[to.travelMode]}
+        {metersText(to.distanceMeters, units)} · {durationText(to.travelMinutes)} {TRAVEL_WORDS[wayTo(to)]}
       </p>
       <p className="routeLegEffort">
         <span className={`routeEffort is-${level}`}>{EFFORT_LABELS[level]}</span>

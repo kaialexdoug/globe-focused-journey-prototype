@@ -18,7 +18,17 @@ import { isImperial, toMiles, toYards, YARDS_UP_TO } from './units.js'
 
 // How you get to a stop, after how long it takes: "21 min walk". Unfold
 // Studio shows it the same way.
-export const TRAVEL_WORDS = { walking: 'walk', transit: 'by train', driving: 'drive', bicycling: 'by bike' }
+export const TRAVEL_WORDS = { walking: 'walk', transit: 'by train', bus: 'by bus', driving: 'drive', bicycling: 'by bike' }
+
+// The same, for all the rides on a journey together: "by car".
+export const RIDE_WORDS = { driving: 'car', transit: 'train', bus: 'bus', bicycling: 'bike' }
+
+// Which of those words a stop uses. Its `travelMode` is what Google Maps is
+// asked for, which has no bus of its own, only transit. So a stop you'd get to
+// by bus is `transit` with `vehicle: 'bus'`, or it would say "by train".
+export function wayTo(stop) {
+  return stop.vehicle ?? stop.travelMode
+}
 
 // A walking pace, in metres a minute, for turning extra distance into time.
 const METERS_A_MINUTE = 70
@@ -95,7 +105,7 @@ export function walkingTotals(journey) {
   return legTotals(journey.route.slice(1).filter((stop) => stop.travelMode === 'walking'))
 }
 
-// The rest of the way, by car, train or bike, on a journey that isn't all on
+// The rest of the way, by car, train, bus or bike, on a journey that isn't all on
 // foot: the same, and how (`modes`, like ['driving']). Null if it's all
 // walking.
 export function rideTotals(journey) {
@@ -103,7 +113,7 @@ export function rideTotals(journey) {
   if (legs.length === 0) {
     return null
   }
-  return { ...legTotals(legs), modes: [...new Set(legs.map((stop) => stop.travelMode))] }
+  return { ...legTotals(legs), modes: [...new Set(legs.map(wayTo))] }
 }
 
 function legTotals(stops) {
