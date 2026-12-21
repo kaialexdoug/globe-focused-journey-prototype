@@ -1221,8 +1221,9 @@ could be checked.
 ## 36. White Thread from a Bag (`fukuroda`)
 
 - **Made:** 21 Dec 2026, to Dad's Journey Generator handoff, at the
-  developer's request, for a winter day trip he's planning. In the app as
-  experimental (hidden unless Experimental Journeys is on) until it has photos.
+  developer's request, for a winter day trip of their own. It was experimental
+  until its photos, map spots and suggestions went in, later the same day. Now
+  it shows for everyone.
 - **Primary mood:** Peaceful (secondary: Curious). **Audience:** anyone, solo
   included. **Tags:** Scenic, Nature, Cultural, Historical. **Level:** Rich
   Experience: a strong, dependable peak, but the ice isn't, so not
@@ -1244,17 +1245,27 @@ could be checked.
   toilets, wheelchairs), Toretabi (this winter's light-up), JR East's
   timetables and JR East Media (trains, the walk, no IC cards at Fukuroda,
   the ice season), the Agency for Cultural Affairs (the scenic site's
-  record), Wikipedia in Japanese and English, Watabi (freeze odds, the bus
-  fare), Skyticket, Walkerplus, Mapple, Ekitan and Tetsudo Channel.
-- **Uncertain, and marked so:** the bus fare (one source); the Mito to
-  Fukuroda fare and the trains back to Mito (not found); the suspension
-  bridge's hours; whether the poem is still by the station exit (one
-  source); the height (the town says 120 m, the Agency measured 78.6 m, and
+  record), Wikipedia in Japanese and English, Watabi (freeze odds),
+  Skyticket, Walkerplus, Mapple, Ekitan and Tetsudo Channel. When it was
+  finished: the town's access page (bus times and fare, car parks), its
+  light-up, haiku box, local food and viewing deck pages, JR East's January
+  2027 timetable and Yahoo! Japan's route finder (trains and fare),
+  OpenStreetMap (every pin, and the distances).
+- **Uncertain, and marked so:** the suspension bridge's hours; whether the poem
+  is still by the station exit (one source); whether the Sanrokutei tea house
+  is open in winter (one guide); which bridge is Takimi Bridge (OpenStreetMap
+  doesn't name it, but only one fits); the height (the town says 120 m, the Agency measured 78.6 m, and
   both are given). The ice can't be promised: the last full freeze was 2012.
-- **Not done yet:** photos and three map spots (Takimi Bridge, the tunnel
-  mouth, the suspension bridge). Wikimedia Commons and OpenStreetMap couldn't
-  be reached from the session that made it, so every photo is the
-  placeholder, and only the station and the falls have pins.
+- **Photos:** eight, seven from Wikimedia Commons and one from Flickr, five of
+  them of the falls partly frozen. There was no good free photo of the inside
+  of the tunnel (one on Flickr was small, with words over it), so its stop
+  shows where it comes out. The bridge's is from November: no winter one shows
+  the bridge.
+- **Things to know:** only three buses a day each way, and the last one back is
+  before the light-up. Google's map has no way through the tunnel, and sends
+  you round by the stream path, so the journey says to ignore it there.
+- **Goes out of date:** the light-up and the Godzilla show in the tunnel (both
+  to 31 Jan 2027), and the bus and train times.
 - **Candidates turned down:** *Tsukimachi Falls*, the falls you can walk
   behind, in another part of Daigo: a second, smaller waterfall would weaken
   the peak. *Mount Tsukiore and Namase Falls*, up beside the falls: a steep
@@ -1262,6 +1273,6 @@ could be checked.
   *Michi-no-eki Okukuji Daigo* (an onsen and Okukuji shamo, by Hitachi-Daigo
   Station) as the afterglow: a good one, but its spot, bath fee and the way
   back from it weren't checked, so it's a tip for now.
-- **Self-check scores:** 21, 22, 16, 13, 3, 5. **80/100.** Held back by: no
-  photos yet, three missing pins, and an ice peak that depends on the
-  weather.
+- **Self-check scores:** 21, 22, 18, 13, 8, 5. **87/100** (80 before the
+  photos and pins). Held back by: three buses a day, no photo of the inside of
+  the tunnel, and ice that depends on the weather.

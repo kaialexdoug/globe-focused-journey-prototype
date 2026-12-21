@@ -12339,6 +12339,446 @@
       },
       "quality_status": "passed",
       "processed_at": "2026-12-20T15:20:15.248Z"
+    },
+    {
+      "image_id": "fukuroda-hero",
+      "journey_id": "fukuroda",
+      "stop_id": null,
+      "role": "hero",
+      "primary_mood": "Peaceful",
+      "title": "Fukuroda Falls 69.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_69.jpg",
+      "creator": "Σ64",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons title and description: Fukuroda Falls, partly frozen, in snow (27 January 2018)",
+      "original": "fukuroda/hero.jpg",
+      "processed": "src/assets/journey/fukuroda/hero.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuroda%20Falls%2069.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 1,
+        "reduced": false,
+        "settings": {
+          "contrast": -0.02,
+          "saturation": -0.11,
+          "brightness": 0.02,
+          "warmth": -0.005,
+          "green": 0.01,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1600,
+        "height": 1503,
+        "bytes": 740697
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.1347,
+          "after": 0.0977
+        },
+        "crushed": {
+          "before": 0.0001,
+          "after": 0.0001
+        },
+        "saturation": {
+          "before": 0.2836,
+          "after": 0.2537
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:11.666Z"
+    },
+    {
+      "image_id": "fukuroda-station",
+      "journey_id": "fukuroda",
+      "stop_id": "fukurodaStation",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "JR Suigun Line Fukuroda Station building.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:JR_Suigun_Line_Fukuroda_Station_building.jpg",
+      "creator": "Mister0124",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons title and description: the station building (26 February 2022); its name can be read",
+      "original": "fukuroda/station.jpg",
+      "processed": "src/assets/journey/fukuroda/station.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/JR%20Suigun%20Line%20Fukuroda%20Station%20building.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 907,
+        "bytes": 270977
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0035,
+          "after": 0.0036
+        },
+        "crushed": {
+          "before": 0.0005,
+          "after": 0.0008
+        },
+        "saturation": {
+          "before": 0.3147,
+          "after": 0.2998
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:16.442Z"
+    },
+    {
+      "image_id": "fukuroda-falls-road",
+      "journey_id": "fukuroda",
+      "stop_id": "takimiBridge",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Fukuroda Fall Shopping Street (Flickr 8503349903)",
+      "source_url": "https://www.flickr.com/photos/so_ram/8503349903",
+      "creator": "randomised.org",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title: the shopping street at Fukuroda Falls, in snow (16 January 2011). The street, not the bridge, so its description says so",
+      "original": "fukuroda/falls-road.jpg",
+      "processed": "src/assets/journey/fukuroda/falls-road.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://live.staticflickr.com/8248/8503349903_79510dcfc7_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 768,
+        "height": 1024,
+        "bytes": 247212
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0015,
+          "after": 0.001
+        },
+        "crushed": {
+          "before": 0.0001,
+          "after": 0.0005
+        },
+        "saturation": {
+          "before": 0.2283,
+          "after": 0.2157
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:19.793Z"
+    },
+    {
+      "image_id": "fukuroda-tunnel-end",
+      "journey_id": "fukuroda",
+      "stop_id": "fukurodaTunnel",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Fukuroda Falls 23.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_23.jpg",
+      "creator": "Σ64",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons title and description: Fukuroda Falls (15 January 2017), from under the roof of the first deck, where the tunnel comes out. Not the inside of the tunnel, so its description says so",
+      "original": "fukuroda/tunnel-end.jpg",
+      "processed": "src/assets/journey/fukuroda/tunnel-end.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuroda%20Falls%2023.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 313061
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.021,
+          "after": 0.0203
+        },
+        "crushed": {
+          "before": 0.0075,
+          "after": 0.0066
+        },
+        "saturation": {
+          "before": 0.4972,
+          "after": 0.4724
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:24.901Z"
+    },
+    {
+      "image_id": "fukuroda-falls",
+      "journey_id": "fukuroda",
+      "stop_id": "fukurodaFalls",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Fukuroda Falls 63.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_63.jpg",
+      "creator": "Σ64",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons title and description: Fukuroda Falls, partly frozen (27 January 2018), all four tiers, so from the second deck",
+      "original": "fukuroda/falls.jpg",
+      "processed": "src/assets/journey/fukuroda/falls.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuroda%20Falls%2063.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 431067
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0015,
+          "after": 0.0017
+        },
+        "crushed": {
+          "before": 0.0009,
+          "after": 0.001
+        },
+        "saturation": {
+          "before": 0.284,
+          "after": 0.269
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:28.931Z"
+    },
+    {
+      "image_id": "fukuroda-suspension-bridge",
+      "journey_id": "fukuroda",
+      "stop_id": "fukurodaSuspensionBridge",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "袋田の滝 - panoramio - saku5885.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D_-_panoramio_-_saku5885.jpg",
+      "creator": "saku5885",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons title, and its map tag (36.7638, 140.4052), just downstream: the falls with the bridge below them (4 November 2007)",
+      "original": "fukuroda/suspension-bridge.jpg",
+      "processed": "src/assets/journey/fukuroda/suspension-bridge.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D%20-%20panoramio%20-%20saku5885.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 960,
+        "height": 1280,
+        "bytes": 400418
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0391,
+          "after": 0.0398
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.3036,
+          "after": 0.2901
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:33.677Z"
+    },
+    {
+      "image_id": "fukuroda-photo-spot-first-deck",
+      "journey_id": "fukuroda",
+      "stop_id": "fukurodaFalls",
+      "role": "nearby",
+      "primary_mood": "Peaceful",
+      "title": "Fukuroda Falls 61.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_61.jpg",
+      "creator": "Σ64",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons title and description: Fukuroda Falls (27 January 2018), from the back of the first deck. For its Photo Op Spot",
+      "original": "fukuroda/photo-spot-first-deck.jpg",
+      "processed": "src/assets/journey/fukuroda/photo-spot-first-deck.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuroda%20Falls%2061.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 251697
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0122,
+          "after": 0.0117
+        },
+        "crushed": {
+          "before": 0.0031,
+          "after": 0.0036
+        },
+        "saturation": {
+          "before": 0.2816,
+          "after": 0.2671
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:38.480Z"
+    },
+    {
+      "image_id": "fukuroda-photo-spot-bridge",
+      "journey_id": "fukuroda",
+      "stop_id": "fukurodaSuspensionBridge",
+      "role": "nearby",
+      "primary_mood": "Peaceful",
+      "title": "Fukuroda Falls 67.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_67.jpg",
+      "creator": "Σ64",
+      "license": "CC BY 3.0",
+      "location_verified": "Commons title and description: Fukuroda Falls from the side (27 January 2018), with the first deck at its left edge, as it is from the bridge (OpenStreetMap, and the town's own page). For its Photo Op Spot",
+      "original": "fukuroda/photo-spot-bridge.jpg",
+      "processed": "src/assets/journey/fukuroda/photo-spot-bridge.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-21",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fukuroda%20Falls%2067.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 393928
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0008,
+          "after": 0.0007
+        },
+        "crushed": {
+          "before": 0.0016,
+          "after": 0.0018
+        },
+        "saturation": {
+          "before": 0.3442,
+          "after": 0.321
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T14:58:42.026Z"
     }
   ]
 }

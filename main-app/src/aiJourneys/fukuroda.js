@@ -2,7 +2,7 @@
 // local train to the falls on the Takigawa, a stream that runs into the Kuji
 // River. Made on 21 Dec 2026 to Dad's Journey Generator handoff (v1.0, kept
 // in JOURNEY_GENERATOR.md), at the developer's request, for a winter day trip
-// he's planning himself.
+// of their own.
 //
 // Its peak, chosen first: the falls from the two decks at the end of the
 // tunnel, the first at the foot of the falls and the second, by lift, high
@@ -32,36 +32,42 @@
 // Ekitan (Ueno to Mito); and Tetsudo Channel (the station building and
 // Mitsukuni's poem by its exit, the one source for the poem's being there).
 //
-// Not checked, so not promised:
-// - Only the station and the falls have checked spots (`mapPoint`, from
-//   Wikipedia). Takimi Bridge, the tunnel and the suspension bridge have
-//   none: OpenStreetMap and Wikimedia Commons couldn't be reached from where
-//   this was made. Until they're added, those three stops have no live map,
-//   and the journey has no route map.
-// - There are no photos yet, for the same reason: every stop uses the
-//   no-image placeholder, so the journey is `experimental` (hidden unless
-//   Experimental Journeys is on in Settings) until real, licensed photos are
-//   in. Candidates are listed in the pull request.
-// - The bus fare (¥260) is from one guide, and the Mito to Fukuroda fare and
-//   the up trains' times weren't found.
+// Finished later the same day, with what couldn't be reached the first time:
+// - The stops' spots on the map are from OpenStreetMap, and the distances
+//   between them from its walking and driving routes. It has no name for
+//   Takimi Bridge, but only one bridge fits what the guides say: at the foot
+//   of the shop street, where the stream path comes back to the road.
+// - The bus's times and fare, and the free car parks, are from the town's own
+//   access page. The Suigun Line's fare and times are from Yahoo! Japan's
+//   route finder and JR East's timetable for January 2027.
+// - The photos are from Wikimedia Commons and Flickr (credits in README.md).
+//   There was no good free one of the inside of the tunnel, so that stop has
+//   the end of it, where it comes out at the first deck.
+// - What to do at each stop is in suggestions/fukuroda.js.
+//
+// Goes out of date: the light-up (until 31 Jan 2027, with this year's Godzilla
+// show in the tunnel), the bus and train times, and the ticket price.
 //
 // Each stop's narration stands on its own. What ties it to the others is in
 // the Thread, its last section, marked `thread: true` (see storyThread.js).
 // The times at each stop are estimates, and nobody from Unfold has walked it.
 
-import placeholder from '../assets/journey/no-image.svg'
+import heroPhoto from '../assets/journey/fukuroda/hero.jpg'
+import stationPhoto from '../assets/journey/fukuroda/station.jpg'
+import fallsRoadPhoto from '../assets/journey/fukuroda/falls-road.jpg'
+import tunnelEndPhoto from '../assets/journey/fukuroda/tunnel-end.jpg'
+import fallsPhoto from '../assets/journey/fukuroda/falls.jpg'
+import suspensionBridgePhoto from '../assets/journey/fukuroda/suspension-bridge.jpg'
 
 import { DEPARTURE, DISCOVERY, BUILD, PEAK, AFTERGLOW, PEAK_CLOSE } from './parts.js'
-
-const NO_PHOTO = 'No photo of this stop yet'
 
 const station = {
   id: 'fukurodaStation',
   name: 'Fukuroda Station',
   summary: 'A small log-built station on the Suigun Line, three kilometres from the falls.',
   mapName: 'Fukuroda Sta.',
-  photo: placeholder,
-  photoAlt: NO_PHOTO,
+  photo: stationPhoto,
+  photoAlt: 'Fukuroda Station, a small log cabin with a steep red roof, in front of a wooded hill in winter',
   memory: 'Stepping off the diesel train at Fukuroda.',
   mapPlace: '袋田駅',
   // English Wikipedia: 36°45′16″N 140°22′47″E.
@@ -75,10 +81,10 @@ const station = {
     { text: 'The Suigun Line runs north from Mito, up the Kuji River valley and into the hills. There are no overhead wires, so the trains are diesel railcars. This station opened in March 1927, nearly 52 kilometres up the line from Mito.' },
     { kind: 'heading', text: 'A poem on the way out' },
     { text: 'Tokugawa Mitsukuni, the lord of Mito in the 1600s, wrote poems about these falls, and one is up by the station exit: いつの世に つつみおきけむ 袋田の 布引き出す 滝の白糸. In what age was it wrapped up and put away, here in Fukuroda, this white thread of falls, drawn out like cloth?' },
-    { kind: 'find', text: 'Find Mitsukuni’s poem near the exit. Then look along the platform for the little model of the falls.' },
+    { kind: 'find', text: 'Find Mitsukuni’s poem near the exit. Then look across to the old platform for the little model of the falls.' },
     { kind: 'heading', text: 'A bag of thread', thread: true },
     { text: 'Fukuro means bag. Mitsukuni played on the name: the falls are white thread that somebody folded up and stored here long ago, and keeps pulling out. The rest of the day follows that thread to its end.', thread: true },
-    { className: 'narrationClose', text: 'Take the bus outside the station toward Takimoto, about 10 minutes, to the last stop, or walk about 40 minutes along the river. Tap “I’m Here” when you’re standing on Takimi Bridge.', thread: true },
+    { className: 'narrationClose', text: 'Take the bus outside the station to Takimoto, the last stop, then walk on up the road by the stream for about five minutes. If there’s no bus soon, it’s about 40 minutes on foot. Tap “I’m Here” when you’re standing on Takimi Bridge.', thread: true },
   ],
 }
 
@@ -87,16 +93,19 @@ const takimiBridge = {
   name: 'Takimi Bridge and the Falls Road',
   summary: 'A bridge over the Takigawa, and a row of shops grilling fish over charcoal.',
   mapName: 'Takimi Bridge',
-  photo: placeholder,
-  photoAlt: NO_PHOTO,
+  photo: fallsRoadPhoto,
+  photoAlt: 'The street of shops up to the falls after snow, with wooden shopfronts on the left and white trees on the right',
   memory: 'Grilled ayu on the way to the falls.',
   mapPlace: '滝見橋, 大子町袋田',
-  // No checked spot yet (see the top of this file).
+  // The road bridge over the Takigawa (OpenStreetMap: see the top of this file).
+  mapPoint: { lat: 36.764961, lng: 140.401707 },
   travelMode: 'transit',
-  // The bus is about 10 minutes, then about 10 minutes on foot. Walking the
-  // whole way is about 3 km and 40 minutes.
-  travelMinutes: 20,
-  effort: { level: 'easy', note: 'A short bus ride, then a gentle walk' },
+  vehicle: 'bus',
+  // The bus is 7 minutes (2.5 km), then it's about 5 on foot (380 m), with a
+  // little to spare. Walking the whole way is about 40 minutes.
+  travelMinutes: 15,
+  distanceMeters: 2885,
+  effort: { level: 'easy', note: '7 minutes on the bus, then about 5 on foot' },
   stayMinutes: [20, 30],
   ...DISCOVERY,
   narration: [
@@ -116,13 +125,15 @@ const tunnel = {
   name: 'The Fukuroda Falls Tunnel',
   summary: 'A lit tunnel through the hill, with a Kannon and two bronze ducks inside.',
   mapName: 'The Tunnel',
-  photo: placeholder,
-  photoAlt: NO_PHOTO,
+  photo: tunnelEndPhoto,
+  photoAlt: 'The end of the tunnel, where it opens onto the first deck: one person by a pillar, with the icy falls filling the view',
   memory: 'Walking through the hill toward the sound of water.',
   mapPlace: '袋田の滝トンネル',
-  // No checked spot yet (see the top of this file).
+  // The tunnel's mouth (OpenStreetMap).
+  mapPoint: { lat: 36.765049, lng: 140.404489 },
   travelMode: 'walking',
-  travelMinutes: 10,
+  travelMinutes: 5,
+  distanceMeters: 324,
   effort: { level: 'easy', note: 'Up the shop street and the road to the tunnel' },
   stayMinutes: [10, 15],
   ...BUILD,
@@ -134,7 +145,7 @@ const tunnel = {
     { kind: 'find', text: 'Stop halfway and listen. How far into the tunnel can you first hear the falls?' },
     { kind: 'heading', text: 'Nearly at the end', thread: true },
     { text: 'You’ve crossed the stream, climbed past the shops and gone into the hill. At the end of the tunnel is the thread itself.', thread: true },
-    { className: 'narrationClose', text: 'Walk on to the end, past the hall, to the first deck. The lifts to the second deck are on the left, just before the last stretch: save them for after. Tap “I’m Here” when you’re looking at the falls.', thread: true },
+    { className: 'narrationClose', text: 'Walk on to the end, past the hall, to the first deck. The lifts to the second deck are on the left, just before the last stretch: save them for after. If the map sends you round by the stream, ignore it: it doesn’t know the way through the hill. Tap “I’m Here” when you’re looking at the falls.', thread: true },
   ],
 }
 
@@ -143,15 +154,16 @@ const falls = {
   name: 'Fukuroda Falls, from the Two Decks',
   summary: 'Four tiers of falling water, from the bottom and from halfway up.',
   mapName: 'Fukuroda Falls',
-  photo: placeholder,
-  photoAlt: NO_PHOTO,
+  photo: fallsPhoto,
+  photoAlt: 'All four tiers of Fukuroda Falls from the second deck, half frozen, with snow on the rocks',
   memory: 'All four tiers, from the second deck.',
   mapPlace: '袋田の滝',
-  // The falls' own spot (English Wikipedia: 36°45′52″N 140°24′27.5″E). The
-  // first deck is about 10 metres from the foot of the falls.
-  mapPoint: { lat: 36.764444, lng: 140.407639 },
+  // The first deck, where you stand, not the falls (OpenStreetMap). The
+  // second deck is above it, at 36.764888, 140.406342.
+  mapPoint: { lat: 36.764685, lng: 140.406669 },
   travelMode: 'walking',
   travelMinutes: 5,
+  distanceMeters: 214,
   effort: { level: 'easy', note: 'Flat through the tunnel, then a lift: no stairs to the second deck' },
   stayMinutes: [30, 45],
   ...PEAK,
@@ -176,13 +188,17 @@ const suspensionBridge = {
   name: 'The Suspension Bridge',
   summary: 'A footbridge just below the falls, with the stream path back to town.',
   mapName: 'Suspension Bridge',
-  photo: placeholder,
-  photoAlt: NO_PHOTO,
+  photo: suspensionBridgePhoto,
+  // The bridge and the falls are at the bottom of it.
+  photoPosition: '50% 92%',
+  photoAlt: 'The suspension bridge, small at the bottom of the valley, with the falls behind it and a tall cliff above, in autumn',
   memory: 'The falls from the side, on the bridge.',
   mapPlace: '袋田の滝 吊り橋',
-  // No checked spot yet (see the top of this file).
+  // The middle of the bridge (OpenStreetMap).
+  mapPoint: { lat: 36.764105, lng: 140.406126 },
   travelMode: 'walking',
   travelMinutes: 5,
+  distanceMeters: 148,
   effort: { level: 'easy', note: 'Back along the tunnel to the branch for the bridge' },
   stayMinutes: [15, 25],
   ...AFTERGLOW,
@@ -201,14 +217,11 @@ const suspensionBridge = {
 export default {
   id: 'fukuroda',
   aiMade: true,
-  // No photos yet (see the top of this file): shown only with Experimental
-  // Journeys on, until real ones are in.
-  experimental: true,
   name: 'White Thread from a Bag',
   location: 'DAIGO · IBARAKI, JAPAN',
   city: 'Daigo',
-  photo: placeholder,
-  photoAlt: NO_PHOTO,
+  photo: heroPhoto,
+  photoAlt: 'Fukuroda Falls in January, a wide cliff of ice and running water with snow at its foot',
   blurb: 'A diesel train up the Kuji valley, a tunnel through the hill, and a four-tier waterfall that can freeze.',
   walking: 'Easy walking',
   stops: '~5 stops',
@@ -224,17 +237,20 @@ export default {
     // 31 Jan 2027) on top. Open every day.
     'The Fukuroda Falls Tunnel': '08:00-18:00; Nov 08:00-17:00; Dec-Apr 09:00-17:00; 2026 Nov 07-30 08:00-20:00; 2026 Dec 01-2027 Jan 31 09:00-19:00',
     'Fukuroda Falls, from the Two Decks': '08:00-18:00; Nov 08:00-17:00; Dec-Apr 09:00-17:00; 2026 Nov 07-30 08:00-20:00; 2026 Dec 01-2027 Jan 31 09:00-19:00',
-    // Reached from the tunnel, so the same hours are assumed.
+    // From the tunnel, or up the stream path. No hours are posted for it.
     'The Suspension Bridge': 'unknown',
   },
   // Transportation & parking, short, for Get Ready (GettingThere.jsx says how
   // to write it): 100 words at most. The Details tab keeps the full list.
   transport: {
-    ways: ['Train', 'Bus', 'Walk'],
+    ways: ['Train', 'Bus', 'Walk', 'Car'],
     transit: [
       { name: 'Joban Line', detail: 'Ueno to Mito: about 65 minutes by limited express, or about 2 hours by local trains.', price: '¥2,420–4,000' },
-      { name: 'Suigun Line', detail: 'Mito to Fukuroda, about 75 minutes. No IC cards at Fukuroda: buy a paper ticket.', price: 'Fare posted' },
-      { name: 'Bus to Takimoto', detail: 'From outside Fukuroda Station, about 10 minutes, timed to the trains.', price: 'About ¥260' },
+      { name: 'Suigun Line', detail: 'Mito to Fukuroda, about 75 minutes. No IC cards at Fukuroda: buy a paper ticket.', price: '¥1,040' },
+      { name: 'Bus to Takimoto', detail: 'From outside Fukuroda Station, 7 minutes. Only three a day each way.', price: '¥260' },
+    ],
+    parking: [
+      { name: 'Town car parks 1 and 2', detail: '265 spaces, about a 20-minute walk from the falls.', price: 'Free' },
     ],
   },
   experiences: ['Scenic', 'Nature', 'Cultural', 'Historical'],
@@ -260,14 +276,16 @@ export default {
     ],
     costs: [
       { lead: 'The tunnel and both decks', text: '¥500 for adults (15 and over, not counting junior high students) and ¥300 for children. The light-up costs nothing extra.' },
-      { lead: 'Trains', text: 'Ueno to Mito is ¥2,420 by local trains, or ¥4,000 by limited express (December 2026). We couldn’t find the Suigun Line fare from Mito to Fukuroda.' },
-      { lead: 'Bus', text: 'About ¥260 from Fukuroda Station to Takimoto, by one guide we found. Walking costs nothing and takes about 40 minutes.' },
+      { lead: 'Trains', text: 'Ueno to Mito is ¥2,420 by local trains, or ¥4,000 by limited express. Mito to Fukuroda is ¥1,040. All one way (December 2026).' },
+      { lead: 'Bus', text: '¥260 for adults and ¥130 for children from Fukuroda Station to Takimoto. A one-day pass for the local buses is ¥500, so it’s only worth it for both ways.' },
       'Takimi Bridge, the falls road and the suspension bridge are free.',
     ],
     getting: [
       { lead: 'To Mito', text: 'The Joban Line from Ueno or Tokyo: the Hitachi or Tokiwa limited express takes about 65 to 80 minutes, and local trains, changing at Tsuchiura, about 2 hours.' },
-      { lead: 'To Fukuroda', text: 'Change at Mito for the Suigun Line, about 75 minutes up the valley. Trains are about an hour or two apart. On December 2026’s timetable, trains up from Mito stopped at Fukuroda at 7:42, 8:51 and 10:36 AM, then 12:30 and 2:25 PM, and on into the evening. We couldn’t find the times back to Mito, so look them up before you set off.' },
-      { lead: 'To the falls', text: 'The bus from outside the station goes to Takimoto, the last stop, in about 10 minutes, and the falls are about 10 minutes’ walk from there. On foot, it’s about 3 km from the station, about 40 minutes along the river.' },
+      { lead: 'To Fukuroda', text: 'Change at Mito for the Suigun Line, about 75 minutes up the valley. Trains are about an hour or two apart. The 9:23 AM, 11:15 AM and 1:13 PM from Mito each meet a bus to the falls.' },
+      { lead: 'To the falls', text: 'The bus leaves the station at 10:40 AM, 12:33 PM and 2:30 PM only, and takes 7 minutes to Takimoto, the last stop. The falls are about 10 minutes’ walk from there. A taxi takes about 10 minutes, and walking about 40.' },
+      { lead: 'Back again', text: 'Buses leave Takimoto for Fukuroda Station at 11:03 AM, 1:53 PM and 3:30 PM. Trains back to Mito leave Fukuroda at 9:29 and 11:28 AM, then 2:14, 3:49, 4:47, 5:52, 7:13 and 8:34 PM (January 2027).' },
+      { lead: 'By car', text: 'About 50 minutes from the Naka exit of the Joban Expressway. The town’s two free car parks have 42 and 223 spaces, 1.2 and 1.4 km from the falls. There are paid ones nearer.' },
     ],
     access: [
       'The tunnel is flat, and two lifts go up to the second deck. There are no stairs to it, but its three levels are joined by steps.',
@@ -278,6 +296,7 @@ export default {
     restrictions: [
       { lead: 'The tunnel and decks', text: 'Open every day: 8 AM–6 PM from May to October, 8 AM–5 PM in November, and 9 AM–5 PM from December to April.' },
       { lead: 'The light-up', text: 'From November 7, 2026 to January 31, 2027, every day: the falls are lit from 4:30 PM, and the tunnel stays open until 8 PM in November and 7 PM in December and January.' },
+      { lead: 'The last bus', text: 'The last bus back to Fukuroda Station leaves Takimoto at 3:30 PM, before the light-up starts. After that, it’s a taxi or a 40-minute walk. Bus times change over New Year, from the end of December to January 3.' },
       { lead: 'The ice', text: 'Nobody can promise it. The town’s tourism association posts a freeze report with photos through the winter, and a live camera of the falls: look at them the day before.' },
     ],
     rules: [
@@ -287,7 +306,7 @@ export default {
     tips: [
       'Mornings and late afternoons are quieter in the autumn-leaf season in November.',
       'Okukuji shamo, the local gamecock chicken, is served at places near Hitachi-Daigo, the next station north, in hot pots and over rice.',
-      'If you stay for the light-up, find the last trains back to Mito first: they thin out in the evening.',
+      'If you stay for the light-up, book a taxi back to the station before you go in, and aim for the 5:52 or 7:13 PM train to Mito.',
     ],
   },
   match: {

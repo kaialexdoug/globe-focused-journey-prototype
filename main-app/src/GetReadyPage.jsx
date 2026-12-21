@@ -20,7 +20,7 @@ import WeatherReport from './WeatherReport.jsx'
 import { sectionsOf } from './beforeYouGoSections.js'
 import { metersAway, useHere } from './distance.js'
 import { journeyPlaceName } from './journeyPlaces.js'
-import { durationText, journeyHours, metersText, rideTotals, walkingTotals } from './journeyTimes.js'
+import { RIDE_WORDS, durationText, journeyHours, metersText, rideTotals, walkingTotals } from './journeyTimes.js'
 import { canMapRoute } from './mapPins.js'
 import { forecastSummary, lookUpConditions, savedConditions } from './weather.js'
 import { useUnits } from './units.js'
@@ -149,7 +149,7 @@ function GetReadyPage({ journey, onBack, onBegin }) {
             <p className="readyWalkValue">About {durationText(hours * 60)}</p>
             <p className="readyWalkSub">
               {metersText(walking.meters, units)} on foot
-              {ride && ` · ${metersText(ride.meters, units)} by ${ride.modes.includes('driving') ? 'car' : 'train'}`}
+              {ride && ` · ${metersText(ride.meters, units)} by ${RIDE_WORDS[ride.modes.includes('driving') ? 'driving' : ride.modes[0]]}`}
             </p>
           </div>
         </div>

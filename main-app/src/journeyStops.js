@@ -82,7 +82,8 @@ export const kawagoeStation = {
   memory: 'Where the day began.',
 
   // What the map looks for, and how you'll get there: "transit" (train),
-  // "walking", "driving" or "bicycling".
+  // "walking", "driving" or "bicycling". By bus, it's "transit" with
+  // `vehicle: 'bus'` as well (wayTo, in journeyTimes.js).
   mapPlace: 'Kawagoe Station',
   // Its exact spot, for the live map that follows you as you go (LiveMap.jsx).
   mapPoint: { lat: 35.90694444, lng: 139.48277778 },

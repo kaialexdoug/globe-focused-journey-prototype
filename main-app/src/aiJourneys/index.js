@@ -129,7 +129,7 @@ import wirthWinter from './wirthWinter.js'
 import comoWinter from './comoWinter.js'
 import bigLittleTrains from './bigLittleTrains.js'
 // Fukuroda Falls in Daigo, Ibaraki (21 Dec 2026), to the same handoff, for a
-// winter day trip the developer is planning. Experimental until it has photos.
+// winter day trip the developer is planning.
 import fukuroda from './fukuroda.js'
 
 // The Kanto ones first, then Minnesota, then Cumberland, Wisconsin, then the

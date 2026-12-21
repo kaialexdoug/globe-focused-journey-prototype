@@ -631,6 +631,14 @@ too.
 | [Twin City Model Railroad Museum](https://commons.wikimedia.org/wiki/File:Twin_City_Model_Railroad_Museum.jpg) | `big-little-trains/model-museum.jpg` | McGhiever | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [Mickey's Dining Car](https://commons.wikimedia.org/wiki/File:Mickey's_Dining_Car.JPG) | `big-little-trains/mickeys.jpg` | MJIphotos | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | [Late Saturday Night at Mickey's Diner](https://commons.wikimedia.org/wiki/File:Late_Saturday_Night_at_Mickey's_Diner.jpg) | `big-little-trains/photo-spot-mickeys.jpg` | kkmarais | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Fukuroda Falls 69](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_69.jpg) | `fukuroda/hero.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [JR Suigun Line Fukuroda Station building](https://commons.wikimedia.org/wiki/File:JR_Suigun_Line_Fukuroda_Station_building.jpg) | `fukuroda/station.jpg` | Mister0124 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Fukuroda Fall Shopping Street](https://www.flickr.com/photos/so_ram/8503349903) (Flickr) | `fukuroda/falls-road.jpg` | randomised.org | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Fukuroda Falls 23](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_23.jpg) | `fukuroda/tunnel-end.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Fukuroda Falls 63](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_63.jpg) | `fukuroda/falls.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [袋田の滝 - panoramio - saku5885](https://commons.wikimedia.org/wiki/File:%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D_-_panoramio_-_saku5885.jpg) | `fukuroda/suspension-bridge.jpg` | saku5885 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Fukuroda Falls 61](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_61.jpg) | `fukuroda/photo-spot-first-deck.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Fukuroda Falls 67](https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_67.jpg) | `fukuroda/photo-spot-bridge.jpg` | Σ64 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 `journey/no-image.svg` is a plain "No image available" card made for the
 app (no credit needed), for a stop with no licensed photo yet. Since 8
@@ -647,6 +655,8 @@ shore; the Miccosukee Restaurant's is its roadside sign.
 The sledding photo for Theodore Wirth Park is of another hill on the same
 parkway, and the Twin City Model Railroad Museum's is of its front door, as no
 licensed photo of its layouts was found.
+The Fukuroda Falls Tunnel's is of the end of it, where it opens onto the first
+deck, as no good licensed photo of the inside was found.
 
 These five Cumberland photos were found in a web search in November 2026,
 for the Cumberland test. Who took them, where the sunset and the pond were
@@ -671,7 +681,7 @@ The journeys made to the V2 handoff (so far `marunouchi/`, `duluth-romantic/`,
 folders: `bora-bora/`, `mont-saint-michel/`, `florence/`, `chefchaouen/`, `new-york/`,
 `san-francisco/`, `la-jolla/`, `banff/`, `varanasi/`, `chiang-mai/`, `cape-town/`, and the four
 Miami family journeys' `key-biscayne/`, `miami-downtown/`, `little-havana/` and `miccosukee/`, and the three
-winter family journeys' `wirth-winter/`, `como-winter/` and `big-little-trains/`) keep their
+winter family journeys' `wirth-winter/`, `como-winter/` and `big-little-trains/`, and Daigo's `fukuroda/`) keep their
 untouched downloads in `main-app/photo-originals/` (on the computer that made
 them, not in git: `npm run photos -- --fetch` downloads any that are missing,
 from exactly where they came from), and the app uses treated copies: Unfold's base look plus the journey's mood on top, at full strength
