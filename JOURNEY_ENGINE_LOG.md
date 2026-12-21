@@ -1217,3 +1217,51 @@ could be checked.
   shows the museum's front door. One from Dad would fix it.
 - **Self-check scores:** 22, 22, 17, 11, 9, 5. **86/100.** Held back by: the
   peak's photo, and only working on Saturdays.
+
+## 36. White Thread from a Bag (`fukuroda`)
+
+- **Made:** 21 Dec 2026, to Dad's Journey Generator handoff, at the
+  developer's request, for a winter day trip he's planning. In the app as
+  experimental (hidden unless Experimental Journeys is on) until it has photos.
+- **Primary mood:** Peaceful (secondary: Curious). **Audience:** anyone, solo
+  included. **Tags:** Scenic, Nature, Cultural, Historical. **Level:** Rich
+  Experience: a strong, dependable peak, but the ice isn't, so not
+  Exceptional.
+- **Route:** Fukuroda Station (Departure) → Takimi Bridge and the falls road
+  (Discovery) → the falls tunnel (Build) → the falls from the first and second
+  decks (Peak) → the suspension bridge (Afterglow), then the stream path back
+  to Takimi Bridge. By train from Tokyo (Ueno to Mito, then the Suigun Line),
+  then a 10-minute bus or a 40-minute walk, then about 1 km on foot. About
+  2½ to 3 hours from the station, plus about 2½ to 3½ hours each way from
+  Tokyo.
+- **Peak, and why:** the falls themselves, from the foot and from halfway up.
+  The tunnel and lift make it reachable without stairs, it's open every day,
+  and it's worth seeing in any season, which is the point of its other name.
+- **Thread:** cloth. Mitsukuni's poem at the station sees white thread drawn
+  out of a bag (fukuro), and the poem the town credits to Saigyō sees a
+  brocade of flowers and leaves.
+- **Checked against:** the Daigo Town Tourism Association (fees, hours,
+  toilets, wheelchairs), Toretabi (this winter's light-up), JR East's
+  timetables and JR East Media (trains, the walk, no IC cards at Fukuroda,
+  the ice season), the Agency for Cultural Affairs (the scenic site's
+  record), Wikipedia in Japanese and English, Watabi (freeze odds, the bus
+  fare), Skyticket, Walkerplus, Mapple, Ekitan and Tetsudo Channel.
+- **Uncertain, and marked so:** the bus fare (one source); the Mito to
+  Fukuroda fare and the trains back to Mito (not found); the suspension
+  bridge's hours; whether the poem is still by the station exit (one
+  source); the height (the town says 120 m, the Agency measured 78.6 m, and
+  both are given). The ice can't be promised: the last full freeze was 2012.
+- **Not done yet:** photos and three map spots (Takimi Bridge, the tunnel
+  mouth, the suspension bridge). Wikimedia Commons and OpenStreetMap couldn't
+  be reached from the session that made it, so every photo is the
+  placeholder, and only the station and the falls have pins.
+- **Candidates turned down:** *Tsukimachi Falls*, the falls you can walk
+  behind, in another part of Daigo: a second, smaller waterfall would weaken
+  the peak. *Mount Tsukiore and Namase Falls*, up beside the falls: a steep
+  stone staircase, risky when icy, in the season this was made for.
+  *Michi-no-eki Okukuji Daigo* (an onsen and Okukuji shamo, by Hitachi-Daigo
+  Station) as the afterglow: a good one, but its spot, bath fee and the way
+  back from it weren't checked, so it's a tip for now.
+- **Self-check scores:** 21, 22, 16, 13, 3, 5. **80/100.** Held back by: no
+  photos yet, three missing pins, and an ice peak that depends on the
+  weather.

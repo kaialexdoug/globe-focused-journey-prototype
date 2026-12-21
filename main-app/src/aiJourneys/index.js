@@ -128,6 +128,9 @@ import miccosukee from './miccosukee.js'
 import wirthWinter from './wirthWinter.js'
 import comoWinter from './comoWinter.js'
 import bigLittleTrains from './bigLittleTrains.js'
+// Fukuroda Falls in Daigo, Ibaraki (21 Dec 2026), to the same handoff, for a
+// winter day trip the developer is planning. Experimental until it has photos.
+import fukuroda from './fukuroda.js'
 
 // The Kanto ones first, then Minnesota, then Cumberland, Wisconsin, then the
 // ones made to the V2 handoff.
@@ -143,4 +146,5 @@ export const AI_JOURNEYS = [
   laJolla, banff, varanasi, chiangMai, capeTown,
   keyBiscayne, miamiDowntown, littleHavana, miccosukee,
   wirthWinter, comoWinter, bigLittleTrains,
+  fukuroda,
 ]
