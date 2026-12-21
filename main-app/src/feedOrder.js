@@ -12,10 +12,15 @@
 // spot. Discover leaves nothing out for those, so it never runs dry: it goes by
 // best match, and journeys that match equally well, or with nothing picked,
 // stay in the usual order.
+//
+// Two things are left out of both, to do with events (events.js, 22 Dec 2026):
+// with Events only, every journey that isn't made around one; and with a day
+// picked, an event that isn't on that day. On Discover, Events only is every
+// event there is, near or far.
 
 import { metersAway } from './distance.js'
 import { WITHIN_CHOICES } from './feedPrefs.js'
-import { fitsAnswers, matchPercent } from './journeyMatch.js'
+import { eventIsOn, fitsAnswers, matchPercent } from './journeyMatch.js'
 import { isImperial } from './units.js'
 
 // "50 km", or "50 miles".
@@ -39,8 +44,16 @@ function answersOf(prefs) {
   }
 }
 
+// Whether a journey can come up at all, for what's picked about events.
+function canCome(journey, prefs) {
+  if (!journey.event) {
+    return !prefs.events
+  }
+  return !prefs.when || eventIsOn(journey, answersOf(prefs).when)
+}
+
 export function arrangeFeed(journeys, prefs, units) {
-  const { mode, place, within } = prefs
+  const { mode, place, within, events } = prefs
   const nearby = mode === 'nearby'
   if (nearby && !place.point) {
     return []
@@ -50,12 +63,13 @@ export function arrangeFeed(journeys, prefs, units) {
   const byMatch = (a, b) => b.percent - a.percent
   const byDistance = (a, b) => a.meters - b.meters
   return journeys
+    .filter((journey) => canCome(journey, prefs))
     .map((journey) => ({
       journey,
       percent: matchPercent(journey, answers) ?? 0,
       meters: metersAway(place.point, journey),
     }))
-    .filter(({ meters }) => meters === null || meters <= reach === nearby)
+    .filter(({ meters }) => meters === null || meters <= reach === nearby || (events && !nearby))
     .filter(({ journey }) => !nearby || fitsAnswers(journey, answers))
     .sort((a, b) => (nearby ? byDistance(a, b) || byMatch(a, b) : byMatch(a, b)))
     .map(({ journey }) => journey)
@@ -79,7 +93,12 @@ export function nearestJourney(journeys, prefs, units) {
   let nearest = null
   for (const journey of journeys) {
     const meters = metersAway(prefs.place.point, journey)
-    if (meters !== null && (!nearest || meters < nearest.meters) && fitsAnswers(journey, answers)) {
+    if (
+      meters !== null &&
+      (!nearest || meters < nearest.meters) &&
+      canCome(journey, prefs) &&
+      fitsAnswers(journey, answers)
+    ) {
       nearest = { journey, meters }
     }
   }

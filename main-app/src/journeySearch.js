@@ -43,6 +43,12 @@ export function matchWords(words, own, stops) {
   return { stopIds }
 }
 
+// A journey's name and where it is, and for one made around an event
+// (events.js), what the event's called and the place it's at.
+function wordsOf({ name, location, event, startArea }) {
+  return event ? `${name} ${location} ${event.name} ${startArea}` : `${name} ${location}`
+}
+
 // A journey's stops in order, each followed by its detours.
 function stopsAndDetours(journey) {
   return journey.route.flatMap((stop) => [stop, ...(stop.detours ?? [])])
@@ -61,7 +67,7 @@ export function searchJourneys(journeys, query) {
   const results = []
   for (const journey of journeys) {
     const stops = stopsAndDetours(journey)
-    const match = matchWords(words, `${journey.name} ${journey.location}`, stops)
+    const match = matchWords(words, wordsOf(journey), stops)
     if (match) {
       results.push({ journey, stops: stops.filter((stop) => match.stopIds.includes(stop.id)) })
     }

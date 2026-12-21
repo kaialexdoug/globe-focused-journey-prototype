@@ -411,7 +411,10 @@ function App() {
   // journeys still being tested show on Home and in Search (`shownJourneys`). The pages for what you've saved, started or
   // finished go by every journey, so nothing you've done goes missing.
   const [experimental, setExperimental] = useState(loadExperimental)
-  const shownJourneys = useMemo(() => journeysToShow(experimental), [experimental])
+  // An event's journey goes from them when it's over (events.js), so they're
+  // looked at again each new hour.
+  const thisHour = new Date().setMinutes(0, 0, 0)
+  const shownJourneys = useMemo(() => journeysToShow(experimental, thisHour), [experimental, thisHour])
 
   useEffect(() => {
     storeExperimental(experimental)

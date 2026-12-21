@@ -12779,6 +12779,336 @@
       },
       "quality_status": "passed",
       "processed_at": "2026-12-21T14:58:42.026Z"
+    },
+    {
+      "image_id": "forest-hero",
+      "journey_id": "us-mn-chaska-northern-lights-2026-family",
+      "stop_id": null,
+      "role": "hero",
+      "primary_mood": "Playful",
+      "title": "Christmas lights at the Minnesota Landscape Arboretum (Flickr 31537383346)",
+      "source_url": "https://www.flickr.com/photos/smoses/31537383346/",
+      "creator": "Minnesota Denizen",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title, date (10 December 2016) and map tag (44.8614, -93.6154), beside the Snyder Building. The Arboretum’s holiday lights of 2016, not this year’s Northern Lights, so its description says so",
+      "original": "forest-filled-with-light/hero.jpg",
+      "processed": "src/assets/journey/forest-filled-with-light/hero.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-22",
+      "download_url": "https://live.staticflickr.com/97/31537383346_924aa1666d_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 1,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.07,
+          "saturation": 0.05,
+          "brightness": 0.04,
+          "warmth": 0.03,
+          "green": 0,
+          "sharpen": 0.8
+        }
+      },
+      "processed_size": {
+        "width": 768,
+        "height": 1024,
+        "bytes": 139600
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.001,
+          "after": 0.0014
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0.0002
+        },
+        "saturation": {
+          "before": 0.4324,
+          "after": 0.5195
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T15:28:04.786Z"
+    },
+    {
+      "image_id": "forest-snyder-building",
+      "journey_id": "us-mn-chaska-northern-lights-2026-family",
+      "stop_id": "departure-snyder",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Christmas lights at the Minnesota Landscape Arboretum (Flickr 31459361191)",
+      "source_url": "https://www.flickr.com/photos/smoses/31459361191/",
+      "creator": "Minnesota Denizen",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title, date (10 December 2016) and map tag (44.8610, -93.6164), a short way from the Snyder Building. The Arboretum’s holiday lights of 2016, not this year’s Northern Lights, so its description says so",
+      "original": "forest-filled-with-light/snyder-building.jpg",
+      "processed": "src/assets/journey/forest-filled-with-light/snyder-building.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-22",
+      "download_url": "https://live.staticflickr.com/75/31459361191_d0c3403e07_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 768,
+        "height": 1024,
+        "bytes": 155087
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0026,
+          "after": 0.0026
+        },
+        "crushed": {
+          "before": 0.0005,
+          "after": 0.001
+        },
+        "saturation": {
+          "before": 0.3908,
+          "after": 0.4437
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T15:28:06.986Z"
+    },
+    {
+      "image_id": "forest-vibrant-vitae",
+      "journey_id": "us-mn-chaska-northern-lights-2026-family",
+      "stop_id": "discovery-vibrant-vitae",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Christmas lights at the Minnesota Landscape Arboretum (Flickr 31459321411)",
+      "source_url": "https://www.flickr.com/photos/smoses/31459321411/",
+      "creator": "Minnesota Denizen",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title, date (10 December 2016) and map tag (44.8625, -93.6185). The Arboretum’s holiday lights of 2016, not this year’s Northern Lights, so its description says so",
+      "original": "forest-filled-with-light/vibrant-vitae.jpg",
+      "processed": "src/assets/journey/forest-filled-with-light/vibrant-vitae.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-22",
+      "download_url": "https://live.staticflickr.com/449/31459321411_2c06e93999_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 165328
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0121,
+          "after": 0.0054
+        },
+        "crushed": {
+          "before": 0.0001,
+          "after": 0.0005
+        },
+        "saturation": {
+          "before": 0.5529,
+          "after": 0.6004
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T15:28:09.073Z"
+    },
+    {
+      "image_id": "forest-geometric-gardens",
+      "journey_id": "us-mn-chaska-northern-lights-2026-family",
+      "stop_id": "build-geometric-gardens",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "HYBYCOZO 2 (Flickr 33195939922)",
+      "source_url": "https://www.flickr.com/photos/hockeyholic/33195939922/",
+      "creator": "HockeyholicAZ",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title, words and tags: three HYBYCOZO sculptures at Canal Convergence, Scottsdale, Arizona (25 February 2017). The same artists, not the same sculptures, so its description says so",
+      "original": "forest-filled-with-light/geometric-gardens.jpg",
+      "processed": "src/assets/journey/forest-filled-with-light/geometric-gardens.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-22",
+      "download_url": "https://live.staticflickr.com/3744/33195939922_cee8c5b413_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.25,
+        "reduced": true,
+        "settings": {
+          "contrast": 0.0475,
+          "saturation": -0.01,
+          "brightness": 0.01,
+          "warmth": 0.015,
+          "green": 0,
+          "sharpen": 0.65
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 680,
+        "bytes": 162838
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0098,
+          "after": 0.0095
+        },
+        "crushed": {
+          "before": 0.0035,
+          "after": 0.0169
+        },
+        "saturation": {
+          "before": 0.4934,
+          "after": 0.4869
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T15:28:11.386Z"
+    },
+    {
+      "image_id": "forest-shadow-play",
+      "journey_id": "us-mn-chaska-northern-lights-2026-family",
+      "stop_id": "peak-shadow-play",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Coloured Shadows (Flickr 24348469492)",
+      "source_url": "https://www.flickr.com/photos/fred_stampach/24348469492/",
+      "creator": "Fred Stampach",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title only: colored shadows on a wall (17 January 2016), somewhere else. It doesn’t say where, so its description only says it’s another exhibition",
+      "original": "forest-filled-with-light/shadow-play.jpg",
+      "processed": "src/assets/journey/forest-filled-with-light/shadow-play.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-22",
+      "download_url": "https://live.staticflickr.com/1509/24348469492_e87e0c6cba_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 205721
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0046,
+          "after": 0.0054
+        },
+        "crushed": {
+          "before": 0.0002,
+          "after": 0.0008
+        },
+        "saturation": {
+          "before": 0.3379,
+          "after": 0.3672
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T15:28:13.415Z"
+    },
+    {
+      "image_id": "forest-rootstock",
+      "journey_id": "us-mn-chaska-northern-lights-2026-family",
+      "stop_id": "afterglow-rootstock",
+      "role": "stop",
+      "primary_mood": "Playful",
+      "title": "Christmas lights at the Minnesota Landscape Arboretum (Flickr 30765528513)",
+      "source_url": "https://www.flickr.com/photos/smoses/30765528513/",
+      "creator": "Minnesota Denizen",
+      "license": "CC BY 2.0",
+      "location_verified": "Flickr title, date (10 December 2016) and map tag (44.8623, -93.6161), in the Oswald Visitor Center, whose welcome sign can be read. Not the cafe itself. The Arboretum’s holiday lights of 2016, not this year’s Northern Lights, so its description says so",
+      "original": "forest-filled-with-light/rootstock.jpg",
+      "processed": "src/assets/journey/forest-filled-with-light/rootstock.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-22",
+      "download_url": "https://live.staticflickr.com/476/30765528513_95d50ac420_b.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "playful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.055,
+          "saturation": 0.01,
+          "brightness": 0.02,
+          "warmth": 0.02,
+          "green": 0,
+          "sharpen": 0.7
+        }
+      },
+      "processed_size": {
+        "width": 768,
+        "height": 1024,
+        "bytes": 161564
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0091,
+          "after": 0.0091
+        },
+        "crushed": {
+          "before": 0.017,
+          "after": 0.0211
+        },
+        "saturation": {
+          "before": 0.6581,
+          "after": 0.6788
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-21T15:28:15.470Z"
     }
   ]
 }

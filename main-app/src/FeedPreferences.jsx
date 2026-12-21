@@ -46,6 +46,7 @@ import {
   SlidersIcon,
   SoloIcon,
   SparkleIcon,
+  TicketIcon,
   ToriiIcon,
 } from './Icons.jsx'
 
@@ -512,6 +513,16 @@ function FeedPreferences({ prefs, startAtPlace = false, onChange, onDone }) {
               <Pill isPicked={prefs.when === 'date'} onClick={() => setCalendarOpen(true)}>
                 <CalendarIcon />
                 {prefs.when === 'date' ? dayName(prefs.date) : 'Pick a date'}
+              </Pill>
+            </Question>
+
+            {/* Only the journeys made around an event (events.js). */}
+            <Question name="Events" Icon={TicketIcon}>
+              <Pill isPicked={!prefs.events} onClick={() => onChange({ events: false })}>
+                Every journey
+              </Pill>
+              <Pill isPicked={prefs.events} onClick={() => onChange({ events: true })}>
+                Events only
               </Pill>
             </Question>
 

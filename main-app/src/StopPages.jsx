@@ -21,6 +21,7 @@ import LiveMap from './LiveMap.jsx'
 import Narration from './Narration.jsx'
 import PhotoScreen from './PhotoScreen.jsx'
 import StopWeather from './StopWeather.jsx'
+import VenueWay from './VenueWay.jsx'
 import { WhileHereCard } from './WhileHere.jsx'
 import { googleMapsUrl } from './googleMaps.js'
 import { PARTS, stepText } from './journeyOrder.js'
@@ -96,6 +97,10 @@ export function EndJourney({ onStopJourney }) {
 // left, so it all fits on the screen without scrolling (see App.css). Off the
 // journey's order, its label ("Your next stop" or "Your last stop") and step
 // come from the walk (journeyOrder.js) instead of the stop's card.
+//
+// A stop inside a place with a marked route of its own (`followSigns`) has
+// which way to go by the signs, and the place's own map, instead of ours
+// (VenueWay.jsx).
 export function DirectionsPage({ journey, stop, label, step, onImHere, onBack, onSkip, onStopJourney }) {
   const [liveFailed, setLiveFailed] = useState(false)
   const live = Boolean(stop.mapPoint) && !liveFailed
@@ -122,7 +127,9 @@ export function DirectionsPage({ journey, stop, label, step, onImHere, onBack, o
     >
       {/* A new one for each stop (the key), folded and with its own place. */}
       {weather && <StopWeather key={stop.id} journey={journey} stop={stop} />}
-      {live ? (
+      {stop.followSigns ? (
+        <VenueWay venue={journey.venue} text={stop.followSigns} />
+      ) : live ? (
         <LiveMap stop={stop} onFail={() => setLiveFailed(true)}>
           {mapsLink}
         </LiveMap>

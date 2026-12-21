@@ -13,6 +13,10 @@
 // A journey being tried out with the route preview (see RoutePreview.jsx) has
 // more about the walk to each stop: `distanceMeters`, how far it is, and for
 // a detour, `extraMeters`, how much further it makes the walk.
+//
+// A stop inside a place with a marked route of its own has `followSigns`
+// instead of `distanceMeters` (VenueWay.jsx): only the whole route's length is
+// known, which is the journey's `venue.walkMeters`.
 
 import { isImperial, toMiles, toYards, YARDS_UP_TO } from './units.js'
 
@@ -96,13 +100,17 @@ export function metersText(meters, units) {
 // Whether a journey has what the route preview needs (RoutePreview.jsx): how
 // far the walk to each stop is, and how hard.
 export function hasRoutePreview(journey) {
-  return journey.route.slice(1).every((stop) => typeof stop.distanceMeters === 'number' && stop.effort)
+  return journey.route
+    .slice(1)
+    .every((stop) => (typeof stop.distanceMeters === 'number' || stop.followSigns) && stop.effort)
 }
 
 // All the walking on a journey, from stop to stop, detours left out: how far,
 // and about how long, to the nearest 5 minutes.
 export function walkingTotals(journey) {
-  return legTotals(journey.route.slice(1).filter((stop) => stop.travelMode === 'walking'))
+  const legs = legTotals(journey.route.slice(1).filter((stop) => stop.travelMode === 'walking' && !stop.followSigns))
+  const inside = legTotals(journey.route.filter((stop) => stop.followSigns))
+  return { meters: legs.meters + (journey.venue?.walkMeters ?? 0), minutes: legs.minutes + inside.minutes }
 }
 
 // The rest of the way, by car, train, bus or bike, on a journey that isn't all on
@@ -118,7 +126,7 @@ export function rideTotals(journey) {
 
 function legTotals(stops) {
   return {
-    meters: stops.reduce((total, stop) => total + stop.distanceMeters, 0),
+    meters: stops.reduce((total, stop) => total + (stop.distanceMeters ?? 0), 0),
     minutes: Math.round(stops.reduce((total, stop) => total + stop.travelMinutes, 0) / 5) * 5,
   }
 }

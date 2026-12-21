@@ -1276,3 +1276,51 @@ could be checked.
 - **Self-check scores:** 21, 22, 18, 13, 8, 5. **87/100** (80 before the
   photos and pins). Held back by: three buses a day, no photo of the inside of
   the tunnel, and ice that depends on the weather.
+
+## 37. A Forest Filled with Light (`us-mn-chaska-northern-lights-2026-family`)
+
+- **Made:** 22 Dec 2026, from Dad's own file
+  (`unfold_a_forest_filled_with_light.json`): his ids, order, times,
+  suggestions and most of his words, with narration written to go with them.
+  In the app for everyone to test. Not yet walked.
+- **Primary mood:** Playful (secondary: Curious). **Audience:** a family with
+  children from about 3. **Tags:** Interactive, Nature, Cultural. **Level:**
+  Rich Experience.
+- **Route:** the Snyder Building (Departure) → Vibrant Vitae (Discovery) →
+  Geometric Gardens (Build) → Shadow Play (Peak) → Rootstock Cafe
+  (Afterglow). About 0.75 miles along the Arboretum's own one-way route, and
+  about 2 hours.
+- **Peak, and why (Dad's):** a wall of colored light that needs somebody in
+  front of it, so the children become part of the show.
+- **Thread:** who makes the light show. The trees do, then the sculptures,
+  then you.
+- **The first event journey:** it has dates (`event`, `events.js`), an Events
+  only filter in Home's preferences, and leaves Home, Search and the Atlas by
+  itself from January 4, 2027. Saved and finished ones stay.
+- **The first with a venue's own route:** no map pins or directions of ours
+  inside, only the signs and the Arboretum's map (`venue`, `followSigns`,
+  `VenueWay.jsx`). It can't be reordered, so it isn't `editable`.
+- **Checked against:** the Arboretum's Northern Lights, guide, FAQ, hours,
+  Rootstock and Highway 5 pages and its blog of 16 Nov 2026 (read through a
+  search, as its site turns scripts away), Family Fun Twin Cities, MIX 108,
+  Diana Pierce's account of the first week, HYBYCOZO and the Smithsonian (the
+  artists), the Exploratorium (colored shadows), and OpenStreetMap (the
+  parking lots). Dad's dates, hours and prices all matched.
+- **Uncertain, and marked so:** the last entry time (one local listing says 8
+  to 8:30 PM); how long each stop takes (Dad's suggestions). The wall is 60
+  feet long by the Arboretum and 65 by a visitor: 60 is used.
+- **Photos:** six, all from Flickr, and none of them of this year's show, as
+  none with a licence was found. The journey's page says they're stand-ins.
+  Real ones, from Dad or the Arboretum, would fix it.
+- **Dad's three photo moments** are Photo Memories, not Photo Op Spots: there's
+  no exact place to stand, and no photo of the shot itself, which the handoff
+  asks for (IMG-04).
+- **In Dad's file, but not in the app:** free or premium access; a visit date
+  and a ticket time to work the other times out from; live tickets and
+  closures; daily rechecks; a season's own web name (`slug`); ages as something
+  to filter by; keeping a photo and an answer with the memory; and stopping the
+  peak from being skipped.
+- **Goes out of date:** all of it, on January 3, 2027.
+- **Self-check scores:** 22, 23, 17, 12, 7, 5. **86/100.** Held back by: no
+  photo of the event itself, nobody having walked it, and the Arboretum's pages
+  being read through a search.
