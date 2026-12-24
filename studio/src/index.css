@@ -14,6 +14,8 @@
   --outline: rgb(214, 208, 201);
   /* For deleting, and nothing else. */
   --danger: rgb(176, 42, 46);
+  /* Something worth a look, but not wrong. */
+  --warning: rgb(214, 150, 48);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --serif: 'Noto Serif Display', 'Times New Roman', Times, serif;
@@ -41,7 +43,9 @@ p {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }

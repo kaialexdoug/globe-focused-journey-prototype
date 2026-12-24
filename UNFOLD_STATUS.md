@@ -25,7 +25,7 @@ Unfold is a phone-first web app of **guided walking journeys**. Each journey is 
 | Deploy | GitHub Pages builds both apps on every push to `main` (`.github/workflows/deploy.yml`) |
 | PWA | Installable, with `public/manifest.webmanifest` and a service worker in `public/sw.js`. Bump `CACHE_VERSION` in `sw.js` to force phones to drop old files |
 | Run locally | `cd main-app && npm install && npm run dev`, then open `http://localhost:5173/globe-focused-journey-prototype/` |
-| Checks | `npm run lint` and `npm run build`. There are no automated tests in the main app |
+| Checks | `npm run lint` and `npm run build`. There are no automated tests in the main app; the Studio has some (`npm test` in `studio/`), which also check every journey |
 | Settings | `main-app/src/config.js`: app name, tagline, logo, Google Maps key, live map's Map ID, survey URL |
 
 **External services (all free tiers):**
@@ -49,11 +49,12 @@ Unfold is a phone-first web app of **guided walking journeys**. Each journey is 
 
 ## 3. How a journey is built (the data model)
 
-Every journey is a hand-written JS object, one per file.
+Every journey is a JS object, one per file: written by hand, or since 24 Dec 2026 made or changed in Unfold Studio (`studioJourneys/`, see §9).
 - `main-app/src/journeyStops.js` holds the two verified journeys and builds `ALL_JOURNEYS`.
 - `main-app/src/aiJourneys/*.js` holds 61 AI-made journeys, listed in `aiJourneys/index.js`.
 - `testJourney.js` (Waseda), `miamiJourney.js` and `nassauJourney.js` hold the other three.
 - `aiJourneys/parts.js` has the shared headings and labels for each part's screens.
+- **From a database, once there is one** (24 Dec 2026, switched off until then): `publishedJourneys.js` gives the app its list, starting from the copy on the phone (IndexedDB), then asking for what's new. `publishedList.js` checks each and merges them, and `journeySource.js` is the only file that knows what the database is. `ALL_JOURNEYS` is then the backup. In `App.jsx`, use `allJourneys`, not `ALL_JOURNEYS`. It's off while `JOURNEYS_URL` in `config.js` is blank. What's needed to link it is in `STUDIO_PLAN.md`.
 
 **Every journey has the same five parts, in order:** Departure → Discovery → Build → Peak → Afterglow, then a Memory page and the survey. The Build stop can offer optional **detours**.
 
@@ -362,6 +363,7 @@ To look at, not change: its days and their journeys, each opening its page. **Ed
 24. **The master handoff, and three winter journeys** (21 Dec 2026): Dad’s Journey Generator handoff, kept as `JOURNEY_GENERATOR.md`, is followed from now on for making and changing journeys. The first three made to it are family days out around Minneapolis and St. Paul in winter, for Dad to try.
 25. **Daigo** (21 Dec 2026): *White Thread from a Bag*, Fukuroda Falls by train. Written in one session, then given its photos, map spots, distances and suggestions in the next. A leg by bus now says “by bus” (`vehicle: 'bus'` on the stop, `wayTo` in `journeyTimes.js`), not “by train”.
 26. **A Forest Filled with Light, and events** (22 Dec 2026): Dad’s own journey, from a file he sent, around the Arboretum’s Northern Lights. It brought event dates (it goes by itself when it’s over), Events only in Refine, and stops found by a place’s own signs and map.
+27. **Unfold Studio, remade** (24 Dec 2026), from Dad’s Architecture handoff and the developer’s wish to make journeys faster: every part of a journey is a block that can be changed, with photo editing, the app’s own screens beside it, checks, undo, history, and a button that puts it in the app (§9 and `STUDIO_PLAN.md`).
 
 ---
 
@@ -386,8 +388,8 @@ To look at, not change: its days and their journeys, each opening its page. **Ed
   - timestamps at BEGIN, at each I'M HERE and at FINISH, counting only gaps under about 3 hours;
   - distance from the leg data plus the detours taken;
   - no step count.
-- **Why It's Cool lines** (`whyCool`) were written by Claude from each journey's description and narration; worth a read-through. Unfold Studio can't edit them yet, so a journey made there shows just its description in the panel.
-- **Stop summaries** (`summary`, 9 Dec 2026) were written by Claude from each stop’s narration and photo, one short sentence for each of the 305 stops; worth a read-through. Unfold Studio can’t edit them yet, so a stop made there shows no summary on its Route card.
+- **Why It's Cool lines** (`whyCool`) were written by Claude from each journey's description and narration; worth a read-through. They can be changed in Unfold Studio since 24 Dec 2026.
+- **Stop summaries** (`summary`, 9 Dec 2026) were written by Claude from each stop’s narration and photo, one short sentence for each of the 305 stops; worth a read-through. They can be changed in Unfold Studio since 24 Dec 2026.
 - **Experience levels are a first pass** (27 Nov 2026), by Claude, judged on how exceptional each place and its highlight are: 12 Standout Journeys (Banff, Bora Bora, Mont-Saint-Michel, Florence, Chefchaouen, Varanasi, Miyajima, Nara, Nikko, Kanazawa, Fujiyoshida, Hakone), 21 Rich Experiences, 21 Local Discoveries and 7 Simple Escapes (counting the four Miami family journeys added on 28 Nov 2026) (Hollywood Beach, Minnehaha Falls, Seven Bridges to the Ridge, Grand Marais, and Chichibu and two of the Cumberland walks). Each is one line, `experienceLevel`, in the journey's file; worth the developer's review. A journey without one (from Unfold Studio, say) shows Rich Experience.
 - **Trips are new, and only tried on a computer** (18 Dec 2026): dragging with Move needs a go on a real phone.
 - **The Atlas is only tried on a computer** (18 Dec 2026), with a phone's size and pretend touches: moving and pinching the map needs a go on a real phone.
@@ -416,31 +418,22 @@ To look at, not change: its days and their journeys, each opening its page. **Ed
 
 ## 9. Unfold Studio (`studio/`)
 
-A separate desktop app for the team (the dad first) to make and edit journeys without touching code. It's at **Phase 1A: manual editing only, early stage**.
+A separate desktop app for the team to make and edit journeys without touching code. Remade on 24 Dec 2026 from Dad's *Unfold Studio: Architecture handoff* (23 Dec 2026). **`STUDIO_PLAN.md` says what's done, what isn't and what needs deciding.**
 
-**What works:**
-- **Journey Library** with search, including stop names (it shares `journeySearch.js` with the app).
-- **Create new journey**, rename it, and delete it.
-- The editor has two tabs (since 4 Dec 2026), **Journey Information** first:
-  - **Journey Information** (`JourneyInfo.jsx`): the title (renaming moved here from the top bar, which now just shows the name), location (`LocationField.jsx`: a search box and a Google map, from `MapPicker.jsx`, shared with a step's location; click or drag the pin to set the exact spot, kept as `point` with its coordinates shown, and Google's Geocoding API fills in an editable "City, State, Country" label; needs the Geocoding API switched on for the Maps key, see the README; without it the pin and coordinates work and the label is typed in; tested working on 4 Dec 2026), a hero image (`HeroImageField.jsx`: a large box to click or drop a picture on, which then shows it; the picture is kept in the browser's IndexedDB, as localStorage is too small, and also shows on the journey's card in the Library), estimated time (½ hour to 23½ hours in half hours, then 1 to 30 days in half days), mode of transport (Walking, Cycling, Car, Train, Bus, Transit, Ferry, Mixed), walking difficulty (Easy, Moderate, Active; only for Walking), journey types (a grid of the eight, pick any number), Why It's Cool, The Discovery, The Significance, The Feeling, and the expectation (the app's four experience levels). The types and levels come straight from the app's own files, so they match. Kept in `info` on a journey (`journeyStore.js`, `emptyInfo`).
-  - Since 4 Dec 2026, Journey Information is in two parts. **Overview** is everything above. **Details** matches the app's Details tab: Recommended Season (Spring, Summer, Fall, Winter tiles, any number; all four shows as "All year") and why; Recommended Time of Day (the app's ten most common wordings, or Other to type your own) and why; Before You Go's six lists (the app's six, in its order), each up to 15 bullet points you can add and remove, with a B button that wraps the selected words in **stars** for bold (a preview shows it, and the app's Before You Go now shows starred words in bold, `BoldText.jsx`); and Last checked (Now, or Enter a date; Now or a blank date becomes the day it's saved, and from then on the saved date shows, until it's changed; the app shows it as "Last checked November 2026").
-  - **Journey Steps**: the three-pane editor: the Steps List (add, select and delete steps), the Step Editor (step type and title; since 4 Dec 2026 the types are the app's five parts only, Departure, Discovery, Build, Peak and Afterglow, with Hook, Memory and Other dropped; a step saved with one of those shows "Choose a type" and a note asking for one of the five; since 4 Dec 2026 also its location: a search box and map like the journey's, kept as `mapPoint` with its coordinates, and an editable directions address, `mapPlace`, filled in from the map, both as in the app's stops; a named place fills in a blank title, or is offered as the title with "Use “…” as the step title"; a step's map starts at the step before it, or the journey's location, and searches prefer places in view; and since 4 Dec 2026, in `StopTravel.jsx`, Getting there: how you get there (`travelMode`: Walking, Transit, Driving or Cycling), the distance (`distanceMeters`, typed in km or miles, remembered per browser) and time (`travelMinutes`), with a Work it out button that asks Google's Routes API for the route from the step before (one billed request a press; Google has no train routes in Japan, so those are typed in), and the effort (`effort`: Easy, Moderate or Hard, and a note); the first step has just how you get to the start; then Time there, the time to spend (`stayMinutes`, shortest and longest); each with a line showing how the app will put it, using the app's own wording from `journeyTimes.js`), and the live phone preview (still empty).
-- Save, with a "last saved" time, and unsaved-changes guards, covering the information too.
-- "Any time of year" is now "All year" in the app's journeys (9 of them, 4 Dec 2026), matching the Studio.
-- Opening one of the app's three journeys no longer crashes the editor (it read their "~5 stops" label as a list of steps); their information shows read-only, worked out from their files.
+**How it's put together:**
+- **The format** (`main-app/src/journeyFormat.js`): `toData` turns a journey into plain data and `fromData` turns it back. All 66 come back exactly the same. When a journey gets a new field, add it here if it isn't plain text, and to its block.
+- **The blocks** (`studio/src/blocks/registry.js`): the one list of everything a journey's made of, with its name, its fields and which of the app's screens shows it. To add a kind, add it here and write its fields in `JourneyBlocks.jsx` or `StopBlocks.jsx`.
+- **The checks** (`studio/src/model/checks.js`): each rule has an id and is a blocker, a warning or a note. A blocker stops a journey going in the app.
+- **The phone** (`studio/src/preview/`): the app's own screens in a frame of their own, given the draft. It doesn't touch the app's saved things, and has no live maps, as those count towards the allowance.
+- **Saving** (`studio/src/store/`): drafts, versions and pictures are in the browser (IndexedDB) until there's a database. These are the files that change then. Journeys from the first Studio are brought over once by themselves.
+- **Into the app** (`studio/saveToApp.js`, a part of the Studio's local server): writes `main-app/src/studioJourneys/<id>.js` and its photos in `assets/studio/<id>/`. `studioJourneys.js` puts them in `ALL_JOURNEYS`, in place of one with the same id, or first if it's new.
+- **Write with AI** (`studio/src/model/aiPrompt.js`) puts `JOURNEY_GENERATOR.md`, what's wanted and the format into words to paste in an AI chat. `incoming.js` reads the answer.
 
-**Limits:**
-- New journeys are only kept in the browser's `localStorage` for now. `journeyStore.js` is the single file that will change when the database (Bryce) arrives.
-- The app's three journeys shown in the Studio are read-only.
+**Good to know:**
 - The Studio's screens say "step" where the code says "stop".
-
-**From its handoff doc** (`Unfold_Studio_Claude_Code_Handoff.docx`, v1.0, 2026-11-03):
-- Plan first, and don't code until the plan is approved.
-- Real persistence, not localStorage.
-- Automated tests.
-- Drafts, then published revisions.
-- Validation that sorts problems into blockers, warnings and info.
-- AI generation later (Phase 1B).
+- Work out the ways there (Route and timing, and Getting there) asks Google's Routes API, which is billed past its free allowance, so it only does on a click.
+- `npm test` in `studio/` (Node 22 or newer) checks the format, the checks, what comes in from outside, swapping and borrowing steps, writing to the app, and the app's journeys from a database.
+- Statuses are on trust: there's no login, so anyone can approve.
 
 ---
 

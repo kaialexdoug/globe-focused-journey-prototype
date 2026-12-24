@@ -36,10 +36,13 @@
 // the same look under the same categories (oldTips, below). Nobody has checked
 // those one by one, so their screen says so. To give one its own list, add its
 // file to suggestions/ and take the tips off its cards.
+//
+// A journey from Unfold Studio (studioJourneys.js) has its list on it
+// (`suggestions`), and that's the one it uses.
 
 import { PARTS } from './journeyOrder.js'
 
-const LISTS = Object.values(import.meta.glob('./suggestions/*.js', { eager: true, import: 'default' }))
+export const LISTS = Object.values(import.meta.glob('./suggestions/*.js', { eager: true, import: 'default' }))
 
 // Each kind of suggestion, in the order the handoff has them. `hint` is the
 // line under its name for an old tip, which has no title of its own. Their
@@ -116,7 +119,7 @@ function oldTips(stop) {
 // nothing at all. `who` and `mood` are what's picked in Home's preferences, or
 // null.
 export function suggestionsFor(journey, stop, { who = null, mood = null } = {}) {
-  const list = LISTS.find((each) => each[0].journeyId === journey.id) ?? []
+  const list = journey.suggestions ?? LISTS.find((each) => each[0].journeyId === journey.id) ?? []
   let found
   if (list.length === 0) {
     found = oldTips(stop)

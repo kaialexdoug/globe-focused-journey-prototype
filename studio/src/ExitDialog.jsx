@@ -22,7 +22,7 @@ export default function ExitDialog({ step, onSaveAndExit, onExitWithoutSaving, o
   }
 
   return (
-    <Dialog titleId="exitTitle" onClose={onKeepEditing} wide>
+    <Dialog titleId="exitTitle" onClose={onKeepEditing} size="isWide">
       <div className="dialogBox">
         <h2 className="dialogTitle" id="exitTitle">
           Save before you exit?

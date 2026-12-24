@@ -1,0 +1,1224 @@
+/* The editor (Editor.jsx): the storyboard, the blocks and the live view. */
+
+.studio.isEditing {
+  height: 100vh;
+}
+
+.isEditing .studioHeader {
+  gap: 10px;
+  padding: 10px 20px;
+}
+
+.studioCrumb {
+  flex: 1;
+  gap: 10px;
+}
+
+.editorTools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  background: none;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toolButton.hasWords {
+  padding: 7px 10px;
+}
+
+.toolButton:hover:not(:disabled) {
+  background-color: var(--surface-low);
+  color: var(--ink);
+}
+
+.toolButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toolButton.is-blocker {
+  color: var(--danger);
+}
+
+.toolButton.is-warning svg {
+  color: var(--warning);
+}
+
+.toolButton.is-clear svg {
+  color: var(--unfold-green);
+}
+
+.editorSaveArea {
+  gap: 10px;
+  margin-left: 0;
+  padding-left: 6px;
+}
+
+.editorUnsaved {
+  margin-right: 0;
+}
+
+.editorMessage {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 20px;
+  background-color: rgb(253, 243, 236);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.editor {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 256px minmax(0, 1fr) clamp(290px, 27vw, 420px);
+  min-height: 0;
+}
+
+/* --- Left: the storyboard --- */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px 32px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+}
+
+.boardCover {
+  position: relative;
+  flex-shrink: 0;
+  height: 112px;
+  margin-bottom: 6px;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--unfold-green);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.boardCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.boardCoverName {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26px 12px 9px;
+  background: linear-gradient(transparent, rgba(10, 20, 22, 0.78));
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.2;
+  text-align: left;
+  color: white;
+}
+
+.boardCover .boardNoPhoto {
+  display: block;
+  padding: 14px;
+  background: none;
+  font-size: 13px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.boardCover.isCurrent {
+  outline: 2px solid var(--unfold-green);
+  outline-offset: 2px;
+}
+
+.boardPlain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boardPlain svg {
+  width: 17px;
+  height: 17px;
+}
+
+.boardPlain .boardDot {
+  margin-left: auto;
+}
+
+.boardPlain:hover,
+.boardOpen:hover {
+  background-color: var(--surface-low);
+}
+
+.boardPlain.isCurrent,
+.boardOpen.isCurrent {
+  background-color: rgb(233, 240, 239);
+  color: var(--unfold-green);
+}
+
+.boardSteps {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boardStep {
+  position: relative;
+}
+
+.boardStep.isDetour {
+  margin-left: 22px;
+}
+
+.boardOpen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boardOpen img,
+.boardOpen .boardNoPhoto,
+.borrowList img,
+.borrowList .boardNoPhoto {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background-color: var(--surface-low);
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.boardOpen .boardNoPhoto,
+.borrowList .boardNoPhoto {
+  border: 1px dashed var(--outline);
+}
+
+.isDetour .boardOpen img,
+.isDetour .boardOpen .boardNoPhoto {
+  width: 38px;
+  height: 38px;
+}
+
+.boardWords {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.boardPart {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* The peak is the one the others build to. */
+.is-peak .boardPart {
+  font-weight: 600;
+  color: rgb(160, 84, 42);
+}
+
+.boardName {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boardTime {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.boardTime svg {
+  width: 12px;
+  height: 12px;
+}
+
+.boardDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--warning);
+  border-radius: 50%;
+}
+
+.boardDot.is-blocker {
+  background-color: var(--danger);
+}
+
+.boardCover .boardDot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  box-shadow: 0 0 0 2px white;
+}
+
+.boardMove {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: none;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(20, 24, 33, 0.1);
+  transform: translateY(-50%);
+}
+
+.boardStep:hover .boardMove,
+.boardStep:focus-within .boardMove {
+  display: flex;
+}
+
+.boardMove button,
+.itemButtons button,
+.blockRemove {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.boardMove button:hover:not(:disabled),
+.itemButtons button:hover:not(:disabled) {
+  background-color: var(--surface-low);
+  color: var(--ink);
+}
+
+.boardMove svg,
+.itemButtons svg,
+.blockRemove svg {
+  width: 15px;
+  height: 15px;
+}
+
+.itemButtons .isRemove:hover,
+.blockRemove:hover {
+  color: var(--danger);
+}
+
+.itemButtons button:disabled {
+  opacity: 0.25;
+}
+
+/* --- Middle: the page that's open --- */
+
+.middle {
+  min-width: 0;
+  padding: 24px 28px 80px;
+  overflow-y: auto;
+  scroll-padding-top: 12px;
+  background-color: var(--surface-low);
+}
+
+.middle > * {
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.middleTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.middlePart {
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.middleTitle {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.middleAbout {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.middleTop .plainButton {
+  flex-shrink: 0;
+}
+
+.block {
+  margin-bottom: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.block.isMarked {
+  border-color: var(--unfold-green);
+}
+
+.blockTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 14px;
+}
+
+.blockToggle {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px 0 13px 14px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.blockToggle svg {
+  flex-shrink: 0;
+  align-self: center;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-faint);
+  transform: rotate(-90deg);
+  transition: transform 0.15s ease;
+}
+
+.isOpen > .blockTop .blockToggle svg {
+  transform: none;
+}
+
+.blockToggle h3 {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.blockAbout {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--ink-faint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blockBody {
+  display: grid;
+  gap: 16px;
+  padding: 4px 18px 20px;
+}
+
+.blockProblems {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 14px;
+  background-color: rgb(254, 248, 236);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.blockProblems:has(.is-blocker) {
+  background-color: rgb(253, 241, 240);
+}
+
+.addBlocks {
+  display: grid;
+  gap: 8px;
+  padding: 8px 4px;
+}
+
+/* The checks, at the top. */
+.checks {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background-color: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 14px;
+}
+
+.checksTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.checksTop h2 {
+  font-size: 16px;
+}
+
+.checksGroup {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.checksGroup.is-blocker {
+  color: var(--danger);
+}
+
+.checks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 8px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.checks li button:hover {
+  background-color: var(--surface-low);
+}
+
+.checksWhere {
+  flex: 0 0 130px;
+  color: var(--ink-muted);
+}
+
+/* --- The route --- */
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-bottom: 16px;
+}
+
+.totalName {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.totalValue {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.routeMapBox {
+  height: 340px;
+  overflow: hidden;
+  background-color: rgb(238, 236, 232);
+  border-radius: 14px;
+}
+
+.routeTools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  margin-bottom: 18px;
+}
+
+.timeline {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timelineRow.isDetour {
+  margin-left: 36px;
+}
+
+.timelineStop {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.timelinePart {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.timelineName {
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timelineName:hover {
+  color: var(--unfold-green);
+  text-decoration: underline;
+}
+
+.timelineStay {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.leg {
+  display: grid;
+  gap: 8px;
+  margin-left: 26px;
+  padding: 12px 0 12px 20px;
+  border-left: 2px dashed var(--outline);
+}
+
+.legNumbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- Right: the live view --- */
+
+.live {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.liveTabs,
+.liveOptions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+.viewTab {
+  padding: 4px 7px;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.viewTab:hover {
+  background-color: var(--surface-low);
+}
+
+.viewTab.isCurrent {
+  background-color: rgb(233, 240, 239);
+  color: var(--unfold-green);
+}
+
+.liveSpace {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.livePhone {
+  overflow: hidden;
+  background-color: rgb(28, 30, 34);
+  border: 6px solid rgb(28, 30, 34);
+  border-radius: 36px;
+}
+
+.livePhone iframe {
+  display: block;
+  border: none;
+  transform-origin: 0 0;
+}
+
+/* --- History, sharing and borrowing a step --- */
+
+.history {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  height: min(560px, 60vh);
+  margin-top: 16px;
+}
+
+.historyList,
+.historyChanges {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.historyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  display: grid;
+  width: 100%;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.historyItem:hover {
+  background-color: var(--surface-low);
+}
+
+.historyItem.isCurrent {
+  background-color: rgb(233, 240, 239);
+}
+
+.differences ul {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.differencesHead,
+.differenceSides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.differencesHead {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.differenceName {
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.differenceSides img {
+  display: block;
+  max-width: 100%;
+  max-height: 190px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+}
+
+.differenceSides > div {
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.was {
+  background-color: rgb(253, 241, 240);
+}
+
+.is {
+  background-color: rgb(236, 245, 239);
+}
+
+.isNothing {
+  color: var(--ink-faint);
+}
+
+.publish {
+  display: grid;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.publish h3 {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.publishButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.publishWaiting {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.publish .differences {
+  max-height: 46vh;
+  margin-top: 14px;
+  overflow-y: auto;
+}
+
+.borrowList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-height: 46vh;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.borrowList button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.borrowList button:hover {
+  background-color: var(--surface-low);
+}
+
+.borrowName {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* --- The photo box --- */
+
+.photoDialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  height: min(760px, calc(100vh - 60px));
+}
+
+.photoStage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 24px;
+  background-color: rgb(28, 30, 34);
+}
+
+.photoStageEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.photoStageEmpty svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* As big as fits, in the photo's own shape. */
+.photoStageBox {
+  position: relative;
+  width: min(100%, calc((min(760px, 100vh - 60px) - 48px) * var(--shape)));
+  aspect-ratio: var(--shape);
+}
+
+.photoStageBox canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cropArea {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.cropArea.canChange {
+  cursor: crosshair;
+}
+
+.cropBox {
+  position: absolute;
+  border: 1.5px solid white;
+  box-shadow: 0 0 0 4000px rgba(10, 12, 16, 0.6);
+}
+
+.canChange .cropBox {
+  cursor: move;
+}
+
+.cropCorner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+}
+
+.cropCorner::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.cropCorner.is-nw {
+  top: -13px;
+  left: -13px;
+  cursor: nwse-resize;
+}
+
+.cropCorner.is-ne {
+  top: -13px;
+  right: -13px;
+  cursor: nesw-resize;
+}
+
+.cropCorner.is-sw {
+  bottom: -13px;
+  left: -13px;
+  cursor: nesw-resize;
+}
+
+.cropCorner.is-se {
+  right: -13px;
+  bottom: -13px;
+  cursor: nwse-resize;
+}
+
+/* What has to stay in view. */
+.cropFocus {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.cropFocus.isUsual {
+  opacity: 0.45;
+}
+
+.photoSide {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 22px 22px 20px;
+}
+
+.photoTitle {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.photoSide .dialogButtons {
+  margin-top: 14px;
+}
+
+.photoPanel {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 14px;
+  min-height: 0;
+  padding: 14px 4px 4px 2px;
+  overflow-y: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  margin-bottom: -1px;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.tab.isCurrent {
+  border-color: var(--unfold-green);
+  color: var(--ink);
+}
+
+.photoLocked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background-color: rgb(233, 240, 239);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.photoLocked svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.photoLocked .plainButton {
+  margin-left: auto;
+}
+
+.photoAbout {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.photoAbout .plainButton {
+  justify-self: start;
+}
+
+.photoDrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  background-color: var(--surface-low);
+  border: 1.5px dashed var(--outline);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--ink-body);
+  cursor: pointer;
+}
+
+.photoDrop:hover:not(:disabled) {
+  border-color: var(--unfold-green);
+}
+
+.photoDrop svg {
+  width: 20px;
+  height: 20px;
+}
+
+.photoPanel .locationSearch {
+  margin: 0;
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.photoPick {
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--surface-low);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.photoPick img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoPick.isPicked {
+  outline: 2.5px solid var(--unfold-green);
+  outline-offset: 1px;
+}
+
+.adjustments {
+  display: grid;
+  gap: 6px;
+}
+
+.adjustButtons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inPlaces {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inPlaces figure {
+  margin: 0;
+}
+
+.inPlaces canvas {
+  display: block;
+  height: 104px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.inPlaces figcaption {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* A narrower window: the live view goes under the blocks. */
+/* Only for windows too small for the phone to sit beside everything else. */
+.previewButton {
+  display: none;
+}
+
+/* The name's on the cover, on the left, as well. */
+@media (max-width: 1240px) {
+  .studio.isEditing .studioJourneyName {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .previewButton {
+    display: inline-flex;
+  }
+
+  /* Emptied rather than taken out, as it keeps the buttons to the right. */
+  .studio.isEditing .studioCrumb > *,
+  .studio.isEditing .studioCrumb::before {
+    display: none;
+  }
+
+  .editor {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .live,
+  .editor.showsLive .middle {
+    display: none;
+  }
+
+  .editor.showsLive .live {
+    display: flex;
+  }
+
+  .photoDialog {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40vh minmax(0, 1fr);
+    height: calc(100vh - 60px);
+  }
+
+  .photoStageBox {
+    width: min(100%, calc((40vh - 48px) * var(--shape)));
+  }
+}
+
+@media (max-width: 700px) {
+  .editor {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .editor.showsLive .board {
+    display: none;
+  }
+
+  .editor.showsLive .live {
+    height: 100%;
+    border-left: 0;
+  }
+
+  .studio.isEditing .studioHeader {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+}

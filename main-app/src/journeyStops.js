@@ -19,7 +19,8 @@ import wasedaTestJourney from './testJourney.js'
 import miamiJourney from './miamiJourney.js'
 import nassauJourney from './nassauJourney.js'
 import { isOver } from './events.js'
-import { hoursText, journeyHours } from './journeyTimes.js'
+import { withStudioJourneys } from './studioJourneys.js'
+import { withTime } from './journeyTimes.js'
 
 import emaTunnelPhoto from './assets/journey/ema-tunnel.jpg'
 import kawagoeStationPhoto from './assets/journey/kawagoe-station.jpg'
@@ -1001,15 +1002,18 @@ export function townAndCountry(location) {
 // ones (aiJourneys/) come after the checked ones.
 // Last of all, the test journey for the live map and the route preview, The
 // Edge of Old Edo (testJourney.js), and the two built the same way for Miami
-// Beach and Nassau (miamiJourney.js, nassauJourney.js).
-export const ALL_JOURNEYS = [
+// Beach and Nassau (miamiJourney.js, nassauJourney.js). Any made or changed
+// in Unfold Studio take their places (studioJourneys.js).
+// These are the ones that come with the app. Once there's a database, what's
+// published there takes over (publishedJourneys.js), and these are the backup.
+export const ALL_JOURNEYS = withStudioJourneys([
   odawaraJourney,
   kawagoeJourney,
   ...AI_JOURNEYS,
   wasedaTestJourney,
   miamiJourney,
   nassauJourney,
-]
+])
 
 // Experimental Journeys, in Settings: whether the journeys that aren't ready
 // yet (`experimental: true`, see aiJourneys/index.js) show on Home and
@@ -1021,18 +1025,13 @@ export const EXPERIMENTAL_CHOICES = [
 ]
 
 // Journeys made around an event are left out too once it's over (events.js),
-// `at` being the time it is.
-export function journeysToShow(experimental, at = Date.now()) {
-  return ALL_JOURNEYS.filter(
-    (journey) => (experimental === 'on' || !journey.experimental) && !isOver(journey, new Date(at)),
+// `at` being the time it is, and so are any that aren't published any more
+// (`retired`, publishedList.js).
+export function journeysToShow(journeys, experimental, at = Date.now()) {
+  return journeys.filter(
+    (journey) =>
+      !journey.retired && (experimental === 'on' || !journey.experimental) && !isOver(journey, new Date(at)),
   )
 }
 
-// Each journey's time, "~4 hours" on its card and 4 for matching, is worked
-// out from its stops' times (journeyTimes.js) rather than written in, so the
-// two always agree.
-for (const journey of ALL_JOURNEYS) {
-  const hours = journeyHours(journey)
-  journey.time = hoursText(hours)
-  journey.match.hours = hours
-}
+ALL_JOURNEYS.forEach(withTime)

@@ -1,0 +1,18 @@
+/* The live view has no navbar, so its screens go right to the bottom. */
+.screen {
+  padding-bottom: 0;
+}
+
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+.previewNote {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  height: 100%;
+  padding: 32px;
+  text-align: center;
+  color: var(--ink-muted);
+}

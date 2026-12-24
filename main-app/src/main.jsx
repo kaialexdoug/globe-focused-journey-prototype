@@ -16,6 +16,7 @@ import '@fontsource/montserrat/500.css'
 import './index.css'
 import App from './App.jsx'
 import { loadTheme } from './profileStore.js'
+import { startJourneys } from './publishedJourneys.js'
 import { showTheme } from './theme.js'
 
 // Light or dark, on before anything's drawn, so a dark app doesn't flash
@@ -51,11 +52,15 @@ function settlePage() {
 window.addEventListener('scroll', settlePage, { passive: true })
 document.addEventListener('focusout', () => setTimeout(settlePage, 100))
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Once the journeys kept on this phone are open, which is straight away
+// (publishedJourneys.js).
+startJourneys().finally(() => {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+})
 
 // The service worker (public/sw.js), which makes it installable and lets it
 // open without a connection. Only on the built site: while working on it

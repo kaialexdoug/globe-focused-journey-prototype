@@ -65,11 +65,13 @@ const WHY_COOL = [
   { key: 'feeling', title: 'The Feeling', Icon: HeartIcon },
 ]
 
-function JourneyPage({ journey, saved, onToggleSaved, onClose, ...buttons }) {
-  const [tab, setTab] = useState('overview')
+// `startTab` is for the Studio's live view, which can open it on any of them
+// (studio/src/preview/). The app always starts on Overview.
+function JourneyPage({ journey, saved, onToggleSaved, onClose, startTab = 'overview', ...buttons }) {
+  const [tab, setTab] = useState(startTab)
   // Each tab stays once it's been opened, just hidden while another's
   // showing, so the route's map only loads the once.
-  const [opened, setOpened] = useState(['overview'])
+  const [opened, setOpened] = useState([startTab])
   const bodyRef = useRef(null)
   const tabRefs = useRef({})
   const current = TABS.findIndex((each) => each.key === tab)
