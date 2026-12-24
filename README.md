@@ -5,7 +5,7 @@ Guided journeys in Japan. Two apps live here, each in its own folder:
 | Folder | What it is |
 | --- | --- |
 | `main-app/` | Unfold itself: a phone-first web app (React + Vite) that can be installed on a phone's home screen |
-| `studio/` | Unfold Studio: the Unfold team's tool for making and editing journeys (React + Vite). Only set up so far |
+| `studio/` | Unfold Studio: the Unfold team's tool for making and editing journeys (React + Vite). Its plan is in `STUDIO_PLAN.md` |
 
 **Live:**
 
@@ -48,10 +48,32 @@ npm run preview
 
 then open http://localhost:4173/globe-focused-journey-prototype/.
 
+## Making journeys in the Studio
+
+Everything a journey has can be changed in the Studio, and new ones made from
+scratch, a copy, a file or an AI chat's answer. Drafts are kept in the browser
+they're made in, so download a file of anything that matters (Share, then
+Download the file).
+
+**Put it in the app** (in Share, once it's Approved) only works with the Studio
+running on your computer, as above. It writes `main-app/src/studioJourneys/`
+and `main-app/src/assets/studio/`, which then need committing and pushing like
+anything else. **Take it out** removes them again. One of the app's own journeys
+changed this way shows the Studio's version, and its first file stays put.
+
+Run the Studio on port 5173, 5174 or 4173: the maps don't load on any other
+(see After it's live). Its tests need Node 22 or newer:
+
+```bash
+cd studio
+npm test
+```
+
 ## Settings
 
 `main-app/src/config.js` has the app's name, tagline and logo, the Google Maps
-key, and the survey's web app address. The name is also in
+key, the survey's web app address, and the address of the journeys' database
+(blank until there is one: see STUDIO_PLAN.md). The name is also in
 `main-app/index.html` and `main-app/public/manifest.webmanifest`, which can't
 read that file.
 

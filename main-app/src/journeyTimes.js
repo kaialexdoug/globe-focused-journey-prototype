@@ -156,6 +156,15 @@ export function hoursText(hours) {
   return `~${durationText(hours * 60)}`
 }
 
+// Gives a journey its time, "~4 hours" on its card and 4 for matching, worked
+// out from its stops' times rather than written in, so the two always agree.
+export function withTime(journey) {
+  const hours = journeyHours(journey)
+  journey.time = hoursText(hours)
+  journey.match.hours = hours
+  return journey
+}
+
 // How much longer a detour makes the day, to the nearest quarter hour: the
 // extra walking, and the middle of its suggested time. The extra walking is
 // worked out from `extraMeters` if it has it, or else taken as there and back

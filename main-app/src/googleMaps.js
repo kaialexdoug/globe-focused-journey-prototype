@@ -9,7 +9,20 @@ import { MAPS_API_KEY } from './config.js'
 // every one after.
 let mapsLoading = null
 
+// Unfold Studio's preview of the app (studio/src/preview/) does without them:
+// it's drawn again as you type, and every map drawn counts towards the
+// monthly allowance. A stop's screen then has the simple map (EmbedMap.jsx),
+// which doesn't, and the Route tab leaves its map out.
+let turnedOff = false
+
+export function turnOffLiveMaps() {
+  turnedOff = true
+}
+
 export function loadGoogleMaps() {
+  if (turnedOff) {
+    return Promise.reject(new Error('Live maps are off'))
+  }
   if (!mapsLoading) {
     mapsLoading = new Promise((resolve, reject) => {
       window.unfoldMapsReady = resolve

@@ -30,7 +30,7 @@ import {
   ExitCurrentPrompt,
 } from './ProfilePages.jsx'
 import { tidyFeedPrefs } from './feedPrefs.js'
-import { ALL_JOURNEYS, journeysToShow } from './journeyStops'
+import { journeysToShow } from './journeyStops'
 import {
   loadProfile,
   storeProfile,
@@ -52,6 +52,7 @@ import {
   withJourneyStarted,
   withJourneyCompleted,
 } from './profileStore'
+import { useJourneys } from './publishedJourneys.js'
 import { NEW_WALK, PARTS, nextPart, stepOf, stepText, stopsLeft, withVisited } from './journeyOrder.js'
 import { suggestionsFor } from './whileHere.js'
 import {
@@ -156,11 +157,9 @@ function navbarTabOf(page) {
   return NAVBAR_TABS.includes(page) ? page : (NAVBAR_TAB_OF[page] ?? null)
 }
 
-// Every journey's detours.
-const ALL_DETOURS = ALL_JOURNEYS.flatMap((journey) => journey.route.flatMap((stop) => stop.detours ?? []))
-
-function journeyWithId(id) {
-  return ALL_JOURNEYS.find((journey) => journey.id === id) ?? null
+// One of a journey's detours, or null if it has none with that id.
+function detourWithId(journey, id) {
+  return journey.route.flatMap((stop) => stop.detours ?? []).find((detour) => detour.id === id) ?? null
 }
 
 // How long the word that something's been added to a trip stays up.
@@ -188,12 +187,10 @@ function walkBefore(progress) {
   return { ...NEW_WALK, visited: PARTS.slice(0, PARTS.indexOf(part) + (pastBuild ? 1 : 0)) }
 }
 
-function whereLeftOff(progress) {
-  const journey = journeyWithId(progress.journeyId)
+function whereLeftOff(progress, journey) {
   const part = JOURNEY_PAGES[progress.page]
   const partStop = part ? journey[part] : null
-  const detour = ALL_DETOURS.find((each) => each.id === progress.detourId)
-  const stop = partStop ?? detour ?? journey.build
+  const stop = partStop ?? detourWithId(journey, progress.detourId) ?? journey.build
   const arrived = progress.page.endsWith('Info') || progress.page === 'detours'
   const { visited } = progress.walk ?? walkBefore(progress)
   return {
@@ -212,6 +209,11 @@ function App() {
   // "seeJourney", "getReady", any of the JOURNEY_PAGES above, "memory" or
   // "survey".
   const [page, setPage] = useState('home')
+
+  // Every journey there is. New ones from the database only come in on the
+  // pages under a tab, never while you're looking at a journey or on one.
+  const allJourneys = useJourneys(navbarTabOf(page) === null)
+  const journeyWithId = (id) => allJourneys.find((each) => each.id === id) ?? null
 
   // Which journey Home's feed was on (`index`), and the journeys it had, in
   // order, kept here because the feed itself is gone whenever you're on another
@@ -238,8 +240,8 @@ function App() {
 
   // The journey you're looking at or on: the one left partway, to begin
   // with, or else the featured one.
-  const [journeyId, setJourneyId] = useState(() => progress?.journeyId ?? ALL_JOURNEYS[0].id)
-  const journey = journeyWithId(journeyId) ?? ALL_JOURNEYS[0]
+  const [journeyId, setJourneyId] = useState(() => progress?.journeyId ?? allJourneys[0].id)
+  const journey = journeyWithId(journeyId) ?? allJourneys[0]
 
   const [showStopConfirmation, setShowStopConfirmation] = useState(false)
 
@@ -414,7 +416,10 @@ function App() {
   // An event's journey goes from them when it's over (events.js), so they're
   // looked at again each new hour.
   const thisHour = new Date().setMinutes(0, 0, 0)
-  const shownJourneys = useMemo(() => journeysToShow(experimental, thisHour), [experimental, thisHour])
+  const shownJourneys = useMemo(
+    () => journeysToShow(allJourneys, experimental, thisHour),
+    [allJourneys, experimental, thisHour],
+  )
 
   useEffect(() => {
     storeExperimental(experimental)
@@ -478,8 +483,7 @@ function App() {
       setPage(before)
     } else if (last) {
       setTrail(trail.slice(0, -1))
-      setDetour(ALL_DETOURS.find((each) => each.id === last.detourId) ?? null)
-      setPage(last.page)
+      showStep(journey, last.page, last.detourId)
     } else {
       setPage(SCREEN_BEFORE[page])
     }
@@ -696,15 +700,23 @@ function App() {
     setPage(firstPage)
   }
 
+  // One of a journey's screens, on the detour it was on. If the journey's been
+  // published again without its detours, it's the stop they branched off.
+  function showStep(itsJourney, next, detourId) {
+    const itsDetour = detourWithId(itsJourney, detourId)
+    const gone = next === 'detours' ? !itsJourney.build.detours?.length : JOURNEY_PAGES[next] === null && !itsDetour
+    setDetour(itsDetour)
+    setPage(gone ? 'buildInfo' : next)
+  }
+
   function resumeJourney() {
     setJourneyId(progress.journeyId)
-    setDetour(ALL_DETOURS.find((each) => each.id === progress.detourId) ?? null)
     setDetoursTaken(progress.detoursTaken)
     setTrail(progress.trail ?? [])
     setWalk(progress.walk ?? walkBefore(progress))
     closeOverStop()
     setRevisitingMemory(false)
-    setPage(progress.page)
+    showStep(journeyWithId(progress.journeyId), progress.page, progress.detourId)
   }
 
   // The end of a journey: it's no longer the one you're on, and with a
@@ -860,7 +872,7 @@ function App() {
     content = (
       <ProfilePage
         profile={profile}
-        journeys={ALL_JOURNEYS}
+        journeys={allJourneys}
         onCreateProfile={createProfile}
         onEditProfile={() => setPage('editProfile')}
         onOpenInterests={() => setPage('profileInterests')}
@@ -933,9 +945,9 @@ function App() {
         onTab={changeMyTab}
         keptScroll={keptScroll}
         profile={profile}
-        journeys={ALL_JOURNEYS}
+        journeys={allJourneys}
         progress={underWay}
-        where={underWay ? whereLeftOff(underWay) : null}
+        where={underWay ? whereLeftOff(underWay, journeyWithId(underWay.journeyId)) : null}
         saved={saved}
         trips={trips}
         onResume={resumeJourney}
@@ -956,7 +968,7 @@ function App() {
     content = (
       <TripPage
         trip={trip}
-        journeys={ALL_JOURNEYS}
+        journeys={allJourneys}
         keptScroll={keptScroll}
         onOpenJourney={(chosen) => openJourney(chosen, 'trip')}
         onEdit={() => openPlanner(trip, 'trip')}
@@ -971,7 +983,7 @@ function App() {
       <TripPlannerPage
         trip={planning.trip}
         blankName={untitledName(trips, planning.trip)}
-        journeys={ALL_JOURNEYS}
+        journeys={allJourneys}
         keptScroll={keptScroll}
         onChange={changeTrip}
         onAddJourney={(dayId) => {
@@ -1107,7 +1119,7 @@ function App() {
         onViewMemory={() => leavePlanner(viewMemory)}
         completed={journeyRecord?.timesCompleted > 0}
         // Only if it's this journey that was left partway.
-        underWay={underWay?.journeyId === journey.id ? whereLeftOff(underWay) : null}
+        underWay={underWay?.journeyId === journey.id ? whereLeftOff(underWay, journey) : null}
       />
     )
   } else if (page === 'search') {

@@ -8,9 +8,9 @@ import { useEffect, useRef } from 'react'
 // readers.
 //
 // Whatever's inside goes in a "dialogBox", which has the padding, so a click
-// anywhere in the box doesn't count as outside it. `wide` makes room for a
-// third button.
-export default function Dialog({ titleId, onClose, wide = false, children }) {
+// anywhere in the box doesn't count as outside it. `size` is 'isWide' for a
+// third button, 'isBig' for a list or a form, or 'isHuge' for a photo.
+export default function Dialog({ titleId, onClose, size = '', children }) {
   const dialogRef = useRef(null)
   // Whether a click started on the dimmed page, so selecting some text and
   // letting go outside the box doesn't close it.
@@ -33,7 +33,7 @@ export default function Dialog({ titleId, onClose, wide = false, children }) {
   return (
     <dialog
       ref={dialogRef}
-      className={wide ? 'dialog isWide' : 'dialog'}
+      className={`dialog ${size}`}
       aria-labelledby={titleId}
       // Escape. Closed by taking the box away, not by the browser.
       onCancel={(event) => {
