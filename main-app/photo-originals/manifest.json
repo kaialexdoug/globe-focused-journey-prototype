@@ -13109,6 +13109,501 @@
       },
       "quality_status": "passed",
       "processed_at": "2026-12-21T15:28:15.470Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-hero",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": null,
+      "role": "hero",
+      "primary_mood": "Peaceful",
+      "title": "Tsuruga-jo castle (37807740366).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tsuruga-jo_castle_(37807740366).jpg",
+      "creator": "Raita Futo",
+      "license": "CC BY 2.0",
+      "location_verified": "Commons title and map tag: Tsuruga Castle’s keep in autumn (30 October 2016), with its red roof",
+      "original": "aizuwakamatsu/hero.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/hero.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tsuruga-jo%20castle%20(37807740366).jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 1,
+        "reduced": false,
+        "settings": {
+          "contrast": -0.02,
+          "saturation": -0.11,
+          "brightness": 0.02,
+          "warmth": -0.005,
+          "green": 0.01,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1600,
+        "height": 1067,
+        "bytes": 477115
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0278,
+          "after": 0.0244
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0
+        },
+        "saturation": {
+          "before": 0.3699,
+          "after": 0.3189
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:48.514Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-station",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "departure",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Aizu-Wakamatsu station building.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aizu-Wakamatsu_station_building.jpg",
+      "creator": "Niiryoku2910",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons title: the front of the station (8 September 2026); its name can be read",
+      "original": "aizuwakamatsu/station.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/station.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aizu-Wakamatsu%20station%20building.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 305829
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0016,
+          "after": 0.0011
+        },
+        "crushed": {
+          "before": 0.0003,
+          "after": 0.0005
+        },
+        "saturation": {
+          "before": 0.1872,
+          "after": 0.1768
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:49.189Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-amidaji",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "discovery",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Amida-ji (Aizuwakamatsu).JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Amida-ji_(Aizuwakamatsu).JPG",
+      "creator": "Abasaa",
+      "license": "Public domain",
+      "location_verified": "Commons title: the temple’s gate (8 May 2016); its name and the war cemetery’s can be read. Not the Osankaku tower, which has no free photo yet",
+      "original": "aizuwakamatsu/amidaji.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/amidaji.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Amida-ji%20(Aizuwakamatsu).JPG?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 293267
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0022,
+          "after": 0.0021
+        },
+        "crushed": {
+          "before": 0.0033,
+          "after": 0.0036
+        },
+        "saturation": {
+          "before": 0.2503,
+          "after": 0.2315
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:49.682Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-shirokiya",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "build",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Shirokiya Shikkiten.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shirokiya_Shikkiten.jpg",
+      "creator": "Suikotei",
+      "license": "CC BY 4.0",
+      "location_verified": "Commons title and map tag: the Shirokiya lacquerware shop (24 August 2025)",
+      "original": "aizuwakamatsu/shirokiya.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/shirokiya.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shirokiya%20Shikkiten.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 961,
+        "bytes": 320646
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0341,
+          "after": 0.0011
+        },
+        "crushed": {
+          "before": 0.0035,
+          "after": 0.0039
+        },
+        "saturation": {
+          "before": 0.2447,
+          "after": 0.2318
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:50.292Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-castle",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "peak",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Turugajo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Turugajo.jpg",
+      "creator": "横山智紀",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons title: Tsuruga Castle’s keep on its stone base (23 April 2017), with its red roof",
+      "original": "aizuwakamatsu/castle.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/castle.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Turugajo.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 261243
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0043,
+          "after": 0.0033
+        },
+        "crushed": {
+          "before": 0.0001,
+          "after": 0.0001
+        },
+        "saturation": {
+          "before": 0.3493,
+          "after": 0.3323
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:50.763Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-rinkaku",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "afterglow",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Tsuruga-jo castle park (37598609530).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tsuruga-jo_castle_park_(37598609530).jpg",
+      "creator": "Raita Futo",
+      "license": "CC BY 2.0",
+      "location_verified": "Commons title and map tag: in the castle park (30 October 2016); the same tea house and gate as Commons’ named photos of Rinkaku",
+      "original": "aizuwakamatsu/rinkaku.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/rinkaku.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tsuruga-jo%20castle%20park%20(37598609530).jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 353992
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0057,
+          "after": 0.0051
+        },
+        "crushed": {
+          "before": 0.0004,
+          "after": 0.001
+        },
+        "saturation": {
+          "before": 0.3188,
+          "after": 0.3042
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:51.371Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-photo-spot-keep",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "peak",
+      "role": "nearby",
+      "primary_mood": "Peaceful",
+      "title": "若松城（鶴ヶ城）20220917-P1003471.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E8%8B%A5%E6%9D%BE%E5%9F%8E%EF%BC%88%E9%B6%B4%E3%83%B6%E5%9F%8E%EF%BC%8920220917-P1003471.jpg",
+      "creator": "くろふね",
+      "license": "CC BY 4.0",
+      "location_verified": "Commons title: Tsuruga Castle (17 September 2022), the white gallery and the keep from the south of the main lawn. For its Photo Op Spot",
+      "original": "aizuwakamatsu/photo-spot-keep.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/photo-spot-keep.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%8B%A5%E6%9D%BE%E5%9F%8E%EF%BC%88%E9%B6%B4%E3%83%B6%E5%9F%8E%EF%BC%8920220917-P1003471.jpg",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 299944
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.046,
+          "after": 0.0304
+        },
+        "crushed": {
+          "before": 0.0009,
+          "after": 0.0013
+        },
+        "saturation": {
+          "before": 0.4585,
+          "after": 0.4381
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:51.928Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-photo-spot-bridge",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "afterglow",
+      "role": "nearby",
+      "primary_mood": "Peaceful",
+      "title": "Ttsuruga-jō Castle no.2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ttsuruga-j%C5%8D_Castle_no.2.jpg",
+      "creator": "Bernie Ongewe",
+      "license": "CC BY-SA 4.0",
+      "location_verified": "Commons title and map tag (37.4876, 139.9316), on Roka Bridge (25 September 2022), looking west. For its Photo Op Spot",
+      "original": "aizuwakamatsu/photo-spot-bridge.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/photo-spot-bridge.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ttsuruga-j%C5%8D%20Castle%20no.2.jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 226743
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.0539,
+          "after": 0.0482
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0.0001
+        },
+        "saturation": {
+          "before": 0.1932,
+          "after": 0.188
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:34:52.332Z"
+    },
+    {
+      "image_id": "aizuwakamatsu-moat",
+      "journey_id": "aizuwakamatsu",
+      "stop_id": "kokamachi-gate",
+      "role": "stop",
+      "primary_mood": "Peaceful",
+      "title": "Autumn in Aizu-Wakamatsu (37807791276).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Autumn_in_Aizu-Wakamatsu_(37807791276).jpg",
+      "creator": "Raita Futo",
+      "license": "CC BY 2.0",
+      "location_verified": "Commons map tag (the castle) and the picture itself: Tsuruga Castle’s moat (30 October 2016), 48 minutes after the photographer’s one of the keep. Not the gate ruins, which have no free photo yet, so its description says so",
+      "original": "aizuwakamatsu/moat.jpg",
+      "processed": "src/assets/journey/aizuwakamatsu/moat.jpg",
+      "crop_focal_point": "center",
+      "approved_at": "2026-12-25",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Autumn%20in%20Aizu-Wakamatsu%20(37807791276).jpg?width=1920",
+      "treatment": {
+        "base_look_id": "unfold-base",
+        "base_look_version": 1,
+        "mood_filter_id": "peaceful",
+        "mood_filter_version": 1,
+        "strength": 0.5,
+        "reduced": false,
+        "settings": {
+          "contrast": 0.01,
+          "saturation": -0.07,
+          "brightness": 0.01,
+          "warmth": 0.0025,
+          "green": 0.005,
+          "sharpen": 0.6
+        }
+      },
+      "processed_size": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 290801
+      },
+      "qa": {
+        "clipped": {
+          "before": 0.1786,
+          "after": 0.0029
+        },
+        "crushed": {
+          "before": 0,
+          "after": 0.0001
+        },
+        "saturation": {
+          "before": 0.4333,
+          "after": 0.4027
+        },
+        "reasons": []
+      },
+      "quality_status": "passed",
+      "processed_at": "2026-12-25T06:38:29.157Z"
     }
   ]
 }

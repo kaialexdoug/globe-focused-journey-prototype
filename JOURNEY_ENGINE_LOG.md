@@ -1324,3 +1324,40 @@ could be checked.
 - **Self-check scores:** 22, 23, 17, 12, 7, 5. **86/100.** Held back by: no
   photo of the event itself, nobody having walked it, and the Arboretum's pages
   being read through a search.
+
+## 38. The Castle the Town Kept (`aizuwakamatsu`)
+
+- **Made:** 25 Dec 2026, from the Studio's own Write with AI request, for the
+  developer, who wanted it all on foot. In the app since 26 Dec 2026, the way
+  the Studio puts one in (`studioJourneys/aizuwakamatsu.js`), so change it in
+  the Studio, not in the file. Not yet walked.
+- **Primary mood:** Cultural (secondary: Curious). **Audience:** solo.
+  **Tags:** Historical, Cultural, Scenic. **Level:** Rich Experience.
+- **Route:** Aizu-Wakamatsu Station (Departure) → Amidaji Temple (Discovery) →
+  Nanukamachi Street and Shirokiya (Build), with the Kokamachi Gate Ruins as a
+  detour → Tsuruga Castle (Peak) → Rinkaku Tea House (Afterglow). One-way,
+  4.1 km, nearly all flat, 2½ to 3 hours. Loop buses go back to the station.
+- **Peak, and why:** the castle the town paid to build again, with a marker on
+  its lawn where the tower you met at Amidaji used to stand.
+- **Thread:** what the town kept. A tower and a tea house were moved out
+  before the castle was pulled down in 1874. One stayed where it went, and one
+  came home.
+- **Checked against:** the Aizuwakamatsu tourism bureau (Aizu Kanko Navi: the
+  places, walking courses and buses), the castle's own site (the park,
+  Rinkaku, hours and fees, English guides), Shirokiya's own site, Aizu Bus,
+  Tabi-Mag (Amidaji, Shirokiya),
+  GLTJP (the station) and OpenStreetMap (spots and walking distances).
+- **Uncertain, and marked so:** Amidaji's hours, which weren't found.
+  Shirokiya closes most Wednesdays outside October and November. The times at
+  each stop are estimates. Neither photo spot has an exact place to stand, so
+  the app shows no map for them.
+- **Photos:** nine, all from Wikimedia Commons. Two are stand-ins, as no free
+  photo was found: the castle's moat for the gate ruins, and the temple's gate
+  for the tower. Only the moat's description says so. Real ones from the
+  developer's own trip would fix both.
+- **Goes out of date:** prices, last entry and last tea orders, and the loop
+  buses.
+- **Candidates turned down:** anything by train, at the developer's request:
+  it takes you somewhere completely different.
+- **Self-check scores:** 23, 22, 18, 13, 7, 5. **88/100.** Held back by: two
+  stand-in photos, Amidaji's hours, and nobody having walked it.

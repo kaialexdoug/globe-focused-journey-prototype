@@ -57,7 +57,7 @@ From another computer (David's), the last part is *Download the file* and send i
 ## What's needed to link the database
 
 1. **From Bryce:** something the app can read called `published_journeys`, with `id` (the app's text ids, like `fujiyoshida`), `version` (different each time it's published), `position` (where it comes on Home) and `data` (the whole journey, as JSON). It can be a view of whatever tables there are. Anyone may read it, and only what's published should be in it. If it can't be that, `main-app/src/journeySource.js` is the one file to change.
-2. **Copy the 66 journeys in before switching it on.** Once it's on, the app shows what's published there and nothing else.
+2. **Copy every journey in (67, on 26 Dec 2026) before switching it on.** Once it's on, the app shows what's published there and nothing else.
 3. **Switch it on:** the project's address and its publishable key (never the secret one) go in `main-app/src/config.js`.
 4. **The Studio's half**, not started: saving drafts and publishing to the database, which needs his tables and logins. Photos added in the Studio need somewhere online to live, and a way for the app to keep them for no signal, which so far it only does with its own.
 

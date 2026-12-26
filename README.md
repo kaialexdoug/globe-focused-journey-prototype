@@ -667,6 +667,15 @@ too.
 | [HYBYCOZO 2](https://www.flickr.com/photos/hockeyholic/33195939922/) (Flickr) | `forest-filled-with-light/geometric-gardens.jpg` | HockeyholicAZ | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | [Coloured Shadows](https://www.flickr.com/photos/fred_stampach/24348469492/) (Flickr) | `forest-filled-with-light/shadow-play.jpg` | Fred Stampach | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | [Christmas lights at the Minnesota Landscape Arboretum](https://www.flickr.com/photos/smoses/30765528513/) (Flickr) | `forest-filled-with-light/rootstock.jpg` | Minnesota Denizen | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Tsuruga-jo castle (37807740366)](https://commons.wikimedia.org/wiki/File:Tsuruga-jo_castle_%2837807740366%29.jpg) | `aizuwakamatsu/hero.jpg` | Raita Futo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Aizu-Wakamatsu station building](https://commons.wikimedia.org/wiki/File:Aizu-Wakamatsu_station_building.jpg) | `aizuwakamatsu/station.jpg` | Niiryoku2910 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Amida-ji (Aizuwakamatsu)](https://commons.wikimedia.org/wiki/File:Amida-ji_%28Aizuwakamatsu%29.JPG) | `aizuwakamatsu/amidaji.jpg` | Abasaa | [Public domain](https://en.wikipedia.org/wiki/Public_domain) |
+| [Shirokiya Shikkiten](https://commons.wikimedia.org/wiki/File:Shirokiya_Shikkiten.jpg) | `aizuwakamatsu/shirokiya.jpg` | Suikotei | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [Turugajo](https://commons.wikimedia.org/wiki/File:Turugajo.jpg) | `aizuwakamatsu/castle.jpg` | 横山智紀 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Tsuruga-jo castle park (37598609530)](https://commons.wikimedia.org/wiki/File:Tsuruga-jo_castle_park_%2837598609530%29.jpg) | `aizuwakamatsu/rinkaku.jpg` | Raita Futo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [若松城（鶴ヶ城）20220917-P1003471](https://commons.wikimedia.org/wiki/File:%E8%8B%A5%E6%9D%BE%E5%9F%8E%EF%BC%88%E9%B6%B4%E3%83%B6%E5%9F%8E%EF%BC%8920220917-P1003471.jpg) | `aizuwakamatsu/photo-spot-keep.jpg` | くろふね | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [Ttsuruga-jō Castle no.2](https://commons.wikimedia.org/wiki/File:Ttsuruga-j%C5%8D_Castle_no.2.jpg) | `aizuwakamatsu/photo-spot-bridge.jpg` | Bernie Ongewe | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Autumn in Aizu-Wakamatsu (37807791276)](https://commons.wikimedia.org/wiki/File:Autumn_in_Aizu-Wakamatsu_%2837807791276%29.jpg) | `aizuwakamatsu/moat.jpg` | Raita Futo | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
 `journey/no-image.svg` is a plain "No image available" card made for the
 app (no credit needed), for a stop with no licensed photo yet. Since 8
@@ -685,6 +694,9 @@ parkway, and the Twin City Model Railroad Museum's is of its front door, as no
 licensed photo of its layouts was found.
 The Fukuroda Falls Tunnel's is of the end of it, where it opens onto the first
 deck, as no good licensed photo of the inside was found.
+Amidaji Temple's in Aizuwakamatsu is of its gate, as no licensed photo of the
+castle tower inside was found, and the Kokamachi Gate Ruins' is of the castle's
+moat, as there's no licensed photo of the ruins.
 None of the six for *A Forest Filled with Light* are of its event, Northern
 Lights (2026–27), as no licensed photo of it was found: four are of the
 Arboretum's holiday lights in 2016, one is of sculptures by the same artists in
@@ -716,7 +728,7 @@ folders: `bora-bora/`, `mont-saint-michel/`, `florence/`, `chefchaouen/`, `new-y
 `san-francisco/`, `la-jolla/`, `banff/`, `varanasi/`, `chiang-mai/`, `cape-town/`, and the four
 Miami family journeys' `key-biscayne/`, `miami-downtown/`, `little-havana/` and `miccosukee/`, and the three
 winter family journeys' `wirth-winter/`, `como-winter/` and `big-little-trains/`, Daigo's `fukuroda/`,
-and Chaska's `forest-filled-with-light/`) keep their
+Chaska's `forest-filled-with-light/` and Aizuwakamatsu's `aizuwakamatsu/`) keep their
 untouched downloads in `main-app/photo-originals/` (on the computer that made
 them, not in git: `npm run photos -- --fetch` downloads any that are missing,
 from exactly where they came from), and the app uses treated copies: Unfold's base look plus the journey's mood on top, at full strength
