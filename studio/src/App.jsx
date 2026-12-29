@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Editor from './editor/Editor.jsx'
 import Library from './library/Library.jsx'
-import { getEntry, loadStudio, useStudio } from './store/journeys.js'
+import LogIn, { PasswordDialog } from './LogIn.jsx'
+import { closeStudio, getEntry, loadStudio, refreshStudio, useStudio } from './store/journeys.js'
+import { HAS_DATABASE, logOut, startLogin, useLogin } from './store/login.js'
 import StudioBrand from './StudioBrand.jsx'
 import './App.css'
 import './blocks/blocks.css'
@@ -20,7 +22,10 @@ function readScreen() {
 // Unfold Studio, where the Unfold team makes and edits journeys. It's made for
 // a laptop.
 export default function App() {
-  const { ready } = useStudio()
+  const { ready, problem } = useStudio()
+  const { ready: knowsWho, person } = useLogin()
+  // Without a database there's nobody to log in.
+  const isIn = !HAS_DATABASE || Boolean(person?.name)
   const [journeyId, setJourneyId] = useState(readScreen)
   // While the editor's open: whether it has unsaved changes, and how to ask
   // about them (from Editor.jsx).
@@ -30,8 +35,29 @@ export default function App() {
   const shownHashRef = useRef(window.location.hash)
 
   useEffect(() => {
-    loadStudio()
+    if (HAS_DATABASE) {
+      startLogin()
+    }
   }, [])
+
+  useEffect(() => {
+    if (isIn) {
+      loadStudio()
+    }
+  }, [isIn])
+
+  // What the rest of the team's done, each time you come to the Library, or
+  // back to it from another tab. Not while a journey's open, so nothing
+  // changes under you: if someone else saves it too, Save says so.
+  useEffect(() => {
+    if (journeyId || !isIn) {
+      return undefined
+    }
+    const look = () => document.visibilityState === 'visible' && refreshStudio()
+    look()
+    document.addEventListener('visibilitychange', look)
+    return () => document.removeEventListener('visibilitychange', look)
+  }, [journeyId, isIn])
 
   const registerGuard = useCallback((guard) => {
     guardRef.current = guard
@@ -66,7 +92,21 @@ export default function App() {
   if (!ready) {
     return (
       <div className="studio">
-        <p className="studioOpening">Opening the Studio…</p>
+        <header className="studioHeader">
+          <StudioBrand />
+        </header>
+        {knowsWho && !isIn ? (
+          <LogIn />
+        ) : problem ? (
+          <div className="studioOpening">
+            <p>The Studio couldn’t open. {problem}</p>
+            <button type="button" className="dialogMain" onClick={loadStudio}>
+              Try again
+            </button>
+          </div>
+        ) : (
+          <p className="studioOpening">Opening the Studio…</p>
+        )}
       </div>
     )
   }
@@ -81,6 +121,7 @@ export default function App() {
     return (
       <div className="studio isEditing">
         <Editor key={entry.id} entry={entry} onExit={() => goTo('')} registerGuard={registerGuard} />
+        {!isIn && <LogIn isOver />}
       </div>
     )
   }
@@ -89,8 +130,35 @@ export default function App() {
     <div className="studio">
       <header className="studioHeader">
         <StudioBrand />
+        {person?.name && <Person name={person.name} />}
       </header>
       <Library onOpen={(id) => goTo(`#/journey/${encodeURIComponent(id)}`)} />
+      {!isIn && <LogIn isOver />}
+    </div>
+  )
+}
+
+// Who's logged in, at the other end of the bar. Only in the Library, so
+// there's never anything unsaved to lose by logging out.
+function Person({ name }) {
+  const [changing, setChanging] = useState(false)
+  return (
+    <div className="studioPerson">
+      <span>{name}</span>
+      <button type="button" className="linkButton" onClick={() => setChanging(true)}>
+        Change password
+      </button>
+      <button
+        type="button"
+        className="linkButton"
+        onClick={async () => {
+          await logOut()
+          closeStudio()
+        }}
+      >
+        Log out
+      </button>
+      {changing && <PasswordDialog onClose={() => setChanging(false)} />}
     </div>
   )
 }

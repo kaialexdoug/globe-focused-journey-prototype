@@ -8,10 +8,10 @@ import { ADJUSTMENTS } from '../model/choices.js'
 import { SHAPES, shapeCrop } from '../model/crop.js'
 import { getAt, isBlank, without } from '../model/data.js'
 import { photoOf, withPhoto } from '../model/photo.js'
-import { APP_PHOTOS, appPhotoUrl, recordOf } from '../store/appPhotos.js'
+import { APP_PHOTOS, recordOf } from '../store/appPhotos.js'
 import { drawOnto, loadImage } from '../store/drawPhoto.js'
 import { useStudio } from '../store/journeys.js'
-import { addedPictures, addPicture, keepPictureInfo, originalUrl, pictureRecord, usePhotosReady } from '../store/pictures.js'
+import { addedPictures, addPicture, isComing, keepPictureInfo, originalUrl, pictureRecord, usePhotosReady } from '../store/pictures.js'
 import CropBox from './CropBox.jsx'
 
 // A photo, opened up: choose another, crop it and change its light and colour,
@@ -35,6 +35,7 @@ export default function PhotoDialog({ data, target, onDone, onClose }) {
   const [tab, setTab] = useState(photo.ref ? 'adjust' : 'choose')
   const [comparing, setComparing] = useState(false)
   const [record, setRecord] = useState(null)
+  usePhotosReady()
   const isLocked = Boolean(photo.info?.approved)
   const stop = path.length > 0 && !isSpot ? item : null
 
@@ -79,7 +80,7 @@ export default function PhotoDialog({ data, target, onDone, onClose }) {
           ) : (
             <p className="photoStageEmpty">
               <ImageIcon />
-              Choose a photo of {name}
+              {isComing(photo.ref) ? 'Getting the photo…' : `Choose a photo of ${name}`}
             </p>
           )}
         </div>
@@ -319,7 +320,7 @@ function AboutPhoto({ photo, known, isSpot, canChange, onAlt, onInfo, onApprove 
       )}
       {file && (
         <p className="fieldHint">
-          {file.name}, {file.width} × {file.height}, {(file.file.size / 1024 / 1024).toFixed(1)} MB, added {file.addedAt.slice(0, 10)}
+          {file.name}, {file.width} × {file.height},{file.file && ` ${(file.file.size / 1024 / 1024).toFixed(1)} MB,`} added {file.addedAt.slice(0, 10)}
         </p>
       )}
       {canChange && (
@@ -332,6 +333,10 @@ function AboutPhoto({ photo, known, isSpot, canChange, onAlt, onInfo, onApprove 
   )
 }
 
+// How many added photos to show at first: with a database, each has to be
+// fetched before it can be.
+const ADDED_AT_FIRST = 12
+
 // Another photo: a file, one already in this journey, one added before, or
 // any of the app's, found by the journey or step it's in.
 function ChoosePhoto({ data, current, onChoose }) {
@@ -340,7 +345,9 @@ function ChoosePhoto({ data, current, onChoose }) {
   const [problem, setProblem] = useState(null)
   const [busy, setBusy] = useState(false)
   const fileRef = useRef(null)
+  const [showsAll, setShowsAll] = useState(false)
   usePhotosReady()
+  const added = addedPictures()
 
   // Every photo in every journey, with what it's of.
   const library = useMemo(() => {
@@ -395,7 +402,7 @@ function ChoosePhoto({ data, current, onChoose }) {
               title={each.alt}
               aria-label={each.alt || each.name || 'A photo'}
             >
-              <img src={originalUrl(each.ref) ?? appPhotoUrl(each.ref)} alt="" loading="lazy" />
+              <img src={originalUrl(each.ref) ?? undefined} alt="" loading="lazy" />
             </button>
           ))}
         </div>
@@ -447,7 +454,12 @@ function ChoosePhoto({ data, current, onChoose }) {
       {grid('Other photos of it', spare.map((ref) => ({ ref })))}
       {grid(
         'Added here',
-        addedPictures().map(({ id, info, name }) => ({ ref: `picture:${id}`, info, name })),
+        added.slice(0, showsAll ? undefined : ADDED_AT_FIRST).map(({ id, info, name }) => ({ ref: `picture:${id}`, info, name })),
+      )}
+      {!showsAll && added.length > ADDED_AT_FIRST && (
+        <button type="button" className="linkButton" onClick={() => setShowsAll(true)}>
+          Show all {added.length}
+        </button>
       )}
     </>
   )

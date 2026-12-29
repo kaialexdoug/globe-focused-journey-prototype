@@ -11,10 +11,11 @@
 //   position  where it comes on Home, the lowest first
 //   data      the journey itself, in the app's format (journeyFormat.js)
 //
-// That can be a view of whatever tables there are. Its address and key are in
-// config.js. Without an address there's no database, and the app has just its
-// own journeys. To try another while working on it, put VITE_JOURNEYS_URL
-// (and VITE_JOURNEYS_KEY) in main-app/.env.local.
+// The tables, and the rules about who can change them, are in
+// database/setup.sql, and Unfold Studio is what fills them in. The address and
+// key are in config.js. Without an address there's no database, and the app
+// has just its own journeys. To try another while working on it, put
+// VITE_JOURNEYS_URL (and VITE_JOURNEYS_KEY) in main-app/.env.local.
 
 import { JOURNEYS_KEY, JOURNEYS_URL } from './config.js'
 
@@ -30,6 +31,16 @@ const AT_ONCE = 12
 export const HAS_DATABASE = Boolean(url)
 // Which one it is, so what's kept from another isn't taken for this one's.
 export const DATABASE = url
+export const DATABASE_KEY = key
+
+// The photos made for published journeys are kept beside the database. In a
+// journey's data one is 'photos/kamakura/1a2b3c.jpg', without the database's
+// own address, so they'd all still work if it moved. This is the whole
+// address of one, or undefined for any other photo.
+export const photoAddress = (ref) =>
+  url && /^photos\/[\w-]+\/[\w-]+\.jpg$/.test(ref)
+    ? `${url}/storage/v1/object/public/journey-photos/${ref.slice('photos/'.length)}`
+    : undefined
 
 async function ask(query) {
   const response = await fetch(`${url}/rest/v1/published_journeys?${query}`, {

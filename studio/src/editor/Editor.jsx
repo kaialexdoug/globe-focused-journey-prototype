@@ -9,12 +9,14 @@ import { check, hasBlockers, placeOfStop } from '../model/checks.js'
 import { PART_ABOUT, PART_NAMES, STATUSES } from '../model/choices.js'
 import { changed, fingerprint, getAt, setAt } from '../model/data.js'
 import { borrowStep, swapSteps } from '../model/steps.js'
+import { SavedSince } from '../store/database.js'
 import { saveDraft, setStatus, uniqueName } from '../store/journeys.js'
 import { takeNote } from '../store/publish.js'
 import StudioBrand from '../StudioBrand.jsx'
 import BlockCard from './BlockCard.jsx'
 import BorrowDialog from './BorrowDialog.jsx'
 import ChecksPanel from './ChecksPanel.jsx'
+import ClashDialog from './ClashDialog.jsx'
 import HistoryDialog from './HistoryDialog.jsx'
 import LiveView from './LiveView.jsx'
 import PhotoDialog from './PhotoDialog.jsx'
@@ -35,7 +37,10 @@ import { useHistory } from './useHistory.js'
 // nothing reaches the app until it's put in (PublishDialog.jsx).
 export default function Editor({ entry, onExit, registerGuard }) {
   const { data, change, canUndo, canRedo, ...steps } = useHistory(entry.data)
-  const [saved, setSaved] = useState({ text: fingerprint(entry.data), at: entry.draft?.savedAt ?? null })
+  // The last save: what was in it, when, whose, and which one, to tell if
+  // someone else has saved it since.
+  const [saved, setSaved] = useState(() => savedAs(entry.data, entry.draft))
+  const [clash, setClash] = useState(null)
   const [page, setPage] = useState('cover')
   const [view, setView] = useState({ screen: 'home', step: 'departure' })
   // The block a check pointed to, outlined for a moment.
@@ -100,7 +105,8 @@ export default function Editor({ entry, onExit, registerGuard }) {
 
   // --- Saving and leaving ---
 
-  async function save(name) {
+  // `over` saves over what someone else has saved since.
+  async function save({ over = false } = {}) {
     if (saving) {
       return false
     }
@@ -111,11 +117,16 @@ export default function Editor({ entry, onExit, registerGuard }) {
       if (named.name !== data.name) {
         change(() => named)
       }
-      const draft = await saveDraft(named, name)
-      setSaved({ text: fingerprint(named), at: draft.savedAt })
+      setSaved(savedAs(named, await saveDraft(named, '', over ? null : saved.revision)))
       setMessage(null)
+      setClash(null)
       return true
     } catch (error) {
+      if (error instanceof SavedSince) {
+        setOpen(null)
+        setClash(error)
+        return false
+      }
       console.error(error)
       setMessage(`It couldn’t be saved: ${error.message || 'the browser said no.'}`)
       return false
@@ -241,7 +252,7 @@ export default function Editor({ entry, onExit, registerGuard }) {
 
         <div className="editorSaveArea">
           <p className="editorSavedAt" aria-live="polite">
-            {hasUnsaved ? <span className="editorUnsaved">Unsaved changes</span> : lastSaved(saved.at)}
+            {hasUnsaved ? <span className="editorUnsaved">Unsaved changes</span> : lastSaved(saved)}
           </p>
           <button type="button" className="editorSave" onClick={() => save()} disabled={!hasUnsaved || saving}>
             <SaveIcon />
@@ -395,6 +406,19 @@ export default function Editor({ entry, onExit, registerGuard }) {
           onClose={() => setOpen(null)}
         />
       )}
+      {clash && (
+        <ClashDialog
+          by={clash.by}
+          at={clash.at}
+          busy={saving}
+          onSaveOver={() => save({ over: true })}
+          onSeeHistory={() => {
+            setClash(null)
+            setOpen('history')
+          }}
+          onClose={() => setClash(null)}
+        />
+      )}
       {exitStep && (
         <ExitDialog
           step={exitStep}
@@ -416,7 +440,7 @@ export default function Editor({ entry, onExit, registerGuard }) {
 
 const SORRY = <p className="fieldWarning">This couldn’t be shown. Undo goes back to before it happened.</p>
 
-const STANDING = { app: 'In the app', changed: 'Changed from the app', new: 'Not in the app' }
+const STANDING = { app: 'In the app', changed: 'Changed from the app', new: 'Not in the app', missing: 'Not copied in' }
 
 function Standing({ entry }) {
   const status = STATUSES.find(({ value }) => value === entry.draft?.status)
@@ -442,14 +466,23 @@ function nearPoint(stops, step) {
   return [...earlier, ...stops.slice(at)].find(({ stop }) => stop.mapPoint)?.stop.mapPoint ?? null
 }
 
-// "Last saved at 3:42 PM" today, or "Last saved Nov 5 at 3:42 PM" before.
-function lastSaved(when) {
-  if (!when) {
+const savedAs = (data, draft) => ({
+  text: fingerprint(data),
+  at: draft?.savedAt ?? null,
+  by: draft?.savedBy ?? null,
+  revision: draft?.revision ?? 0,
+})
+
+// "Last saved at 3:42 PM" today, or "Last saved Nov 5 at 3:42 PM" before, and
+// "by Kai" with a database.
+function lastSaved({ at, by }) {
+  if (!at) {
     return 'No changes'
   }
-  const date = new Date(when)
+  const date = new Date(at)
+  const who = by ? ` by ${by}` : ''
   const time = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
   return date.toDateString() === new Date().toDateString()
-    ? `Last saved at ${time}`
-    : `Last saved ${date.toLocaleDateString([], { month: 'short', day: 'numeric' })} at ${time}`
+    ? `Last saved${who} at ${time}`
+    : `Last saved${who} ${date.toLocaleDateString([], { month: 'short', day: 'numeric' })} at ${time}`
 }

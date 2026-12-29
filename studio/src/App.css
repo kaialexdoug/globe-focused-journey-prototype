@@ -422,3 +422,43 @@ button:disabled {
   background-color: rgb(150, 34, 38);
 }
 
+
+/* Who's logged in, at the other end of the bar (App.jsx). */
+.studioPerson {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.studioOpening > .dialogMain {
+  margin-top: 16px;
+}
+
+/* --- Logging in (LogIn.jsx) --- */
+
+.logIn .field {
+  margin-top: 16px;
+}
+
+.logIn.isPage {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.logInTitle {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.logInButtons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+}

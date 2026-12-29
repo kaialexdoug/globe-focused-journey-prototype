@@ -1,13 +1,13 @@
-// The browser's own database (IndexedDB), where the Studio keeps everything
-// until there's a real one: journeys being worked on, their saved versions,
-// and pictures. It's only in this browser, on this computer.
-//
-// Everything that reads or writes it goes through journeys.js and pictures.js,
-// so those two are all that changes when there's a database.
+// The browser's own database (IndexedDB), only in this browser, on this
+// computer. Without a shared one (login.js), it's where the Studio keeps
+// everything: journeys being worked on, their saved versions, and pictures.
+// With one, it only has copies of what's been fetched, to save doing it again,
+// and any drafts from before (bringOver.js).
 
 const NAME = 'unfold-studio'
-// 1 had only heroImages, the first Studio's hero pictures (Nov 2026).
-const VERSION = 2
+// 1 had only heroImages, the first Studio's hero pictures (Nov 2026). 3 added
+// what's published, for when there's a database (29 Dec 2026).
+const VERSION = 3
 
 let opening = null
 
@@ -26,6 +26,7 @@ function open() {
         add('heroImages')
         add('drafts', { keyPath: 'id' })
         add('pictures', { keyPath: 'id' })
+        add('published', { keyPath: 'id' })
         add('versions', { keyPath: 'id' })?.createIndex('journeyId', 'journeyId')
       }
       request.onsuccess = () => {

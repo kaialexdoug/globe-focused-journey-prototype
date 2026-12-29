@@ -1,13 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Choice } from '../blocks/fields.jsx'
 import Dialog from '../Dialog.jsx'
-import { CAN_PUT_IN, downloadJourney, putInApp, takeOutOfApp } from '../store/publish.js'
+import { takeOut, useStudio } from '../store/journeys.js'
+import { HAS_DATABASE } from '../store/login.js'
+import { asPublished, CAN_PUT_IN, downloadJourney, publish, putInApp, takeOutOfApp } from '../store/publish.js'
 import Differences from './Differences.jsx'
 
-// Where the journey is on its way, and sending it on: into the app (on the
-// computer the app's made on), or as a file to someone else's Studio. It has
-// to have nothing left to fix, and be Approved, before it can go in the app,
-// and it can always be taken out again.
+// Where the journey is on its way, and sending it on: into the app, or as a
+// file to someone else's Studio. It has to have nothing left to fix, and be
+// Approved, before it can go in the app, and it can always be taken out again.
+//
+// With a database it's published there, and everyone's app has it from then
+// on. Without one, it goes in the app's files, on the computer the app's made
+// on (store/publish.js).
 export default function PublishDialog({ entry, data, problems, hasUnsaved, canGoIn, statuses, onStatus, onSave, onChecks, onClose }) {
   const [busy, setBusy] = useState(null)
   const [problem, setProblem] = useState(null)
@@ -15,12 +20,30 @@ export default function PublishDialog({ entry, data, problems, hasUnsaved, canGo
   const { draft, app, standing } = entry
   const blockers = problems.filter(({ level }) => level === 'blocker').length
   const isApproved = draft?.status === 'approved'
-  // Put there from here, so it can be taken out (the app's own can't).
-  const cameFromHere = Boolean(app?.studio)
+  const { usesDatabase } = useStudio()
+  const [done, setDone] = useState(null)
+  const [askingOut, setAskingOut] = useState(false)
+  // Without a database only one that was put there from here can be taken out,
+  // not the app's own.
+  const canTakeOut = HAS_DATABASE ? usesDatabase && Boolean(app) : Boolean(app?.studio)
+
+  // What's here, to put beside what's in the app.
+  const [here, setHere] = useState(null)
+  useEffect(() => {
+    let current = true
+    if (showing && app) {
+      const ready = HAS_DATABASE ? asPublished(data, app) : Promise.resolve(data)
+      ready.then((found) => current && setHere(found))
+    }
+    return () => {
+      current = false
+    }
+  }, [showing, app, data])
 
   async function run(what, action) {
     setBusy(what)
     setProblem(null)
+    setDone(null)
     try {
       await action()
     } catch (error) {
@@ -33,6 +56,8 @@ export default function PublishDialog({ entry, data, problems, hasUnsaved, canGo
   let waiting = null
   if (hasUnsaved || !draft) {
     waiting = 'Save it first.'
+  } else if (HAS_DATABASE && !usesDatabase) {
+    waiting = 'The app’s own journeys have to be copied in first, at the top of the Journey Library.'
   } else if (!canGoIn) {
     waiting = `There ${blockers === 1 ? 'is 1 thing' : `are ${blockers} things`} to fix first.`
   } else if (!isApproved) {
@@ -61,17 +86,40 @@ export default function PublishDialog({ entry, data, problems, hasUnsaved, canGo
 
           <section>
             <h3>In the app</h3>
-            {CAN_PUT_IN ? (
+            {HAS_DATABASE || CAN_PUT_IN ? (
               <>
                 <p className="fieldHint">
-                  Puts it in the app’s files on this computer, photos too. It’s live once those are committed and pushed.
+                  {HAS_DATABASE
+                    ? 'Publishes it for everyone, photos too. People have it the next time they open Unfold.'
+                    : 'Puts it in the app’s files on this computer, photos too. It’s live once those are committed and pushed.'}
                 </p>
                 <div className="publishButtons">
-                  <button type="button" className="dialogMain" disabled={Boolean(waiting || busy)} onClick={() => run('in', () => putInApp(entry.id))}>
-                    {busy === 'in' ? 'Putting it in…' : app ? 'Update the app' : 'Put it in the app'}
-                  </button>
-                  {cameFromHere && (
-                    <button type="button" className="dialogPlain" disabled={Boolean(busy)} onClick={() => run('out', () => takeOutOfApp(entry.id))}>
+                  {HAS_DATABASE ? (
+                    <button
+                      type="button"
+                      className="dialogMain"
+                      disabled={Boolean(waiting || busy)}
+                      onClick={() =>
+                        run('in', async () => {
+                          await publish(entry.id)
+                          setDone('It’s published. People have it the next time they open Unfold.')
+                        })
+                      }
+                    >
+                      {busy === 'in' ? 'Publishing…' : app ? 'Publish the changes' : 'Publish it'}
+                    </button>
+                  ) : (
+                    <button type="button" className="dialogMain" disabled={Boolean(waiting || busy)} onClick={() => run('in', () => putInApp(entry.id))}>
+                      {busy === 'in' ? 'Putting it in…' : app ? 'Update the app' : 'Put it in the app'}
+                    </button>
+                  )}
+                  {canTakeOut && (
+                    <button
+                      type="button"
+                      className="dialogPlain"
+                      disabled={Boolean(busy) || askingOut}
+                      onClick={() => (HAS_DATABASE ? setAskingOut(true) : run('out', () => takeOutOfApp(entry.id)))}
+                    >
                       {busy === 'out' ? 'Taking it out…' : 'Take it out'}
                     </button>
                   )}
@@ -81,11 +129,37 @@ export default function PublishDialog({ entry, data, problems, hasUnsaved, canGo
                     </button>
                   )}
                 </div>
-                {waiting && (
+                {askingOut && (
+                  <p className="publishWaiting" role="alert">
+                    Take it out of everyone’s app? It stays here, to publish again whenever you like.{' '}
+                    <button
+                      type="button"
+                      className="linkButton isRemove"
+                      onClick={() => {
+                        setAskingOut(false)
+                        run('out', async () => {
+                          await takeOut(entry.id)
+                          setDone('It’s out of the app. Anyone partway through it, or who saved it, keeps their copy.')
+                        })
+                      }}
+                    >
+                      Take it out
+                    </button>{' '}
+                    <button type="button" className="linkButton" onClick={() => setAskingOut(false)}>
+                      Leave it in
+                    </button>
+                  </p>
+                )}
+                {done && (
+                  <p className="publishDone" role="status">
+                    {done}
+                  </p>
+                )}
+                {waiting && !done && (
                   <p className="publishWaiting">
                     {waiting}{' '}
-                    {(hasUnsaved || !draft) && hasUnsaved && (
-                      <button type="button" className="linkButton" onClick={() => run('save', onSave)}>
+                    {hasUnsaved && (
+                      <button type="button" className="linkButton" onClick={() => run('save', () => onSave())}>
                         Save now
                       </button>
                     )}
@@ -103,8 +177,8 @@ export default function PublishDialog({ entry, data, problems, hasUnsaved, canGo
                 whoever has that.
               </p>
             )}
-            {showing && app && (
-              <Differences before={app} after={data} wasLabel="In the app" isLabel="Here" none="It’s just the same as in the app." />
+            {showing && app && here && (
+              <Differences before={app} after={here} wasLabel="In the app" isLabel="Here" none="It’s just the same as in the app." />
             )}
           </section>
 

@@ -7,7 +7,11 @@ import { ADJUSTMENTS } from '../model/choices.js'
 // Big enough for the app, whose photos are up to about 1600 pixels.
 const LONGEST_SIDE = 1600
 
-export async function loadImage(source) {
+export async function loadImage(from) {
+  // One from another site (the database's) is fetched first, as the browser
+  // won't let a picture straight from there be changed.
+  const isElsewhere = typeof from === 'string' && /^https?:/.test(from) && !from.startsWith(window.location.origin)
+  const source = isElsewhere ? await (await fetch(from)).blob() : from
   const image = new Image()
   const url = typeof source === 'string' ? source : URL.createObjectURL(source)
   image.src = url
@@ -71,9 +75,9 @@ export function adjust(data, { brightness = 0, contrast = 0, saturation = 0, war
 }
 
 // The changed photo as a file.
-export async function drawPhoto(source, edit) {
+export async function drawPhoto(source, edit, longestSide) {
   const canvas = document.createElement('canvas')
-  drawOnto(canvas, await loadImage(source), edit)
+  drawOnto(canvas, await loadImage(source), edit, longestSide)
   return new Promise((resolve, reject) => {
     canvas.toBlob((file) => (file ? resolve(file) : reject(new Error('No picture came out'))), 'image/jpeg', 0.88)
   })

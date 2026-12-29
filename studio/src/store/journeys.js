@@ -1,49 +1,59 @@
 // Every journey in the Studio: all of the app's, and the ones being made here.
 //
-// The app's come straight from its own files, as data (main-app/src/
-// journeyFormat.js). Changing one here starts a draft of it, and the app's
-// stays as it is until the draft's put in the app (publish.js). A draft is
-// only kept when it's saved, and each save is also kept as a version to go
-// back to.
+// Changing one of the app's starts a draft of it, and the app's stays as it is
+// until the draft's published (publish.js). A draft is only kept when it's
+// saved, and each save is also kept as a version to go back to.
 //
-// They're all in this browser for now (db.js). This file and pictures.js are
-// what would change to keep them in a database instead.
+// Where they're kept depends on whether there's a database (login.js):
+// - with one, drafts are shared by the whole team, and the app's journeys are
+//   the ones published there (keptOnline.js);
+// - without, drafts are only in this browser, and the app's come straight
+//   from its own files (keptHere.js).
 
 import { useSyncExternalStore } from 'react'
 import { toData } from '../../../main-app/src/journeyFormat.js'
 import { ALL_JOURNEYS } from '../../../main-app/src/journeyStops.js'
 import { LISTS } from '../../../main-app/src/whileHere.js'
-import { fingerprint, shortId, without } from '../model/data.js'
+import { fingerprint, without } from '../model/data.js'
 import { refOfUrl } from './appPhotos.js'
-import { change, getAll, getAllOf, getOne } from './db.js'
-import { fromOld, markMoved, oldJourneys } from './oldDrafts.js'
-import { addPicture, loadPictures } from './pictures.js'
+import * as keptHere from './keptHere.js'
+import * as keptOnline from './keptOnline.js'
+import { getDatabase, HAS_DATABASE } from './login.js'
+import { loadPictures } from './pictures.js'
 
-// The most versions kept of a journey. The oldest go first, except the ones
-// someone gave a name.
-const MOST_VERSIONS = 40
+const kept = HAS_DATABASE ? keptOnline : keptHere
 
-// --- The app's ---
+// --- The app's own ---
 
-const appData = new Map()
+const ownData = new Map()
 
-function appJourney(id) {
-  if (!appData.has(id)) {
+// One of the journeys in the app's files, as data (main-app/src/
+// journeyFormat.js), or null.
+export function ownJourney(id) {
+  if (!ownData.has(id)) {
     const journey = ALL_JOURNEYS.find((each) => each.id === id)
     const suggestions = journey?.suggestions ?? LISTS.find((list) => list[0].journeyId === id)
-    appData.set(id, journey ? toData(journey, { suggestions, refOf: refOfUrl }) : null)
+    ownData.set(id, journey ? toData(journey, { suggestions, refOf: refOfUrl }) : null)
   }
-  return appData.get(id)
+  return ownData.get(id)
 }
 
-// --- Drafts ---
+// --- Drafts, and what's published ---
 
-let state = { ready: false, problem: null, drafts: new Map(), list: [] }
+const EMPTY = { ready: false, problem: null, drafts: new Map(), published: null, list: [], missing: [], usesDatabase: false }
+let state = EMPTY
+// Goes up with each change made here, so an answer about how things were
+// before it isn't taken for how they are.
+let changes = 0
 const listeners = new Set()
 
-function update(changes) {
-  state = { ...state, ...changes }
-  state.list = listAll(state.drafts)
+function update(next) {
+  state = { ...state, ...next }
+  // The app shows its own until something's published (main-app/src/
+  // publishedList.js), and so does this.
+  state.usesDatabase = [...(state.published?.values() ?? [])].some(({ isLive }) => isLive)
+  state.missing = state.published ? ALL_JOURNEYS.map(({ id }) => id).filter((id) => !state.published.has(id)) : []
+  state.list = listAll(state)
   listeners.forEach((listener) => listener())
 }
 
@@ -52,137 +62,180 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener)
 }
 
-// { ready, problem, list }: the list is every journey, those being worked on
-// first, the last saved at the top.
+// - `list`: every journey, those being worked on first, the last saved at the
+//   top;
+// - `usesDatabase`: whether the app has its journeys from the database yet;
+// - `missing`: the ids of the app's own that aren't in the database;
+// - `ready`, and `problem` if they couldn't be opened.
 export const useStudio = () => useSyncExternalStore(subscribe, () => state)
 
-function listAll(drafts) {
-  const making = [...drafts.values()].sort((a, b) => b.savedAt.localeCompare(a.savedAt))
-  return [...making.map((draft) => draft.id), ...ALL_JOURNEYS.map(({ id }) => id).filter((id) => !drafts.has(id))].map(
-    (id) => entryOf(id, drafts),
-  )
+function listAll({ drafts, published }) {
+  const making = [...drafts.values()].sort((a, b) => b.savedAt.localeCompare(a.savedAt)).map(({ id }) => id)
+  const inApp = [...(published?.keys() ?? [])]
+  const own = ALL_JOURNEYS.map(({ id }) => id)
+  return [...new Set([...making, ...inApp, ...own])].map(entryOf)
+}
+
+// What the app has of a journey now, or null.
+function inTheApp(id) {
+  if (state.usesDatabase) {
+    const row = state.published.get(id)
+    return row?.isLive ? row.data : null
+  }
+  return ownJourney(id)
+}
+
+// Whether what's in the app is the draft as it was last saved.
+function isInStep(draft, app) {
+  if (state.usesDatabase) {
+    return draft.revision === draft.publishedRevision && draft.publishedVersion === state.published.get(draft.id).version
+  }
+  return draft.putIn && draft.putIn.saved === draft.savedAt && draft.putIn.text === fingerprint(app)
 }
 
 // A journey: its data (the draft's if there is one, or the app's), the
 // `draft` it's from, and how it stands:
 // - 'app': as it is in the app, with nothing changed here;
 // - 'changed': in the app, but the draft here is different;
-// - 'new': not in the app.
-function entryOf(id, drafts) {
-  const draft = drafts.get(id) ?? null
-  const app = appJourney(id)
-  const inStep = app && draft?.putIn && draft.putIn.saved === draft.savedAt && draft.putIn.text === fingerprint(app)
+// - 'new': not in the app;
+// - 'missing': one of the app's own that isn't in the database, so the app
+//   doesn't show it.
+function entryOf(id) {
+  const draft = state.drafts.get(id) ?? null
+  const app = inTheApp(id)
+  const own = app ?? state.published?.get(id)?.data ?? ownJourney(id)
   return {
     id,
     // What says it came from here (`studio`) is the app's, not the draft's.
-    data: draft?.data ?? without(app, 'studio'),
+    data: draft?.data ?? without(own, 'studio'),
     app,
     draft,
-    standing: !app ? 'new' : !draft || inStep ? 'app' : 'changed',
+    standing: !app ? (draft ? 'new' : 'missing') : !draft || isInStep(draft, app) ? 'app' : 'changed',
   }
 }
 
 export function getEntry(id) {
-  return state.drafts.has(id) || appJourney(id) ? entryOf(id, state.drafts) : null
+  return state.drafts.has(id) || state.published?.has(id) || ownJourney(id) ? entryOf(id) : null
 }
 
-export async function loadStudio() {
-  if (state.ready) {
-    return
+let opening = null
+
+export function loadStudio() {
+  if (!state.ready) {
+    opening ??= openStudio().finally(() => {
+      opening = null
+    })
   }
+  return opening
+}
+
+async function openStudio() {
+  const before = changes
   try {
+    update({ problem: null })
     await loadPictures()
-    await bringOldOver()
-    const drafts = await getAll('drafts')
-    update({ ready: true, drafts: new Map(drafts.map((draft) => [draft.id, draft])) })
+    const found = await kept.load()
+    // Unless you logged out in the meantime.
+    if (changes === before) {
+      update({ ready: true, ...found })
+    }
   } catch (error) {
     console.error(error)
-    // The app's journeys can still be looked at.
-    update({ ready: true, problem: error.message || 'This browser wouldn’t open the Studio’s storage.' })
+    // Without a database, the app's journeys can still be looked at.
+    update({ ready: !HAS_DATABASE, problem: error.message || 'This browser wouldn’t open the Studio’s storage.' })
   }
 }
 
-async function bringOldOver() {
-  const old = oldJourneys()
-  for (const journey of old) {
-    const heroId = journey.info?.heroImage?.id
-    const file = heroId ? await getOne('heroImages', heroId) : null
-    const picture = file ? await addPicture(file).catch(() => null) : null
-    const data = fromOld(journey, picture?.id)
-    await change([['drafts', 'put', draftOf(data, 'studio', journey.savedAt)]])
+// Has another look at what the rest of the team's done. If it can't, things
+// stay as they were.
+export async function refreshStudio() {
+  if (!HAS_DATABASE || !state.ready) {
+    return
   }
-  if (old.length > 0) {
-    markMoved(old.map((journey) => journey.id))
+  const before = changes
+  try {
+    const [found] = await Promise.all([kept.load(state), loadPictures()])
+    if (changes === before && state.ready) {
+      update(found)
+    }
+  } catch (error) {
+    console.warn('Couldn’t look for changes:', error)
   }
 }
 
-function draftOf(data, from, savedAt = new Date().toISOString()) {
-  return { id: data.id, data, from, status: 'draft', createdAt: savedAt, savedAt }
+// When you log out, so the next person starts afresh.
+export function closeStudio() {
+  changes += 1
+  update(EMPTY)
 }
 
-async function keep(draft, more = []) {
-  await change([['drafts', 'put', draft], ...more])
+function keepDraft(draft) {
+  changes += 1
   update({ drafts: new Map(state.drafts).set(draft.id, draft) })
-  // Asks the browser not to clear it out when it's short of room.
-  navigator.storage?.persist?.().catch(() => {})
   return draft
 }
 
-const versionOf = (draft, name) => ({
-  id: `${draft.id}/${shortId()}`,
-  journeyId: draft.id,
-  savedAt: draft.savedAt,
-  name,
-  data: draft.data,
-})
-
 // A new journey. `from` is how it was made: 'studio', 'copy', 'file' or 'ai'.
-export function createDraft(data, from) {
-  const draft = draftOf(data, from)
-  return keep(draft, [['versions', 'put', versionOf(draft, 'As it started')]])
-}
+export const createDraft = async (data, from) => keepDraft(await kept.create(data, from))
 
-// Save, in the editor.
-export async function saveDraft(data, name = '') {
-  const before = state.drafts.get(data.id)
-  const savedAt = new Date().toISOString()
-  const draft = before
-    ? { ...before, data, savedAt, status: before.status === 'approved' ? 'review' : before.status }
-    : draftOf(data, 'app', savedAt)
-  const versions = await versionsOf(data.id)
-  const extra = versions.filter((version) => !version.name).slice(MOST_VERSIONS - 1)
-  return keep(draft, [
-    ['versions', 'put', versionOf(draft, name)],
-    ...extra.map((version) => ['versions', 'delete', version.id]),
-  ])
-}
+// Save, in the editor. With a database, `revision` is the save it was changed
+// from, and it throws a SavedSince (database.js) if someone else has saved it
+// since. Null saves over theirs, which is still in the history.
+export const saveDraft = async (data, name = '', revision) =>
+  keepDraft(await kept.save(state.drafts.get(data.id), data, name, revision))
 
-export function setStatus(id, status) {
-  return keep({ ...state.drafts.get(id), status })
-}
+export const setStatus = async (id, status) => keepDraft(await kept.setStatus(state.drafts.get(id), status))
 
-// Remembers what went in the app, to tell whether it's the same as what's
-// there now, and which save it was. `data` is what went in, with its photos
-// made for the app.
-export function markPutIn(id, data) {
-  const draft = state.drafts.get(id)
-  return keep({ ...draft, putIn: { at: new Date().toISOString(), saved: draft.savedAt, text: fingerprint(data) } })
-}
+export const markPutIn = async (id, data) => keepDraft(await keptHere.markPutIn(state.drafts.get(id), data))
 
-// The newest first.
-export async function versionsOf(id) {
-  const versions = await getAllOf('versions', 'journeyId', id)
-  return versions.sort((a, b) => b.savedAt.localeCompare(a.savedAt))
-}
+// Every save of a journey, the newest first, and the journey as it was at one.
+export const versionsOf = (id) => kept.versionsOf(id)
+export const versionData = (version) => kept.versionData(version)
 
 // Deletes a journey made here, or lets go of the changes to one of the app's.
 // Its pictures stay, as another journey may use them too.
 export async function deleteDraft(id) {
-  const versions = await versionsOf(id)
-  await change([['drafts', 'delete', id], ...versions.map((version) => ['versions', 'delete', version.id])])
+  await kept.remove(id)
+  changes += 1
   const drafts = new Map(state.drafts)
   drafts.delete(id)
-  update({ drafts })
+  const published = state.published && new Map(state.published)
+  if (published?.get(id)?.isLive === false) {
+    published.delete(id)
+  }
+  update({ drafts, published })
+}
+
+// --- What's published ---
+
+export async function publishDraft(data, revision) {
+  await getDatabase().publish(data, revision)
+  changes += 1
+  await refreshStudio()
+}
+
+export async function takeOut(id) {
+  await getDatabase().takeOut(id)
+  changes += 1
+  await refreshStudio()
+}
+
+// Copies the app's own journeys that aren't in the database into it, so the
+// app has them from there: all of them the first time, in the order they're
+// in, and any that come with the app after that at the top. All at once, as
+// the app would show only some of them in between.
+export async function copyMissingIn() {
+  const places = [...state.published.values()].map(({ position }) => position)
+  const start = places.length > 0 ? Math.min(...places) - state.missing.length : 0
+  const rows = state.missing.map((id, index) => ({
+    id,
+    data: without(ownJourney(id), 'studio'),
+    position: start + index,
+  }))
+  await getDatabase().copyIn(rows)
+  changes += 1
+  await refreshStudio()
+  return rows.length
 }
 
 // The name a journey would get: the one asked for, or with " (1)" after it if

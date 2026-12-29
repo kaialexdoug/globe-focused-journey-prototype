@@ -1,16 +1,23 @@
 // A journey on its way out of the Studio: into the app, or into a file to
 // send to someone (and back in again from one).
+//
+// With a database, going in the app is publishing it there, and everyone's app
+// has it the next time it looks. Without one, it's put in the app's own files,
+// which are then committed and pushed.
 
 import { fromData, photosOf } from '../../../main-app/src/journeyFormat.js'
+import { photoUrls } from '../../../main-app/src/photoFiles.js'
+import { isWhole } from '../../../main-app/src/publishedList.js'
 import { readJourney } from '../model/incoming.js'
 import { setAt, shortId, without } from '../model/data.js'
 import { drawPhoto } from './drawPhoto.js'
-import { getEntry, markPutIn } from './journeys.js'
-import { addPicture, originalUrl, photoKey, pictureRecord } from './pictures.js'
+import { getEntry, markPutIn, publishDraft } from './journeys.js'
+import { getDatabase, HAS_DATABASE } from './login.js'
+import { addPicture, checksumOf, getOriginal, photoKey, pictureRecord } from './pictures.js'
 
-// Only while the Studio's run on the computer the app is made on (see
-// saveToApp.js).
-export const CAN_PUT_IN = import.meta.env.DEV
+// Putting it in the app's files only works while the Studio's run on the
+// computer the app is made on (see saveToApp.js).
+export const CAN_PUT_IN = import.meta.env.DEV && !HAS_DATABASE
 
 const asBase64 = (file) =>
   new Promise((resolve, reject) => {
@@ -29,37 +36,95 @@ const plain = (name) =>
     .slice(0, 30) || 'photo'
 
 // The journey as it'll be in the app: every photo that was added or changed
-// here is made for it, with the changes drawn in, and gets its own file.
-async function withPhotosMade(data) {
+// here is made for it, with the changes drawn in. `put` is given each one's
+// file, and gives back its new reference.
+function withPhotosMade(data, put) {
+  return withNewRefs(data, async (photo) => {
+    const original = await getOriginal(photo.ref)
+    if (!original) {
+      throw new Error(
+        `The photo of ${photo.name || 'one of its steps'} ${HAS_DATABASE ? 'couldn’t be fetched. Try again in a moment.' : 'isn’t in this browser. Choose it again.'}`,
+      )
+    }
+    return put(await drawPhoto(original, photo.edit ?? {}), photo)
+  })
+}
+
+// Changes the reference of each photo that was added or changed here to the
+// one `refFor` gives for it. Null leaves it as it is.
+async function withNewRefs(data, refFor) {
   let made = data
-  const files = new Map()
-  for (const { kind, ref, edit, path, name } of photosOf(data)) {
+  const refs = new Map()
+  for (const photo of photosOf(data)) {
+    const { kind, ref, edit, path } = photo
     const hasChanges = edit && Object.keys(edit).length > 0
-    if (ref.startsWith('assets/') && !hasChanges) {
+    if (!ref.startsWith('picture:') && !hasChanges) {
       continue
     }
     const key = photoKey(ref, edit)
-    if (!files.has(key)) {
-      const original = originalUrl(ref)
-      if (!original) {
-        throw new Error(`The photo of ${name || 'one of its steps'} isn’t in this browser. Choose it again.`)
-      }
-      const file = await drawPhoto(original, edit ?? {})
-      files.set(key, {
-        path: `assets/studio/${data.id}/${kind === 'cover' ? 'cover' : plain(name)}-${shortId().slice(-4)}.jpg`,
-        base64: await asBase64(file),
-      })
+    if (!refs.has(key)) {
+      refs.set(key, await refFor(photo))
+    }
+    if (!refs.get(key)) {
+      continue
     }
     const place = kind === 'spot' ? path : [...path, 'photo']
     made =
       kind === 'spot'
-        ? setAt(made, place, { ...without(photoAt(made, place), 'edit'), src: files.get(key).path })
-        : setAt(setAt(made, place, files.get(key).path), [...path, 'photoEdit'], undefined)
+        ? setAt(made, place, { ...without(photoAt(made, place), 'edit'), src: refs.get(key) })
+        : setAt(setAt(made, place, refs.get(key)), [...path, 'photoEdit'], undefined)
   }
-  return { data: made, photos: [...files.values()] }
+  return made
 }
 
 const photoAt = (data, path) => path.reduce((at, key) => at[key], data)
+
+// --- To the database ---
+
+// Where a photo made for the app goes. Its name comes from the original and
+// its changes, so the same one made again is the same file, and isn't uploaded
+// twice. Change HOW_MADE if they're ever made differently (drawPhoto.js).
+const HOW_MADE = 1
+
+async function publishedRef(id, { ref, edit }) {
+  const original = pictureRecord(ref)?.checksum ?? ref
+  const name = await checksumOf(new Blob([JSON.stringify([HOW_MADE, original, edit ?? {}])]))
+  return `photos/${id}/${name.slice(0, 16)}.jpg`
+}
+
+// A draft to compare with what's published (`app`): any photo that's the same
+// as it was then has the same reference too, so only new ones look changed.
+export function asPublished(data, app) {
+  const there = new Set(photosOf(app).map(({ ref }) => ref))
+  return withNewRefs(data, async (photo) => {
+    const ref = await publishedRef(data.id, photo)
+    return there.has(ref) ? ref : null
+  })
+}
+
+// Publishes a journey as it was last saved. It's there for everyone from then
+// on: the app looks for new ones each time it's opened, or come back to after
+// a few minutes.
+export async function publish(id) {
+  const { draft } = getEntry(id)
+  const data = await withPhotosMade(draft.data, async (file, photo) => {
+    const ref = await publishedRef(id, photo)
+    await getDatabase().addPhoto(ref.slice('photos/'.length), file)
+    return ref
+  })
+  // A last look, with the app's own eyes, as it wouldn't show one that isn't
+  // whole.
+  const lost = photosOf(data).find(({ ref }) => !ref.startsWith('photos/') && !photoUrls.has(ref))
+  if (lost) {
+    throw new Error(`The app doesn’t have the photo of ${lost.name || 'one of its steps'}. Choose it again.`)
+  }
+  if (!isWhole(data)) {
+    throw new Error('Something the app needs is missing. Have a look at the checks.')
+  }
+  await publishDraft(data, draft.revision)
+}
+
+// --- To the app's files ---
 
 async function ask(action, body) {
   const response = await fetch(`${import.meta.env.BASE_URL}__unfold/${action}`, {
@@ -78,7 +143,12 @@ async function ask(action, body) {
 // change, so what happened is left in the browser for it to say then.
 export async function putInApp(id) {
   const { draft } = getEntry(id)
-  const { data, photos } = await withPhotosMade(draft.data)
+  const photos = []
+  const data = await withPhotosMade(draft.data, async (file, { kind, name }) => {
+    const path = `assets/studio/${id}/${kind === 'cover' ? 'cover' : plain(name)}-${shortId().slice(-4)}.jpg`
+    photos.push({ path, base64: await asBase64(file) })
+    return path
+  })
   // A last look, so nothing goes in that the app couldn't open.
   fromData(data)
   await markPutIn(id, data)
@@ -126,11 +196,15 @@ export async function journeyAsFile(data) {
   for (const { ref } of photosOf(data)) {
     const picture = pictureRecord(ref)
     if (picture && !pictures[picture.id]) {
+      if (!(await getOriginal(ref))) {
+        throw new Error('One of its photos couldn’t be fetched. Try again in a moment.')
+      }
+      const { file } = pictureRecord(ref)
       pictures[picture.id] = {
         name: picture.name,
-        type: picture.file.type,
+        type: file.type,
         info: picture.info ?? null,
-        base64: await asBase64(picture.file),
+        base64: await asBase64(file),
       }
     }
   }

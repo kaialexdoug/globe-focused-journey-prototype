@@ -21,18 +21,19 @@ function Labelled({ id, label, hint, children, extra }) {
   )
 }
 
-export function TextField({ label, value, onChange, hint, placeholder, isTitle = false, suggest, ariaLabel }) {
+export function TextField({ label, value, onChange, hint, placeholder, isTitle = false, suggest, ariaLabel, type = 'text', autoComplete = 'off' }) {
   const id = useId()
   return (
     <Labelled id={id} label={label} hint={hint}>
       <input
         id={id}
+        type={type}
         className={isTitle ? 'fieldInput isTitle' : 'fieldInput'}
         value={value ?? ''}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        autoComplete="off"
+        autoComplete={autoComplete}
         list={suggest ? `${id}-list` : undefined}
       />
       {suggest && (

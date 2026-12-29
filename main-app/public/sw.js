@@ -8,7 +8,10 @@
 //   from the saved copy first, since it's fast, and is saved the first time
 //   it's loaded. Vite gives scripts, styles and photos a new name whenever
 //   they change, so a saved one is never out of date.
-// - Anything from somewhere else is left alone, never saved: the Google Maps
+// - Published journeys' photos, which come from the journeys' database
+//   (src/journeySource.js), are the same: from the saved copy first. Each is
+//   named after what's in it, so a changed one has a new name too.
+// - Anything else from somewhere else is left alone, never saved: the Google Maps
 //   embeds and the survey's Google Sheet, most of all. So is anything that
 //   isn't just fetching (like the survey being sent, which is a POST).
 
@@ -32,6 +35,9 @@ const SHELL = [
   `${BASE}icons/maskable-512.png`,
   `${BASE}icons/apple-touch-icon.png`,
 ]
+
+// Where the database keeps published journeys' photos, whatever its address.
+const PHOTOS_PATH = '/storage/v1/object/public/journey-photos/'
 
 // The survey's Google Sheet, which must never be saved or answered from a
 // saved copy. (It's on another site, so it's skipped anyway; this is in case
@@ -82,6 +88,12 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') {
     return
   }
+  if (url.origin !== self.location.origin && url.pathname.startsWith(PHOTOS_PATH)) {
+    // Asked for again in a way that says whether it worked, which a picture on
+    // a page doesn't, so only whole photos are saved.
+    event.respondWith(fromCacheFirst(new Request(request.url, { mode: 'cors', credentials: 'omit' })))
+    return
+  }
   if (url.origin !== self.location.origin || NEVER_CACHE_HOSTS.includes(url.hostname)) {
     return
   }
@@ -130,7 +142,7 @@ async function fromCacheFirst(request) {
     return saved
   }
   const response = await fetch(request)
-  if (response.ok && response.type === 'basic') {
+  if (response.ok && ['basic', 'cors'].includes(response.type)) {
     cache.put(request, response.clone())
   }
   return response
