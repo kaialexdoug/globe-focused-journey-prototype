@@ -818,6 +818,13 @@
   font-size: 14px;
 }
 
+.publishDone {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--unfold-green);
+}
+
 .publish .differences {
   max-height: 46vh;
   margin-top: 14px;

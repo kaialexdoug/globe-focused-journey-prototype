@@ -13,7 +13,7 @@
 
 import { useState, useSyncExternalStore } from 'react'
 
-import { DATABASE, HAS_DATABASE, getPublished, listPublished } from './journeySource.js'
+import { DATABASE, HAS_DATABASE, getPublished, listPublished, photoAddress } from './journeySource.js'
 import { ALL_JOURNEYS } from './journeyStops.js'
 import { idsToGet, nextKept, withPublished } from './publishedList.js'
 
@@ -68,7 +68,7 @@ const writeKept = (value) => withStore('readwrite', (store) => store.put({ from:
 async function show(next) {
   const { photoUrls } = await import('./photoFiles.js')
   kept = next
-  journeys = withPublished(ALL_JOURNEYS, kept, photoUrls)
+  journeys = withPublished(ALL_JOURNEYS, kept, (ref) => photoUrls.get(ref) ?? photoAddress(ref))
   listeners.forEach((listener) => listener())
 }
 

@@ -36,13 +36,13 @@ export const MAPS_API_KEY = 'AIzaSyDZjr1gJKoiUhpzva9V5SBzekO-yqxXDbo'
 // Platform → Map management) and put it here.
 export const MAP_ID = 'DEMO_MAP_ID'
 
-// The database the journeys come from, once there is one: its address, like
-// 'https://something.supabase.co', and its publishable key. Both are visible
-// to anyone using the app, so it's only ever the publishable key, never a
-// secret one. With no address, the app has just its own journeys
-// (journeySource.js says what it reads).
-export const JOURNEYS_URL = ''
-export const JOURNEYS_KEY = ''
+// The database the journeys come from, and where Unfold Studio keeps them: its
+// address, and its publishable key. Both are visible to anyone using the app,
+// so it's only ever the publishable key, never a secret one. With no address,
+// the app has just its own journeys, and the Studio keeps drafts in the
+// browser. database/README.md has how it was set up.
+export const JOURNEYS_URL = 'https://xkfofaceolwzhbshscdb.supabase.co'
+export const JOURNEYS_KEY = 'sb_publishable_kaqaINLpkbXZrMNuBNhjUw_Pd4jkgpc'
 
 // Where finished surveys go: the Google Apps Script web app attached to the
 // survey's Google Sheet (its code is in google-apps-script/survey.gs).

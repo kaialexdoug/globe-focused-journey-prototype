@@ -51,9 +51,17 @@ then open http://localhost:4173/globe-focused-journey-prototype/.
 ## Making journeys in the Studio
 
 Everything a journey has can be changed in the Studio, and new ones made from
-scratch, a copy, a file or an AI chat's answer. Drafts are kept in the browser
-they're made in, so download a file of anything that matters (Share, then
-Download the file).
+scratch, a copy, a file or an AI chat's answer. The team logs in, and shares the
+same journeys, drafts and photos, which are in a database (`database/README.md`
+has how it's set up, and how to add someone).
+
+**Publish it** (in Share, once it's Approved) puts a journey in everyone's app
+the next time they open it, with nothing to commit or push. **Take it out**
+removes it again. **Changing a journey's file in `main-app/src/` no longer
+changes what people see:** those are the backup for when there's no database.
+
+Without a database (no address in `main-app/src/config.js`), drafts are kept in
+the browser they're made in, and Share has this instead:
 
 **Put it in the app** (in Share, once it's Approved) only works with the Studio
 running on your computer, as above. It writes `main-app/src/studioJourneys/`
@@ -73,7 +81,7 @@ npm test
 
 `main-app/src/config.js` has the app's name, tagline and logo, the Google Maps
 key, the survey's web app address, and the address of the journeys' database
-(blank until there is one: see STUDIO_PLAN.md). The name is also in
+(see database/README.md). The name is also in
 `main-app/index.html` and `main-app/public/manifest.webmanifest`, which can't
 read that file.
 

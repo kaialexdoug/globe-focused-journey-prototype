@@ -40,9 +40,13 @@ const JOURNEY_FIELDS = new Set(
     .concat(PARTS),
 )
 
+// One of the app's own, one added in the Studio, or one made for a published
+// journey (store/pictures.js). Never one from somewhere on the web.
+const isPhoto = (ref) => /^(assets\/|picture:|photos\/)/.test(ref)
+
 function photoFields(from) {
   return {
-    photo: /^(assets\/|picture:)/.test(text(from.photo)) ? from.photo : '',
+    photo: isPhoto(text(from.photo)) ? from.photo : '',
     photoAlt: text(from.photoAlt),
     ...(text(from.photoPosition) ? { photoPosition: from.photoPosition } : {}),
     ...(isObject(from.photoEdit) ? { photoEdit: from.photoEdit } : {}),
@@ -180,7 +184,7 @@ function suggestionFrom(from, journey, notes) {
   if (from.category === 'photoSpot' && from.lead !== true) {
     const { photo = {}, guide = {}, place } = from
     suggestion.photo = {
-      src: /^(assets\/|picture:)/.test(text(photo?.src)) ? photo.src : '',
+      src: isPhoto(text(photo?.src)) ? photo.src : '',
       ...Object.fromEntries(['alt', 'author', 'license', 'licenseUrl', 'source'].map((key) => [key, text(photo?.[key])])),
       ...(isObject(photo?.edit) ? { edit: photo.edit } : {}),
     }

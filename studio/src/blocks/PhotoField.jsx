@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ImageIcon, LockIcon } from '../Icons.jsx'
 import { photoOf, withPhoto } from '../model/photo.js'
-import { addPicture, originalUrl, photoUrl, usePhotosReady } from '../store/pictures.js'
+import { addPicture, isComing, originalUrl, photoUrl, usePhotosReady } from '../store/pictures.js'
 import { useEditing } from './editing.js'
 
 // A photo in a block: what it looks like in the app, with its changes. A
@@ -70,7 +70,11 @@ export default function PhotoField({ path, item, name, isCover = false, isSpot =
         ) : (
           <span className="photoFieldEmpty">
             <ImageIcon />
-            {photo.ref && !originalUrl(photo.ref) ? 'This photo isn’t in this browser. Choose it again.' : 'Choose a photo, or drop one here'}
+            {isComing(photo.ref)
+              ? 'Getting the photo…'
+              : photo.ref && !originalUrl(photo.ref)
+                ? 'This photo isn’t here. Choose it again.'
+                : 'Choose a photo, or drop one here'}
           </span>
         )}
       </button>

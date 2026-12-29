@@ -10,8 +10,10 @@ import { MOODS, STATUSES, WITH } from '../model/choices.js'
 import { copyOf } from '../model/blank.js'
 import { forPreview } from '../model/forPreview.js'
 import { createDraft, deleteDraft, uniqueName, useStudio } from '../store/journeys.js'
+import { HAS_DATABASE } from '../store/login.js'
 import { photoUrl, usePhotosReady } from '../store/pictures.js'
 import NewJourneyDialog from './NewJourneyDialog.jsx'
+import Notices from './Notices.jsx'
 
 // The Studio's home: every journey, the app's and the ones being made here,
 // to search, narrow down, open, copy or delete.
@@ -43,7 +45,7 @@ const LENGTHS = {
   long: { label: 'Over 4 hours', fits: (hours) => hours > 4 },
 }
 const STANDINGS = {
-  working: { label: 'Being worked on', fits: ({ standing }) => standing !== 'app' },
+  working: { label: 'Being worked on', fits: ({ standing }) => standing === 'new' || standing === 'changed' },
   app: { label: 'In the app', fits: ({ app }) => Boolean(app) },
   ...Object.fromEntries(
     STATUSES.map(({ value, label }) => [
@@ -67,6 +69,7 @@ export default function Library({ onOpen }) {
   const [filters, setFilters] = useState(NO_FILTERS)
   const [creating, setCreating] = useState(false)
   const [deleting, setDeleting] = useState(null)
+  const [failed, setFailed] = useState(null)
   usePhotosReady()
 
   const all = useMemo(() => list.map((entry) => ({ entry, facts: factsOf(entry.data) })), [list])
@@ -112,8 +115,13 @@ export default function Library({ onOpen }) {
   const same = (names) => names.map((name) => [name, name])
 
   async function copy(entry) {
-    const draft = await createDraft(copyOf(entry.data, uniqueName(`${entry.data.name} copy`)), 'copy')
-    onOpen(draft.id)
+    setFailed(null)
+    try {
+      const draft = await createDraft(copyOf(entry.data, uniqueName(`${entry.data.name} copy`)), 'copy')
+      onOpen(draft.id)
+    } catch (error) {
+      setFailed(`It couldn’t be copied. ${error.message}`)
+    }
   }
 
   return (
@@ -129,6 +137,12 @@ export default function Library({ onOpen }) {
       {problem && (
         <p className="heroBoxProblem" role="alert">
           Drafts can’t be opened or saved in this browser: {problem}
+        </p>
+      )}
+      <Notices />
+      {failed && (
+        <p className="heroBoxProblem" role="alert">
+          {failed}
         </p>
       )}
 
@@ -187,14 +201,19 @@ export default function Library({ onOpen }) {
           title={deleting.app ? 'Let go of your changes?' : 'Delete this journey?'}
           confirmLabel={deleting.app ? 'Let go of them' : 'Delete journey'}
           onConfirm={async () => {
-            await deleteDraft(deleting.id)
+            setFailed(null)
+            try {
+              await deleteDraft(deleting.id)
+            } catch (error) {
+              setFailed(`It couldn’t be deleted. ${error.message}`)
+            }
             setDeleting(null)
           }}
           onCancel={() => setDeleting(null)}
         >
           {deleting.app
-            ? `“${deleting.data.name}” goes back to how it is in the app. Your draft and its history will be gone for good.`
-            : `“${deleting.data.name}” and its history will be deleted for good. This can’t be undone.`}
+            ? `“${deleting.data.name}” goes back to how it is in the app. ${HAS_DATABASE ? 'The draft and its history will be gone for good, for the whole team.' : 'Your draft and its history will be gone for good.'}`
+            : `“${deleting.data.name}” and its history will be deleted for good${HAS_DATABASE ? ', for the whole team' : ''}. This can’t be undone.`}
         </AreYouSureDialog>
       )}
     </main>
@@ -234,7 +253,7 @@ function JourneyRow({ entry, known, pointedOut, onEdit, onCopy, onDelete }) {
       </div>
       <div className="librarySide">
         <span className={`standing is-${standing}`}>
-          {standing === 'app' ? 'In the app' : `${status?.label ?? 'Draft'}${standing === 'new' ? '' : ', changed'}`}
+          {standing === 'app' ? 'In the app' : standing === 'missing' ? 'Not copied in' : `${status?.label ?? 'Draft'}${standing === 'new' ? '' : ', changed'}`}
         </span>
         {known.blockers + known.warnings > 0 && (
           <span className={known.blockers > 0 ? 'dot is-blocker' : 'dot is-warning'}>

@@ -32,6 +32,29 @@
   padding-left: 16px;
 }
 
+/* What still has to go in the database (Notices.jsx). */
+.notices {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 18px;
+  background-color: rgb(253, 236, 226);
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.notice button {
+  flex-shrink: 0;
+}
+
 /* The search bar: a magnifying glass, then where you type. */
 .librarySearch {
   display: flex;

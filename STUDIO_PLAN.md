@@ -4,7 +4,7 @@ For David, Kai and Bryce. It goes with *Unfold Studio: Architecture handoff* (23
 
 ## Where things stood
 
-- The app is a React website on GitHub Pages. There's **no database, no login and no server**, so nothing yet to build accounts, private storage or background jobs on.
+- The app is a React website on GitHub Pages. There was **no database, no login and no server**, so nothing to build accounts, private storage or background jobs on.
 - There are 66 journeys (the handoff says 57), each a hand-written code file.
 - The first Studio had its own simpler format, which couldn't hold most of what a journey has.
 
@@ -32,7 +32,7 @@ For David, Kai and Bryce. It goes with *Unfold Studio: Architecture handoff* (23
 | Image studio | Replace, drag and drop, crop, focal point, brightness, contrast, color, warmth, compare with the original, who took it and its license, approve and lock. The original is always kept |
 | A moved step flags its locked photo | Yes |
 | Rules with IDs, and blockers or warnings | Yes (`studio/src/model/checks.js`) |
-| Draft, In review, Approved, In the app | Yes, and it can be taken out again. Only on trust for now, as there's no login |
+| Draft, In review, Approved, In the app | Yes, and it can be taken out again. On trust until the database is on, as there's no login until then |
 | Mix and match | Swap two steps, or use a step from any other journey |
 
 **Making one, start to finish:**
@@ -43,29 +43,43 @@ For David, Kai and Bryce. It goes with *Unfold Studio: Architecture handoff* (23
 4. *Put it in the app*, on the computer the app's made on. It writes the journey and its photos into the app's files.
 5. Commit and push, and it's live.
 
-From another computer (David's), the last part is *Download the file* and send it to Kai, who opens it with New journey, Open a file.
+With the database on, 4 and 5 are one button, *Publish it*, from anyone's computer.
+
+Without it, from another computer (David's), the last part is *Download the file* and send it to Kai, who opens it with New journey, Open a file.
 
 **Write with AI, without paying for it.** The Studio writes the request (what's wanted, the Journey Generator's rules and the format), to paste into Claude or ChatGPT. Pasting the answer back opens it as a draft, checked over. It still needs photos, and its facts looked at.
 
-**The app's half of the database link.** The app can load journeys from a database, tried with a stand-in on Kai's computer. It's switched off until there's a real one.
+**The database link (29 December).** The app loads published journeys from a database, and the Studio saves to it and publishes. It's all built and tried from one end to the other with a stand-in on Kai's computer, and all 67 journeys were copied into the real one on 30 December.
+
+In the Studio:
+
+- Everyone on the team logs in, and sees the same Library, drafts, pictures and history, with who saved what.
+- If two people save the same journey, the second is told who else did, and can compare the two. Nothing goes over anything by accident.
+- *Publish it* sends an Approved journey and its photos to everyone's app. *Take it out* does the opposite.
+- Drafts made in someone's browser before can be brought over with a button.
+
+In the app:
 
 - It opens with the copy kept on the phone, then fetches only the journeys that are new or have been published again. With no signal, or if anything's wrong with the database, it stays as it was. The first time, that's the journeys that come with it.
 - A journey you're looking at or walking never changes under you. The new version is there once you're back on one of the tabs.
 - A broken journey is left out and the last good copy stays.
 - One that's taken out goes from Home, Search and the Atlas, but not from anyone who's saved it, finished it or is partway through it.
 
-## What's needed to link the database
+## How the database was switched on
 
-1. **From Bryce:** something the app can read called `published_journeys`, with `id` (the app's text ids, like `fujiyoshida`), `version` (different each time it's published), `position` (where it comes on Home) and `data` (the whole journey, as JSON). It can be a view of whatever tables there are. Anyone may read it, and only what's published should be in it. If it can't be that, `main-app/src/journeySource.js` is the one file to change.
-2. **Copy every journey in (67, on 26 Dec 2026) before switching it on.** Once it's on, the app shows what's published there and nothing else.
-3. **Switch it on:** the project's address and its publishable key (never the secret one) go in `main-app/src/config.js`.
-4. **The Studio's half**, not started: saving drafts and publishing to the database, which needs his tables and logins. Photos added in the Studio need somewhere online to live, and a way for the app to keep them for no signal, which so far it only does with its own.
+It's our own free Supabase project (Kai's choice, 29 December, rather than waiting). `database/README.md` has every step. In short:
+
+1. *Done.* Make the project, run `database/setup.sql` in it, and make a login for each of the team (Kai's so far).
+2. *Done, all but putting it live.* Put its address and publishable key (never the secret one) in `main-app/src/config.js`, and put that live. The app carries on with its own journeys.
+3. *Done, 30 December.* Log in to the Studio and press *Copy them in*. From then on the app gets every journey from the database.
+
+After that, journeys are changed in the Studio, not in the app's files. Bryce can be added to the project, or take the setup somewhere else: `database/setup.sql` is all there is to it.
 
 ## What's not built, and what each needs
 
 | Phase | What | Waiting for |
 | --- | --- | --- |
-| 2. Shared | Logins and roles, one library everyone sees, private photo storage, who changed what, two people editing at once | A database (decision 1) |
+| 2. Shared | Built, all but roles: everyone on the team can approve and publish | Switching the database on (above) |
 | 3. AI inside the Studio | Generate a whole journey, and requests like "make it more romantic" with each change to accept or turn down | A server to keep the key on, and a budget (decision 2) |
 | 4. Routes and evidence | Checking places, hours and sources by itself; finding licensed photos | Which services, and their cost |
 | 5. Events and premium | Premium-only events, cancellations | Accounts, and the premium plan |
@@ -74,15 +88,15 @@ Phases 2 and 3 don't mean starting again: everything that reads or saves goes th
 
 ## Decisions needed
 
-1. **Where do journeys live, and who logs in?** *Decided 24 December: in a database.* The Studio saves drafts to it, and the app only shows what's been published, so a change reaches people when it's published, not on every save. Waiting for Bryce's tables and a way into his project: the `Database-integration` branch on GitHub has nothing of his in it yet. The app is ready for it (above). Until then drafts are only in the browser they were made in, so **download a file of anything you'd hate to lose**.
+1. **Where do journeys live, and who logs in?** *Decided 24 December: in a database, and 29 December: our own Supabase project.* The Studio saves drafts to it, and the app only shows what's been published, so a change reaches people when it's published, not on every save. Kai has a login; David and Bryce get theirs later. Until it's on, drafts are only in the browser they were made in, so **download a file of anything you'd hate to lose**.
 2. **Pay for AI inside the Studio?** If so, how much a month at most. The copy and paste way works until then.
 3. **Always five steps?** The app has five fixed parts; the handoff allows fewer. The Studio keeps five for now, as changing it touches most of the app's screens.
 4. **"Exceptional Journey" or "Standout Journey"?** The handoff says the first, the app the second. Left as it is.
-5. **Is it all right for the online Studio to be open?** Anyone with the address can open it. They can't change the app or see anyone's drafts, but the handoff wants it private, which needs decision 1.
+5. **Is it all right for the online Studio to be open?** Anyone with the address can open it. They can't change the app or see anyone's drafts. Once the database is on, nobody gets past the login.
 
 ## Where this differs from the handoff
 
 - **Roles that share a stop** and **ferry or rideshare legs** aren't in the app, so they aren't in the Studio. Bus is.
-- **Publishing** is through GitHub, not a button that goes live at once.
+- **Publishing** is through GitHub until the database is on. Then it's a button.
 - **Photo licenses** are asked for on anything new. The app's older photos aren't held back for theirs, as agreed while the app's being tested.
 - **Archived** is *Take it out*: the journey leaves the app and stays in the Studio.

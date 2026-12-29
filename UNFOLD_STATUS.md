@@ -54,7 +54,7 @@ Every journey is a JS object, one per file: written by hand, or since 24 Dec 202
 - `main-app/src/aiJourneys/*.js` holds 61 AI-made journeys, listed in `aiJourneys/index.js`.
 - `testJourney.js` (Waseda), `miamiJourney.js` and `nassauJourney.js` hold the other three.
 - `aiJourneys/parts.js` has the shared headings and labels for each part's screens.
-- **From a database, once there is one** (24 Dec 2026, switched off until then): `publishedJourneys.js` gives the app its list, starting from the copy on the phone (IndexedDB), then asking for what's new. `publishedList.js` checks each and merges them, and `journeySource.js` is the only file that knows what the database is. `ALL_JOURNEYS` is then the backup. In `App.jsx`, use `allJourneys`, not `ALL_JOURNEYS`. It's off while `JOURNEYS_URL` in `config.js` is blank. What's needed to link it is in `STUDIO_PLAN.md`.
+- **From a database** (24 Dec 2026, connected to a real one on 29 Dec, with all 67 journeys copied in on 30 Dec): `publishedJourneys.js` gives the app its list, starting from the copy on the phone (IndexedDB), then asking for what's new. `publishedList.js` checks each and merges them, and `journeySource.js` is the only file that knows what the database is. `ALL_JOURNEYS` is then the backup. In `App.jsx`, use `allJourneys`, not `ALL_JOURNEYS`. It's off while `JOURNEYS_URL` in `config.js` is blank. Setting it up is in `database/README.md`. **Changing a journey's file here no longer changes the app:** change it in the Studio, or give the developer a `.unfold.json` file to open there (New journey, Open a file).
 
 **Every journey has the same five parts, in order:** Departure → Discovery → Build → Peak → Afterglow, then a Memory page and the survey. The Build stop can offer optional **detours**.
 
@@ -428,15 +428,16 @@ A separate desktop app for the team to make and edit journeys without touching c
 - **The blocks** (`studio/src/blocks/registry.js`): the one list of everything a journey's made of, with its name, its fields and which of the app's screens shows it. To add a kind, add it here and write its fields in `JourneyBlocks.jsx` or `StopBlocks.jsx`.
 - **The checks** (`studio/src/model/checks.js`): each rule has an id and is a blocker, a warning or a note. A blocker stops a journey going in the app.
 - **The phone** (`studio/src/preview/`): the app's own screens in a frame of their own, given the draft. It doesn't touch the app's saved things, and has no live maps, as those count towards the allowance.
-- **Saving** (`studio/src/store/`): drafts, versions and pictures are in the browser (IndexedDB) until there's a database. These are the files that change then. Journeys from the first Studio are brought over once by themselves.
-- **Into the app** (`studio/saveToApp.js`, a part of the Studio's local server): writes `main-app/src/studioJourneys/<id>.js` and its photos in `assets/studio/<id>/`. `studioJourneys.js` puts them in `ALL_JOURNEYS`, in place of one with the same id, or first if it's new.
+- **Saving** (`studio/src/store/`): `journeys.js` and `pictures.js` use whichever there is. Without a database, drafts, versions and pictures are in the browser (`keptHere.js`, IndexedDB). With one (since 29 Dec 2026), they're shared (`keptOnline.js`), and there's a login (`login.js`). `database.js` has every request it makes.
+- **The database** (`database/setup.sql`, for Supabase): the tables, who can see and change what, and the functions every change goes through. Journeys are `json`, not `jsonb`, which would shuffle the opening hours. Photos made for published journeys are `photos/<journey>/<name>.jpg` in a journey's data, and `photoAddress` in the app's `journeySource.js` turns that into an address.
+- **Into the app** with a database is *Publish it* (`publish.js`). Without one it's `studio/saveToApp.js`, a part of the Studio's local server, which writes `main-app/src/studioJourneys/<id>.js` and its photos in `assets/studio/<id>/`. `studioJourneys.js` puts them in `ALL_JOURNEYS`, in place of one with the same id, or first if it's new.
 - **Write with AI** (`studio/src/model/aiPrompt.js`) puts `JOURNEY_GENERATOR.md`, what's wanted and the format into words to paste in an AI chat. `incoming.js` reads the answer.
 
 **Good to know:**
 - The Studio's screens say "step" where the code says "stop".
 - Work out the ways there (Route and timing, and Getting there) asks Google's Routes API, which is billed past its free allowance, so it only does on a click.
-- `npm test` in `studio/` (Node 22 or newer) checks the format, the checks, what comes in from outside, swapping and borrowing steps, writing to the app, and the app's journeys from a database.
-- Statuses are on trust: there's no login, so anyone can approve.
+- `npm test` in `studio/` (Node 22 or newer) checks the format, the checks, what comes in from outside, swapping and borrowing steps, writing to the app, the app's journeys from a database, and the database's own rules, in a real Postgres (`standIn.mjs`). `npm run stand-in` starts a pretend database to try things with.
+- Statuses are on trust until the database is on. After that only the team can approve, and it's anyone on the team.
 
 ---
 

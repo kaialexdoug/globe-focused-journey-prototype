@@ -16,7 +16,8 @@ const { blankJourney } = await import('../src/model/blank.js')
 const all = ALL_JOURNEYS.map((journey) =>
   toData(journey, { suggestions: LISTS.find((list) => list[0].journeyId === journey.id) }),
 )
-const photoUrls = new Map(all.flatMap(photosOf).map(({ ref }) => [ref, ref]))
+const ownPhotos = new Map(all.flatMap(photosOf).map(({ ref }) => [ref, ref]))
+const addressOf = (ref) => ownPhotos.get(ref) ?? (ref.startsWith('photos/') ? `https://photos.test/${ref}` : undefined)
 const rowOf = (data, version = 1) => ({ id: data.id, version, data })
 const keptWith = (rows) => nextKept(null, rows, rows)
 const shownIds = (journeys) => journeys.filter(({ retired }) => !retired).map(({ id }) => id)
@@ -28,7 +29,7 @@ test('every journey the app has would be let in', () => {
 })
 
 test('all of them, through the database and back, are just the same', () => {
-  const journeys = withPublished(ALL_JOURNEYS, keptWith(all.map((data) => rowOf(data))), photoUrls)
+  const journeys = withPublished(ALL_JOURNEYS, keptWith(all.map((data) => rowOf(data))), addressOf)
   assert.equal(journeys.length, ALL_JOURNEYS.length)
   for (const [index, journey] of journeys.entries()) {
     const { suggestions, ...rest } = journey
@@ -43,7 +44,7 @@ test('all of them, through the database and back, are just the same', () => {
 })
 
 test('the app shows only what is published, in that order', () => {
-  const journeys = withPublished(ALL_JOURNEYS, keptWith([rowOf(fuji), rowOf(odawara)]), photoUrls)
+  const journeys = withPublished(ALL_JOURNEYS, keptWith([rowOf(fuji), rowOf(odawara)]), addressOf)
   assert.deepEqual(shownIds(journeys), ['fujiyoshida', 'odawara'])
   assert.deepEqual(journeysToShow(journeys, 'on').map(({ id }) => id), ['fujiyoshida', 'odawara'])
   // The rest can still be found, for anyone who's saved or started one.
@@ -55,7 +56,7 @@ test('one taken out after it was on the phone is kept, but not shown', () => {
   const mine = { ...fuji, id: 'mine', name: 'Mine' }
   const before = keptWith([rowOf(fuji), rowOf(mine)])
   const after = nextKept(before, [rowOf(fuji)], [])
-  const journeys = withPublished(ALL_JOURNEYS, after, photoUrls)
+  const journeys = withPublished(ALL_JOURNEYS, after, addressOf)
   assert.deepEqual(shownIds(journeys), ['fujiyoshida'])
   assert.equal(journeys.find(({ id }) => id === 'mine').retired, true)
 })
@@ -70,14 +71,14 @@ test('only new and changed ones are fetched', () => {
 test('a changed one shows its change', () => {
   const kept = keptWith([rowOf(fuji)])
   const next = nextKept(kept, [rowOf(fuji, 2)], [rowOf({ ...fuji, name: 'Renamed' }, 2)])
-  assert.equal(withPublished(ALL_JOURNEYS, next, photoUrls)[0].name, 'Renamed')
+  assert.equal(withPublished(ALL_JOURNEYS, next, addressOf)[0].name, 'Renamed')
 })
 
 test('an empty list changes nothing', () => {
   assert.equal(nextKept(keptWith([rowOf(fuji)]), [], []), null)
   assert.equal(nextKept(null, { message: 'no' }, []), null)
-  assert.equal(withPublished(ALL_JOURNEYS, null, photoUrls), ALL_JOURNEYS)
-  assert.equal(withPublished(ALL_JOURNEYS, { order: ['nowhere'], rows: {} }, photoUrls), ALL_JOURNEYS)
+  assert.equal(withPublished(ALL_JOURNEYS, null, addressOf), ALL_JOURNEYS)
+  assert.equal(withPublished(ALL_JOURNEYS, { order: ['nowhere'], rows: {} }, addressOf), ALL_JOURNEYS)
 })
 
 test('a broken one is left out, and the good copy stays', () => {
@@ -99,13 +100,14 @@ test('a broken one is left out, and the good copy stays', () => {
   for (const data of broken) {
     assert.equal(isWhole(data), false)
     const next = nextKept(kept, [{ id: 'fujiyoshida', version: 2 }, rowOf(odawara)], [{ id: 'fujiyoshida', version: 2, data }])
-    assert.equal(withPublished(ALL_JOURNEYS, next ?? kept, photoUrls)[0].name, 'Good copy')
+    assert.equal(withPublished(ALL_JOURNEYS, next ?? kept, addressOf)[0].name, 'Good copy')
   }
 })
 
-test('photos are the app’s own or from the web, and nothing else', () => {
-  const withCover = (photo) => withPublished(ALL_JOURNEYS, keptWith([rowOf({ ...fuji, name: 'New', photo }), rowOf(odawara)]), photoUrls)[0]
+test('photos are the app’s own, the published ones’ or from the web, and nothing else', () => {
+  const withCover = (photo) => withPublished(ALL_JOURNEYS, keptWith([rowOf({ ...fuji, name: 'New', photo }), rowOf(odawara)]), addressOf)[0]
   assert.equal(withCover('https://photos.test/fuji.jpg').photo, 'https://photos.test/fuji.jpg')
+  assert.equal(withCover('photos/fujiyoshida/1a2b.jpg').photo, 'https://photos.test/photos/fujiyoshida/1a2b.jpg')
   // Then it's the app's own journey instead.
   for (const photo of ['picture:abc', 'assets/journey/gone.jpg', 'javascript:alert(1)', 'http://photos.test/fuji.jpg']) {
     assert.equal(withCover(photo).name, fuji.name)
