@@ -65,6 +65,16 @@ export const BLOCKS = {
   matching: { name: 'Who it suits', about: 'For matching it to what people pick in Preferences.', Fields: J.Matching, screen: 'home' },
   settings: { name: 'Settings', about: 'How it behaves, and its labels.', Fields: J.Settings, screen: 'home' },
 
+  guideNotes: {
+    name: 'Notes for Your Guide',
+    about: 'What the app’s guide should know that isn’t in the journey.',
+    Fields: J.GuideNotes,
+    screen: 'arrived',
+    isThere: present('guideNotes'),
+    start: () => ({ guideNotes: '' }),
+    gone: { guideNotes: undefined },
+  },
+
   // --- A step's ---
   place: { name: 'Name and place', about: 'What it’s called, and its exact spot.', Fields: S.Place, screen: 'directions' },
   photo: { name: 'Photo', about: 'Across the top of its screens.', Fields: S.StepPhoto, screen: 'arrived' },
@@ -129,7 +139,7 @@ export const PAGES = {
   plan: { name: 'Before you go', blocks: PLAN, screen: 'details' },
   route: { name: 'Route and timing', blocks: [], screen: 'route' },
   ending: { name: 'Ending', blocks: ['ending'], screen: 'memory' },
-  setup: { name: 'Matching and settings', blocks: ['matching', 'settings'], screen: 'home' },
+  setup: { name: 'Matching and settings', blocks: ['matching', 'guideNotes', 'settings'], screen: 'home' },
 }
 
 export const STEP_PAGE = { blocks: STEP, screen: 'arrived' }

@@ -6,11 +6,13 @@ Guided journeys in Japan. Two apps live here, each in its own folder:
 | --- | --- |
 | `main-app/` | Unfold itself: a phone-first web app (React + Vite) that can be installed on a phone's home screen |
 | `studio/` | Unfold Studio: the Unfold team's tool for making and editing journeys (React + Vite). Its plan is in `STUDIO_PLAN.md` |
+| `desktop/` | Unfold Studio as an app to download for Windows and Mac: a window for the Studio that's online (`desktop/README.md`) |
 
 **Live:**
 
 - App: https://kaialexdoug.github.io/globe-focused-journey-prototype/
 - Studio: https://kaialexdoug.github.io/globe-focused-journey-prototype/studio/
+- Studio for the desktop: https://github.com/kaialexdoug/globe-focused-journey-prototype/releases/latest
 
 "Working on it" and "Putting it live" cover both apps. The rest of this is
 about the app.

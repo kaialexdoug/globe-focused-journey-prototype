@@ -1,0 +1,46 @@
+# How the desktop app's made into something to download (README.md).
+appId: com.unfold.studio
+productName: Unfold Studio
+copyright: For the Unfold team
+directories:
+  buildResources: build
+  output: dist
+files:
+  - src/**
+  - package.json
+# Only the languages the app's in, or it'd be a lot bigger.
+electronLanguages: [en-US, en]
+# Nobody can use the app to run other code, or change what's in it.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+
+win:
+  icon: build/icon-windows.png
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: Unfold-Studio-Windows.${ext}
+nsis:
+  # Installs with one click, for whoever's logged in, so it never asks for an
+  # administrator. Taking it off leaves nothing behind but its settings.
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  shortcutName: Unfold Studio
+
+mac:
+  icon: build/icon-mac.png
+  category: public.app-category.productivity
+  # One that works on both kinds of Mac (Apple's own chips and Intel).
+  target:
+    - target: dmg
+      arch: [universal]
+  artifactName: Unfold-Studio-Mac.${ext}
+  # Not signed with an Apple developer account, which costs money each year,
+  # so a Mac asks before opening it the first time (README.md).
+  identity: '-'
+  hardenedRuntime: false

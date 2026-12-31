@@ -50,16 +50,19 @@ export function TextField({ label, value, onChange, hint, placeholder, isTitle =
 const countWords = (text) => (text ?? '').split(/\s+/).filter(Boolean).length
 
 // For more than a line. It grows with what's in it. `words` shows how many
-// there are.
-export function TextArea({ label, value, onChange, hint, placeholder, rows = 2, words = false, ariaLabel, inputRef }) {
+// there are, and `most` is how many characters it can have.
+export function TextArea({ label, value, onChange, hint, placeholder, rows = 2, words = false, most, ariaLabel, inputRef }) {
   const id = useId()
   const count = countWords(value)
+  const extra = most
+    ? `${(value ?? '').length.toLocaleString('en-US')} of ${most.toLocaleString('en-US')} characters`
+    : words && count > 0 && (count === 1 ? '1 word' : `${count} words`)
   return (
     <Labelled
       id={id}
       label={label}
       hint={hint}
-      extra={words && count > 0 && <span className="fieldCount">{count === 1 ? '1 word' : `${count} words`}</span>}
+      extra={extra && <span className="fieldCount">{extra}</span>}
     >
       <textarea
         id={id}
@@ -68,6 +71,7 @@ export function TextArea({ label, value, onChange, hint, placeholder, rows = 2, 
         value={value ?? ''}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
+        maxLength={most}
         rows={Math.max(rows, Math.min(14, Math.ceil((value ?? '').length / 78)))}
         style={{ '--rows': rows }}
         aria-label={ariaLabel}

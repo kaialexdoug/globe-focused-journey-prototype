@@ -35,7 +35,7 @@ const scores = (names, value) =>
 // The fields a journey, a step and a suggestion can have, to say which others
 // were left out.
 const JOURNEY_FIELDS = new Set(
-  'format id name location city startArea timeZone photo photoAlt photoPosition photoStop photoEdit photoInfo blurb walking stops difficulty experiences experienceLevel description whyCool bestTime beforeYouGo openingHours transport match event venue wrapUp story aiMade verified editable experimental suggestions studio'
+  'format id name location city startArea timeZone photo photoAlt photoPosition photoStop photoEdit photoInfo blurb walking stops difficulty experiences experienceLevel description whyCool bestTime beforeYouGo openingHours transport match event venue wrapUp story aiMade verified editable experimental guideNotes suggestions studio'
     .split(' ')
     .concat(PARTS),
 )
@@ -270,7 +270,7 @@ export function readJourney(from, { fresh = false } = {}) {
       journey.city = null
     }
   }
-  for (const key of ['photoStop', 'timeZone']) {
+  for (const key of ['photoStop', 'timeZone', 'guideNotes']) {
     if (text(from[key])) {
       journey[key] = from[key]
     }

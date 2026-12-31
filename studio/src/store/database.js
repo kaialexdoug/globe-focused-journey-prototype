@@ -20,6 +20,16 @@ export class SavedSince extends Error {
   }
 }
 
+// Your Guide's part (database/guide.sql) is put in after the rest, so it may
+// not be there yet. That's how the database says there's no such function.
+const NO_SUCH_FUNCTION = ['PGRST202', '42883']
+
+export class NoGuideYet extends Error {
+  constructor() {
+    super('Your Guide isn’t set up in the database yet.')
+  }
+}
+
 const UNREACHABLE = 'The database can’t be reached. Check your connection and try again.'
 
 function problemWith(error, status) {
@@ -47,6 +57,14 @@ async function answerTo(request) {
 export function databaseOn(client) {
   const from = (table) => client.from(table)
   const run = (name, args) => answerTo(client.rpc(name, args))
+
+  async function runGuide(name, args) {
+    const { data, error, status } = await client.rpc(name, args)
+    if (error) {
+      throw NO_SUCH_FUNCTION.includes(error.code) ? new NoGuideYet() : problemWith(error, status)
+    }
+    return data
+  }
 
   async function everyRow(ask) {
     const rows = []
@@ -99,6 +117,16 @@ export function databaseOn(client) {
     publish: (data, revision) => run('publish_journey', { p_id: data.id, p_data: data, p_revision: revision }),
     takeOut: (id) => run('take_out', { p_id: id }),
     copyIn: (rows) => run('copy_in', { p_rows: rows }),
+
+    // --- Your Guide ---
+    // How it's set, its access codes, and the last 30 days.
+    guide: () => runGuide('guide_overview'),
+    // `days` is how long the code works for, or null for always. It's the
+    // only time the code itself is given.
+    makeGuideCode: ({ name, aDay, days }) =>
+      runGuide('guide_make_code', { p_name: name, p_questions_a_day: aDay, p_days: days }),
+    switchGuideCode: (id, isOn) => runGuide('guide_switch_code', { p_id: id, p_is_on: isOn }),
+    changeGuide: (settings) => runGuide('guide_change_settings', { p_settings: settings }),
 
     // --- Pictures ---
     // The file first, then what's known about it. Gives back what's kept,
