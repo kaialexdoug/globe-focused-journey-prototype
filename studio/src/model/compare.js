@@ -52,6 +52,7 @@ const FIELD_NAMES = {
   aiMade: 'Made with AI',
   editable: 'Choose Next Stop',
   experimental: 'Experimental',
+  guideNotes: 'Notes for Your Guide',
 }
 
 function inWords(value) {

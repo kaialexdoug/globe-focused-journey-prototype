@@ -135,7 +135,9 @@ function Screen({ journey, view: { screen, step }, go, saved, onToggleSaved, spo
   const back = detour ? () => go('detours', 'build') : () => go('overview')
   const whileHere = useMemo(() => suggestionsFor(journey, stop), [journey, stop])
 
-  const common = { journey, stop, onBack: back, onSkip: onward, onStopJourney: () => go('overview') }
+  // Your Guide's buttons show here as they do in the app, but there's nobody
+  // to ask, so nothing's sent and nothing's paid for.
+  const common = { journey, stop, onOpenGuide: () => {}, onBack: back, onSkip: onward, onStopJourney: () => go('overview') }
 
   switch (screen) {
     case 'home':

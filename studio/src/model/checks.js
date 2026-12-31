@@ -16,12 +16,12 @@
 import { PARTS, photosOf, stopsOf } from '../../../main-app/src/journeyFormat.js'
 import { openOnDay, placeNow } from '../../../main-app/src/openingHours.js'
 import { isOver } from '../../../main-app/src/events.js'
-import { BEFORE_YOU_GO, CATEGORIES, PART_NAMES } from './choices.js'
+import { BEFORE_YOU_GO, CATEGORIES, GUIDE_NOTES_MOST, PART_NAMES } from './choices.js'
 import { getAt, isBlank } from './data.js'
 
 // When a rule was last changed, so a journey's checks can say which ones it
 // was held to.
-export const RULES_VERSION = '2026-12-24'
+export const RULES_VERSION = '2026-12-31'
 
 const thePhoto = ({ name }) => (name === 'Cover' ? 'the cover photo' : `the photo of ${name || 'this step'}`)
 
@@ -535,6 +535,23 @@ export const RULES = [
   },
 
   // --- The whole of it ---
+  {
+    // They're sent with every question, so long ones make each cost more. The
+    // box stops at the most, but one from a file might not have.
+    id: 'GUIDE-NOTES-LENGTH',
+    level: 'blocker',
+    title: 'The notes for Your Guide aren’t too long',
+    find: ({ guideNotes }) =>
+      (guideNotes ?? '').length > GUIDE_NOTES_MOST
+        ? [
+            {
+              part: 'setup',
+              block: 'guideNotes',
+              text: `The notes for Your Guide are ${guideNotes.length} characters long. The most is ${GUIDE_NOTES_MOST}.`,
+            },
+          ]
+        : [],
+  },
   {
     id: 'EM-DASH',
     level: 'note',

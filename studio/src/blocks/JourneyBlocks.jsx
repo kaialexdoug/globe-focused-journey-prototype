@@ -1,7 +1,7 @@
 import { EXPERIENCES } from '../../../main-app/src/experienceIcons.js'
 import { EXPERIENCE_LEVELS } from '../../../main-app/src/experienceLevels.js'
 import { hoursToday, placeNow } from '../../../main-app/src/openingHours.js'
-import { BEFORE_YOU_GO, DIFFICULTIES, MOODS, PREFERENCES, WALKING_WORDS, WITH } from '../model/choices.js'
+import { BEFORE_YOU_GO, DIFFICULTIES, GUIDE_NOTES_MOST, MOODS, PREFERENCES, WALKING_WORDS, WITH } from '../model/choices.js'
 import { isBlank, without } from '../model/data.js'
 import { Chips, Choice, List, NumberField, Row, Slider, TextArea, TextField, Toggle } from './fields.jsx'
 import PlaceSearch from './PlaceSearch.jsx'
@@ -482,6 +482,22 @@ export function Matching({ item, change }) {
       {group('with', WITH, 'Who it’s for')}
       {group('preferences', PREFERENCES, 'Preferences')}
     </div>
+  )
+}
+
+// Only the guide reads these (main-app's Your Guide), but like the rest of a
+// journey, anyone could once it's published.
+export function GuideNotes({ item, change }) {
+  return (
+    <TextArea
+      label="Notes"
+      value={item.guideNotes}
+      onChange={(guideNotes) => change({ guideNotes })}
+      placeholder="The gate by the river shuts at 4 in winter. The quietest benches are behind the shrine."
+      hint="They aren’t shown in the app, but they’re published with the journey, so leave out anything private."
+      rows={4}
+      most={GUIDE_NOTES_MOST}
+    />
   )
 }
 
