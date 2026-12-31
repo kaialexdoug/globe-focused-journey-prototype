@@ -67,6 +67,8 @@ In the app:
 
 **The desktop app (31 December).** Unfold Studio to download for Windows and Mac, from the repository's Releases page. It's a window of its own for the Studio that's online, so it's always the same Studio with the same login, journeys and database, and anything new in the Studio is in it once it's merged. `desktop/README.md` has the rest. It isn't signed, which costs money each year, so Windows and Macs warn about it the first time.
 
+**Your Guide (31 December).** The app's AI guide has a page in the Studio, from *Your Guide* at the top of the Library: on or off, how much it can be asked, access codes for letting someone ask more, and how much it's been used and what that cost. Each journey can also have *Notes for Your Guide* (on Matching and settings), for what the guide should know that isn't in the journey. Both wait for the guide's own part of the database and its server (`supabase/README.md`). This isn't AI for writing journeys in the Studio, which is still undecided.
+
 ## How the database was switched on
 
 It's our own free Supabase project (Kai's choice, 29 December, rather than waiting). `database/README.md` has every step. In short:

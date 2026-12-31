@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Editor from './editor/Editor.jsx'
+import GuidePage from './guide/GuidePage.jsx'
+import { ExitIcon } from './Icons.jsx'
 import Library from './library/Library.jsx'
 import LogIn, { PasswordDialog } from './LogIn.jsx'
 import { closeStudio, getEntry, loadStudio, refreshStudio, useStudio } from './store/journeys.js'
@@ -9,14 +11,21 @@ import './App.css'
 import './blocks/blocks.css'
 import './library/library.css'
 import './editor/editor.css'
+import './guide/guide.css'
 
 // Which screen to show comes from the address: the Journey Library on its
-// own, or a journey's editor with "#/journey/" and its id on the end. So
+// own, a journey's editor with "#/journey/" and its id on the end, or the page
+// for the app's guide with "#/guide" (only with a database). So
 // refreshing keeps you where you were, and Back and Forward work. (After a
 // "#" rather than as its own path, since GitHub Pages only has the one page.)
+const GUIDE = '#/guide'
+
 function readScreen() {
   const match = window.location.hash.match(/^#\/journey\/(.+)$/)
-  return match ? decodeURIComponent(match[1]) : null
+  return {
+    journeyId: match ? decodeURIComponent(match[1]) : null,
+    isGuide: HAS_DATABASE && window.location.hash === GUIDE,
+  }
 }
 
 // Unfold Studio, where the Unfold team makes and edits journeys. It's made for
@@ -26,7 +35,7 @@ export default function App() {
   const { ready: knowsWho, person } = useLogin()
   // Without a database there's nobody to log in.
   const isIn = !HAS_DATABASE || Boolean(person?.name)
-  const [journeyId, setJourneyId] = useState(readScreen)
+  const [{ journeyId, isGuide }, setScreen] = useState(readScreen)
   // While the editor's open: whether it has unsaved changes, and how to ask
   // about them (from Editor.jsx).
   const guardRef = useRef(null)
@@ -70,7 +79,7 @@ export default function App() {
 
   const show = useCallback(() => {
     shownHashRef.current = window.location.hash
-    setJourneyId(readScreen())
+    setScreen(readScreen())
   }, [])
 
   useEffect(() => {
@@ -135,20 +144,37 @@ export default function App() {
     <div className="studio">
       <header className="studioHeader">
         <StudioBrand />
-        {person?.name && <Person name={person.name} />}
+        {isGuide && (
+          <button type="button" className="studioExit" onClick={() => goTo('')}>
+            <ExitIcon />
+            Journey Library
+          </button>
+        )}
+        {person?.name && <Person name={person.name} onGuide={isGuide ? null : () => goTo(GUIDE)} />}
       </header>
-      <Library onOpen={(id) => goTo(`#/journey/${encodeURIComponent(id)}`)} />
+      {isGuide ? (
+        // Afresh once you're logged in again.
+        <GuidePage key={String(isIn)} />
+      ) : (
+        <Library onOpen={(id) => goTo(`#/journey/${encodeURIComponent(id)}`)} />
+      )}
       {!isIn && <LogIn isOver />}
     </div>
   )
 }
 
-// Who's logged in, at the other end of the bar. Only in the Library, so
-// there's never anything unsaved to lose by logging out.
-function Person({ name }) {
+// Who's logged in, at the other end of the bar, and the way to the guide's
+// page. Not while a journey's open, so there's never anything unsaved to lose
+// by logging out.
+function Person({ name, onGuide }) {
   const [changing, setChanging] = useState(false)
   return (
     <div className="studioPerson">
+      {onGuide && (
+        <button type="button" className="linkButton" onClick={onGuide}>
+          Your Guide
+        </button>
+      )}
       <span>{name}</span>
       <button type="button" className="linkButton" onClick={() => setChanging(true)}>
         Change password

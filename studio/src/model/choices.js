@@ -108,6 +108,9 @@ export const ADJUSTMENTS = [
   { key: 'warmth', label: 'Warmth' },
 ]
 
+// The most characters a journey's notes for Your Guide can have.
+export const GUIDE_NOTES_MOST = 1500
+
 // Where a journey is on its way to the app (the handoff's Draft, In review and
 // Approved; whether it's in the app is worked out, in store/journeys.js).
 export const STATUSES = [
