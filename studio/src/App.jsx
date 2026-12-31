@@ -47,8 +47,9 @@ export default function App() {
   }, [isIn])
 
   // What the rest of the team's done, each time you come to the Library, or
-  // back to it from another tab. Not while a journey's open, so nothing
-  // changes under you: if someone else saves it too, Save says so.
+  // back to it from another tab, or, in the desktop app (desktop/), another
+  // program. Not while a journey's open, so nothing changes under you: if
+  // someone else saves it too, Save says so.
   useEffect(() => {
     if (journeyId || !isIn) {
       return undefined
@@ -56,7 +57,11 @@ export default function App() {
     const look = () => document.visibilityState === 'visible' && refreshStudio()
     look()
     document.addEventListener('visibilitychange', look)
-    return () => document.removeEventListener('visibilitychange', look)
+    window.addEventListener('focus', look)
+    return () => {
+      document.removeEventListener('visibilitychange', look)
+      window.removeEventListener('focus', look)
+    }
   }, [journeyId, isIn])
 
   const registerGuard = useCallback((guard) => {

@@ -433,6 +433,8 @@ A separate desktop app for the team to make and edit journeys without touching c
 - **Into the app** with a database is *Publish it* (`publish.js`). Without one it's `studio/saveToApp.js`, a part of the Studio's local server, which writes `main-app/src/studioJourneys/<id>.js` and its photos in `assets/studio/<id>/`. `studioJourneys.js` puts them in `ALL_JOURNEYS`, in place of one with the same id, or first if it's new.
 - **Write with AI** (`studio/src/model/aiPrompt.js`) puts `JOURNEY_GENERATOR.md`, what's wanted and the format into words to paste in an AI chat. `incoming.js` reads the answer.
 
+- **The desktop app** (`desktop/`, 31 Dec 2026): an Electron window that opens the Studio that's online, so there's nothing to keep the same in two places, and changes to the Studio need nothing done here. It refuses whatever a page can ask for except copying and full screen: if the Studio ever needs the microphone, say, allow it in `setUpSession` in `desktop/src/main.js`. `.github/workflows/desktop.yml` makes the downloads when `desktop/` changes on `main`.
+
 **Good to know:**
 - The Studio's screens say "step" where the code says "stop".
 - Work out the ways there (Route and timing, and Getting there) asks Google's Routes API, which is billed past its free allowance, so it only does on a click.

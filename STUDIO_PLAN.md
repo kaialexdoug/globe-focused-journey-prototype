@@ -65,6 +65,8 @@ In the app:
 - A broken journey is left out and the last good copy stays.
 - One that's taken out goes from Home, Search and the Atlas, but not from anyone who's saved it, finished it or is partway through it.
 
+**The desktop app (31 December).** Unfold Studio to download for Windows and Mac, from the repository's Releases page. It's a window of its own for the Studio that's online, so it's always the same Studio with the same login, journeys and database, and anything new in the Studio is in it once it's merged. `desktop/README.md` has the rest. It isn't signed, which costs money each year, so Windows and Macs warn about it the first time.
+
 ## How the database was switched on
 
 It's our own free Supabase project (Kai's choice, 29 December, rather than waiting). `database/README.md` has every step. In short:
