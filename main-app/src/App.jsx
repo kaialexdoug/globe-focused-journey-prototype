@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import AddJourneyPage from './AddJourneyPage.jsx'
+import AddedStopPage from './AddedStopPage.jsx'
 import AtlasPage from './AtlasPage.jsx'
 import FeedPreferences from './FeedPreferences.jsx'
+import GuideSheet from './GuideSheet.jsx'
 import HomePage from './HomePage.jsx'
 import StopConfirmation from './StopConfirmation.jsx'
 import SkipDetourPrompt from './SkipDetourPrompt.jsx'
@@ -18,6 +20,7 @@ import TripPage from './TripPage.jsx'
 import TripPlannerPage from './TripPlannerPage.jsx'
 import { PhotoSpotPage, SuggestionsPage } from './WhileHere.jsx'
 import { SaveTripPrompt } from './TripPrompts.jsx'
+import { GUIDE_IS_LIVE } from './config.js'
 import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
 import {
   NavBar,
@@ -30,6 +33,7 @@ import {
   ExitCurrentPrompt,
 } from './ProfilePages.jsx'
 import { tidyFeedPrefs } from './feedPrefs.js'
+import { hoursLeft, stopFrom, withAdded } from './guideChanges.js'
 import { journeysToShow } from './journeyStops'
 import {
   loadProfile,
@@ -53,6 +57,7 @@ import {
   withJourneyCompleted,
 } from './profileStore'
 import { useJourneys } from './publishedJourneys.js'
+import { useGuide } from './useGuide.js'
 import { NEW_WALK, PARTS, nextPart, stepOf, stepText, stopsLeft, withVisited } from './journeyOrder.js'
 import { suggestionsFor } from './whileHere.js'
 import {
@@ -157,9 +162,11 @@ function navbarTabOf(page) {
   return NAVBAR_TABS.includes(page) ? page : (NAVBAR_TAB_OF[page] ?? null)
 }
 
-// One of a journey's detours, or null if it has none with that id.
-function detourWithId(journey, id) {
-  return journey.route.flatMap((stop) => stop.detours ?? []).find((detour) => detour.id === id) ?? null
+// One of a journey's detours, or a place Your Guide added to this walk
+// (guideChanges.js), or null if there's none with that id.
+function detourWithId(journey, id, walk) {
+  const detours = journey.route.flatMap((stop) => stop.detours ?? [])
+  return [...detours, ...(walk?.added ?? [])].find((detour) => detour.id === id) ?? null
 }
 
 // How long the word that something's been added to a trip stays up.
@@ -190,7 +197,7 @@ function walkBefore(progress) {
 function whereLeftOff(progress, journey) {
   const part = JOURNEY_PAGES[progress.page]
   const partStop = part ? journey[part] : null
-  const stop = partStop ?? detourWithId(journey, progress.detourId) ?? journey.build
+  const stop = partStop ?? detourWithId(journey, progress.detourId, progress.walk) ?? journey.build
   const arrived = progress.page.endsWith('Info') || progress.page === 'detours'
   const { visited } = progress.walk ?? walkBefore(progress)
   return {
@@ -270,9 +277,16 @@ function App() {
   // the stop again, where you left it. None of this is kept, so opening the
   // app again is back at the stop.
   const [lookingAt, setLookingAt] = useState(null)
+  // Your Guide, while it's open over a stop: { page, startWith, opener }, the screen
+  // it's over, one of its buttons if that's what was tapped to open it, and
+  // what was tapped, to go back to after.
+  const [guideOn, setGuideOn] = useState(null)
+  const guide = useGuide()
+  const closeGuide = useCallback(() => setGuideOn(null), [])
   function closeOverStop() {
     setChoosingOn(null)
     setLookingAt(null)
+    setGuideOn(null)
   }
 
   // The page a journey will start on, while "Make a profile?" asks first.
@@ -483,7 +497,7 @@ function App() {
       setPage(before)
     } else if (last) {
       setTrail(trail.slice(0, -1))
-      showStep(journey, last.page, last.detourId)
+      showStep(journey, last.page, last.detourId, walk)
     } else {
       setPage(SCREEN_BEFORE[page])
     }
@@ -702,8 +716,8 @@ function App() {
 
   // One of a journey's screens, on the detour it was on. If the journey's been
   // published again without its detours, it's the stop they branched off.
-  function showStep(itsJourney, next, detourId) {
-    const itsDetour = detourWithId(itsJourney, detourId)
+  function showStep(itsJourney, next, detourId, itsWalk) {
+    const itsDetour = detourWithId(itsJourney, detourId, itsWalk)
     const gone = next === 'detours' ? !itsJourney.build.detours?.length : JOURNEY_PAGES[next] === null && !itsDetour
     setDetour(itsDetour)
     setPage(gone ? 'buildInfo' : next)
@@ -716,7 +730,7 @@ function App() {
     setWalk(progress.walk ?? walkBefore(progress))
     closeOverStop()
     setRevisitingMemory(false)
-    showStep(journeyWithId(progress.journeyId), progress.page, progress.detourId)
+    showStep(journeyWithId(progress.journeyId), progress.page, progress.detourId, progress.walk)
   }
 
   // The end of a journey: it's no longer the one you're on, and with a
@@ -780,14 +794,16 @@ function App() {
 
   // On the journey: the stop whose screens you're on (on a detour, the build
   // stop it branches off from), and the recommended next stop after it.
-  const here = onJourney ? (JOURNEY_PAGES[page] ?? 'build') : null
+  // At a place Your Guide added, it's the stop you were on when you added it.
+  const addedStop = (page === 'detour' || page === 'detourInfo') && detour?.added ? detour.added : null
+  const here = onJourney ? (JOURNEY_PAGES[page] ?? addedStop?.part ?? 'build') : null
   const nextUp = here ? nextPart(journey, here, walk) : null
 
   // While You're Here, on a stop's arrived screen: what there is to do there
   // for whoever's picked in Home's preferences, and which of its screens is
   // open over the stop, if any.
   let hereStop = null
-  if (onJourney && page.endsWith('Info')) {
+  if (onJourney && page.endsWith('Info') && !addedStop) {
     hereStop = page === 'detourInfo' ? detour : journey[here]
   }
   const whileHere = hereStop && suggestionsFor(journey, hereStop, feedPrefs)
@@ -795,6 +811,64 @@ function App() {
   const photoSpot = whileHere?.rows.find((each) => each.id === looking?.spotId)
   const lookAt = (screen, spotId = null) => setLookingAt({ page, screen, spotId })
   const overStop = looking && looking.screen !== 'back' ? looking.screen : null
+
+  // Your Guide, on every stop's screens and its detours': what it needs to
+  // know about where you are (guide.js). Not at a place it added itself.
+  let guideContext = null
+  if (onJourney && page !== 'detours' && !addedStop) {
+    const stop = JOURNEY_PAGES[page] ? journey[here] : detour
+    // On a detour, you've been to the stop it branches off.
+    const at = { part: here, arrived: page.endsWith('Info') || page === 'detour', via: page === 'detour' ? stop.name : undefined }
+    guideContext = {
+      journey,
+      stop,
+      at,
+      walk,
+      hours: hoursLeft(journey, at, walk),
+      whileHere: suggestionsFor(journey, stop, feedPrefs),
+      prefs: {
+        who: feedPrefs.who,
+        mood: feedPrefs.mood,
+        pace: feedPrefs.pace,
+        likes: [...(profile?.interests ?? []), ...(profile?.preferences ?? []), ...feedPrefs.preferences],
+      },
+    }
+  }
+  // Without it, there's nothing on the screen to open the guide with.
+  const openGuide =
+    GUIDE_IS_LIVE || import.meta.env.DEV
+      ? (startWith = null) => setGuideOn({ page, startWith, opener: document.activeElement })
+      : null
+  const guideOpen = guideContext !== null && guideOn?.page === page
+
+  // A change you've said yes to (guideChanges.js). A place it found is
+  // somewhere to go now, like a detour, then on to where you were going.
+  function applyChange({ walk: nextWalk, goTo }, place) {
+    if (goTo === 'place') {
+      const after = page.endsWith('Info') ? null : { page, detourId: detour?.id ?? null }
+      const stop = stopFrom(place, { part: here }, after)
+      goOn('detour', stop, withAdded(nextWalk, stop))
+    } else if (goTo === 'finish') {
+      finishJourney()
+    } else if (goTo) {
+      goOn(goTo, detour, nextWalk)
+    } else {
+      setWalk(nextWalk)
+      setGuideOn(null)
+    }
+  }
+
+  // On from a place it added: to where you were going when you added it.
+  function leaveAdded() {
+    const { after } = addedStop
+    if (after) {
+      goOn(after.page, detourWithId(journey, after.detourId, walk))
+    } else if (nextUp) {
+      goOn(nextUp)
+    } else {
+      finishJourney()
+    }
+  }
 
   // The bottom of a stop's arrived screen: CONTINUE to the recommended next
   // stop (FINISH JOURNEY from the last one left), "Next stop: …", and on the
@@ -810,6 +884,7 @@ function App() {
     whileHere,
     cameBack: looking?.screen === 'back',
     onSeeSuggestions: () => lookAt('suggestions'),
+    onOpenGuide: openGuide,
   }
 
   // Off the journey's order, a stop's directions say "Your next stop", or
@@ -1035,6 +1110,22 @@ function App() {
         onDone={() => setPage(revisitingMemory ? 'myJourneys' : 'home')}
       />
     )
+  } else if (addedStop) {
+    // A place Your Guide added.
+    const { after } = addedStop
+    const onward = after?.page ?? nextUp
+    const nextStop = onward === 'detour' ? detourWithId(journey, after.detourId, walk) : journey[onward]
+    content = (
+      <AddedStopPage
+        stop={detour}
+        arrived={page === 'detourInfo'}
+        nextStop={nextStop}
+        onImHere={() => goOn('detourInfo')}
+        onContinue={leaveAdded}
+        onBack={goBack}
+        onStopJourney={stopJourney}
+      />
+    )
   } else if (page === 'detourInfo') {
     content = (
       <ArrivedPage
@@ -1059,6 +1150,7 @@ function App() {
           }
           goOn('detourInfo')
         }}
+        onOpenGuide={openGuide}
         {...journeyControls}
       />
     )
@@ -1081,6 +1173,7 @@ function App() {
         label={directionsLabel(page)}
         step={walkStep(page)}
         onImHere={() => goOn(`${page}Info`)}
+        onOpenGuide={openGuide}
         {...journeyControls}
       />
     )
@@ -1181,6 +1274,7 @@ function App() {
 
   const boxOpen =
     askingAccess ||
+    guideOpen ||
     showStopConfirmation ||
     showSkipDetour ||
     pendingStart !== null ||
@@ -1226,6 +1320,17 @@ function App() {
             </div>
           )}
         </div>
+
+        {guideOpen && (
+          <GuideSheet
+            guide={guide}
+            context={guideContext}
+            startWith={guideOn.startWith}
+            opener={guideOn.opener}
+            onClose={closeGuide}
+            onApply={applyChange}
+          />
+        )}
 
         {leavingPlanner && (
           <SaveTripPrompt

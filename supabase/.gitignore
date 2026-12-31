@@ -1,0 +1,4 @@
+# Made by the Supabase command line, or secret.
+.temp
+.branches
+.env*
