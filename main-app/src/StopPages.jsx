@@ -23,6 +23,7 @@ import PhotoScreen from './PhotoScreen.jsx'
 import StopWeather from './StopWeather.jsx'
 import VenueWay from './VenueWay.jsx'
 import { WhileHereCard } from './WhileHere.jsx'
+import { FloatingGuidePill, GuideCard, GuidePill } from './YourGuide.jsx'
 import { googleMapsUrl } from './googleMaps.js'
 import { PARTS, stepText } from './journeyOrder.js'
 import { detourAddsText, stayText } from './journeyTimes.js'
@@ -57,6 +58,7 @@ function StopScreen({
   onBack,
   onSkip,
   onStopJourney,
+  floating,
   children,
 }) {
   return (
@@ -71,6 +73,7 @@ function StopScreen({
       onBack={onBack}
       onSkip={onSkip}
       skipLabel={journey.route.includes(stop) ? 'Skip this step' : 'Skip this detour'}
+      floating={floating}
     >
       {children}
       {endLink && <EndJourney onStopJourney={onStopJourney} />}
@@ -101,16 +104,20 @@ export function EndJourney({ onStopJourney }) {
 // A stop inside a place with a marked route of its own (`followSigns`) has
 // which way to go by the signs, and the place's own map, instead of ours
 // (VenueWay.jsx).
-export function DirectionsPage({ journey, stop, label, step, onImHere, onBack, onSkip, onStopJourney }) {
+export function DirectionsPage({ journey, stop, label, step, onImHere, onOpenGuide, onBack, onSkip, onStopJourney }) {
   const [liveFailed, setLiveFailed] = useState(false)
   const live = Boolean(stop.mapPoint) && !liveFailed
   const weather = Boolean(stop.mapPoint)
 
-  const mapsLink = (
-    <a className="mapsOverlay" href={googleMapsUrl(stop)} target="_blank" rel="noopener noreferrer">
-      <NavigateIcon />
-      Open in Google Maps
-    </a>
+  // On top of the map: Open in Google Maps, and Your Guide along the bottom.
+  const onMap = (
+    <>
+      <a className="mapsOverlay" href={googleMapsUrl(stop)} target="_blank" rel="noopener noreferrer">
+        <NavigateIcon />
+        Open in Google Maps
+      </a>
+      <GuidePill className="isOnMap" onOpen={onOpenGuide} />
+    </>
   )
 
   return (
@@ -128,13 +135,16 @@ export function DirectionsPage({ journey, stop, label, step, onImHere, onBack, o
       {/* A new one for each stop (the key), folded and with its own place. */}
       {weather && <StopWeather key={stop.id} journey={journey} stop={stop} />}
       {stop.followSigns ? (
-        <VenueWay venue={journey.venue} text={stop.followSigns} />
+        <>
+          <VenueWay venue={journey.venue} text={stop.followSigns} />
+          <GuidePill className="isAlone" onOpen={onOpenGuide} />
+        </>
       ) : live ? (
         <LiveMap stop={stop} onFail={() => setLiveFailed(true)}>
-          {mapsLink}
+          {onMap}
         </LiveMap>
       ) : (
-        <EmbedMap stop={stop}>{mapsLink}</EmbedMap>
+        <EmbedMap stop={stop}>{onMap}</EmbedMap>
       )}
 
       <button className="introBtn" onClick={onImHere}>
@@ -341,7 +351,7 @@ function DetourAdds({ detours }) {
 
 // Being there: the stop again, then its narration, the suggested time to
 // spend there, While You're Here (`whileHere`, from whileHere.js, with View
-// Suggestions going to its own screen), and any interesting spots nearby. If
+// Suggestions going to its own screen), Your Guide (YourGuide.jsx), and any interesting spots nearby. If
 // there are detours to offer (`detoursLeft`, the ones not taken yet), they
 // come next, saying how much time they'd add, with CONTINUE underneath for
 // skipping them. On a detour, `detoursFrom` is the stop the
@@ -362,11 +372,14 @@ export function ArrivedPage({
   whileHere,
   cameBack,
   onSeeSuggestions,
+  onOpenGuide,
   onBack,
   onSkip,
   onStopJourney,
 }) {
   const offer = onSeeDetours ? detourOffer(stop, detoursLeft, detoursFrom) : null
+  const guideRef = useRef(null)
+  const footRef = useRef(null)
 
   return (
     <StopScreen
@@ -380,6 +393,7 @@ export function ArrivedPage({
       onBack={onBack}
       onSkip={onSkip}
       onStopJourney={onStopJourney}
+      floating={<FloatingGuidePill onOpen={onOpenGuide} cardRef={guideRef} footRef={footRef} />}
     >
       {/* Without the Thread once you've gone off the journey's order. */}
       <Narration paragraphs={narrationFor(stop, { standardOrder })} />
@@ -387,6 +401,8 @@ export function ArrivedPage({
       {stop.stayMinutes && <StayCard stop={stop} />}
 
       {whileHere && <WhileHereCard whileHere={whileHere} cameBack={cameBack} onOpen={onSeeSuggestions} />}
+
+      <GuideCard onOpen={onOpenGuide} cardRef={guideRef} />
 
       {stop.nearby?.length > 0 && <NearbySpots spots={stop.nearby} />}
 
@@ -405,7 +421,7 @@ export function ArrivedPage({
         </>
       )}
 
-      <button className="introBtn" onClick={onContinue}>
+      <button className="introBtn" onClick={onContinue} ref={footRef}>
         {continueLabel}
         <ArrowRightIcon />
       </button>

@@ -9793,6 +9793,773 @@ button.profileRow {
   margin-top: 6px;
 }
 
+/* --- Your Guide ---
+   Dark glass with a touch of champagne, in light and dark mode alike, after
+   Dad's handoff (YourGuide.jsx, GuideSheet.jsx, AddedStopPage.jsx). */
+.guidePill,
+.guideCard,
+.guideScrim {
+  --guide-glass: rgba(27, 27, 30, 0.9);
+  --guide-gold: #e6d3ab;
+  --guide-ink: #f6f3ed;
+  --guide-soft: #bdb8ae;
+  --guide-line: rgba(230, 211, 171, 0.24);
+  --guide-panel: rgba(255, 255, 255, 0.07);
+}
+
+.guidePill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 24px 0 20px;
+  background-color: var(--guide-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--guide-line);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  font: var(--type-button);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--guide-ink);
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.guidePill:active {
+  transform: scale(0.98);
+}
+
+/* Over the bottom of the arrived screen as you read. */
+.guidePill.isFloating {
+  position: absolute;
+  left: 50%;
+  bottom: calc(60px + var(--frame-bottom) + 14px);
+  z-index: 5;
+  transform: translateX(-50%);
+}
+
+.guidePill.isFloating[data-hidden] {
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+}
+
+/* On a stop's map, clear of Google's name and terms along the bottom, which
+   have to be seen. */
+.guidePill.isOnMap {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+
+.guidePill.isAlone {
+  align-self: center;
+  flex-shrink: 0;
+  margin-top: 14px;
+}
+
+/* Four bars that rise and fall. */
+.guideWave {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 3px;
+  height: 18px;
+}
+
+.guideWave i {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--guide-gold);
+  transform: scaleY(0.35);
+  animation: guideWave 1.8s ease-in-out infinite;
+}
+
+.guideWave i:nth-child(2) {
+  animation-delay: -1.3s;
+}
+
+.guideWave i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.guideWave i:nth-child(4) {
+  animation-delay: -1s;
+}
+
+@keyframes guideWave {
+  50% {
+    transform: scaleY(0.95);
+  }
+}
+
+/* The card under While You're Here. */
+.guideCard {
+  margin: 16px 0 0;
+  padding: 18px 16px 16px;
+  background-color: rgb(30, 30, 33);
+  border: 1px solid var(--guide-line);
+  border-radius: 15px;
+  text-align: left;
+  color: var(--guide-ink);
+}
+
+.guideCardLabel {
+  margin: 0 0 8px;
+  font: var(--type-stage-label);
+  color: var(--guide-gold);
+}
+
+.guideCardTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: var(--type-experience-title);
+  letter-spacing: 0;
+  color: var(--guide-ink);
+}
+
+.guideCardText {
+  margin: 8px 0 0;
+  font: var(--type-body);
+  color: var(--guide-soft);
+}
+
+.guideCardAsk {
+  margin: 16px 0 0;
+  font: var(--type-duration);
+  color: var(--guide-ink);
+}
+
+.guideCardStarters {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideCardStarters li + li {
+  border-top: 1px solid var(--guide-line);
+}
+
+.guideCardStarters button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 0;
+  background: none;
+  border: none;
+  font: var(--type-body-large);
+  text-align: left;
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.guideCardStarters svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--guide-gold);
+}
+
+.guideCardOpen,
+.guideMain {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: var(--guide-gold);
+  border: none;
+  border-radius: 999px;
+  font: var(--type-button);
+  letter-spacing: 0;
+  color: rgb(30, 30, 33);
+  cursor: pointer;
+}
+
+.guideMain:active,
+.guideCardOpen:active {
+  opacity: 0.85;
+}
+
+/* The sheet: the bottom half of the phone, and more of it once there's
+   something to read. */
+.guideScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(8, 8, 12, 0.32);
+  animation: fadeIn 0.2s ease both;
+}
+
+.guideSheet {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: max(54%, min(430px, 88%));
+  max-height: calc(100% - var(--frame-top) - 12px);
+  margin-bottom: var(--guide-keyboard, 0);
+  padding-bottom: var(--frame-bottom);
+  background-color: rgba(27, 27, 30, 0.97);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--guide-line);
+  border-radius: 26px 26px 0 0;
+  outline: none;
+  text-align: left;
+  color: var(--guide-ink);
+  transition: height 0.3s ease;
+  animation: guideRise 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.guideSheet.isTall {
+  height: 80%;
+}
+
+@keyframes guideRise {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+}
+
+.guideBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 10px 10px 4px 20px;
+}
+
+.guideBar p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: var(--type-duration);
+  color: var(--guide-gold);
+}
+
+.guideBar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.guideBar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.guideBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 20px 16px;
+  scrollbar-width: none;
+}
+
+.guideTitle {
+  margin: 0 0 16px;
+  font: var(--type-section-heading);
+  letter-spacing: 0;
+  outline: none;
+  color: var(--guide-ink);
+}
+
+.guideQuick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guideQuick button,
+.guideOptions button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px 0 12px;
+  background-color: var(--guide-panel);
+  border: 1px solid var(--guide-line);
+  border-radius: 999px;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.guideQuick button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.guideQuick svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--guide-gold);
+}
+
+.guideSmall {
+  margin: 14px 0 0;
+  font: var(--type-body-small);
+  color: var(--guide-soft);
+}
+
+.guideSmall + .guideSmall {
+  margin-top: 4px;
+}
+
+.guideSmall button {
+  margin-left: 4px;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--guide-gold);
+  cursor: pointer;
+}
+
+/* 16px or more, or an iPhone zooms in on it. */
+.guideAsk {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--guide-line);
+}
+
+.guideAsk input,
+.guideCode input {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 48px;
+  padding: 0 18px;
+  background-color: var(--guide-panel);
+  border: 1px solid var(--guide-line);
+  border-radius: 999px;
+  font: var(--type-body-large);
+  color: var(--guide-ink);
+}
+
+.guideAsk input::placeholder,
+.guideCode input::placeholder {
+  color: var(--guide-soft);
+  opacity: 1;
+}
+
+.guideAsk button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background-color: var(--guide-gold);
+  border: none;
+  border-radius: 50%;
+  color: rgb(30, 30, 33);
+  cursor: pointer;
+}
+
+.guideAsk button:disabled,
+.guideAsk input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.guideAsk svg {
+  width: 21px;
+  height: 21px;
+}
+
+.guideScrim :focus-visible,
+.guideCard :focus-visible {
+  outline: 2px solid var(--guide-gold);
+  outline-offset: 2px;
+}
+
+.guideSheet:focus-visible,
+.guideTitle:focus-visible {
+  outline: none;
+}
+
+/* A question, and its answer. */
+.guideTurn {
+  margin-bottom: 24px;
+}
+
+.guideAsked {
+  margin: 0 0 8px;
+  font: var(--type-duration);
+  color: var(--guide-gold);
+}
+
+.guideAnswer {
+  margin: 0 0 10px;
+  font: var(--type-body-large);
+  color: var(--guide-ink);
+}
+
+.guideWaiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: var(--type-body-large);
+  color: var(--guide-soft);
+}
+
+.guideUnsure {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--guide-gold);
+  font: var(--type-body);
+  color: var(--guide-soft);
+}
+
+.guidePlaces {
+  margin-top: 14px;
+}
+
+.guidePlace {
+  padding: 15px 15px 6px;
+  background-color: var(--guide-panel);
+  border-radius: 15px;
+}
+
+.guidePlaceName {
+  margin: 0;
+  font: var(--type-experience-title);
+  overflow-wrap: anywhere;
+}
+
+.guidePlaceLocal {
+  margin: 2px 0 0;
+  font: var(--type-body);
+  color: var(--guide-soft);
+}
+
+.guidePlaceFacts {
+  margin: 6px 0 0;
+  font: var(--type-body);
+  color: var(--guide-soft);
+}
+
+.guidePlaceFacts::first-letter {
+  text-transform: uppercase;
+}
+
+.guideOpen {
+  color: rgb(158, 214, 172);
+}
+
+.guideSoon {
+  color: rgb(245, 178, 122);
+}
+
+.guidePlaceMore {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.guidePlaceMore button,
+.guideQuiet,
+.guideCode button {
+  min-height: 44px;
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid var(--guide-line);
+  border-radius: 999px;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.guideMaps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  font: var(--type-button-small);
+  text-decoration: none;
+  color: var(--guide-gold);
+}
+
+.guideMaps svg {
+  width: 16px;
+  height: 16px;
+}
+
+.guideOthers {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideOthers button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 2px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--guide-line);
+  font: var(--type-body);
+  text-align: left;
+  color: var(--guide-ink);
+  cursor: pointer;
+}
+
+.guideOtherFar {
+  flex-shrink: 0;
+  color: var(--guide-soft);
+}
+
+.guideCredit {
+  margin: 10px 0 0;
+  font: var(--type-caption);
+  color: var(--guide-soft);
+}
+
+/* What a change would mean. */
+.guideBack {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  margin-bottom: 4px;
+  padding: 0;
+  background: none;
+  border: none;
+  font: var(--type-button-small);
+  color: var(--guide-gold);
+  cursor: pointer;
+}
+
+.guideBack svg {
+  width: 18px;
+  height: 18px;
+}
+
+.guideReview .guideTitle {
+  margin-bottom: 8px;
+}
+
+.guideReview .guideQuiet {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.guideOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.guideOptions button {
+  padding: 6px 14px;
+}
+
+.guideOptions button[aria-pressed='true'] {
+  background-color: rgba(230, 211, 171, 0.18);
+  border-color: var(--guide-gold);
+}
+
+.guideCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.guideCompare section {
+  padding: 12px;
+  background-color: var(--guide-panel);
+  border-radius: 12px;
+}
+
+.guideCompare h3 {
+  margin: 0 0 8px;
+  font: var(--type-stage-label);
+  color: var(--guide-gold);
+}
+
+.guideStops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideStops li {
+  margin-top: 8px;
+  font: var(--type-body);
+  overflow-wrap: anywhere;
+}
+
+.guideStops li.isGone {
+  color: var(--guide-soft);
+}
+
+.guideStops span {
+  display: block;
+  font: var(--type-caption);
+  color: var(--guide-soft);
+}
+
+.guideStops .isNew,
+.guideStops .isNew span {
+  color: var(--guide-gold);
+}
+
+.guideStopsNone {
+  margin: 0;
+  font: var(--type-body);
+}
+
+.guideNumbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.guideNumbers dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--type-body-small);
+  color: var(--guide-soft);
+}
+
+.guideNumbers svg {
+  width: 15px;
+  height: 15px;
+}
+
+.guideNumbers dd {
+  margin: 3px 0 0;
+  font: var(--type-duration);
+}
+
+.guideNumbers dd span {
+  display: block;
+  font: var(--type-body-small);
+  color: var(--guide-gold);
+}
+
+.guidePremium {
+  margin-bottom: 14px;
+}
+
+.guidePremium h3 {
+  margin: 0 0 6px;
+  font: var(--type-experience-title);
+}
+
+.guidePremium p {
+  margin: 0;
+  font: var(--type-body);
+  color: var(--guide-soft);
+}
+
+.guideCode {
+  margin-bottom: 18px;
+}
+
+.guideCode label {
+  display: block;
+  margin-bottom: 6px;
+  font: var(--type-body-small);
+  color: var(--guide-soft);
+}
+
+.guideCode > div {
+  display: flex;
+  gap: 8px;
+}
+
+.guideCode p {
+  margin: 6px 0 0;
+  font: var(--type-body-small);
+  color: var(--guide-soft);
+}
+
+.guideCode p:empty {
+  display: none;
+}
+
+/* A place it found, once it's on your journey. */
+.addedStopName {
+  margin-top: 6px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.addedStopLocal {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.addedStopPage .introBtn {
+  margin-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideSheet,
+  .guidePill {
+    transition: none;
+  }
+
+  .guideWave i {
+    transform: scaleY(0.7);
+  }
+
+  .guideWave i:nth-child(odd) {
+    transform: scaleY(0.4);
+  }
+
+  .guideWave i,
+  .guideScrim,
+  .guideSheet {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .feedModeLine {
     transition: none;

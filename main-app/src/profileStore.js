@@ -141,3 +141,21 @@ export function withJourneyCompleted(profile, journeyId, detoursTaken, stopCount
     },
   }
 }
+
+// Your Guide (guide.js): a made-up id for this phone, only for counting its
+// free questions, and the access code for more, if there is one.
+const GUIDE_DEVICE_KEY = 'unfold.guideDevice'
+const GUIDE_CODE_KEY = 'unfold.guideCode'
+
+export function loadGuideDevice() {
+  const kept = read(GUIDE_DEVICE_KEY)
+  if (kept) {
+    return kept
+  }
+  const made = crypto.randomUUID()
+  write(GUIDE_DEVICE_KEY, made)
+  return made
+}
+
+export const loadGuideCode = () => read(GUIDE_CODE_KEY)
+export const storeGuideCode = (code) => write(GUIDE_CODE_KEY, code)

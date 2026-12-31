@@ -1,0 +1,10 @@
+# For putting Your Guide's server online (see supabase/README.md). The
+# database is set up from database/*.sql, not from here.
+project_id = "xkfofaceolwzhbshscdb"
+
+[functions.guide]
+# It checks who's asking itself (guide_begin in database/guide.sql). The app's
+# people have no logins, so there's no token for Supabase to check.
+verify_jwt = false
+entrypoint = "./functions/guide/index.ts"
+import_map = "./functions/guide/deno.json"

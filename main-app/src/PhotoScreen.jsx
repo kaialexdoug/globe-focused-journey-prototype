@@ -12,6 +12,8 @@ import { ArrowLeftIcon, ArrowRightIcon } from './Icons.jsx'
 // - Everything else (`children`), which scrolls on its own. The photo and
 //   the title stay where they are.
 //
+// `floating` is anything that stays put over the bottom of it (Your Guide).
+//
 // The journey's stops use it (StopPages.jsx).
 function PhotoScreen({
   className,
@@ -24,6 +26,7 @@ function PhotoScreen({
   onBack,
   onSkip,
   skipLabel,
+  floating,
   children,
 }) {
   return (
@@ -51,6 +54,7 @@ function PhotoScreen({
       </div>
 
       <div className="photoScreenInfo">{children}</div>
+      {floating}
     </div>
   )
 }

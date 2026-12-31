@@ -27,4 +27,5 @@ It was made on 29 December 2026, and its address is in `main-app/src/config.js`.
 - **The free plan** has room for 500 MB of journeys and 1 GB of photos, and 5 GB of downloads a month. All 67 journeys are about 1.5 MB, and a phone only fetches what's new. If nobody uses the project for a week it's paused, and has to be started again from supabase.com. The app shows its last copy until then.
 - **There are no automatic backups on the free plan.** Every save is in a journey's History, but not if the project's deleted. *Download the file* in the Studio's Share box keeps a copy on your computer.
 - **To change how it works,** change `setup.sql` and run it again. `npm test` in `studio/` runs it in a small Postgres on your computer and checks its rules: who can see and change what, and that nobody's save goes over another's.
+- **Your Guide** has its own part, `guide.sql`, run after `setup.sql`. `supabase/README.md` has how.
 - **To try things without touching the real one:** `npm run stand-in` in `studio/` starts a pretend one, and prints what to put in `studio/.env.local` and `main-app/.env.local` to use it. Delete those afterwards.

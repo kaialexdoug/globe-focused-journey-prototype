@@ -270,6 +270,18 @@ Every stop uses the same two screens, filled in from its card.
   - **The end:** whichever stop is the last one left (not visited or skipped) says FINISH JOURNEY, so the Afterglow stop says CONTINUE if there are still stops to go.
   - Directions are unchanged: from wherever you are to the stop. Walking times and the route preview aren't recalculated (not needed for now).
 
+### Your Guide (31 Dec 2026, from Dad's handoff of 30 Dec 2026, Phase 1)
+A premium AI guide for the stop you're at: "Say less. Get more. Go live it." Never a chat bubble, and quiet about being an AI.
+- **Ways in** (`YourGuide.jsx`): a dark glass **Your Guide** pill on a stop's map and floating over its arrived screen, and an **Ask Your Unfold Guide** card under While you're here. The floating pill goes when the card or the buttons at the end are on the screen.
+- **The sheet** (`GuideSheet.jsx`): half the phone, over the stop. Seven quick buttons (Hungry, Restroom, Quiet moment, Tell me more, Explore nearby, Make this shorter, Something unexpected) and somewhere to type. What's been said is kept per stop until the app's closed (`useGuide.js`).
+- **What it knows:** the journey and stop, where you've been, the time there, the time left, the weather if it's been looked up, Home's preferences, your profile's interests, and where you are if it's allowed and within 5 km of the stop.
+- **Places are real:** Unfold's own nearby spots and OpenStreetMap's. The AI only picks from that list, and the server drops anything else, and anything closed. Distances and hours come from the source, never from the AI.
+- **Changes** (`guideChanges.js`) are worked out by the app, not the AI: leaving out stops, going to another one next, or adding a place. Each is shown first, with the stops, time and walking before and after and anything that might be closed, and only happens if you say so. The Peak, the start and where you've been can't be left out. It's for this run only.
+- **An added place** (`AddedStopPage.jsx`) works like a detour, and is kept with the walk (`walk.added`). It isn't on the Memory page.
+- **Without the server** (`guideNotes.js`), or with no questions left, the buttons answer from Unfold's own suggestions. Make this shorter never needs the AI.
+- **Premium** is an access code for now, as there are no accounts or payments: 3 free questions a phone, then a code.
+- **The server** is `supabase/functions/guide/` (Claude Haiku 5.5) with `database/guide.sql`. `supabase/README.md` has how to put it online. `openingHours.js` there is a copy of the app's, and a test checks they match.
+
 **The Detours page:** ← and Skip → at the top, then each detour shows a photo, what it is, the time it adds and TAKE THIS DETOUR. Detours already taken are greyed out. Then CONTINUE and End Journey.
 
 **Progress** is saved at every step, so a journey can be resumed after closing the app. It includes the trail of screens behind you, for ←.
@@ -366,11 +378,14 @@ To look at, not change: its days and their journeys, each opening its page. **Ed
 26. **A Forest Filled with Light, and events** (22 Dec 2026): Dad’s own journey, from a file he sent, around the Arboretum’s Northern Lights. It brought event dates (it goes by itself when it’s over), Events only in Refine, and stops found by a place’s own signs and map.
 27. **Unfold Studio, remade** (24 Dec 2026), from Dad’s Architecture handoff and the developer’s wish to make journeys faster: every part of a journey is a block that can be changed, with photo editing, the app’s own screens beside it, checks, undo, history, and a button that puts it in the app (§9 and `STUDIO_PLAN.md`).
 28. **Aizuwakamatsu** (26 Dec 2026): *The Castle the Town Kept*, on foot from the station to the castle. The first journey made with the Studio’s Write with AI request, and the first in `studioJourneys/`: change it in the Studio, not in its file. New ones from the Studio come first in the list, so it’s the first on Home for now.
+29. **Your Guide** (31 Dec 2026), from Dad's handoff: the premium AI guide at every stop, with real places nearby, and changes to the journey that are shown before they're made (Phase 1).
 
 ---
 
 ## 8. Open items and decisions on hold
 
+- **Your Guide, before it's live** (31 Dec 2026): it's hidden in the live app until `GUIDE_IS_LIVE` in `config.js` is `true`. Its server has to be put online (`supabase/README.md`), and then its answers read through at a few stops, as it's only been tried with a made-up Claude. Then on a real phone, with location on and a keyboard up.
+- **Your Guide, to decide:** its price, how many free questions, and Local Voices and the live companion (the handoff's Phases 2 and 3, not started). The microphone is part of those.
 - **The Cumberland walks' Hours & closures** (left out of the 12 Dec 2026 rollout, the developer's call): they still have the old lists, with rules mixed in among the hours, no hours chart, no Thread and no short transport summary.
 - **Hours worth confirming** (12 Dec 2026): many charts say `unknown` where sources disagreed or nothing official was found (small museums, restaurants, the Bahamas and Morocco); each has a code comment saying why. The Lake Louise shuttle fare, the New York subway fare and several parking rates say "Fare posted" or "Rates posted" for the same reason.
 - **The winter family journeys, before anyone goes** (21 Dec 2026): nobody has walked them.
@@ -408,7 +423,7 @@ To look at, not change: its days and their journeys, each opening its page. **Ed
   - Mont-Saint-Michel: nobody's allowed onto Tombelaine until its only path up has been made safe (Genêts' order 2024/31). Walks still go out to see it. If it reopens, change the stop's story, its White specks suggestion and Important restrictions.
 - **Sorting the journeys into Refresh, Rebuild and Retire** is in the same handoff, and not started (the developer's call, 20 Dec 2026).
 - **Lake Kawaguchi's story was rewritten** (20 Dec 2026, the developer's choice over moving the stop). It had Fuji across the water, but from this shore Fuji is behind you, beyond the town. Now it's the pilgrims who washed here, and Tatami-iwa, the end of a lava flow from Fuji, by the pin. Its photo is now one taken there; the old one (`lake-kawaguchi.jpg`, the north shore's view) is still in the folder, not used. Worth checking in person: whether Fuji can be seen over the buildings from here.
-- **Later:** a premium AI guide (costs tokens), a better narration voice (may cost money), bookable experiences, and pricing (free or $5). The survey asks about the $5. Maybe also **My Atlas** (on top of the Atlas: where you've been, a map of the journeys you've covered, and other profiles' atlases).
+- **Later:** a better narration voice (may cost money), bookable experiences, and pricing (free or $5). The survey asks about the $5. Maybe also **My Atlas** (on top of the Atlas: where you've been, a map of the journeys you've covered, and other profiles' atlases).
 - **Scrapped** (27 Nov 2026): journeys for Rice Lake, Wisconsin, and redoing Cumberland as one journey per group (solo, couple, family, friends). The four Cumberland journeys by theme stay.
 - **Before any public launch:**
   - clear the photo licences (web-found photos are fine for testing);
