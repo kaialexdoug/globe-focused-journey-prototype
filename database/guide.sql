@@ -80,13 +80,24 @@ create table if not exists public.guide_places (
   found_at timestamptz not null default now()
 );
 
+-- Places around every stop, looked up ahead of time so no one has to wait
+-- (supabase/save-places.mjs, 1 Jan 2027). `spot` is the stop's own, as words.
+create table if not exists public.guide_saved_places (
+  spot text primary key,
+  lat double precision not null,
+  lng double precision not null,
+  places jsonb not null check (jsonb_typeof(places) = 'array'),
+  found_at timestamptz not null default now()
+);
+
 alter table public.guide_settings enable row level security;
 alter table public.guide_codes enable row level security;
 alter table public.guide_questions enable row level security;
 alter table public.guide_events enable row level security;
 alter table public.guide_places enable row level security;
-revoke all on public.guide_settings, public.guide_codes, public.guide_questions, public.guide_events, public.guide_places
-  from anon, authenticated;
+alter table public.guide_saved_places enable row level security;
+revoke all on public.guide_settings, public.guide_codes, public.guide_questions, public.guide_events, public.guide_places,
+  public.guide_saved_places from anon, authenticated;
 
 -- --- For the guide itself ---
 
@@ -234,6 +245,26 @@ as $$
     (select data from public.drafts where id = p_id and exists (select 1 from public.team where user_id = p_user)),
     (select data from public.published_journeys where id = p_id and is_live)
   );
+$$;
+
+-- The places saved for the nearest stop, if there's one within 800 m. They go
+-- further out than that, so there's something around wherever you are by it.
+create or replace function public.guide_saved_near(p_lat double precision, p_lng double precision)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select near.places
+  from (
+    select places, 111195 * sqrt((lat - p_lat) ^ 2 + ((lng - p_lng) * cos(radians(p_lat))) ^ 2) as meters
+    from public.guide_saved_places
+    where lat between p_lat - 0.01 and p_lat + 0.01
+  ) as near
+  where near.meters <= 800
+  order by near.meters
+  limit 1;
 $$;
 
 create or replace function public.guide_places_near(p_spot text)
@@ -389,6 +420,7 @@ revoke all on function
   public.guide_begin(uuid, text, uuid, text, text, text, text, text),
   public.guide_finish(uuid, jsonb),
   public.guide_journey(text, uuid),
+  public.guide_saved_near(double precision, double precision),
   public.guide_places_near(text),
   public.guide_keep_places(text, jsonb),
   public.guide_tally(text, text),
@@ -402,6 +434,7 @@ grant execute on function
   public.guide_begin(uuid, text, uuid, text, text, text, text, text),
   public.guide_finish(uuid, jsonb),
   public.guide_journey(text, uuid),
+  public.guide_saved_near(double precision, double precision),
   public.guide_places_near(text),
   public.guide_keep_places(text, jsonb),
   public.guide_tally(text, text)

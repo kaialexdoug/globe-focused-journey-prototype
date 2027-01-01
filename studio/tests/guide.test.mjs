@@ -15,7 +15,7 @@ const { LISTS } = await import('../../main-app/src/whileHere.js')
 const { toData } = await import('../../main-app/src/journeyFormat.js')
 const { makeGuide } = await import('../../supabase/functions/guide/answer.js')
 const { ANSWER } = await import('../../supabase/functions/guide/prompt.js')
-const { nearest, placeFrom, placesNear } = await import('../../supabase/functions/guide/places.js')
+const { nearest, placeFrom, placesNear, placesToSave } = await import('../../supabase/functions/guide/places.js')
 
 const GUIDE_SQL = readFileSync(new URL('../../database/guide.sql', import.meta.url), 'utf8')
 const dataOf = (journey) => toData(journey, { suggestions: LISTS.find((list) => list[0].journeyId === journey.id) })
@@ -249,25 +249,38 @@ test('places from OpenStreetMap: private ones left out, English names first, nea
   assert.deepEqual(nearest(two, { lat: 0, lng: 0 }).map(({ name }) => name), ['Near', 'Far'])
 })
 
+// The box a search asks for, and how far it reaches past one point, in metres.
+const boxOf = (query) => {
+  const [south, west, north, east] = decodeURIComponent(String(query)).match(/bbox:([-\d.,]+)/)[1].split(',').map(Number)
+  return { south, west, north, east }
+}
+const reachOf = (query) => Math.round(((boxOf(query).north - boxOf(query).south) * 111195) / 2 / 100) * 100
+
 test('it looks further when there’s nothing close, and keeps what it finds', async () => {
   const real = globalThis.fetch
   const asked = []
   globalThis.fetch = async (_, { body }) => {
     asked.push(String(body))
-    const far = decodeURIComponent(String(body)).includes('around:2000')
+    const far = reachOf(body) === 2000
     return Response.json({ elements: far ? [{ type: 'node', id: 9, lat: 1.01, lon: 1, tags: { amenity: 'cafe', name: 'Out There' } }] : [] })
   }
   try {
     const store = new Map()
-    const kept = { get: async (spot) => store.get(spot), put: async (spot, found) => store.set(spot, found) }
+    const kept = {
+      saved: async () => null,
+      get: async (spot) => store.get(spot),
+      put: async (spot, found) => store.set(spot, found),
+    }
     const at = { lat: 1.00004, lng: 1.00004 }
     assert.deepEqual((await placesNear(at, 'food', kept)).map(({ name }) => name), ['Out There'])
     await placesNear(at, 'food', kept)
     assert.equal(asked.length, 2)
-    assert.ok(!asked[0].includes('1.00004'))
+    // Their own spot is rounded: the middle of the box is 1, and not 1.00004.
+    const { south, north } = boxOf(asked[0])
+    assert.equal(((south + north) / 2).toFixed(5), '1.00000')
     // If looking further doesn't work, what's close by will do.
     globalThis.fetch = async (_, { body }) => {
-      if (decodeURIComponent(String(body)).includes('around:2000')) throw new Error('off')
+      if (reachOf(body) === 2000) throw new Error('off')
       return Response.json({ elements: [{ type: 'node', id: 8, lat: 2, lon: 2, tags: { amenity: 'toilets' } }] })
     }
     assert.deepEqual((await placesNear({ lat: 2, lng: 2 }, 'food', kept)).map(({ kind }) => kind), ['restroom'])
@@ -278,6 +291,115 @@ test('it looks further when there’s nothing close, and keeps what it finds', a
   } finally {
     globalThis.fetch = real
   }
+})
+
+// Runs something with a made-up search: `answer(query, address)` is what it
+// says. Gives back every address that was asked.
+async function withSearch(answer, run) {
+  const real = globalThis.fetch
+  const asked = []
+  globalThis.fetch = async (address, { body }) => {
+    asked.push(String(address))
+    return answer(decodeURIComponent(String(body)), asked.length)
+  }
+  try {
+    await run()
+  } finally {
+    globalThis.fetch = real
+  }
+  return asked
+}
+const spotOf = (id, lat, tags) => ({ type: 'node', id, lat, lon: 0, tags })
+
+test('places saved ahead of time need no search, and are as far as you are from them', async () => {
+  const saved = [{ ...cafe, name: 'By the stop', lat: 0.001 }, { ...cafe, id: 'n5', name: 'By you', lat: 0.004 }]
+  const asked = await withSearch(
+    () => assert.fail('It searched'),
+    async () => {
+      const found = await placesNear({ lat: 0.0041, lng: 0 }, 'restroom', { saved: async () => saved })
+      assert.deepEqual(found.map(({ name, meters }) => [name, meters]), [['By you', 11], ['By the stop', 345]])
+    },
+  )
+  assert.equal(asked.length, 0)
+})
+
+test('a search that’s too busy is tried once more, and only where it’s allowed', async () => {
+  const kept = { saved: async () => null, get: async () => null, put: async () => null }
+  const asked = await withSearch(
+    (_, time) => (time === 1 ? new Response('busy', { status: 504 }) : Response.json({ elements: [spotOf(1, 0, { amenity: 'toilets' })] })),
+    async () => assert.equal((await placesNear({ lat: 0, lng: 0 }, 'restroom', kept)).length, 1),
+  )
+  assert.equal(asked.length, 2)
+  // It isn't for apps like this one.
+  assert.ok(asked.every((address) => !address.includes('overpass-api.de')))
+})
+
+test('a search that’s had enough is left alone until it says', async () => {
+  // Its own copy, as it remembers.
+  const { placesNear, placesToSave } = await import('../../supabase/functions/guide/places.js?had-enough')
+  const kept = { saved: async () => null, get: async () => null, put: async () => null }
+  const at = { lat: 0, lng: 0 }
+  const real = Date.now
+  let asked
+  try {
+    asked = await withSearch(
+      (_, time) =>
+        time === 1
+          ? new Response('enough', { status: 429, headers: { 'Retry-After': '600' } })
+          : Response.json({ elements: [spotOf(1, 0, { amenity: 'toilets' })] }),
+      async () => {
+        await assert.rejects(placesNear(at, 'restroom', kept), /had enough/)
+        // Neither the guide nor the script asks again, until the ten minutes are up.
+        await assert.rejects(placesNear(at, 'restroom', kept), /had enough/)
+        await assert.rejects(placesToSave([at]), ({ isEnough, until }) => isEnough && until > Date.now() + 590000)
+        Date.now = () => real() + 601000
+        assert.equal((await placesNear(at, 'restroom', kept)).length, 1)
+      },
+    )
+  } finally {
+    Date.now = real
+  }
+  assert.equal(asked.length, 2)
+})
+
+test('the places to save: more of them, and further only for what’s missing', async () => {
+  const cafes = Array.from({ length: 60 }, (_, id) => spotOf(id, id / 1e5, { amenity: 'cafe', name: `Cafe ${id}` }))
+  const town = [
+    ...cafes,
+    spotOf(100, 0, { leisure: 'park', name: 'Park' }),
+    spotOf(101, 0, { historic: 'yes', name: 'Gate' }),
+    spotOf(102, 0.02, { amenity: 'toilets' }),
+    spotOf(103, 0.02, { amenity: 'cafe', name: 'Far Cafe' }),
+    // In a corner of the box, so too far from either of them.
+    { ...spotOf(104, 0.038, { amenity: 'toilets', name: 'Too Far' }), lon: 0.02 },
+  ]
+  const asked = await withSearch(
+    (query) => Response.json({ elements: town.filter(({ lat }) => lat >= boxOf(query).south && lat <= boxOf(query).north) }),
+    async () => {
+      // Two stops 2 km apart, looked up together, each get their own.
+      const [places, second] = await placesToSave([{ lat: 0, lng: 0 }, { lat: 0.018, lng: 0 }])
+      assert.deepEqual(second.map(({ name }) => name), ['Public restroom', 'Far Cafe', 'Park', 'Gate'])
+      const count = (wanted) => places.filter(({ kind }) => kind === wanted).length
+      assert.deepEqual([count('food'), count('quiet'), count('sight'), count('restroom')], [40, 1, 1, 1])
+      assert.ok(places.every((place) => place.name !== 'Far Cafe' && place.name !== 'Too Far' && !('meters' in place)))
+    },
+  )
+  assert.equal(asked.length, 2)
+})
+
+test('the database gives the nearest stop’s saved places, and only to the server', async () => {
+  const save = (spot, lat, lng, name) =>
+    db.query('insert into public.guide_saved_places (spot, lat, lng, places) values ($1, $2, $3, $4)', [spot, lat, lng, JSON.stringify([{ name }])])
+  await save('a', 60, 10, 'A')
+  await save('b', 60.005, 10, 'B')
+  const near = async (lat, lng) => (await database.run('guide_saved_near', { p_lat: lat, p_lng: lng }))?.[0].name ?? null
+  assert.equal(await near(60.001, 10), 'A')
+  assert.equal(await near(60.004, 10), 'B')
+  // This far north, 0.014 of a degree across is under 800 m, and 0.016 isn't.
+  assert.equal(await near(60, 10.014), 'A')
+  assert.equal(await near(60, 10.016), null)
+  await assert.rejects(team('guide_saved_near', { p_lat: 60, p_lng: 10 }), /permission denied/)
+  await assert.rejects(as(db, kai, (all) => all.query('select * from public.guide_saved_places')), /permission denied/)
 })
 
 test('the shape asked of Claude is one it takes', () => {

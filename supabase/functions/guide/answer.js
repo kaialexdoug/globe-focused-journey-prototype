@@ -93,6 +93,7 @@ export function makeGuide({ database, ask, salt, search = placesNear }) {
   const kept = {
     // Keeping places is only to save asking again, so it's no matter if it
     // doesn't work.
+    saved: ({ lat, lng }) => run('guide_saved_near', { p_lat: lat, p_lng: lng }).catch(() => null),
     get: (spot) => run('guide_places_near', { p_spot: spot }).catch(() => null),
     put: (spot, places) => run('guide_keep_places', { p_spot: spot, p_places: places }).catch(() => null),
   }

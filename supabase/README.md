@@ -26,10 +26,11 @@ After changing anything in `functions/guide/`, do the second part of step 5 agai
 
 ## Good to know
 
-- **What it costs.** It uses Claude Haiku 5.5, the cheapest: about a tenth of a cent or less for each question. That's worked out from its prices, not measured yet. Real use shows under Usage on platform.claude.com, and there's an estimate on the Studio's Your Guide page.
+- **What it costs.** It uses Claude Haiku 5.5, the cheapest: about a twentieth of a cent for each of the first five real questions (1 Jan 2027). Real use shows under Usage on platform.claude.com, and there's an estimate on the Studio's Your Guide page.
 - **What limits it.** Each phone gets 3 free questions, ever. A code gets 40 a day. Everyone without a code gets 100 a day between them, and everyone at all gets 1,000. They can be changed on the Studio's Your Guide page.
 - **To turn it off** at once, for everyone: use the switch on the Studio's Your Guide page, or run `update guide_settings set is_on = false;` in the SQL Editor.
 - **To change the model,** change it in `functions/guide/claude.js`, and its prices in `studio/src/model/guide.js`.
 - **What's kept.** That a question was asked, at which stop, with which button, and its cost. Never the words, or where anyone was.
-- **Where places come from.** OpenStreetMap, through its free Overpass search, which is meant for light use. For a public launch, it needs a paid one or our own.
+- **Where places come from.** OpenStreetMap. The ones around every stop are looked up ahead of time and saved in the database, so nobody waits for a search (1 Jan 2027). Somewhere that hasn't been saved, like a new journey, is searched for as it's asked, through overpass.private.coffee: free, fine with any project, but often too busy, and then the guide says it couldn't look. Don't use overpass-api.de: it's only for the OpenStreetMap community, says no to commercial apps, and has blocked Amazon's servers, which Supabase runs on.
+- **To save places again,** after publishing new journeys or every couple of months, run `node supabase/save-places.mjs --upload` in the folder that has `supabase` in it. It looks up what's new or over 60 days old, and puts it in the database. It goes slowly on purpose (a few hours for all of them), as the search blocks anyone who asks too much. If it stops and says when to try again, wait until then. It needs the login from step 5.
 - **Testing it.** `npm test` in `studio/` runs the server and its database rules together, with a made-up Claude.

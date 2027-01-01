@@ -28,3 +28,7 @@ dist-ssr
 # `npm run photos -- --fetch` (see photo-originals/manifest.json). The
 # manifest and looks are kept in git.
 main-app/photo-originals/*/
+
+# Places looked up for Your Guide (supabase/save-places.mjs), which go in the
+# database.
+supabase/.places/
