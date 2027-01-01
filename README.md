@@ -120,8 +120,9 @@ address. Pushing any other branch doesn't change the live site.
     folder, because the map only tells Google the site's address, not the page.
   - API restrictions: only **Maps Embed API** (the simple map), **Maps
     JavaScript API** (the live map), **Routes API** (its routes) and
-    **Geocoding API** (the place in Home's preferences, and the Studio's
-    Location map: naming a spot, and finding an address). The Geocoding API also has to be switched on first:
+    **Geocoding API** (the place in Home's preferences, adding a city or a
+    place to My Atlas, and the Studio's Location map: naming a spot, and
+    finding an address). The Geocoding API also has to be switched on first:
     APIs & Services → Library → Geocoding API → Enable.
 - [ ] **Put a cap on it.** The embedded map is free. The live map's map loads
       and routes are free up to 10,000 a month each, then charged:

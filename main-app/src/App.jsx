@@ -35,6 +35,7 @@ import {
 import { tidyFeedPrefs } from './feedPrefs.js'
 import { hoursLeft, stopFrom, withAdded } from './guideChanges.js'
 import { journeysToShow } from './journeyStops'
+import { NO_TRAVELS, tidyTravels } from './travels.js'
 import {
   loadProfile,
   storeProfile,
@@ -44,6 +45,8 @@ import {
   storeSaved,
   loadTrips,
   storeTrips,
+  loadTravels,
+  storeTravels,
   loadUnits,
   storeUnits,
   loadTheme,
@@ -356,6 +359,15 @@ function App() {
   // The journey picked on the Atlas, and whether its route's showing
   // (AtlasPage.jsx), so it's as you left it when you come back from a journey.
   const [atlasPick, setAtlasPick] = useState({ pickedId: null, withRoute: false })
+  // Which of its tabs you're on, 'discover' or 'mine' (My Atlas).
+  const [atlasTab, setAtlasTab] = useState('discover')
+
+  // The countries, cities and places you've been to (travels.js).
+  const [travels, setTravels] = useState(() => tidyTravels(loadTravels()))
+
+  useEffect(() => {
+    storeTravels(travels)
+  }, [travels])
 
   // Metric or imperial (Settings): kept on your profile, or on this device
   // until you have one. Every page reads it from UnitsContext (units.js).
@@ -463,6 +475,7 @@ function App() {
     setProgress(null)
     setSaved([])
     setTrips([])
+    setTravels(NO_TRAVELS)
     setMyTab('saved')
   }
 
@@ -1245,6 +1258,10 @@ function App() {
         withRoute={atlasPick.withRoute}
         onChange={setAtlasPick}
         onOpenJourney={(chosen) => openJourney(chosen, 'atlas')}
+        tab={atlasTab}
+        onTab={setAtlasTab}
+        travels={travels}
+        onChangeTravels={setTravels}
       />
     )
   } else {

@@ -169,7 +169,7 @@ function DeleteProfilePrompt({ onDelete, onKeep }) {
   return (
     <PromptBox
       title="Delete your profile?"
-      text="Your name, saved journeys, trips and stats will be removed from this device. This can’t be undone."
+      text="Your name, saved journeys, trips, My Atlas and stats will be removed from this device. This can’t be undone."
       onDismiss={onKeep}
     >
       <button className="introBtn" onClick={onKeep} autoFocus>

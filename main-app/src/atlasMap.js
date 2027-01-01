@@ -1,5 +1,7 @@
+import { makeLayer } from './atlasLayer.js'
+import { makeTravels } from './atlasTravels.js'
 import { MAP_ID } from './config.js'
-import { cameraFor, fromWorld, makeFlyer, nearestX, toWorld } from './mapCamera.js'
+import { cameraFor, makeFlyer, toWorld } from './mapCamera.js'
 import { canMapRoute } from './mapPins.js'
 import { drawRoute } from './routeDrawing.js'
 import { isDark } from './theme.js'
@@ -9,7 +11,8 @@ import { isDark } from './theme.js'
 // one circle with how many there are, which opens out as you get closer, or
 // when it's tapped. The one that's picked is ringed in orange with View Route
 // beside it, which puts its stops and its route on the map instead of the
-// journeys.
+// journeys. That's on Discover, its first tab. On My Atlas, the same map has
+// where you've been on it instead (atlasTravels.js).
 //
 // There's just one, kept for as long as the app's open and moved onto the page
 // each time it's opened, so it's where you left it, and all the visits count
@@ -29,12 +32,6 @@ const TOP = 85
 const BOTTOM = -85
 const WORLD_HEIGHT = toWorld({ lat: BOTTOM, lng: 0 }).y - toWorld({ lat: TOP, lng: 0 }).y
 
-// Circles closer than this, in pixels, are put together (they're 44 across).
-const TOO_CLOSE = 46
-// How much closer you have to get, in zooms, before they're worked out again
-// on the way.
-const REGROUP_AFTER = 0.35
-
 // How close it goes: to a journey that's picked (the country around it, or no
 // change if you're closer already), and to a group or a route.
 const PICKED_ZOOM = 5
@@ -47,43 +44,13 @@ const CLOSEST_ZOOM = 15.5
 // on top of what's covered.
 const GROUP_ROOM = 46
 const ROUTE_ROOM = { top: 30, right: 34, bottom: 34, left: 34 }
+// And around a country, or a place, on My Atlas.
+const LOOK_ROOM = 30
 
 // Where a journey goes on the map: its peak, or its start, if the peak's
 // somewhere without a spot of its own (inside a place with a marked route:
 // VenueWay.jsx).
 const spotOf = (journey) => journey.peak.mapPoint ?? journey.departure.mapPoint
-
-// Journeys' places in the flat world (mapCamera.js), grouped for a zoom:
-// [{ x, y, journeys }].
-function groupJourneys(journeys, zoom) {
-  const near = TOO_CLOSE / 2 ** zoom
-  let groups = journeys.map((journey) => ({ ...toWorld(spotOf(journey)), journeys: [journey] }))
-  // The closest two at a time, each pair in the middle of the journeys it has,
-  // until there's room between them all.
-  for (;;) {
-    let closest = { apart: near, pair: null }
-    groups.forEach((a, index) => {
-      groups.slice(index + 1).forEach((b) => {
-        const apart = Math.hypot(nearestX(b.x, a.x) - a.x, b.y - a.y)
-        if (apart < closest.apart) {
-          closest = { apart, pair: [a, b] }
-        }
-      })
-    })
-    if (!closest.pair) {
-      return groups
-    }
-    const [a, b] = closest.pair
-    const both = [...a.journeys, ...b.journeys]
-    const share = b.journeys.length / both.length
-    groups = groups.filter((group) => group !== a && group !== b)
-    groups.push({
-      x: a.x + (nearestX(b.x, a.x) - a.x) * share,
-      y: a.y + (b.y - a.y) * share,
-      journeys: both,
-    })
-  }
-}
 
 function makeAtlasMap(box, libraries, camera) {
   const { AdvancedMarkerElement, Map: GoogleMap } = libraries
@@ -139,60 +106,72 @@ function makeAtlasMap(box, libraries, camera) {
   }
   const cameraNow = () => ({ center: map.getCenter().toJSON(), zoom: map.getZoom() })
 
-  let journeys = []
   let picked = null
   // The route that's showing, and where the map was before it.
   let route = null
   let beforeRoute = null
   // How much of the map the page covers, all round.
   let clear = NOTHING_OVER_IT
+  // Whether it's on My Atlas, rather than Discover.
+  let isMine = false
   // What the page wants to know: onPick(journey), onViewRoute(), onTapMap() and
-  // onFar(whether it's closer in than the whole world).
+  // onFar(whether it's closer in than the whole world). And on My Atlas,
+  // onPickPlace(place, or null) and onTapSpot(where, how close in it is).
   let tell = {}
   let far = Boolean(camera) && camera.zoom > homeCamera().zoom + 0.5
 
-  // --- The journeys' circles ---
+  // --- The journeys' circles, and where you've been ---
 
-  let groups = []
-  let groupedAt = null
-  // Every circle made so far, by the journeys in it, and the ones on the map.
-  const made = new Map()
-  let showing = new Set()
-
-  function makeCircle(group) {
-    const circle = document.createElement('div')
-    const many = group.journeys.length > 1
-    if (many) {
-      circle.className = 'atlasGroup'
-      circle.textContent = group.journeys.length
-    } else {
-      const [journey] = group.journeys
-      circle.className = 'atlasPin'
-      const photo = document.createElement('img')
-      photo.src = journey.photo
-      photo.alt = ''
-      photo.draggable = false
-      photo.style.objectPosition = journey.photoPosition ?? ''
-      circle.append(photo)
-    }
-    const marker = new AdvancedMarkerElement({
-      position: many ? fromWorld(group) : spotOf(group.journeys[0]),
-      content: circle,
-      title: many ? `${group.journeys.length} journeys: zoom in` : group.journeys[0].name,
-      gmpClickable: true,
-    })
-    marker.addEventListener('gmp-click', () => {
-      if (many) {
-        openGroup(group)
+  const circles = makeLayer({
+    map,
+    AdvancedMarkerElement,
+    size,
+    idOf: (journey) => journey.id,
+    spotOf,
+    lookOf(together) {
+      const circle = document.createElement('div')
+      if (together.length > 1) {
+        circle.className = 'atlasGroup'
+        circle.textContent = together.length
       } else {
-        tell.onPick?.(group.journeys[0])
+        const [journey] = together
+        circle.className = 'atlasPin'
+        const photo = document.createElement('img')
+        photo.src = journey.photo
+        photo.alt = ''
+        photo.draggable = false
+        photo.style.objectPosition = journey.photoPosition ?? ''
+        circle.append(photo)
       }
-    })
-    return { marker, circle, journey: many ? null : group.journeys[0] }
-  }
+      return circle
+    },
+    titleOf: (together) => (together.length > 1 ? `${together.length} journeys: zoom in` : together[0].name),
+    onTap(together) {
+      if (together.length > 1) {
+        tell.onTapMap?.()
+        openGroup(together.map(spotOf))
+      } else {
+        tell.onPick?.(together[0])
+      }
+    },
+  })
 
-  // In close enough to tell its journeys apart, and always some way closer.
-  function openGroup(group) {
+  const travels = makeTravels({
+    map,
+    libraries,
+    size,
+    onTap(together) {
+      if (together.length > 1) {
+        tell.onPickPlace?.(null)
+        openGroup(together.map((place) => place.point))
+      } else {
+        tell.onPickPlace?.(together[0])
+      }
+    },
+  })
+
+  // In close enough to tell a group's spots apart, and always some way closer.
+  function openGroup(spots) {
     const room = {
       top: clear.top + GROUP_ROOM,
       right: GROUP_ROOM,
@@ -200,73 +179,16 @@ function makeAtlasMap(box, libraries, camera) {
       bottom: GROUP_ROOM + 20,
       left: GROUP_ROOM,
     }
-    const camera = cameraFor(
-      group.journeys.map(spotOf),
-      size(),
-      room,
-      CLOSEST_ZOOM,
-    )
-    tell.onTapMap?.()
+    const camera = cameraFor(spots, size(), room, CLOSEST_ZOOM)
     flyTo({ ...camera, zoom: Math.max(camera.zoom, map.getZoom() + 1) })
   }
 
-  // The circles there should be, for where the map is: only those on it or
-  // near it, so a photo isn't fetched until it's about to be seen.
-  function placeCircles(again = false) {
-    const zoom = map.getZoom()
-    const center = map.getCenter()
-    if (!center || zoom === undefined) {
-      return
-    }
-    if (again || groupedAt === null || Math.abs(zoom - groupedAt) > REGROUP_AFTER) {
-      // The one picked is always by itself, so it's still there from far away.
-      groups = groupJourneys(
-        journeys.filter((journey) => journey !== picked),
-        zoom,
-      )
-      if (picked) {
-        groups.push({ ...toWorld(spotOf(picked)), journeys: [picked] })
-      }
-      groupedAt = zoom
-    }
-
-    const middle = toWorld(center.toJSON())
-    const { width, height } = size()
-    const scale = 2 ** zoom
-    const wanted = new Map()
-    if (!route) {
-      for (const group of groups) {
-        const across = Math.abs(nearestX(group.x, middle.x) - middle.x) * scale
-        const along = Math.abs(group.y - middle.y) * scale
-        if (across < width && along < height * 0.8) {
-          wanted.set(group.journeys.map((journey) => journey.id).sort().join(' '), group)
-        }
-      }
-    }
-    for (const key of showing) {
-      if (!wanted.has(key)) {
-        made.get(key).marker.map = null
-      }
-    }
-    for (const [key, group] of wanted) {
-      if (!made.has(key)) {
-        made.set(key, makeCircle(group))
-      }
-      const { marker, circle, journey } = made.get(key)
-      const isPicked = Boolean(picked) && journey === picked
-      circle.classList.toggle('isPicked', isPicked)
-      marker.zIndex = isPicked ? 900 : group.journeys.length
-      if (!showing.has(key)) {
-        marker.map = null
-        marker.map = map
-      }
-    }
-    showing = new Set(wanted.keys())
-
-    // Not for a journey whose route isn't ours to draw.
-    const hasRoute = Boolean(picked) && canMapRoute(picked)
+  // View Route, for the journey that's picked, unless its route isn't ours to
+  // draw.
+  function placeViewRoute() {
+    const hasRoute = picked !== null && canMapRoute(picked)
     viewRoute.position = hasRoute ? spotOf(picked) : null
-    viewRoute.map = hasRoute && !route ? map : null
+    viewRoute.map = hasRoute && !route && !isMine ? map : null
   }
 
   // View Route, beside the journey that's picked. What's in it is the page's.
@@ -281,17 +203,22 @@ function makeAtlasMap(box, libraries, camera) {
   viewRoute.addEventListener('gmp-click', () => tell.onViewRoute?.())
 
   map.addListener('bounds_changed', () => {
-    placeCircles()
+    circles.place()
+    travels.place()
     const nowFar = map.getZoom() > homeCamera().zoom + 0.5
     if (nowFar !== far) {
       far = nowFar
       tell.onFar?.(far)
     }
   })
-  // Exactly right once it's still.
-  map.addListener('idle', () => placeCircles(map.getZoom() !== groupedAt))
-  map.addListener('click', () => {
-    if (!route) {
+  map.addListener('idle', () => {
+    circles.settle()
+    travels.settle()
+  })
+  map.addListener('click', ({ latLng }) => {
+    if (isMine && latLng) {
+      tell.onTapSpot?.({ lat: latLng.lat(), lng: latLng.lng() }, map.getZoom())
+    } else if (!isMine && !route) {
       tell.onTapMap?.()
     }
   })
@@ -333,14 +260,30 @@ function makeAtlasMap(box, libraries, camera) {
     isFar: () => far,
 
     listen(handlers) {
-      tell = handlers
+      tell = { ...tell, ...handlers }
     },
 
-    setJourneys(shown) {
-      if (shown !== journeys) {
-        journeys = shown
-        placeCircles(true)
-      }
+    // Which tab it's for: My Atlas, or Discover.
+    setMine(mine) {
+      isMine = mine
+      circles.show(!mine && !route)
+      travels.show(mine)
+      placeViewRoute()
+    },
+
+    setJourneys: circles.setItems,
+    setTravels: travels.set,
+    pickTravel: travels.pick,
+
+    // Flies to some spots, on My Atlas, no closer than `closest`, but without
+    // backing away from one place. `covered` is how much of the map the page is
+    // over.
+    lookAt(spots, covered, closest = PICKED_ZOOM) {
+      const nearest = spots.length > 1 ? closest : Math.max(map.getZoom(), closest)
+      const room = { top: covered.top + LOOK_ROOM, right: LOOK_ROOM, bottom: covered.bottom + LOOK_ROOM, left: LOOK_ROOM }
+      const camera = cameraFor(spots, size(), room, nearest)
+      clear = covered
+      flyTo({ ...camera, zoom: Math.max(camera.zoom, furthestOut()) })
     },
 
     // The journey that's picked, or null, and whether its route's showing.
@@ -368,7 +311,9 @@ function makeAtlasMap(box, libraries, camera) {
         const room = { ...clear, right: VIEW_ROUTE_ROOM }
         flyTo(cameraFor([spotOf(journey)], size(), room, Math.max(map.getZoom(), PICKED_ZOOM)))
       }
-      placeCircles(true)
+      circles.show(!isMine && !route)
+      circles.pick(journey)
+      placeViewRoute()
     },
 
     seeWorld() {
@@ -381,12 +326,12 @@ function makeAtlasMap(box, libraries, camera) {
       tell = {}
     },
 
-    // It's on the page again. Google takes its markers off a map that leaves
-    // the page, and doesn't put them back.
+    // It's on the page again (and its markers need putting back: atlasLayer.js).
     wake() {
-      showing = new Set()
+      circles.wake()
+      travels.wake()
       viewRoute.map = null
-      placeCircles(true)
+      placeViewRoute()
       route?.putBack()
     },
   }

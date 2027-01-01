@@ -7,10 +7,16 @@ import Header from './Header.jsx'
 import { ArrowRightIcon, CloseIcon, GlobeIcon, RouteIcon, SolidPinIcon } from './Icons.jsx'
 import { TimeAndPace } from './JourneyRow.jsx'
 import { townAndCountry } from './journeyStops'
+import MyAtlas from './MyAtlas.jsx'
 import PhotoSlider from './PhotoSlider.jsx'
 
 // How long each photo stays before the next, in the panel.
 const PHOTO_TIME = 4000
+
+const TABS = [
+  { key: 'discover', name: 'Discover' },
+  { key: 'mine', name: 'My Atlas' },
+]
 
 // The Atlas tab (the developer's, 18 Dec 2026): a map of the world, filling
 // the screen, with every journey on it (atlasMap.js). Tap one, and it's picked:
@@ -19,9 +25,22 @@ const PHOTO_TIME = 4000
 // Route shows each stop and the way between them, with the panel still there,
 // until Hide Route. Tapping the map, or the panel's ✕, puts it away.
 //
-// `pickedId` and `withRoute` are kept by App, and the map keeps where it's
+// That's its first tab, Discover. The second, My Atlas, has where you've been on
+// the same map (MyAtlas.jsx).
+//
+// `pickedId` and `withRoute` are kept by App, as are the `tab` and your `travels`, and the map keeps where it's
 // looking, so it's all as you left it when you come back.
-function AtlasPage({ journeys, pickedId, withRoute, onChange, onOpenJourney }) {
+function AtlasPage({
+  journeys,
+  pickedId,
+  withRoute,
+  onChange,
+  onOpenJourney,
+  tab,
+  onTab,
+  travels,
+  onChangeTravels,
+}) {
   const boxRef = useRef(null)
   const topRef = useRef(null)
   const panelRef = useRef(null)
@@ -30,6 +49,9 @@ function AtlasPage({ journeys, pickedId, withRoute, onChange, onOpenJourney }) {
   const [tries, setTries] = useState(0)
   // Whether it's closer in than the whole world.
   const [isFar, setIsFar] = useState(false)
+  // The page that's up over My Atlas's map, if any (MyAtlas.jsx).
+  const [screen, setScreen] = useState(null)
+  const isMine = tab === 'mine'
 
   const picked = journeys.find((journey) => journey.id === pickedId) ?? null
   const showsRoute = withRoute && picked !== null
@@ -75,6 +97,10 @@ function AtlasPage({ journeys, pickedId, withRoute, onChange, onOpenJourney }) {
     map?.setJourneys(journeys)
   }, [map, journeys])
 
+  useEffect(() => {
+    map?.setMine(isMine)
+  }, [map, isMine])
+
   // After the panel's in, to know how much of the map it covers.
   useEffect(() => {
     if (!map) {
@@ -89,12 +115,33 @@ function AtlasPage({ journeys, pickedId, withRoute, onChange, onOpenJourney }) {
     })
   }, [map, picked, showsRoute])
 
+  // The map stays where it's looking, but nothing stays picked on it.
+  function changeTab(next) {
+    if (next !== tab) {
+      onChange({ pickedId: null, withRoute: false })
+      onTab(next)
+    }
+  }
+
   return (
     <div className="atlasPage">
       <h1 className="visuallyHidden">Atlas</h1>
-      <div className="atlasMap" ref={boxRef}></div>
-      <div className="atlasTop" ref={topRef}>
+      <div className="atlasMap" ref={boxRef} inert={screen !== null}></div>
+      <div className="atlasTop" ref={topRef} inert={screen !== null}>
         <Header />
+        <div className="atlasTabs" role="tablist" aria-label="Atlas">
+          {TABS.map(({ key, name }) => (
+            <button
+              key={key}
+              className={tab === key ? 'atlasTab isCurrent' : 'atlasTab'}
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => changeTab(key)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
 
       {failed && (
@@ -122,7 +169,19 @@ function AtlasPage({ journeys, pickedId, withRoute, onChange, onOpenJourney }) {
           map.routeSpot,
         )}
 
-      {map && !failed && (
+      {isMine && map && !failed && (
+        <MyAtlas
+          map={map}
+          travels={travels}
+          onChange={onChangeTravels}
+          topRef={topRef}
+          isFar={isFar}
+          screen={screen}
+          onScreen={setScreen}
+        />
+      )}
+
+      {!isMine && map && !failed && (
         <div className="atlasButtons">
           {showsRoute ? (
             <button className="atlasHideRoute" onClick={() => onChange({ pickedId, withRoute: false })}>
@@ -171,7 +230,9 @@ function AtlasPage({ journeys, pickedId, withRoute, onChange, onOpenJourney }) {
           </button>
         </section>
       ) : (
-        map && !failed && <p className="atlasHint">{journeys.length} journeys around the world. Tap one to see it.</p>
+        !isMine &&
+        map &&
+        !failed && <p className="atlasHint">{journeys.length} journeys around the world. Tap one to see it.</p>
       )}
     </div>
   )

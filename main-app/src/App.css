@@ -1581,21 +1581,56 @@ button:focus-visible {
   background-color: var(--placeholder-dim);
 }
 
-/* The logo, on the page's colour fading into the map. Taps and swipes go
-   through it. */
+/* The logo, on the page's colour fading into the map, and the two tabs under
+   it. Taps and swipes go through it, but for the tabs. */
 .atlasTop {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  padding-bottom: 16px;
+  padding-bottom: 10px;
   background: linear-gradient(
-    to bottom,
-    var(--bg) 30%,
-    color-mix(in srgb, var(--bg) 72%, transparent) 62%,
-    transparent
-  );
+      to bottom,
+      var(--bg) 30%,
+      color-mix(in srgb, var(--bg) 72%, transparent) 62%,
+      transparent
+    )
+    top / 100% calc(var(--frame-top) + 61px) no-repeat;
   pointer-events: none;
+}
+
+/* Discover and My Atlas. */
+.atlasTabs {
+  display: flex;
+  box-sizing: border-box;
+  width: fit-content;
+  height: 42px;
+  margin: 2px auto 0;
+  padding: 4px;
+  background-color: var(--surface);
+  border-radius: 999px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
+}
+
+.atlasTab {
+  min-width: 96px;
+  padding: 0 16px;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.atlasTab.isCurrent {
+  background-color: var(--unfold-blue);
+  color: white;
 }
 
 /* A journey on the map: its photo in a circle, centred on its peak (Google
@@ -1682,10 +1717,10 @@ button:focus-visible {
 }
 
 /* Hide Route on the left, and back out to the whole world on the right,
-   under the logo. */
+   under the tabs. */
 .atlasButtons {
   position: absolute;
-  top: calc(var(--frame-top) + 52px);
+  top: calc(var(--frame-top) + 99px);
   right: 12px;
   left: 12px;
   display: flex;
@@ -1896,6 +1931,595 @@ button:focus-visible {
   .atlasPanelTitle {
     font: var(--type-compact-title);
   }
+}
+
+/* --- My Atlas (MyAtlas.jsx) ---
+   The Atlas's second tab: where you've been, on the same map. Its layers
+   button and the globe are one above the other on the right. */
+.atlasButtons.isColumn {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Over everything but the menu and its button, to close it. */
+.layersScrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.atlasLayers {
+  position: relative;
+  z-index: 2;
+}
+
+.layersMenu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(290px, 100%);
+  padding: 5px;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(12, 23, 43, 0.2);
+  text-align: left;
+  transform-origin: top right;
+  pointer-events: auto;
+  animation: dotsOpen 0.14s ease-out both;
+}
+
+.layersLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px 10px 10px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--night);
+  cursor: pointer;
+}
+
+.layersLine:disabled {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.layersTick {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: var(--orange-mark);
+}
+
+.layersTick svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.4;
+}
+
+.layersWords {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.layersName {
+  font: 600 0.9375rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+}
+
+.layersNote {
+  font: 400 0.8125rem/1.125rem var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* A place on the map: blue for a city, and orange for anywhere else. It's
+   easier to tap than it looks. */
+.travelDot {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  transform: translateY(50%);
+  transition: scale 0.2s ease;
+  animation: atlasPop 0.28s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+.travelDot::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  background-color: var(--unfold-orange);
+  border: 2.5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+.travelDot.isCity::before {
+  background-color: var(--unfold-blue);
+}
+
+.travelDot.isPicked {
+  scale: 1.45;
+}
+
+.atlasGroup.isTravels {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+
+/* Along the bottom: how many there are, which opens the list, and Add. Like
+   the panels, it leaves Google's name showing. */
+.travelBar {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 7px 7px 18px;
+  background-color: var(--surface);
+  border-radius: 29px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.22);
+  text-align: left;
+  animation: fadeIn 0.3s ease both;
+}
+
+.travelBar p {
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: var(--ink-body);
+}
+
+.travelCount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  font: 600 0.9375rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.travelCount svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-muted);
+}
+
+.travelAdd {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  background: var(--button-fill);
+  border: none;
+  border-radius: 999px;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--button-ink);
+  cursor: pointer;
+}
+
+.travelAdd:active {
+  background: var(--button-fill-pressed);
+}
+
+.travelAdd:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.travelAdd svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
+}
+
+/* The country or the place that's picked. */
+.travelPanel {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  left: 12px;
+  padding: 15px 16px 14px;
+  background-color: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.26);
+  text-align: left;
+  animation: atlasPanelUp 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.travelPanel .atlasPanelTitle {
+  padding-right: 24px;
+  overflow-wrap: anywhere;
+}
+
+.travelPanelKind {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.travelPanelKind.isVisited {
+  color: var(--orange-mark);
+}
+
+.travelPanelKind svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.4;
+}
+
+.travelWhen {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.travelPanelNote {
+  max-height: 84px;
+  margin-top: 8px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--ink-body);
+}
+
+/* The places in it, two rows of them at most before they scroll. */
+.travelChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 88px;
+  margin-top: 10px;
+  overflow-y: auto;
+}
+
+.travelChips button {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 14px;
+  overflow: hidden;
+  background-color: var(--box-gray);
+  border: none;
+  border-radius: 999px;
+  font: 500 0.8125rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.travelPanelButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.travelPanelButtons > * {
+  flex: 1;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.travelPanelButtons .backBtn {
+  font-size: 14px;
+}
+
+/* Room for both on a small phone. */
+@media (max-width: 350px) {
+  .travelPanelButtons .introBtn {
+    gap: 5px;
+    padding: 8px 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+/* --- The pages over its map (TravelScreens.jsx) --- */
+.travelScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--bg);
+  animation: fadeUp 0.3s ease both;
+}
+
+.travelScreen .stepText {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.travelSearch {
+  flex-shrink: 0;
+  margin-top: 16px;
+}
+
+.travelLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.travelLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 12px;
+  text-align: left;
+  color: var(--night);
+  cursor: pointer;
+}
+
+.travelLine:active {
+  background-color: var(--pressed);
+}
+
+.travelLine svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: var(--ink-muted);
+}
+
+.travelLine .travelLineIcon {
+  color: var(--accent-ink);
+}
+
+.travelLine .travelLineThere {
+  stroke-width: 2.4;
+  color: var(--orange-mark);
+}
+
+.travelLineWords {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.travelLineName {
+  font: 600 0.9375rem/1.3125rem var(--font-sans);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.travelLineNote {
+  font: 400 0.8125rem/1.125rem var(--font-sans);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink-muted);
+}
+
+.travelFind,
+.travelPinIt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 2px;
+  background: none;
+  border: none;
+  font: 500 0.875rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.travelFind svg,
+.travelPinIt svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+.travelMessage {
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-body);
+}
+
+.travelMessage:not(:empty) {
+  margin: 8px 0 4px;
+}
+
+.travelForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.travelLabel {
+  margin: 18px 0 7px;
+  font: 600 0.875rem/1.25rem var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.travelLabel span {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.travelNote {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.travelWhere {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 8px;
+  padding: 4px 6px 4px 12px;
+  background-color: var(--box-gray);
+  border-radius: 12px;
+}
+
+.travelWhere svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--orange-mark);
+}
+
+.travelWhere p {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink-body);
+}
+
+.travelWhere button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 8px;
+  background: none;
+  border: none;
+  font: var(--type-button-small);
+  letter-spacing: 0;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.travelRemove {
+  align-self: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* The list: a country on each card, and its places under it. */
+.travelListCountry {
+  flex-shrink: 0;
+  margin-top: 14px;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+}
+
+.travelListName,
+.travelListPlace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--night);
+}
+
+.travelListName {
+  justify-content: space-between;
+  font: 700 1rem/1.375rem var(--font-serif);
+  letter-spacing: 0;
+}
+
+button.travelListName,
+.travelListPlace {
+  cursor: pointer;
+}
+
+button.travelListName:active,
+.travelListPlace:active {
+  background-color: var(--pressed);
+}
+
+.travelListCountry ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.travelListCountry li {
+  border-top: 1px solid var(--line);
+}
+
+.travelListName svg,
+.travelListPlace svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  color: var(--ink-muted);
+}
+
+.travelListPlace svg:first-child {
+  color: var(--accent-ink);
+}
+
+.travelScreen > .introBtn {
+  flex-shrink: 0;
+  margin-top: 18px;
+}
+
+.travelPrivate {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-muted);
 }
 
 /* --- A journey's photos, to swipe through ---
@@ -10576,6 +11200,11 @@ button.profileRow {
   .atlasWorld,
   .atlasHint,
   .atlasPanel,
+  .layersMenu,
+  .travelDot,
+  .travelBar,
+  .travelPanel,
+  .travelScreen,
   .placeEditor,
   .placeMapPin.isDropping,
   .findPage,

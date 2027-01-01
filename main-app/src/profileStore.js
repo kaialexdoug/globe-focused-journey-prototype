@@ -16,6 +16,7 @@ const THEME_KEY = 'unfold.theme'
 const EXPERIMENTAL_KEY = 'unfold.experimental'
 const FEED_PREFS_KEY = 'unfold.feedPrefs'
 const TRIPS_KEY = 'unfold.trips'
+const TRAVELS_KEY = 'unfold.travels'
 
 // Browser storage can be switched off or full. Then nothing is kept, and the
 // app carries on without it.
@@ -61,6 +62,11 @@ export function storeSaved(saved) {
 // without a profile, like the saved journeys.
 export const loadTrips = () => read(TRIPS_KEY)
 export const storeTrips = (trips) => write(TRIPS_KEY, trips)
+
+// The countries, cities and places you've been to, on My Atlas (travels.js),
+// with or without a profile, like the trips.
+export const loadTravels = () => read(TRAVELS_KEY)
+export const storeTravels = (travels) => write(TRAVELS_KEY, travels)
 
 // Metric or imperial (units.js), for when there's no profile to keep it on.
 // With a profile, it's kept on the profile instead (`units`).

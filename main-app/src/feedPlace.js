@@ -1,5 +1,6 @@
 // The place Home's Nearby looks from (feedPrefs.js): naming a spot, and
-// finding an address. Both ask Google's Geocoding API, with the same key as
+// finding an address. And finding a city or a place to add to My Atlas
+// (MyAtlas.jsx). They all ask Google's Geocoding API, with the same key as
 // the maps (see the README), so the spot or the address is sent to Google.
 // Each is one request, free up to a monthly allowance, so nothing's asked
 // while you type, and where you are is only named again once you've moved
@@ -85,4 +86,49 @@ export async function findAddress(text) {
     }
     throw error
   }
+}
+
+// What Google calls a town or a city, for My Atlas. Anything else there's a
+// name for is a place.
+const CITY_KINDS = ['locality', 'postal_town', 'sublocality_level_1', 'administrative_area_level_3', 'colloquial_area']
+
+// "eiffel tower" as a name: "Eiffel Tower". Left alone if it has capitals.
+const asName = (text) =>
+  text === text.toLowerCase() ? text.replace(/(^|[\s(-])(\p{Ll})/gu, (_, before, letter) => before + letter.toUpperCase()) : text
+
+// The cities and places it could be, for My Atlas, best first: [{ kind, name,
+// country, point, detail }], or none. `kind` is 'city', 'place' or 'country',
+// and `country` Google's code for the one it's in, or null. Google gives an
+// address, not a name, for somewhere like the Eiffel Tower, and then the name's
+// what was typed. Throws if it couldn't be looked up.
+export async function findPlaces(text) {
+  let results
+  try {
+    results = await geocode({ address: text })
+  } catch (error) {
+    if (error?.code === 'ZERO_RESULTS') {
+      return []
+    }
+    throw error
+  }
+  return results.slice(0, 5).map((result) => {
+    const { types, address_components: parts = [] } = result
+    const country = parts.find((part) => part.types.includes('country'))?.short_name ?? null
+    // The part of the address it is itself, if it's an area or a mountain, say.
+    const itself = parts.find((part) => part.types.some((type) => type !== 'political' && types.includes(type)))
+    const isAddress = !itself || ['street_number', 'route', 'premise', 'postal_code'].some((type) => itself.types.includes(type))
+    let kind = 'place'
+    if (types.includes('country')) {
+      kind = 'country'
+    } else if (CITY_KINDS.some((type) => types.includes(type))) {
+      kind = 'city'
+    }
+    return {
+      kind,
+      name: isAddress ? asName(text.split(',')[0].trim()) : itself.long_name.replace(country === 'JP' ? / City$/ : /^$/, ''),
+      country,
+      point: { lat: result.geometry.location.lat(), lng: result.geometry.location.lng() },
+      detail: result.formatted_address,
+    }
+  })
 }

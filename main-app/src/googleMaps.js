@@ -41,17 +41,18 @@ export function loadGoogleMaps() {
   return mapsLoading
 }
 
-// What a map with a route on it needs from Google (routeDrawing.js).
+// What a map with a route on it needs from Google (routeDrawing.js), and the
+// Atlas's (atlasMap.js).
 export async function mapLibraries() {
   await loadGoogleMaps()
   const { importLibrary } = window.google.maps
-  const [{ LatLngBounds, SymbolPath }, { Map, Polyline }, { AdvancedMarkerElement }, { Route }] = await Promise.all([
+  const [{ LatLngBounds, SymbolPath }, { Map, Polygon, Polyline }, { AdvancedMarkerElement }, { Route }] = await Promise.all([
     importLibrary('core'),
     importLibrary('maps'),
     importLibrary('marker'),
     importLibrary('routes'),
   ])
-  return { LatLngBounds, SymbolPath, Map, Polyline, AdvancedMarkerElement, Route }
+  return { LatLngBounds, SymbolPath, Map, Polygon, Polyline, AdvancedMarkerElement, Route }
 }
 
 // A stop's travelMode, in Google's words (Unfold Studio uses them too).

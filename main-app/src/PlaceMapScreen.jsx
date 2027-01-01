@@ -6,7 +6,8 @@ import { loadGoogleMaps } from './googleMaps.js'
 import { ArrowLeftIcon } from './Icons.jsx'
 import { isDark } from './theme.js'
 
-// Open map, on the place in Home's preferences (FeedPreferences.jsx): a plain
+// Open map, on the place in Home's preferences (FeedPreferences.jsx), and where
+// a place goes on My Atlas (TravelScreens.jsx), with its own `text`: a plain
 // map of the world over the whole phone, like PREVIEW ROUTE's
 // (RouteMapScreen.jsx), with no journeys on it. Tap anywhere and a pin drops
 // there; tap somewhere else and it moves. Done gives back the spot, and Back
@@ -20,7 +21,7 @@ const WORLD = { center: { lat: 25, lng: 0 }, zoom: 1.5 }
 // Close enough to see the towns around a place.
 const PLACE_ZOOM = 10
 
-function PlaceMapScreen({ start, onDone, onBack }) {
+function PlaceMapScreen({ start, text = 'Tap the map where you’d like to look for journeys.', onDone, onBack }) {
   const canvasRef = useRef(null)
   const backRef = useRef(null)
   const [pin, setPin] = useState(start)
@@ -111,7 +112,7 @@ function PlaceMapScreen({ start, onDone, onBack }) {
         <h2 id="placeMapTitle" className="mapScreenTitle">
           Drop a pin
         </h2>
-        <p className="placeMapText">Tap the map where you’d like to look for journeys.</p>
+        <p className="placeMapText">{text}</p>
       </div>
       {failed ? (
         <p className="routeMapFailed" role="status">
