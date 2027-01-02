@@ -1,6 +1,6 @@
 # Your Guide's server
 
-Your Guide (the premium AI guide in Unfold) answers through a small server, `functions/guide/`, which runs on Supabase beside the database. It's the only thing that talks to Claude, and the only place with the Claude key. Until it's online, the guide is hidden in the live app (step 7).
+Your Guide (the premium AI guide in Unfold) answers through a small server, `functions/guide/`, which runs on Supabase beside the database. It's the only thing that talks to Claude, and the only place with the Claude key. The live app only shows it on the journeys it's switched on for (step 7).
 
 ## Setting it up
 
@@ -20,7 +20,7 @@ Your Guide (the premium AI guide in Unfold) answers through a small server, `fun
 
 6. **Make yourself an access code.** It stands in for Unfold Premium until there's a way to pay. In the Studio, open **Your Guide** at the top of the Library and make one. It's only shown that once. In the app, it goes in **Have a code?** at the bottom of the guide.
 
-7. **Show it in the app.** Try it first on your own computer (`npm run dev` in `main-app/`), where it always shows. Then change `GUIDE_IS_LIVE` to `true` in `main-app/src/config.js`, and put that live.
+7. **Show it in the app.** Try it first on your own computer (`npm run dev` in `main-app/`), where it always shows. Then save the places around the journey's stops (*To save places again*, below), add its id to `GUIDE_JOURNEYS` in `main-app/src/config.js`, and put that live.
 
 After changing anything in `functions/guide/`, do the second part of step 5 again.
 

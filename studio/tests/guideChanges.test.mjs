@@ -166,3 +166,9 @@ test('without the server, the buttons still have Unfold’s own suggestions', ()
   }
   assert.ok(answered > 500, `only ${answered}`)
 })
+
+test('the journeys the guide is switched on for are all real ones', async () => {
+  const { GUIDE_JOURNEYS } = await import('../../main-app/src/config.js')
+  const ids = new Set(ALL_JOURNEYS.map(({ id }) => id))
+  assert.deepEqual(GUIDE_JOURNEYS.filter((id) => !ids.has(id)), [])
+})

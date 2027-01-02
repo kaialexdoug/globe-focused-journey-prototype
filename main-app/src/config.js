@@ -44,10 +44,20 @@ export const MAP_ID = 'DEMO_MAP_ID'
 export const JOURNEYS_URL = 'https://xkfofaceolwzhbshscdb.supabase.co'
 export const JOURNEYS_KEY = 'sb_publishable_kaqaINLpkbXZrMNuBNhjUw_Pd4jkgpc'
 
-// Whether Your Guide shows in the live app. Off until its server is online
-// (supabase/README.md), as it can't answer questions without it. On your own
-// computer, with npm run dev, it always shows.
-export const GUIDE_IS_LIVE = false
+// The journeys with Your Guide in the live app, by their ids (since 2 Jan
+// 2027): the ones with the places around their stops saved, so it's quick and
+// finds things (supabase/README.md). Add one once its places are saved. With
+// none here, it's nowhere. On your own computer, with npm run dev, it's on
+// every journey.
+export const GUIDE_JOURNEYS = [
+  'aizuwakamatsu',
+  'hakone',
+  'kamakura',
+  'nikko',
+  'odawara',
+  'yanaka',
+  'yokohama',
+]
 
 // Where finished surveys go: the Google Apps Script web app attached to the
 // survey's Google Sheet (its code is in google-apps-script/survey.gs).

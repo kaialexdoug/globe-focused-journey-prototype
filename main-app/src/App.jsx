@@ -20,7 +20,7 @@ import TripPage from './TripPage.jsx'
 import TripPlannerPage from './TripPlannerPage.jsx'
 import { PhotoSpotPage, SuggestionsPage } from './WhileHere.jsx'
 import { SaveTripPrompt } from './TripPrompts.jsx'
-import { GUIDE_IS_LIVE } from './config.js'
+import { GUIDE_JOURNEYS } from './config.js'
 import { askForAccess, checkAccess, declineAccess } from './locationAccess.js'
 import {
   NavBar,
@@ -849,7 +849,7 @@ function App() {
   }
   // Without it, there's nothing on the screen to open the guide with.
   const openGuide =
-    GUIDE_IS_LIVE || import.meta.env.DEV
+    GUIDE_JOURNEYS.includes(journey?.id) || import.meta.env.DEV
       ? (startWith = null) => setGuideOn({ page, startWith, opener: document.activeElement })
       : null
   const guideOpen = guideContext !== null && guideOn?.page === page
