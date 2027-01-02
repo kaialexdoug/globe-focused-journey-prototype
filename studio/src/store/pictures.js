@@ -19,7 +19,7 @@ import { change, getAll } from './db.js'
 import { drawPhoto, sizeOf } from './drawPhoto.js'
 import { getDatabase, HAS_DATABASE } from './login.js'
 
-const MAX_MB = 25
+export const MAX_MB = 25
 // In the database a picture's kept no bigger than this, which is twice what
 // the app needs, so there's room to crop it. Phones' own photos are far
 // bigger, and would soon fill it up.
@@ -162,25 +162,30 @@ export function photoUrl(ref, edit) {
   return changedUrls.get(key) ?? original
 }
 
-// Adds a picture file, and gives back its record. The same picture added
-// twice is only kept once.
-export async function addPicture(file, info = null) {
+// Whether a file's a picture that can be added. Gives back its size, or says
+// what's wrong with it.
+export async function checkPicture(file) {
   if (!file?.type.startsWith('image/')) {
     throw new Error('That isn’t a picture. Choose a JPG, PNG or WebP file.')
   }
   if (file.size > MAX_MB * 1024 * 1024) {
     throw new Error(`That picture is over ${MAX_MB} MB. Choose a smaller one.`)
   }
+  try {
+    return await sizeOf(file)
+  } catch {
+    throw new Error('That picture couldn’t be opened. Try saving it as a JPG first.')
+  }
+}
+
+// Adds a picture file, and gives back its record. The same picture added
+// twice is only kept once.
+export async function addPicture(file, info = null) {
+  const size = await checkPicture(file)
   const checksum = await checksumOf(file)
   const same = [...pictures.values()].find((picture) => picture.checksum === checksum)
   if (same) {
     return same
-  }
-  let size
-  try {
-    size = await sizeOf(file)
-  } catch {
-    throw new Error('That picture couldn’t be opened. Try saving it as a JPG first.')
   }
   const picture = {
     id: shortId(),

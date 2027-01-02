@@ -47,7 +47,7 @@ With the database on, 4 and 5 are one button, *Publish it*, from anyone's comput
 
 Without it, from another computer (David's), the last part is *Download the file* and send it to Kai, who opens it with New journey, Open a file.
 
-**Write with AI, without paying for it.** The Studio writes the request (what's wanted, the Journey Generator's rules and the format), to paste into Claude or ChatGPT. Pasting the answer back opens it as a draft, checked over. It still needs photos, and its facts looked at.
+**Write with AI, without paying for it.** The Studio writes the request (what's wanted, the Journey Generator's rules and the format), to paste into Claude or ChatGPT. It asks for the photos too, as a zip file with each one named for where it goes. Paste the answer back, add the folder or zip file, and it opens as a draft with its photos in, checked over. Its facts and photos still need looking at. Some chats can't make the zip file, and then the Studio links to each photo's page instead.
 
 **The database link (29 December).** The app loads published journeys from a database, and the Studio saves to it and publishes. It's all built and tried from one end to the other with a stand-in on Kai's computer, and all 67 journeys were copied into the real one on 30 December.
 

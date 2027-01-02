@@ -6,7 +6,7 @@ import { ImageIcon, LockIcon, SearchIcon } from '../Icons.jsx'
 import { today } from '../model/blank.js'
 import { ADJUSTMENTS } from '../model/choices.js'
 import { SHAPES, shapeCrop } from '../model/crop.js'
-import { getAt, isBlank, without } from '../model/data.js'
+import { getAt, isBlank, isLink, without } from '../model/data.js'
 import { photoOf, withPhoto } from '../model/photo.js'
 import { APP_PHOTOS, recordOf } from '../store/appPhotos.js'
 import { drawOnto, loadImage } from '../store/drawPhoto.js'
@@ -307,6 +307,11 @@ function AboutPhoto({ photo, known, isSpot, canChange, onAlt, onInfo, onApprove 
         <TextField label="License" value={info.license} onChange={field('license')} suggest={LICENSES} placeholder={known?.license} />
       </Row>
       <TextField label="Where it’s from" value={info.source} onChange={field('source')} placeholder={known?.source ?? 'https://…'} />
+      {isLink(info.source) && (
+        <a className="linkButton" href={info.source} target="_blank" rel="noreferrer">
+          Open its page
+        </a>
+      )}
       {isSpot && <TextField label="Link to the license" value={info.licenseUrl} onChange={field('licenseUrl')} placeholder="https://…" />}
       <TextField label="How we know it’s this place" value={info.place} onChange={field('place')} placeholder={known?.place} />
       {known && isBlank(info.creator) && (

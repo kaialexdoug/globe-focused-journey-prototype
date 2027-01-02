@@ -2,10 +2,12 @@
 // an AI chat (aiPrompt.js). Whatever's in it that's part of the format is
 // kept, each in the shape its screen in the app needs, and anything else is
 // left out and mentioned (`notes`), so a mistake in it can't break anything.
+// What a chat says about its photos comes back beside it (`pictures`), as the
+// photos themselves are files added after (library/PhotoFolder.jsx).
 
 import { FORMAT, PARTS } from '../../../main-app/src/journeyFormat.js'
 import { blankJourney, blankStop, newJourneyId, today } from './blank.js'
-import { CATEGORIES, GUIDE, MOODS, PREFERENCES, WITH } from './choices.js'
+import { CATEGORIES, GUIDE, MOODS, PART_NAMES, PREFERENCES, WITH } from './choices.js'
 import { shortId } from './data.js'
 
 const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
@@ -35,7 +37,7 @@ const scores = (names, value) =>
 // The fields a journey, a step and a suggestion can have, to say which others
 // were left out.
 const JOURNEY_FIELDS = new Set(
-  'format id name location city startArea timeZone photo photoAlt photoPosition photoStop photoEdit photoInfo blurb walking stops difficulty experiences experienceLevel description whyCool bestTime beforeYouGo openingHours transport match event venue wrapUp story aiMade verified editable experimental guideNotes suggestions studio'
+  'format id name location city startArea timeZone photo picture photoAlt photoPosition photoStop photoEdit photoInfo blurb walking stops difficulty experiences experienceLevel description whyCool bestTime beforeYouGo openingHours transport match event venue wrapUp story aiMade verified editable experimental guideNotes suggestions studio'
     .split(' ')
     .concat(PARTS),
 )
@@ -51,6 +53,29 @@ function photoFields(from) {
     ...(text(from.photoPosition) ? { photoPosition: from.photoPosition } : {}),
     ...(isObject(from.photoEdit) ? { photoEdit: from.photoEdit } : {}),
     ...(isObject(from.photoInfo) ? { photoInfo: from.photoInfo } : {}),
+  }
+}
+
+// Somewhere in the journey for a photo: `key` is what its file's name starts
+// with, and `path` where it goes in the journey's data. The rest is what the
+// answer said about it ("picture", aiPrompt.js), if it did.
+function pictureFor(key, what, name, path, from) {
+  const picture = isObject(from?.picture) ? from.picture : { file: from?.picture }
+  const info = Object.fromEntries(
+    ['creator', 'license', 'licenseUrl', 'source', 'place']
+      .filter((field) => text(picture[field]).trim())
+      .map((field) => [field, text(picture[field]).trim()]),
+  )
+  return {
+    key,
+    what,
+    name,
+    path,
+    isSpot: key.startsWith('photo-spot'),
+    file: text(picture.file),
+    alt: text(picture.alt),
+    source: info.source ?? '',
+    info,
   }
 }
 
@@ -187,6 +212,7 @@ function suggestionFrom(from, journey, notes) {
       src: isPhoto(text(photo?.src)) ? photo.src : '',
       ...Object.fromEntries(['alt', 'author', 'license', 'licenseUrl', 'source'].map((key) => [key, text(photo?.[key])])),
       ...(isObject(photo?.edit) ? { edit: photo.edit } : {}),
+      ...(photo?.byAi === true ? { byAi: true } : {}),
     }
     suggestion.guide = Object.fromEntries(
       GUIDE.filter(({ key }) => text(guide?.[key])).map(({ key }) => [key, guide[key]]),
@@ -203,7 +229,7 @@ function suggestionFrom(from, journey, notes) {
   }
 }
 
-// { data, notes }. With `fresh`, it gets an id of its own even if it came with
+// { data, notes, pictures }. With `fresh`, it gets an id of its own even if it came with
 // one, so it's never taken for a journey that's already here.
 export function readJourney(from, { fresh = false } = {}) {
   if (!isObject(from) || !PARTS.some((part) => isObject(from[part]))) {
@@ -321,11 +347,25 @@ export function readJourney(from, { fresh = false } = {}) {
       summary: text(from.wrapUp?.summary),
     }
   }
+  const pictures = [
+    pictureFor('cover', 'Cover', '', [], from),
+    ...PARTS.map((part) => pictureFor(part, PART_NAMES[part], journey[part].name, [part], from[part])),
+    ...(journey.build.detours ?? []).map((detour, index) =>
+      pictureFor(`detour-${index + 1}`, 'Detour', detour.name, ['build', 'detours', index], from.build.detours[index]),
+    ),
+  ]
   if (Array.isArray(from.suggestions)) {
-    journey.suggestions = from.suggestions
+    const kept = from.suggestions
       .filter(isObject)
-      .map((each) => suggestionFrom(each, journey, notes))
-      .filter(Boolean)
+      .map((each) => ({ each, made: suggestionFrom(each, journey, notes) }))
+      .filter(({ made }) => made)
+    journey.suggestions = kept.map(({ made }) => made)
+    const spots = kept.map(({ each, made }, index) => ({ each, made, index })).filter(({ made }) => made.photo)
+    pictures.push(
+      ...spots.map(({ each, made, index }, count) =>
+        pictureFor(`photo-spot-${count + 1}`, 'Photo Op Spot', made.title, ['suggestions', index, 'photo'], each),
+      ),
+    )
   } else if (!fresh) {
     delete journey.suggestions
   }
@@ -333,7 +373,7 @@ export function readJourney(from, { fresh = false } = {}) {
   if (unknown.length > 0) {
     notes.push(`Not part of a journey, so left out: ${unknown.join(', ')}.`)
   }
-  return { data: journey, notes }
+  return { data: journey, notes, pictures }
 }
 
 // What was pasted, as an object. A chat's answer often has words before and

@@ -66,6 +66,9 @@ export function slugOf(name) {
   return /^[a-z]/.test(slug) ? slug : `journey${slug}`
 }
 
+// Something that can be opened as a web page, and nothing else a link can do.
+export const isLink = (text) => /^https?:\/\//i.test(text ?? '')
+
 export const isBlank = (text) => typeof text !== 'string' || text.trim() === ''
 
 // A Before You Go point is a sentence, or a bold start and the rest.

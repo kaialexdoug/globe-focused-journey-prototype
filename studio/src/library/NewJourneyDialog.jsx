@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Chips, Choice, Row, Select, TextArea, TextField } from '../blocks/fields.jsx'
 import Dialog from '../Dialog.jsx'
 import { CopyIcon, FileIcon, PencilIcon, SparkleIcon } from '../Icons.jsx'
@@ -6,8 +6,11 @@ import { aiPrompt } from '../model/aiPrompt.js'
 import { blankJourney, copyOf } from '../model/blank.js'
 import { DIFFICULTIES, MOODS, WITH } from '../model/choices.js'
 import { readJourney, readText } from '../model/incoming.js'
+import { matchPhotos } from '../model/matchPhotos.js'
 import { createDraft, getEntry, saveDraft, uniqueName, useStudio } from '../store/journeys.js'
+import { withPhotosAdded } from '../store/photoFolder.js'
 import { openJourney } from '../store/publish.js'
+import PhotoFolder from './PhotoFolder.jsx'
 
 // The four ways to start a journey. Whichever it is, it opens in the editor as
 // a draft, and never goes anywhere near the app by itself.
@@ -146,13 +149,26 @@ const NO_ANSWERS = {
   notes: '',
 }
 
+// The pasted answer as a journey, or null until it's one.
+function readAnswer(answer) {
+  try {
+    return readJourney(readText(answer), { fresh: true })
+  } catch {
+    return null
+  }
+}
+
 // Two steps: what's wanted, which becomes the words to give an AI chat, and
-// then its answer, pasted back.
+// then its answer, pasted back, with the folder of photos it came with.
 function WithAi({ start, busy, onBack }) {
   const [answers, setAnswers] = useState(NO_ANSWERS)
   const [prompt, setPrompt] = useState(null)
   const [copied, setCopied] = useState(false)
   const [answer, setAnswer] = useState('')
+  const [photos, setPhotos] = useState([])
+  const [adding, setAdding] = useState(null)
+  const places = useMemo(() => readAnswer(answer)?.pictures ?? null, [answer])
+  const match = useMemo(() => matchPhotos(places ?? [], photos.filter(({ problem }) => !problem)), [places, photos])
   const set = (key) => (value) => setAnswers({ ...answers, [key]: value })
 
   function write(event) {
@@ -202,8 +218,15 @@ function WithAi({ start, busy, onBack }) {
       onSubmit={(event) => {
         event.preventDefault()
         start(async () => {
-          const { data } = readJourney(readText(answer), { fresh: true })
-          return (await createDraft({ ...data, aiMade: true, name: uniqueName(data.name) }, 'ai')).id
+          const { data, pictures } = readJourney(readText(answer), { fresh: true })
+          try {
+            const withPhotos = await withPhotosAdded(data, pictures, match.found, (done) =>
+              setAdding(`Adding photo ${done + 1} of ${match.found.size}…`),
+            )
+            return (await createDraft({ ...withPhotos, aiMade: true, name: uniqueName(data.name) }, 'ai')).id
+          } finally {
+            setAdding(null)
+          }
         })
       }}
     >
@@ -216,14 +239,23 @@ function WithAi({ start, busy, onBack }) {
           </button>
         </li>
         <li>
-          <p>Paste it into Claude or ChatGPT, with web search on so it can check places and hours.</p>
+          <p>
+            Paste it into Claude or ChatGPT, with web search on. It writes the journey, and gives you its photos in a zip
+            file to download.
+          </p>
+          <p className="fieldHint">Some chats can’t make the zip file. Then you’ll get a link to each photo in step 4.</p>
         </li>
         <li>
-          <p>Paste its whole answer here. It opens as a draft, with checks on anything that’s missing.</p>
+          <p>Copy its whole answer and paste it here.</p>
           <TextArea value={answer} onChange={setAnswer} rows={5} ariaLabel="The answer" placeholder="{ … }" />
         </li>
+        <li>
+          <p>Add the folder of photos, or the zip file as it is. Their names say where each one goes.</p>
+          <PhotoFolder places={places} photos={photos} match={match} onPhotos={setPhotos} disabled={busy} />
+        </li>
       </ol>
-      <Buttons onBack={() => setPrompt(null)} label="Open it" disabled={busy || !answer.trim()} />
+      <p className="fieldHint aiStepsEnd">It opens as a draft, with checks on anything that’s missing.</p>
+      <Buttons onBack={() => setPrompt(null)} label={adding ?? 'Open it'} disabled={busy || !answer.trim()} />
     </form>
   )
 }

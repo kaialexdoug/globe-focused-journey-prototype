@@ -328,8 +328,87 @@
 }
 
 .aiSteps .plainButton,
-.aiSteps .field {
+.aiSteps .field,
+.photoFolder {
   margin-top: 10px;
+}
+
+.aiStepsEnd {
+  margin-top: 18px;
+}
+
+/* The folder of photos that comes with an AI's answer, and where each goes. */
+.photoFolder {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.photoPlaces {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photoPlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 6px;
+  border: 1px dashed var(--outline);
+  border-radius: 12px;
+}
+
+.photoPlace.isFound {
+  border: 1px solid var(--line);
+}
+
+.photoPlace > svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--unfold-green);
+}
+
+.photoPlacePicture,
+.photoPlaceEmpty {
+  flex-shrink: 0;
+  width: 56px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.photoPlaceEmpty {
+  display: grid;
+  place-items: center;
+  background-color: var(--surface-low);
+  color: var(--ink-muted);
+}
+
+.photoPlaceEmpty svg {
+  width: 18px;
+  height: 18px;
+}
+
+.photoPlaceWords {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.photoPlaceName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.photoPlaceWords > span {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 760px) {

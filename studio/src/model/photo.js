@@ -10,8 +10,8 @@ const present = (value) => (value && Object.keys(value).length > 0 ? value : und
 
 export function photoOf(item = {}, isSpot = false) {
   if (isSpot) {
-    const { src, alt, edit, author, license, licenseUrl, source, approved, place } = item
-    return { ref: src, alt, edit, info: present({ creator: author, license, licenseUrl, source, approved, place }) }
+    const { src, alt, edit, author, license, licenseUrl, source, approved, place, byAi } = item
+    return { ref: src, alt, edit, info: present({ creator: author, license, licenseUrl, source, approved, place, byAi }) }
   }
   return {
     ref: item.photo,
@@ -34,6 +34,7 @@ export function withPhoto(item = {}, { ref, alt, position, edit, info }, isSpot 
       source: info?.source ?? '',
       approved: info?.approved,
       place: info?.place || undefined,
+      byAi: info?.byAi,
     })
   }
   return changed(item, {

@@ -18,10 +18,11 @@ import { openOnDay, placeNow } from '../../../main-app/src/openingHours.js'
 import { isOver } from '../../../main-app/src/events.js'
 import { BEFORE_YOU_GO, CATEGORIES, GUIDE_NOTES_MOST, PART_NAMES } from './choices.js'
 import { getAt, isBlank } from './data.js'
+import { photoOf } from './photo.js'
 
 // When a rule was last changed, so a journey's checks can say which ones it
 // was held to.
-export const RULES_VERSION = '2026-12-31'
+export const RULES_VERSION = '2027-01-02'
 
 const thePhoto = ({ name }) => (name === 'Cover' ? 'the cover photo' : `the photo of ${name || 'this step'}`)
 
@@ -322,6 +323,22 @@ export const RULES = [
         .map((photo) => ({
           ...placeOfPhoto(data, photo),
           text: `Say who took ${thePhoto(photo)}, and that we may use it.`,
+        })),
+  },
+  {
+    id: 'PHOTO-BY-AI',
+    level: 'warning',
+    title: 'Someone’s looked at every photo an AI found',
+    from: 'IMG-01',
+    find: (data) =>
+      photosOf(data)
+        .filter(({ kind, path }) => {
+          const { info } = photoOf(getAt(data, path), kind === 'spot')
+          return info?.byAi && !info.approved
+        })
+        .map((photo) => ({
+          ...placeOfPhoto(data, photo),
+          text: `An AI found ${thePhoto(photo)}. Open the page it’s from, see that it’s the right place and that we may use it, then approve it.`,
         })),
   },
   {
